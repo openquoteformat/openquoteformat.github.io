@@ -26,6 +26,7 @@
       <a href="#example">Example</a>
       <a href="#proof">Proof</a>
       <a href="#ai">AI</a>
+      <a href="viewer/">Viewer</a>
       <a href="#start">Get started</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
     </nav>
@@ -40,7 +41,8 @@
       <h1>An open format for <em>configurable</em> product price lists</h1>
       <p class="lead">One JSON package. The same price, to the cent, in every software, proved by test cases that travel with the price list.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="https://github.com/openquoteformat/spec">Read the specification</a>
+        <a class="btn btn-primary" href="viewer/">Open the viewer</a>
+        <a class="btn" href="https://github.com/openquoteformat/spec">Read the specification</a>
         <a class="btn" href="#start">Validate a price list</a>
         <a class="btn" href="https://github.com/openquoteformat/agent-kit">Convert with AI</a>
       </div>
@@ -219,8 +221,21 @@ $ node bin/oqf.js verdict pergola/tariff.json pergola/cases.json
 <section id="start">
   <div class="wrap">
     <p class="eyebrow">Get started</p>
-    <h2>Validate your first package in three commands.</h2>
-    <p class="sub">Node 22 or later. No dependency, nothing to install.</p>
+    <h2>Try a price list in your browser, then validate your own.</h2>
+    <p class="sub">Start in your browser, with nothing to install. Or validate from the command line: Node 22 or later, no dependency.</p>
+    <div class="tryit">
+      <div>
+        <h3>Open the viewer</h3>
+        <p>Drop a <code>tariff.json</code>, a package folder or a zip on the page, or open the example price list. Configure a product, see the price, replay the test cases. Everything runs in your browser; nothing is uploaded.</p>
+        <div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="viewer/">Open the viewer</a><a class="btn" href="viewer/oqf-viewer.html" download>Download for offline use</a></div>
+      </div>
+      <div>
+        <h3>Share a link to a price list</h3>
+        <p>Host your <code>tariff.json</code> (or a package <code>.zip</code>) on an https server that allows cross-origin reads, as GitHub Pages does, and give the viewer its address:</p>
+        <div class="copy-row"><pre data-copy>https://openquoteformat.github.io/viewer/?url=https://example.com/tariff.json</pre></div>
+        <p style="margin-top:10px">Try it: <a href="viewer/?url=https://openquoteformat.github.io/viewer/examples/window/tariff.json">the window example, opened from its address</a>.</p>
+      </div>
+    </div>
     <div class="start">
       <div class="step"><div><h3>Clone the specification and the tools</h3><p>Keep them side by side: the tools read the examples of the specification.</p>
 <div class="copy-row"><pre data-copy>git clone https://github.com/openquoteformat/spec
