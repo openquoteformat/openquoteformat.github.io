@@ -10,6 +10,10 @@ import S from './site/strings.mjs';
 const SITE = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const SRC = join(SITE, 'scripts', 'site');
 const GH = 'https://github.com/openquoteformat/spec';
+// Anonymous audience measurement (Cloudflare Web Analytics: no cookie, no cross-site tracking). Only on the hosted
+// pages and the hosted viewer (viewer/index.html), never in the downloadable viewer (viewer/oqf-viewer.html).
+const ANALYTICS = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->`;
+const withAnalytics = html => html.includes('cloudflareinsights') ? html : html.replace('</head>', `${ANALYTICS}\n</head>`);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const LANGS = {
@@ -140,8 +144,11 @@ function notFound(L) {
 `;
 }
 mkdirSync(join(SITE, 'fr'), { recursive: true });
-writeFileSync(join(SITE, 'index.html'), render(LANGS.en));
-writeFileSync(join(SITE, 'fr', 'index.html'), render(LANGS.fr));
-writeFileSync(join(SITE, '404.html'), notFound(LANGS.en));
-writeFileSync(join(SITE, 'fr', '404.html'), notFound(LANGS.fr));
+writeFileSync(join(SITE, 'index.html'), withAnalytics(render(LANGS.en)));
+writeFileSync(join(SITE, 'fr', 'index.html'), withAnalytics(render(LANGS.fr)));
+writeFileSync(join(SITE, '404.html'), withAnalytics(notFound(LANGS.en)));
+writeFileSync(join(SITE, 'fr', '404.html'), withAnalytics(notFound(LANGS.fr)));
+// the hosted viewer is a copy of tools/viewer-html/dist/oqf-viewer-3d.html: add the measurement again after each copy
+const hosted = join(SITE, 'viewer', 'index.html');
+if (existsSync(hosted)) writeFileSync(hosted, withAnalytics(readFileSync(hosted, 'utf8')));
 console.log('pages built: index.html, fr/index.html, 404.html, fr/404.html');
