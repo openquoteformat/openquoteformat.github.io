@@ -13,8 +13,8 @@ const GH = 'https://github.com/openquoteformat/spec';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const LANGS = {
-  en: { code: 'en', i: 0, base: '', og: 'en_US', ogAlt: 'fr_FR', ogSuffix: '', gs: '.md', shotSuffix: '', ex: 'showcase-en', exlang: 'en', vq: '' },
-  fr: { code: 'fr', i: 1, base: '/fr', og: 'fr_FR', ogAlt: 'en_US', ogSuffix: '-fr', gs: '.md', shotSuffix: '-fr', ex: 'showcase-fr', exlang: 'fr', vq: '&amp;lang=fr' },
+  en: { code: 'en', i: 0, base: '', og: 'en_US', ogAlt: 'fr_FR', ogSuffix: '', gs: '.md', shotSuffix: '', ex: 'showcase', vq: '' },
+  fr: { code: 'fr', i: 1, base: '/fr', og: 'fr_FR', ogAlt: 'en_US', ogSuffix: '-fr', gs: '.md', shotSuffix: '-fr', ex: 'showcase', vq: '&amp;lang=fr' },
 };
 for (const l of Object.values(LANGS)) {
   l.switcher = l.code === 'en'
@@ -74,14 +74,10 @@ const FEATURES = [ // [icon, ref, [title], [text]]
 const features = (L) => FEATURES.map(([i, r, a, b]) => `      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-${i}"/></svg><span class="ref">${r}</span><h3>${a[L.i]}</h3><p>${b[L.i]}</p></div>`).join('\n');
 
 const EXAMPLES = [ // id in the viewer, folder on GitHub, tab label, title, bullets, numbers, excerpt
-  { id: () => 'showcase-en', dir: 'showcase-en', tab: ['Showcase (EN)', 'Vitrine (EN)'], ex: 'ex-showcase', n: [24, 175, 93],
+  { id: () => 'showcase', dir: 'showcase', tab: ['Showcase', 'Vitrine'], ex: 'ex-showcase', n: [24, 175, 93],
     h: ['The whole format on every product family', 'Tout le format, sur chaque famille de produits'],
-    b: [['24 products: a simple and a complete one for each of the eleven families', 'quote'], ['Ranges two levels deep, shared blocks, RAL and fabric tables, grids with text axes and empty cells', ''], ['Every rule effect and combination, plural-aware messages, order stage, dealer and net lines', ''], ['Components, measures, eco lines per scheme and market, performances, certifications, visuals', ''], ['Three markets, texts inline in English and French, catalogues for German and Belgian French', '']].map((x) => x[0]),
-    fb: ['24 produits : un simple et un complet pour chacune des onze familles', 'Gammes sur deux niveaux, blocs partagés, tables RAL et toiles, grilles à axes textuels et cases vides', 'Tous les effets de règles et leurs combinaisons, messages avec pluriel, stade commande, lignes revendeur et nettes', 'Composants, mesures, éco-contribution par éco-organisme et par marché, performances, certifications, visuels', 'Trois marchés, textes en ligne en anglais et en français, catalogues allemand et français de Belgique'] },
-  { id: () => 'showcase-fr', dir: 'showcase-fr', tab: ['Showcase (FR)', 'Vitrine (FR)'], ex: 'ex-showcasefr', n: [24, 175, 93],
-    h: ['The same tariff, written in French first', 'Le même tarif, écrit d’abord en français'],
-    b: ['The same package with French as the primary language (defaultLanguage fr), as a French manufacturer would write it', 'English becomes the second inline language; catalogues for fr-BE and German stay', 'Shows that the format has no preferred language: labels, messages and descriptions are written once per language', 'Same 93 cases, same prices to the cent'],
-    fb: ['Le même paquet avec le français pour langue principale (defaultLanguage fr), comme l’écrirait un fabricant français', 'L’anglais devient la seconde langue en ligne ; les catalogues fr-BE et allemand restent', 'Le format n’a pas de langue privilégiée : libellés, messages et descriptions s’écrivent une fois par langue', 'Les mêmes 93 cas, les mêmes prix au centime'] },
+    b: [['24 products: a simple and a complete one for each of the eleven families', 'quote'], ['Ranges two levels deep, shared blocks, RAL and fabric tables, grids with text axes and empty cells', ''], ['Every rule effect and combination, plural-aware messages, order stage, dealer and net lines', ''], ['Components, measures, eco lines per scheme and market, performances, certifications, visuals', ''], ['Three markets, texts inline in English and French (the viewer picks the language from the browser), catalogues for German and Belgian French', '']].map((x) => x[0]),
+    fb: ['24 produits : un simple et un complet pour chacune des onze familles', 'Gammes sur deux niveaux, blocs partagés, tables RAL et toiles, grilles à axes textuels et cases vides', 'Tous les effets de règles et leurs combinaisons, messages avec pluriel, stade commande, lignes revendeur et nettes', 'Composants, mesures, éco-contribution par éco-organisme et par marché, performances, certifications, visuels', 'Trois marchés, textes en ligne en anglais et en français (le visualiseur choisit la langue d’après le navigateur), catalogues allemand et français de Belgique'] },
   { id: () => 'window', dir: 'window', tab: ['Window', 'Fenêtre'], ex: 'ex-window', n: [3, 14, 10],
     h: ['A window in three languages and two countries', 'Une fenêtre en trois langues et deux pays'],
     b: ['One or two sashes sharing one block; a roller shutter as a component of the window', 'Markets FR and BE: a French eco-contribution only in France, a Belgian one in Belgium', 'A value hidden in Belgium, another sold there with a warning', 'Catalogues fr-BE and nl-BE (“châssis” where French says “fenêtre”), a message with a plural', 'A visual aligned with the window profile; weight with the shutter added up'],
@@ -104,7 +100,7 @@ const EXAMPLES = [ // id in the viewer, folder on GitHub, tab label, title, bull
     fb: ['Trois niveaux : vélo, roue, pneu', 'Plusieurs sacoches dans un même composant', 'Une règle qui lit deux niveaux au-dessus', 'Un composant masqué par une option', 'Montre que rien dans le format n’est propre à la menuiserie'],
     url: 'https://raw.githubusercontent.com/openquoteformat/spec/main/examples/bicycle/tariff.json' },
 ];
-const examples = (L) => (L.code === 'fr' ? [EXAMPLES[1], EXAMPLES[0], ...EXAMPLES.slice(2)] : EXAMPLES).map((e) => {
+const examples = (L) => EXAMPLES.map((e) => {
   let href;
   if (e.url) href = `/viewer/?url=${e.url}`;
   else { const id = e.id(L); href = `/viewer/#example=${id}${id.startsWith('showcase') ? L.vq : (L.code === 'fr' && e.vqFr ? e.vqFr : '')}`; }

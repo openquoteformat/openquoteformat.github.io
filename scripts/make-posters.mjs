@@ -21,14 +21,14 @@ mkdirSync(OUT, { recursive: true });
 const viewer = pathToFileURL(join(ROOT, 'tools/viewer-html/dist/oqf-viewer-3d.html')).href;
 const jobs = [
   // name, hash, scheme, then the wait condition (a 3D canvas in the page)
-  ['hero-pergola-fr', '#example=showcase-fr&lang=fr&product=pg_bio', 'light'],
-  ['hero-pergola-fr', '#example=showcase-fr&lang=fr&product=pg_bio', 'dark'],
-  ['poster-shutter-fr', '#example=showcase-fr&lang=fr&product=rs_comfort', 'light'],
-  ['poster-shutter-fr', '#example=showcase-fr&lang=fr&product=rs_comfort', 'dark'],
-  ['hero-pergola', '#example=showcase-en&lang=en&product=pg_bio', 'light'],
-  ['hero-pergola', '#example=showcase-en&lang=en&product=pg_bio', 'dark'],
-  ['poster-shutter', '#example=showcase-en&lang=en&product=rs_comfort', 'light'],
-  ['poster-shutter', '#example=showcase-en&lang=en&product=rs_comfort', 'dark'],
+  ['hero-pergola-fr', '#example=showcase&lang=fr&product=pg_bio', 'light'],
+  ['hero-pergola-fr', '#example=showcase&lang=fr&product=pg_bio', 'dark'],
+  ['poster-shutter-fr', '#example=showcase&lang=fr&product=rs_comfort', 'light'],
+  ['poster-shutter-fr', '#example=showcase&lang=fr&product=rs_comfort', 'dark'],
+  ['hero-pergola', '#example=showcase&lang=en&product=pg_bio', 'light'],
+  ['hero-pergola', '#example=showcase&lang=en&product=pg_bio', 'dark'],
+  ['poster-shutter', '#example=showcase&lang=en&product=rs_comfort', 'light'],
+  ['poster-shutter', '#example=showcase&lang=en&product=rs_comfort', 'dark'],
 ];
 
 const port = 9500 + Math.floor(Math.random() * 400);

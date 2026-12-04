@@ -95,13 +95,13 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       <p class="small">{{hero_small}}</p>
     </div>
     <figure class="frame" style="margin:0">
-      <div class="bar"><span><b>oqf-viewer</b> · showcase_{{L.exlang}} · pg_bio</span><span>{{hero_bar}}</span></div>
+      <div class="bar"><span><b>oqf-viewer</b> · showcase · pg_bio</span><span>{{hero_bar}}</span></div>
       <a href="/viewer/#example={{L.ex}}&amp;product=pg_bio{{L.vq}}" aria-label="{{hero_img_link}}"><picture>
         <source srcset="/assets/screens/hero-pergola{{L.shotSuffix}}-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
         <img src="/assets/screens/hero-pergola{{L.shotSuffix}}-light.webp" width="1200" height="800" alt="{{hero_img_alt}}" fetchpriority="high" decoding="async">
       </picture></a>
       <div class="titleblock">
-        <div><span>{{tb_package}}</span><b>showcase_{{L.exlang}} v1</b></div>
+        <div><span>{{tb_package}}</span><b>showcase v1</b></div>
         <div><span>{{tb_format}}</span><b>OQF 0.1</b></div>
         <div><span>{{tb_total}}</span><b>{{tb_total_v}}</b></div>
         <div class="pass"><span>{{tb_cases}}</span><b>{{tb_cases_v}}</b></div>
@@ -288,17 +288,17 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       </div>
       <div>
         <p class="cap">{{pf_term}}</p>
-<pre class="term">$ oqf validate showcase-en/tariff.json
+<pre class="term">$ oqf validate showcase/tariff.json
 valid: yes; errors: 0; warnings: 0
 
-$ oqf test showcase-en/tariff.json showcase-en/conformance/cases.json
+$ oqf test showcase/tariff.json showcase/conformance/cases.json
   PASS win_basic-defaults
   PASS win_basic-rich
   PASS win_basic-over-max
   ...
 cases: 1 file(s), 93 passed, 0 failed
 
-$ oqf verdict showcase-en/tariff.json showcase-en/conformance/cases.json
+$ oqf verdict showcase/tariff.json showcase/conformance/cases.json
 <span class="pass">VERDICT: SUCCESS</span> (valid, 93 case(s) pass, 0 warning(s))</pre>
         <p class="fine">{{pf_guar}}</p>
         <figure class="shot" style="margin-bottom:0"><img src="/assets/screens/test-cases.webp" width="1200" height="516" loading="lazy" decoding="async" alt="{{pf_shot_alt}}"></figure>

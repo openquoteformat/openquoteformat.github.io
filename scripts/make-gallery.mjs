@@ -1,7 +1,7 @@
 // Renders one 3D thumbnail per product family of the showcase tariff into assets/gallery/<family>.png.
 //   node scripts/make-gallery.mjs
 // Needs Node 22+, Google Chrome, and the sibling repositories next to this one (or OQF_ROOT=/path):
-//   spec/ (showcase-en example), tools/ (reference reader, browser build), render-3d/ (dist/oqf-3d-plugin.js).
+//   spec/ (showcase example), tools/ (reference reader, browser build), render-3d/ (dist/oqf-3d-plugin.js).
 // The reader evaluates the default configuration of each product in headless Chrome, then
 // window.OQF3D.thumbnail(item) draws it. Families the 3D plugin cannot draw yet are reported and keep
 // their SVG pictogram (assets/gallery/<family>.svg), which the page uses as a fallback.
@@ -29,7 +29,7 @@ const PAGE = `<!doctype html><meta charset=utf-8><body style="margin:0">
 <script src="/render-3d/dist/oqf-3d-plugin.js"></script>
 <script type="module">
 import { loadTariff, evaluate } from '/tools/reader/src/browser.js';
-const doc = await (await fetch('/spec/examples/showcase-en/tariff.json')).json();
+const doc = await (await fetch('/spec/examples/showcase/tariff.json')).json();
 const tariff = loadTariff(doc, { readInclude: async () => ({}) });
 const FAMILIES = ${JSON.stringify(FAMILIES)};
 window.renderAll = async () => {
