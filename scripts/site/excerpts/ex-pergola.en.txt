@@ -1,0 +1,11 @@
+"components": [
+  { "id": "left_screen", "accepts": ["screen_zip"], "max": 1,
+    "bind": { "width": { "expr": "side_screen_width", "locked": true } } },
+  { "id": "front_screen", "accepts": ["screen_zip"], "max": 1,
+    "when": "front_closure == 'screen'" }
+],
+"measures": [ { "id": "weight", "unit": "KGM", "value": "structure_kg" } ],
+"lines": [
+  { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB",
+    "price": { "rate": "0.018", "quantity": "structure_kg", "unit": "KGM" } }
+]

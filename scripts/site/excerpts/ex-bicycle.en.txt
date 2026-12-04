@@ -1,0 +1,7 @@
+{
+  "id": "no_studs_on_race",
+  "when": "parent.parent.usage == 'race' and model == 'studded'",
+  "effect": "forbid",
+  "on": "model",
+  "message": { "en": "Studded tyres are not fitted on the racing version." }
+}

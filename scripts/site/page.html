@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="{{L.code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_desc}}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://openquoteformat.org{{L.base}}/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/">
+<link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenQuote Format">
+<meta property="og:locale" content="{{L.og}}">
+<meta property="og:locale:alternate" content="{{L.ogAlt}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_desc}}">
+<meta property="og:url" content="https://openquoteformat.org{{L.base}}/">
+<meta property="og:image" content="https://openquoteformat.org/og{{L.ogSuffix}}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/assets/screens/hero-pergola{{L.shotSuffix}}-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/screens/hero-pergola{{L.shotSuffix}}-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="stylesheet" href="/style.css">
+<script>/* First visit: follow the browser language, then always the visitor's own choice (EN | FR switcher). Never for bots or ?lang=. */
+(function(){try{
+if(/bot|crawl|spider|slurp|bing|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent)||/[?&]lang=/.test(location.search))return;
+var page='{{L.code}}',saved=null;try{saved=localStorage.getItem('oqf-lang')}catch(e){}
+var want=saved;
+if(want!=='en'&&want!=='fr'){want=null;var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';l=String(l).toLowerCase().split('-')[0];if(l==='fr'||l==='en')want=l}
+if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+location.hash)
+}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+<symbol id="i-opt" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.2"/><circle cx="16" cy="12" r="2.2"/><circle cx="10" cy="18" r="2.2"/></symbol>
+<symbol id="i-nest" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><rect x="7" y="7" width="10" height="10"/><rect x="10" y="10" width="4" height="4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"/></symbol>
+<symbol id="i-market" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/><path d="M4 21h16"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 3c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M6 21h12l-2-12H8zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-tax" viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3M7 15h10"/></symbol>
+<symbol id="i-react" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h3v15zM7 21v-3M12 21v-3"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{L.base}}/"><img src="/favicon.svg" alt="" width="28" height="28">OpenQuote Format</a>
+    <nav class="main" aria-label="{{nav_label}}">
+      <a href="#gallery">{{nav_products}}</a>
+      <a href="#demo">{{nav_demo}}</a>
+      <a href="#examples">{{nav_examples}}</a>
+      <a href="#formats">{{nav_formats}}</a>
+      <a href="#proof">{{nav_proof}}</a>
+      <a href="#import">{{nav_import}}</a>
+      <a href="#start" class="keep">{{nav_start}}</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="{{lang_label}}">{{L.switcher}}</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="badge"><i aria-hidden="true"></i>{{hero_badge}}</p>
+      <h1>{{hero_h1}}</h1>
+      <p class="lead">{{hero_lead}}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/viewer/">{{btn_viewer}}</a>
+        <a class="btn" href="https://github.com/openquoteformat/spec">{{btn_spec}}</a>
+      </div>
+      <p class="small">{{hero_small}}</p>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="bar"><span><b>oqf-viewer</b> · showcase_{{L.exlang}} · pg_bio</span><span>{{hero_bar}}</span></div>
+      <a href="/viewer/#example={{L.ex}}&amp;product=pg_bio{{L.vq}}" aria-label="{{hero_img_link}}"><picture>
+        <source srcset="/assets/screens/hero-pergola{{L.shotSuffix}}-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+        <img src="/assets/screens/hero-pergola{{L.shotSuffix}}-light.webp" width="1200" height="800" alt="{{hero_img_alt}}" fetchpriority="high" decoding="async">
+      </picture></a>
+      <div class="titleblock">
+        <div><span>{{tb_package}}</span><b>showcase_{{L.exlang}} v1</b></div>
+        <div><span>{{tb_format}}</span><b>OQF 0.1</b></div>
+        <div><span>{{tb_total}}</span><b>{{tb_total_v}}</b></div>
+        <div class="pass"><span>{{tb_cases}}</span><b>{{tb_cases_v}}</b></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="see" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{see_eyebrow}}</p>
+      <h2>{{see_h2}}</h2>
+      <p class="sub">{{see_sub}}</p>
+    </div>
+    <div class="story">
+      <article class="st">
+        <div class="vis">
+          <svg class="pricelist" viewBox="0 0 400 300" role="img" aria-label="{{st1_alt}}" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(150 28) rotate(5 100 120)"><rect class="pg" x="0" y="0" width="210" height="250"/><g class="ln"><path d="M0 28h210M0 56h210M0 84h210M0 112h210M0 140h210M0 168h210M70 0v250M140 0v250" fill="none"/></g><g class="cell"><rect x="1" y="1" width="68" height="26"/></g><text class="tx" x="8" y="18">A</text><text class="tx" x="78" y="18">B</text><text class="tx" x="148" y="18">C</text><text class="tx" x="8" y="46">1200</text><text class="tx" x="78" y="46">312,00</text><text class="tx" x="148" y="46">344,00</text><text class="tx" x="8" y="74">1500</text><text class="tx" x="78" y="74">361,00</text><text class="tx" x="148" y="74">398,00</text></g>
+            <g transform="translate(40 24) rotate(-3 100 120)"><rect class="pg" x="0" y="0" width="190" height="252"/><rect x="0" y="0" width="190" height="34" fill="var(--ink)"/><text x="14" y="22" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="var(--paper)">{{st1_pdf_title}}</text><g class="ln"><path d="M14 60h162M14 82h162M14 104h162M14 126h162M14 148h162" fill="none"/></g><text class="hd" x="14" y="54">{{st1_pdf_head}}</text><text class="tx" x="14" y="76">{{st1_pdf_l1}}</text><text class="ac" x="176" y="76" text-anchor="end">328,00</text><text class="tx" x="14" y="98">{{st1_pdf_l2}}</text><text class="ac" x="176" y="98" text-anchor="end">613,00</text><text class="tx" x="14" y="120">{{st1_pdf_l3}}</text><text class="ac" x="176" y="120" text-anchor="end">+ 25,00</text><text class="tx" x="14" y="142">{{st1_pdf_l4}}</text><text class="ac" x="176" y="142" text-anchor="end">× 1,08</text><text class="tx" x="14" y="224">PDF</text></g>
+          </svg>
+        </div>
+        <div class="txt"><h3>{{st1_h}}</h3><p>{{st1_p}}</p></div>
+      </article>
+      <article class="st">
+        <div class="vis"><div class="pkg">
+<pre class="tree">my-price-list/
+├─ manifest.json
+├─ tariff.json
+├─ translations/
+├─ media/
+└─ conformance/cases.json</pre>
+<div><span class="okl">valid</span> · 0 error(s)<br><span class="okl">93 passed</span>, 0 failed<br><span class="okl">VERDICT: SUCCESS</span></div>
+        </div></div>
+        <div class="txt"><h3>{{st2_h}}</h3><p>{{st2_p}}</p></div>
+      </article>
+      <article class="st">
+        <div class="vis"><picture>
+          <source srcset="/assets/screens/poster-shutter{{L.shotSuffix}}-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="/assets/screens/poster-shutter{{L.shotSuffix}}-light.webp" width="1200" height="800" loading="lazy" decoding="async" alt="{{st3_alt}}">
+        </picture></div>
+        <div class="txt"><h3>{{st3_h}}</h3><p>{{st3_p}}</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{gal_eyebrow}}</p>
+      <h2>{{gal_h2}}</h2>
+      <p class="sub">{{gal_sub}}</p>
+    </div>
+    <div class="gallery">
+{{GALLERY}}
+    </div>
+    <p class="fine">{{gal_fine}}</p>
+  </div>
+</section>
+
+<section id="demo" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{demo_eyebrow}}</p>
+      <h2>{{demo_h2}}</h2>
+      <p class="sub">{{demo_sub}}</p>
+    </div>
+    <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>{{notice}}</span></p>
+    <div class="demo" id="demobox" data-ex="{{L.ex}}" data-vq="{{L.vq}}">
+      <div class="tools" role="group" aria-label="{{demo_chips_label}}">
+        <span class="lab">{{demo_chips}}</span>
+        <button type="button" class="chip" data-p="win_comfort" aria-pressed="false">{{p_window}}</button>
+        <button type="button" class="chip" data-p="rs_comfort" aria-pressed="false">{{p_shutter}}</button>
+        <button type="button" class="chip" data-p="pg_bio" aria-pressed="true">{{p_pergola}}</button>
+        <button type="button" class="chip" data-p="gt_complete" aria-pressed="false">{{p_gate}}</button>
+        <button type="button" class="chip" data-p="door_premium" aria-pressed="false">{{p_door}}</button>
+        <button type="button" class="chip" data-p="zs_comfort" aria-pressed="false">{{p_zip}}</button>
+        <a id="demofull" href="/viewer/#example={{L.ex}}&amp;product=pg_bio{{L.vq}}">{{demo_full}}</a>
+      </div>
+      <div class="stage" id="stage">
+        <div class="poster" id="poster"><picture>
+          <source srcset="/assets/screens/hero-pergola{{L.shotSuffix}}-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="/assets/screens/hero-pergola{{L.shotSuffix}}-light.webp" width="1200" height="800" loading="lazy" decoding="async" alt="{{demo_poster_alt}}">
+        </picture><div class="veil"></div></div>
+        <button type="button" class="btn btn-primary launch" id="launch">{{demo_launch}}</button>
+        <noscript><p style="position:absolute;left:0;right:0;bottom:12px;text-align:center"><a class="btn btn-primary" href="/viewer/#example={{L.ex}}&amp;product=pg_bio{{L.vq}}">{{btn_viewer}}</a></p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{new_eyebrow}}</p>
+      <h2>{{new_h2}}</h2>
+    </div>
+    <ul class="news">
+{{NEWS}}
+    </ul>
+  </div>
+</section>
+
+<section id="examples" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{ex_eyebrow}}</p>
+      <h2>{{ex_h2}}</h2>
+      <p class="sub">{{ex_sub}}</p>
+    </div>
+    <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>{{notice}}</span></p>
+    <div data-tabs data-label="{{ex_tabs_label}}">
+{{EXAMPLES}}
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{fm_eyebrow}}</p>
+      <h2>{{fm_h2}}</h2>
+      <p class="sub">{{fm_sub}}</p>
+    </div>
+    <div class="fmt">
+      <div class="treebox"><p class="cap">{{fm_tree_cap}}</p><pre class="t" style="background:none;border:0;padding:0;color:inherit">{{@tree}}</pre><p>{{fm_tree_note}}</p></div>
+      <div data-tabs data-label="{{fm_tabs_label}}">
+        <section class="tabpanel" data-tab="{{fm_t1}}" id="fm-tariff"><p class="cap">{{fm_t1_cap}}</p><pre data-json class="tall">{{@fmt-tariff}}</pre><p class="fine">{{fm_t1_note}}</p></section>
+        <section class="tabpanel" data-tab="{{fm_t2}}" id="fm-item"><p class="cap">{{fm_t2_cap}}</p><pre data-json class="tall">{{@fmt-item}}</pre><p class="fine">{{fm_t2_note}}</p></section>
+        <section class="tabpanel" data-tab="{{fm_t3}}" id="fm-order"><p class="cap">{{fm_t3_cap}}</p><pre data-json class="tall">{{@fmt-order}}</pre><p class="fine">{{fm_t3_note}}</p></section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{who_eyebrow}}</p>
+      <h2>{{who_h2}}</h2>
+    </div>
+    <div class="cols3">
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-factory"/></svg><h3>{{who1_h}}</h3><p class="tagline">{{who1_tag}}</p><p>{{who1_p}}</p>
+        <ul><li>{{who1_l1}}</li><li>{{who1_l2}}</li><li><a href="https://github.com/openquoteformat/spec/tree/main/examples">{{who1_l3}}</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>{{who2_h}}</h3><p class="tagline">{{who2_tag}}</p><p>{{who2_p}}</p>
+        <ul><li><a href="https://github.com/openquoteformat/tools">{{who2_l1}}</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">{{who2_l2}}</a></li><li><a href="/viewer/">{{who2_l3}}</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><h3>{{who3_h}}</h3><p class="tagline">{{who3_tag}}</p><p>{{who3_p}}</p>
+        <ul><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief{{L.gs}}">{{who3_l1}}</a></li><li><a href="https://github.com/openquoteformat/agent-kit">{{who3_l2}}</a></li><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-assisted-authoring{{L.gs}}">{{who3_l3}}</a></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{pk_eyebrow}}</p>
+      <h2>{{pk_h2}}</h2>
+      <p class="sub">{{pk_sub}} <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a>.</p>
+    </div>
+    <div class="features">
+{{FEATURES}}
+    </div>
+  </div>
+</section>
+
+<section id="proof" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{pf_eyebrow}}</p>
+      <h2>{{pf_h2}}</h2>
+    </div>
+    <div class="proof">
+      <div>
+        <div class="bigcheck"><div class="n">93 / 93<small>{{pf_badge}}</small></div><p>{{pf_badge_p}}</p></div>
+        <ul class="steps">
+          <li><h3>{{pf_s1_h}}</h3><p>{{pf_s1_p}}</p></li>
+          <li><h3><code>oqf validate</code></h3><p>{{pf_s2_p}}</p></li>
+          <li><h3><code>oqf test</code></h3><p>{{pf_s3_p}}</p></li>
+          <li><h3><code>oqf bench</code></h3><p>{{pf_s4_p}}</p></li>
+          <li><h3><code>oqf verdict</code></h3><p>{{pf_s5_p}}</p></li>
+        </ul>
+      </div>
+      <div>
+        <p class="cap">{{pf_term}}</p>
+<pre class="term">$ oqf validate showcase-en/tariff.json
+valid: yes; errors: 0; warnings: 0
+
+$ oqf test showcase-en/tariff.json showcase-en/conformance/cases.json
+  PASS win_basic-defaults
+  PASS win_basic-rich
+  PASS win_basic-over-max
+  ...
+cases: 1 file(s), 93 passed, 0 failed
+
+$ oqf verdict showcase-en/tariff.json showcase-en/conformance/cases.json
+<span class="pass">VERDICT: SUCCESS</span> (valid, 93 case(s) pass, 0 warning(s))</pre>
+        <p class="fine">{{pf_guar}}</p>
+        <figure class="shot" style="margin-bottom:0"><img src="/assets/screens/test-cases.webp" width="1200" height="516" loading="lazy" decoding="async" alt="{{pf_shot_alt}}"></figure>
+        <p class="fine">{{pf_shot_cap}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="import" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{im_eyebrow}}</p>
+      <h2>{{im_h2}}</h2>
+      <p class="sub">{{im_sub}}</p>
+    </div>
+    <div class="cols3">
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><h3>{{im1_h}}</h3><p class="tagline">{{im1_tag}}</p><p>{{im1_p}}</p><ul><li><a href="https://github.com/openquoteformat/agent-kit">{{im1_a}}</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><h3>{{im2_h}}</h3><p class="tagline">{{im2_tag}}</p><p>{{im2_p}}</p><ul><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/converting-existing-tariffs{{L.gs}}">{{im2_a}}</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><h3>{{im3_h}}</h3><p class="tagline">{{im3_tag}}</p><p>{{im3_p}}</p><ul><li><a href="mailto:openquoteformat@gmail.com?subject=Conversion">{{im3_a}}</a></li></ul></article>
+    </div>
+    <div class="offer">
+      <h3>{{of_h}}</h3>
+      <ul>
+        <li><b>{{of1_h}}</b><span>{{of1_p}}</span></li>
+        <li><b>{{of2_h}}</b><span>{{of2_p}}</span></li>
+        <li><b>{{of3_h}}</b><span>{{of3_p}}</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-sm" href="mailto:openquoteformat@gmail.com">{{of_cta}}</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{us_eyebrow}}</p>
+      <h2>{{us_h2}}</h2>
+      <p class="sub">{{us_sub}}</p>
+    </div>
+    <div class="use">
+      <article class="u"><h3>{{us1_h}}</h3><p>{{us1_p}}</p><a href="https://github.com/openquoteformat/spec/tree/main/examples">{{us1_a}}</a></article>
+      <article class="u"><h3>{{us2_h}}</h3><p>{{us2_p}}</p><a href="https://github.com/openquoteformat/tools/tree/main/reader">{{us2_a}}</a></article>
+      <article class="u"><h3>{{us3_h}}</h3><p>{{us3_p}}</p><a href="https://github.com/openquoteformat/tools/tree/main/viewer-html">{{us3_a}}</a></article>
+      <article class="u"><h3>{{us4_h}}</h3><p>{{us4_p}}</p><a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></article>
+    </div>
+    <div class="cta2">
+      <div><h3>{{us_cli_h}}</h3><p>{{us_cli_p}}</p>
+<div class="copy-row"><pre data-copy>git clone https://github.com/openquoteformat/spec
+git clone https://github.com/openquoteformat/tools
+cd tools/reader
+node bin/oqf.js validate ../../spec/examples/pergola/tariff.json
+node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples/pergola/cases.json</pre></div></div>
+      <div><h3>{{us_link_h}}</h3><p>{{us_link_p}}</p>
+<div class="copy-row"><pre data-copy>https://openquoteformat.org/viewer/?url=https://example.com/tariff.json</pre></div>
+        <div class="btns" style="margin-top:16px"><a class="btn btn-primary btn-sm" href="/viewer/">{{btn_viewer}}</a><a class="btn btn-sm" href="/viewer/oqf-viewer.html" download>{{us_offline}}</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="repos" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{rp_eyebrow}}</p>
+      <h2>{{rp_h2}}</h2>
+    </div>
+    <div class="cards">
+      <article class="card"><h3>spec</h3><p>{{rp1_p}}</p><a class="more" href="https://github.com/openquoteformat/spec">openquoteformat/spec</a><div class="lic">{{rp1_lic}}</div></article>
+      <article class="card"><h3>tools</h3><p>{{rp2_p}}</p><a class="more" href="https://github.com/openquoteformat/tools">openquoteformat/tools</a><div class="lic">{{lic_agpl}}</div></article>
+      <article class="card"><h3>agent-kit</h3><p>{{rp3_p}}</p><a class="more" href="https://github.com/openquoteformat/agent-kit">openquoteformat/agent-kit</a><div class="lic">{{lic_agpl}}</div></article>
+      <article class="card"><h3>render-3d</h3><p>{{rp4_p}}</p><a class="more" href="https://github.com/openquoteformat/render-3d">openquoteformat/render-3d</a><div class="lic">{{lic_agpl}}</div></article>
+    </div>
+    <div class="two">
+      <div><h3>{{promise_h}}</h3><p>{{promise_p}} <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
+        <p>{{spec_en_note}} <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a></p></div>
+      <div><h3>{{codelic_h}}</h3><p>{{codelic_p}}</p><p>{{contact_p}} <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">OpenQuote Format</b><br>{{foot_status}}</div>
+    <ul>
+      <li>{{foot_spec}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+      <li>{{foot_code}}</li>
+      <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+      <li><a href="mailto:openquoteformat@gmail.com">{{foot_contact}}</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "type": "door/entrance",
+  "width": "width",
+  "height": "height",
+  "hinge": "hinge",
+  "opening": "direction",
+  "panel": "match model { 'glazed_strip' => 'glazed-strip'; 'glazed_half' => 'glazed-half'; else => model }",
+  "exteriorColor": {
+    "ral": "match exterior { 'white' => '9016'; 'green' => '6009'; else => '7016' }",
+    "finish": "'satin'"
+  },
+  "glazing": { "gloss": "0.5", "frosted": "privacy == 'frosted'" }
+}

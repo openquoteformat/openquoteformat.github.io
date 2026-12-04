@@ -1,0 +1,24 @@
+{
+  "oqf": "0.1",
+  "tariff": { "id": "demo_outdoor", "version": "2026.1", "currency": "EUR" },
+  "products": {
+    "bioclim_px": {
+      "profile": "pergola",
+      "properties": [
+        { "id": "width", "type": "number", "unit": "MMT",
+          "min": 2000, "max": 7000, "default": 4000 },
+        { "id": "lighting", "type": "choice", "default": "none",
+          "values": [ { "id": "none" }, { "id": "led", "price": "420.00" } ] }
+      ],
+      "components": [
+        { "id": "left_screen", "accepts": ["screen_zip"], "max": 1 }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base",
+          "price": { "grid": "px_base", "at": ["projection", "width"] } },
+        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB",
+          "price": { "rate": "0.018", "quantity": "structure_kg", "unit": "KGM" } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+my-price-list/
+├─ manifest.json    hashes
+├─ tariff.json      prices
+├─ translations/    fr-BE, de…
+├─ media/           pictures
+└─ conformance/     test cases

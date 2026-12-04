@@ -1,0 +1,20 @@
+{
+  "oqf": "0.1",
+  "order": { "id": "D-2026-00417", "date": "2026-11-12", "reference": "Smith site" },
+  "dealer": { "id": "GB-0042", "name": "Northern Shutters (fictitious)" },
+  "tariff": { "id": "demo_outdoor", "version": "2026.1", "sha256": "f600ed4c…b7134" },
+  "items": [
+    {
+      "line": 1,
+      "mark": "South terrace",
+      "input": {
+        "product": "bioclim_px", "stage": "order",
+        "values": { "width": 4500, "lighting": "led", "front_closure": "screen" },
+        "components": {
+          "left_screen": [ { "product": "screen_zip", "values": { "fabric": "s1_black" } } ]
+        }
+      },
+      "result": { "status": "ok", "unitTotal": "…", "lines": [ "…" ] }
+    }
+  ]
+}

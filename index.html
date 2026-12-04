@@ -4,144 +4,446 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenQuote Format (OQF): an open format for configurable product price lists</title>
-<meta name="description" content="One JSON package describes a configurable product price list: grids, formulas, options, rules, eco-contributions, translations. Any software computes the same price to the cent, proved by test cases.">
+<meta name="description" content="One JSON package describes a configurable product price list: grids, formulas, options, rules, eco-contributions, translations. Any software computes the same price to the cent, proved by test cases. Try the viewer in your browser.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://openquoteformat.github.io/">
+<link rel="canonical" href="https://openquoteformat.org/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/">
+<link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenQuote Format: an open format for configurable product price lists">
-<meta property="og:description" content="One JSON package, the same price to the cent in every software, proved by test cases. 0.1 working draft.">
-<meta property="og:url" content="https://openquoteformat.github.io/">
-<meta property="og:image" content="https://openquoteformat.github.io/og.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="OpenQuote Format">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:title" content="OpenQuote Format: publish the price list once, every software prices it the same">
+<meta property="og:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.1 working draft.">
+<meta property="og:url" content="https://openquoteformat.org/">
+<meta property="og:image" content="https://openquoteformat.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenQuote Format: a pergola with its dimensions and a title block reading 93 of 93 conformance cases pass">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/assets/screens/hero-pergola-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/screens/hero-pergola-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
+<script>/* First visit: follow the browser language, then always the visitor's own choice (EN | FR switcher). Never for bots or ?lang=. */
+(function(){try{
+if(/bot|crawl|spider|slurp|bing|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent)||/[?&]lang=/.test(location.search))return;
+var page='en',saved=null;try{saved=localStorage.getItem('oqf-lang')}catch(e){}
+var want=saved;
+if(want!=='en'&&want!=='fr'){want=null;var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';l=String(l).toLowerCase().split('-')[0];if(l==='fr'||l==='en')want=l}
+if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+location.hash)
+}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+<symbol id="i-opt" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.2"/><circle cx="16" cy="12" r="2.2"/><circle cx="10" cy="18" r="2.2"/></symbol>
+<symbol id="i-nest" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><rect x="7" y="7" width="10" height="10"/><rect x="10" y="10" width="4" height="4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"/></symbol>
+<symbol id="i-market" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/><path d="M4 21h16"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 3c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M6 21h12l-2-12H8zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-tax" viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3M7 15h10"/></symbol>
+<symbol id="i-react" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h3v15zM7 21v-3M12 21v-3"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></symbol>
+</defs></svg>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">OpenQuote Format</a>
     <nav class="main" aria-label="Main">
-      <a href="#package">What it holds</a>
-      <a href="#example">Example</a>
+      <a href="#gallery">Products</a>
+      <a href="#demo">Live demo</a>
+      <a href="#examples">Examples</a>
+      <a href="#formats">Formats</a>
       <a href="#proof">Proof</a>
-      <a href="#ai">AI</a>
-      <a href="viewer/">Viewer</a>
-      <a href="#start">Get started</a>
+      <a href="#import">Import</a>
+      <a href="#start" class="keep">Use it</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="hero" style="border-top:0">
+<section class="hero">
   <div class="wrap">
     <div>
       <p class="badge"><i aria-hidden="true"></i>OQF · 0.1 working draft</p>
-      <h1>An open format for <em>configurable</em> product price lists</h1>
-      <p class="lead">One JSON package. The same price, to the cent, in every software, proved by test cases that travel with the price list.</p>
+      <h1>Publish the price list once. <em>Every</em> software computes the same price.</h1>
+      <p class="lead">OpenQuote Format (OQF) is an open JSON format for configurable products: sizes, options, rules, eco-contributions, translations. The test cases travel with the price list, so any program can prove it gets the price to the cent.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="viewer/">Open the viewer</a>
+        <a class="btn btn-primary" href="/viewer/">Open the viewer</a>
         <a class="btn" href="https://github.com/openquoteformat/spec">Read the specification</a>
-        <a class="btn" href="#start">Validate a price list</a>
-        <a class="btn" href="https://github.com/openquoteformat/agent-kit">Convert with AI</a>
       </div>
+      <p class="small">Everything shown on this page is an example: fictitious supplier, fictitious prices.</p>
     </div>
-    <figure class="sheet" style="margin:0">
-      <svg viewBox="0 0 480 340" role="img" aria-labelledby="hero-t hero-d">
-        <title id="hero-t">Plan view of a pergola with its dimensions</title>
-        <desc id="hero-d">A rectangle 4000 mm wide and 3500 mm deep, with roof slats and four posts, dimensioned like a technical drawing.</desc>
-        <g fill="none" stroke="currentColor" stroke-width="1.6">
-          <rect x="70" y="36" width="320" height="224"/>
-          <g stroke-width="1" opacity=".45">
-            <path d="M78 56h304M78 76h304M78 96h304M78 116h304M78 136h304M78 156h304M78 176h304M78 196h304M78 216h304M78 236h304"/>
-          </g>
-          <g fill="currentColor" stroke="none"><rect x="64" y="30" width="12" height="12"/><rect x="384" y="30" width="12" height="12"/><rect x="64" y="254" width="12" height="12"/><rect x="384" y="254" width="12" height="12"/></g>
-          <g stroke="var(--blue)" stroke-width="1.2">
-            <path d="M70 292h320M70 284v16M390 284v16"/>
-            <path d="M70 292l9-4v8zM390 292l-9-4v8z" fill="var(--blue)"/>
-            <path d="M434 36v224M426 36h16M426 260h16"/>
-            <path d="M434 36l-4 9h8zM434 260l-4-9h8z" fill="var(--blue)"/>
-          </g>
-        </g>
-        <g font-family="ui-monospace,Menlo,monospace" font-size="13" fill="var(--blue)" text-anchor="middle">
-          <text x="230" y="316">4000 mm</text>
-          <text transform="translate(458 148) rotate(90)">3500 mm</text>
-        </g>
-        <text x="230" y="154" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="currentColor" opacity=".7">PERGOLA · ROOF SLATS</text>
-      </svg>
+    <figure class="frame" style="margin:0">
+      <div class="bar"><span><b>oqf-viewer</b> · showcase_en · pg_bio</span><span>example data</span></div>
+      <a href="/viewer/#example=showcase-en&amp;product=pg_bio" aria-label="Open this pergola in the viewer"><picture>
+        <source srcset="/assets/screens/hero-pergola-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+        <img src="/assets/screens/hero-pergola-light.webp" width="1200" height="800" alt="The OQF viewer showing a bioclimatic pergola: live price lines, eco-contribution, weight and a 3D preview." fetchpriority="high" decoding="async">
+      </picture></a>
       <div class="titleblock">
-        <div><span>Package</span><b>demo_outdoor 2026.1</b></div>
+        <div><span>Package</span><b>showcase_en v1</b></div>
         <div><span>Format</span><b>OQF 0.1</b></div>
-        <div><span>Unit total, excl. tax</span><b>8 310,00 EUR</b></div>
-        <div class="pass"><span>Conformance cases</span><b>9 of 9 pass</b></div>
+        <div><span>Total excl. tax</span><b>6,069.00 EUR</b></div>
+        <div class="pass"><span>Conformance cases</span><b>93 of 93 pass</b></div>
       </div>
     </figure>
   </div>
 </section>
 
-<section id="problem">
+<section id="see" class="band">
   <div class="wrap">
-    <p class="eyebrow">The problem</p>
-    <h2>Every price list is re-typed, and prices drift.</h2>
-    <div class="cols3">
-      <div class="note"><h3>Suppliers ship PDFs</h3><p>Or spreadsheets and proprietary files, each with its own logic for sizes, options and discounts.</p></div>
-      <div class="note"><h3>Every software re-types them</h3><p>Quoting tools, CPQ, ERP and web shops each rebuild the same grids and rules by hand.</p></div>
-      <div class="note"><h3>Prices drift</h3><p>A rounding rule, a missed exclusion, an old version: the same product gets different prices in different tools, and nobody can prove which is right.</p></div>
+    <div class="head">
+      <p class="eyebrow">See it work</p>
+      <h2>From a price list to a live configurator</h2>
+      <p class="sub">Suppliers ship PDFs and spreadsheets, and every software retypes them, so prices drift. OQF describes the price list once, as data, with the expected prices attached.</p>
     </div>
-    <p class="sub" style="margin-top:36px">OQF describes the price list once, as data, with the expected prices attached. A supplier publishes it. Any software reads it.</p>
-    <div class="flow" aria-label="From price list to software">
-      <div class="box"><h3>Source</h3><ul><li>PDF price list</li><li>Spreadsheet</li><li>ERP export</li></ul></div>
-      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h38M31 4l9 8-9 8"/></svg></div>
-      <div class="box core"><h3>OQF package</h3><ul><li>manifest.json</li><li>tariff.json</li><li>conformance/*.json</li><li>translations/ · media/</li></ul></div>
-      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h38M31 4l9 8-9 8"/></svg></div>
-      <div class="box"><h3>Any software</h3><ul><li>Quote and order</li><li>2D and 3D preview</li><li>Web configurator</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="package">
-  <div class="wrap">
-    <p class="eyebrow">What a package holds</p>
-    <h2>Everything a program needs to quote a configurable product.</h2>
-    <p class="sub">The tags give the section of the specification (<a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/oqf-0.1.md">oqf-0.1.md</a>).</p>
-    <div class="features">
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M3 3h24v24H3zM3 11h24M3 19h24M11 3v24M19 3v24"/></svg><span class="ref">§7, §9</span><h3>Price grids and formulas</h3><p>Dimensions, per m², percentages, minimums, rounding, on request, net lines.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M4 8h22M4 15h22M4 22h22"/><circle cx="10" cy="8" r="2.5"/><circle cx="20" cy="15" r="2.5"/><circle cx="13" cy="22" r="2.5"/></svg><span class="ref">§5, §10</span><h3>Options and rules</h3><p>Incompatibilities, visibility, allowed values, messages that forbid, warn or inform.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><rect x="3" y="3" width="24" height="24"/><rect x="8" y="8" width="14" height="14"/><rect x="12" y="12" width="6" height="6"/></svg><span class="ref">§6</span><h3>Products inside products</h3><p>Components and positions: a screen on the left of a pergola, with its own options and prices.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M15 3c6 7 9 11 9 15a9 9 0 0 1-18 0c0-4 3-8 9-15z"/></svg><span class="ref">§9.7</span><h3>Eco-contributions</h3><p>Listed per scheme, apart from the totals, passed on without discount.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M7 25h16l-3-14H10zM15 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span class="ref">§4.4</span><h3>Measures</h3><p>Weight in KGM, areas and counts, added up over the components.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M4 22l7-8 5 5 10-13"/><path d="M4 27h22"/></svg><span class="ref">§4.5, §4.6</span><h3>Performances and certifications</h3><p>Uw, acoustic insulation, wind class, AEV, CE and other marks, as structured data.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M4 5h22v16H13l-6 5v-5H4z"/><path d="M9 10h12M9 15h8"/></svg><span class="ref">§2.6</span><h3>Descriptions for audiences</h3><p>Simple, detailed, factory and supplier wordings, each optional on purpose.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><path d="M3 15h24M15 3c-5 5-5 19 0 24M15 3c5 5 5 19 0 24"/></svg><span class="ref">§2.7, §3.1</span><h3>Translations and countries</h3><p>ISO codes such as fr-BE, catalogues per language, markets that hide, block or warn.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M15 3l11 6v12l-11 6-11-6V9zM4 9l11 6 11-6M15 15v12"/></svg><span class="ref">§12.1</span><h3>Visual descriptor</h3><p>Typed members from product profiles, so a renderer can draw 2D and 3D previews.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M8 3h14v24H8zM12 9h6M12 14h6M12 19h4"/></svg><span class="ref">Part 2</span><h3>Orders</h3><p>An order is checked against the tariff. Manufacturing options stay out of the quote price.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M5 15l7 7L26 8"/></svg><span class="ref">§14</span><h3>Conformance cases</h3><p>Inputs with the expected price to the cent, shipped inside the package.</p></div>
-      <div class="feat"><svg viewBox="0 0 30 30"><path d="M4 8l5-5h17v24H4zM9 3v5H4"/><path d="M10 14h12M10 19h12"/></svg><span class="ref">§1.1</span><h3>Versioned and hashed</h3><p>A manifest with SHA-256 of every file. A published version is never modified.</p></div>
+    <div class="story">
+      <article class="st">
+        <div class="vis">
+          <svg class="pricelist" viewBox="0 0 400 300" role="img" aria-label="A PDF price list and a spreadsheet" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(150 28) rotate(5 100 120)"><rect class="pg" x="0" y="0" width="210" height="250"/><g class="ln"><path d="M0 28h210M0 56h210M0 84h210M0 112h210M0 140h210M0 168h210M70 0v250M140 0v250" fill="none"/></g><g class="cell"><rect x="1" y="1" width="68" height="26"/></g><text class="tx" x="8" y="18">A</text><text class="tx" x="78" y="18">B</text><text class="tx" x="148" y="18">C</text><text class="tx" x="8" y="46">1200</text><text class="tx" x="78" y="46">312,00</text><text class="tx" x="148" y="46">344,00</text><text class="tx" x="8" y="74">1500</text><text class="tx" x="78" y="74">361,00</text><text class="tx" x="148" y="74">398,00</text></g>
+            <g transform="translate(40 24) rotate(-3 100 120)"><rect class="pg" x="0" y="0" width="190" height="252"/><rect x="0" y="0" width="190" height="34" fill="var(--ink)"/><text x="14" y="22" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="var(--paper)">PRICE LIST 2026</text><g class="ln"><path d="M14 60h162M14 82h162M14 104h162M14 126h162M14 148h162" fill="none"/></g><text class="hd" x="14" y="54">Window, 2 sashes</text><text class="tx" x="14" y="76">1200 x 1400</text><text class="ac" x="176" y="76" text-anchor="end">328,00</text><text class="tx" x="14" y="98">1800 x 1400</text><text class="ac" x="176" y="98" text-anchor="end">613,00</text><text class="tx" x="14" y="120">Frosted glass</text><text class="ac" x="176" y="120" text-anchor="end">+ 25,00</text><text class="tx" x="14" y="142">Dealer coefficient</text><text class="ac" x="176" y="142" text-anchor="end">× 1,08</text><text class="tx" x="14" y="224">PDF</text></g>
+          </svg>
+        </div>
+        <div class="txt"><h3>A price list</h3><p>A PDF, a spreadsheet, an ERP export: grids by width and height, options, surcharges, rules written in footnotes.</p></div>
+      </article>
+      <article class="st">
+        <div class="vis"><div class="pkg">
+<pre class="tree">my-price-list/
+├─ manifest.json
+├─ tariff.json
+├─ translations/
+├─ media/
+└─ conformance/cases.json</pre>
+<div><span class="okl">valid</span> · 0 error(s)<br><span class="okl">93 passed</span>, 0 failed<br><span class="okl">VERDICT: SUCCESS</span></div>
+        </div></div>
+        <div class="txt"><h3>An OQF package, validated and tested</h3><p>Written by hand, by a tool, or converted by an AI. <code>oqf</code> checks the structure and replays the test cases: the verdict says if it is right.</p></div>
+      </article>
+      <article class="st">
+        <div class="vis"><picture>
+          <source srcset="/assets/screens/poster-shutter-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="/assets/screens/poster-shutter-light.webp" width="1200" height="800" loading="lazy" decoding="async" alt="The viewer configuring a roller shutter, with the price lines and a 3D preview">
+        </picture></div>
+        <div class="txt"><h3>A configurator with live price and 3D</h3><p>Any program reads the package: options appear, rules apply, the price updates, a 3D preview follows. The same result everywhere.</p></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="example">
+<section id="gallery">
   <div class="wrap">
-    <p class="eyebrow">A real excerpt</p>
-    <h2>Describe the product. Get a price you can check.</h2>
-    <p class="sub">Left, a few members of the pergola example (simplified). Right, the result the reference reader returns for a pergola with every default. The supplier and the prices are fictitious.</p>
-    <div class="pair">
-      <div class="codewrap"><p class="cap">tariff.json (excerpt)</p>
-<pre data-json aria-label="Excerpt of a tariff in JSON">{
+    <div class="head">
+      <p class="eyebrow">Product gallery</p>
+      <h2>Eleven product families, one format</h2>
+      <p class="sub">The showcase price list covers windows to gates. Pick a product to configure it in the viewer.</p>
+    </div>
+    <div class="gallery">
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=win_comfort"><div class="pimg"><img src="/assets/gallery/window.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Window</h3><code>win_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=door_premium"><div class="pimg"><img src="/assets/gallery/entrance-door.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Entrance door</h3><code>door_premium</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=gd_comfort"><div class="pimg"><img src="/assets/gallery/garage-door.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Garage door</h3><code>gd_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=rs_comfort"><div class="pimg"><img src="/assets/gallery/roller-shutter.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Roller shutter</h3><code>rs_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=sw_comfort"><div class="pimg"><img src="/assets/gallery/swing-shutter.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Swing shutter</h3><code>sw_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=vb_comfort"><div class="pimg"><img src="/assets/gallery/venetian-blind.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Venetian blind</h3><code>vb_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=aw_comfort"><div class="pimg"><img src="/assets/gallery/awning.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Awning</h3><code>aw_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=zs_comfort"><div class="pimg"><img src="/assets/gallery/zip-screen.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Zip screen</h3><code>zs_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=is_comfort"><div class="pimg"><img src="/assets/gallery/insect-screen.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Insect screen</h3><code>is_comfort</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=pg_bio"><div class="pimg"><img src="/assets/gallery/pergola.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Pergola</h3><code>pg_bio</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en&amp;product=gt_complete"><div class="pimg"><img src="/assets/gallery/gate.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Gate</h3><code>gt_complete</code></div></a>
+      <a class="pcard" href="/viewer/#example=showcase-en" style="background:var(--ink);color:var(--paper)"><div class="pimg" style="background:none;border-color:var(--paper);padding:20px;text-align:center"><span style="font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-key)">The whole catalogue</span><b style="display:block;font-size:2.6rem;line-height:1;margin-top:8px">24</b></div><div class="meta"><h3>All products in the viewer</h3><code style="color:inherit;opacity:.8">showcase_en</code></div></a>
+    </div>
+    <p class="fine">Pictures are generated by the 3D preview engine from each product’s default configuration; drawings stand in where the engine does not cover a family yet.</p>
+  </div>
+</section>
+
+<section id="demo" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Live demo</p>
+      <h2>Configure a product right here</h2>
+      <p class="sub">The real viewer, embedded: change a size or an option and watch the price lines, the rules and the 3D preview react.</p>
+    </div>
+    <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><b>These are examples</b> with fictitious products and prices. Copy them, adapt them, build your own.</span></p>
+    <div class="demo" id="demobox" data-ex="showcase-en" data-vq="">
+      <div class="tools" role="group" aria-label="Choose a product">
+        <span class="lab">Product</span>
+        <button type="button" class="chip" data-p="win_comfort" aria-pressed="false">Window</button>
+        <button type="button" class="chip" data-p="rs_comfort" aria-pressed="false">Roller shutter</button>
+        <button type="button" class="chip" data-p="pg_bio" aria-pressed="true">Pergola</button>
+        <button type="button" class="chip" data-p="gt_complete" aria-pressed="false">Gate</button>
+        <button type="button" class="chip" data-p="door_premium" aria-pressed="false">Entrance door</button>
+        <button type="button" class="chip" data-p="zs_comfort" aria-pressed="false">Zip screen</button>
+        <a id="demofull" href="/viewer/#example=showcase-en&amp;product=pg_bio">Open full screen</a>
+      </div>
+      <div class="stage" id="stage">
+        <div class="poster" id="poster"><picture>
+          <source srcset="/assets/screens/hero-pergola-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
+          <img src="/assets/screens/hero-pergola-light.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Preview of the viewer, not yet loaded">
+        </picture><div class="veil"></div></div>
+        <button type="button" class="btn btn-primary launch" id="launch">Launch the live demo</button>
+        <noscript><p style="position:absolute;left:0;right:0;bottom:12px;text-align:center"><a class="btn btn-primary" href="/viewer/#example=showcase-en&amp;product=pg_bio">Open the viewer</a></p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="new">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What’s new</p>
+      <h2>What the format and the tools do today</h2>
+    </div>
+    <ul class="news">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><div><b>Translations and country codes</b><span>ISO language tags such as fr-BE, one catalogue per language</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-market"/></svg><div><b>Markets: hide, block, warn</b><span>A value or a product can depend on the country</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><div><b>Performances and certifications</b><span>Wind class, Uw, CE and other marks as structured data</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><div><b>Eco-contribution per scheme</b><span>Listed apart, outside the totals</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-tax"/></svg><div><b>Prices always excl. tax</b><span>Tax is left to the host software</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Measures</b><span>Weight in KGM, areas, counts, added up over components</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><div><b>Description variants</b><span>Simple, detailed, factory and supplier wordings</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><div><b>3D visual descriptor and live 3D preview</b><span>A renderer draws the product as options change</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><div><b>Compiled fast reader</b><span>Open once, evaluate in milliseconds</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><div><b>Live-folder dev mode</b><span>Edit files, the viewer re-reads and re-checks</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div><b>Problems panel</b><span>Every error and warning, with where it is</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg><div><b>Test-case runner</b><span>Replay the package’s cases in the browser</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-react"/></svg><div><b>Embeddable React component</b><span>The viewer as a component for your own app</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div><b>Conformance suite</b><span>93 showcase cases, to the cent</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Orders checked against the tariff</b><span>Items keep their input and the computed result</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-hash"/></svg><div><b>Versioned and hashed packages</b><span>SHA-256 of every file; a published version never changes</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="examples" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Examples</p>
+      <h2>Seven example packages to start from</h2>
+      <p class="sub">Each one is complete, with its test cases. They are released under CC0: copy, change and republish them freely.</p>
+    </div>
+    <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><b>These are examples</b> with fictitious products and prices. Copy them, adapt them, build your own.</span></p>
+    <div data-tabs data-label="Example packages">
+      <section class="tabpanel" data-tab="Showcase (EN)" id="ex-showcase-en">
+        <div class="panelgrid">
+          <div>
+            <h3>The whole format on every product family</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>24 products: a simple and a complete one for each of the eleven families</li><li>Ranges two levels deep, shared blocks, RAL and fabric tables, grids with text axes and empty cells</li><li>Every rule effect and combination, plural-aware messages, order stage, dealer and net lines</li><li>Components, measures, eco lines per scheme and market, performances, certifications, visuals</li><li>Three markets, texts inline in English and French, catalogues for German and Belgian French</li></ul>
+            <div class="nums"><div><b>24</b><span>products</span></div><div><b>175</b><span>properties</span></div><div class="pass"><b>93</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=showcase-en">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/showcase-en">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "showcase_en", "version": "1", "currency": "EUR",
+    "defaultLanguage": "en", "languages": ["en", "fr", "fr-BE", "de"],
+    "markets": ["FR", "BE", "DE"], "defaultMarket": "FR",
+    "translations": { "de": "translations/de.json", "fr-BE": "translations/fr-BE.json" }
+  },
+  "products": {
+    "rs_comfort": {
+      "profile": "roller-shutter",
+      "rules": [
+        { "id": "solar_foam", "effect": "forbid", "on": "operation",
+          "combination": { "of": ["operation", "slat"],
+                           "forbidden": [["motor_solar", "alu_foam"]] },
+          "message": { "en": "The solar motor cannot lift insulated aluminium slats: choose a radio motor." } }
+      ]
+    }
+  }
+}</pre></div>
+        </div>
+      </section>
+      <section class="tabpanel" data-tab="Showcase (FR)" id="ex-showcase-fr">
+        <div class="panelgrid">
+          <div>
+            <h3>The same tariff, written in French first</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>The same package with French as the primary language (defaultLanguage fr), as a French manufacturer would write it</li><li>English becomes the second inline language; catalogues for fr-BE and German stay</li><li>Shows that the format has no preferred language: labels, messages and descriptions are written once per language</li><li>Same 93 cases, same prices to the cent</li></ul>
+            <div class="nums"><div><b>24</b><span>products</span></div><div><b>175</b><span>properties</span></div><div class="pass"><b>93</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=showcase-fr">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/showcase-fr">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">{
+  "tariff": {
+    "id": "showcase_fr",
+    "label": { "fr": "Tarif vitrine : menuiseries, fermetures, protections solaires et extérieur (fournisseur fictif, prix fictifs)",
+               "en": "Showcase tariff: openings, shutters, screens and outdoor (fictitious supplier, fictitious prices)" },
+    "defaultLanguage": "fr",
+    "languages": ["fr", "fr-BE", "en", "de"]
+  }
+}</pre></div>
+        </div>
+      </section>
+      <section class="tabpanel" data-tab="Window" id="ex-window">
+        <div class="panelgrid">
+          <div>
+            <h3>A window in three languages and two countries</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>One or two sashes sharing one block; a roller shutter as a component of the window</li><li>Markets FR and BE: a French eco-contribution only in France, a Belgian one in Belgium</li><li>A value hidden in Belgium, another sold there with a warning</li><li>Catalogues fr-BE and nl-BE (“châssis” where French says “fenêtre”), a message with a plural</li><li>A visual aligned with the window profile; weight with the shutter added up</li></ul>
+            <div class="nums"><div><b>3</b><span>products</span></div><div><b>14</b><span>properties</span></div><div class="pass"><b>10</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=window">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/window">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">{
+  "id": "acoustic",
+  "label": "Acoustic double glazing",
+  "price": { "rate": "55.00", "quantity": "width * height / 1000000", "unit": "MTK" },
+  "markets": {
+    "only": ["FR"],
+    "mode": "warn",
+    "message": { "en": "Acoustic glazing is made in France: a longer lead time applies in Belgium." }
+  }
+},
+{
+  "id": "frosted",
+  "label": "Frosted (obscured)",
+  "price": { "rate": "28.00", "quantity": "width * height / 1000000", "unit": "MTK" },
+  "markets": { "except": ["BE"], "mode": "hide" }
+}</pre></div>
+        </div>
+      </section>
+      <section class="tabpanel" data-tab="Entrance door" id="ex-entrance-door">
+        <div class="panelgrid">
+          <div>
+            <h3>An entrance door with a drawing the renderer understands</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>A panel model (a style keyword read by renderers), hinge side and swing direction</li><li>Bi-colour finish; glazing shown only for glazed models</li><li>A motorised lock with its own eco scheme</li><li>A visual aligned with the entrance-door profile; CE marking with its standard</li></ul>
+            <div class="nums"><div><b>1</b><span>products</span></div><div><b>9</b><span>properties</span></div><div class="pass"><b>4</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=entrance-door">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/entrance-door">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">{
+  "type": "door/entrance",
+  "width": "width",
+  "height": "height",
+  "hinge": "hinge",
+  "opening": "direction",
+  "panel": "match model { 'glazed_strip' =&gt; 'glazed-strip'; 'glazed_half' =&gt; 'glazed-half'; else =&gt; model }",
+  "exteriorColor": {
+    "ral": "match exterior { 'white' =&gt; '9016'; 'green' =&gt; '6009'; else =&gt; '7016' }",
+    "finish": "'satin'"
+  },
+  "glazing": { "gloss": "0.5", "frosted": "privacy == 'frosted'" }
+}</pre></div>
+        </div>
+      </section>
+      <section class="tabpanel" data-tab="Pergola with screens" id="ex-pergola">
+        <div class="panelgrid">
+          <div>
+            <h3>Products inside a product, then an order</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>Side screens placed by the user, a front screen brought by an option, size and colour passed down</li><li>The screen is also sold alone; a rule of the screen reads the pergola</li><li>Measures: the weight of the pergola and of the screens, added up</li><li>An eco-contribution per scheme, priced per kilogram, outside the totals</li><li>An order file (order.json) that keeps each item’s input and result</li></ul>
+            <div class="nums"><div><b>2</b><span>products</span></div><div><b>13</b><span>properties</span></div><div class="pass"><b>9</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=pergola">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/pergola">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">"components": [
+  { "id": "left_screen", "accepts": ["screen_zip"], "max": 1,
+    "bind": { "width": { "expr": "side_screen_width", "locked": true } } },
+  { "id": "front_screen", "accepts": ["screen_zip"], "max": 1,
+    "when": "front_closure == 'screen'" }
+],
+"measures": [ { "id": "weight", "unit": "KGM", "value": "structure_kg" } ],
+"lines": [
+  { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB",
+    "price": { "rate": "0.018", "quantity": "structure_kg", "unit": "KGM" } }
+]</pre></div>
+        </div>
+      </section>
+      <section class="tabpanel" data-tab="Roller shutter" id="ex-roller-shutter">
+        <div class="panelgrid">
+          <div>
+            <h3>A made-to-measure shutter, with its performances</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>One block shared by two products; priced options and conditional defaults</li><li>A colour list driven by a table; a price per square metre and a percentage</li><li>Options that exclude each other; an option needed only at order stage; a dealer charge</li><li>Performances: a wind class that depends on the width, a thermal resistance</li><li>Certifications: CE, and a coating label that applies only to some colours</li></ul>
+            <div class="nums"><div><b>2</b><span>products</span></div><div><b>8</b><span>properties</span></div><div class="pass"><b>10</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=roller-shutter">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">"performances": {
+  "wind_class": {
+    "label": { "en": "Wind resistance class" },
+    "value": "if slat == 'pvc' then (if width &lt;= 1800 then '3' else '2') else (if width &lt;= 2500 then '4' else '3')",
+    "standard": "EN 13659"
+  },
+  "thermal_delta_r": {
+    "value": "match slat { 'pvc' =&gt; 0.15; 'alu' =&gt; 0.13; 'alu_foam' =&gt; 0.2 }",
+    "unitText": "m²·K/W", "standard": "EN 13125"
+  }
+},
+"certifications": [
+  { "id": "ce", "scheme": "CE", "reference": "EN 13659" },
+  { "id": "qualicoat", "scheme": "QUALICOAT",
+    "when": "slat != 'pvc' and colour != 'other'" }
+]</pre></div>
+        </div>
+      </section>
+      <section class="tabpanel" data-tab="Bicycle" id="ex-bicycle">
+        <div class="panelgrid">
+          <div>
+            <h3>Another trade: no width, no height</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>Three levels: bike, then wheel, then tyre</li><li>Several panniers in one component</li><li>A rule that reads two levels up</li><li>A component hidden by an option</li><li>Shows that nothing in the format is specific to joinery</li></ul>
+            <div class="nums"><div><b>4</b><span>products</span></div><div><b>12</b><span>properties</span></div><div class="pass"><b>4</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/?url=https://raw.githubusercontent.com/openquoteformat/spec/main/examples/bicycle/tariff.json">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">{
+  "id": "no_studs_on_race",
+  "when": "parent.parent.usage == 'race' and model == 'studded'",
+  "effect": "forbid",
+  "on": "model",
+  "message": { "en": "Studded tyres are not fitted on the racing version." }
+}</pre></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Formats</p>
+      <h2>Three documents, plain JSON</h2>
+      <p class="sub">A tariff describes what can be configured and priced. Evaluating it for a choice gives a configured item. An order carries items to the supplier.</p>
+    </div>
+    <div class="fmt">
+      <div class="treebox"><p class="cap">A package folder</p><pre class="t" style="background:none;border:0;padding:0;color:inherit">my-price-list/
+├─ manifest.json    hashes
+├─ tariff.json      prices
+├─ translations/    fr-BE, de…
+├─ media/           pictures
+└─ conformance/     test cases</pre><p>A single <code>tariff.json</code> also works on its own. The manifest lists every file with its SHA-256: a published version is never modified.</p></div>
+      <div data-tabs data-label="Document formats">
+        <section class="tabpanel" data-tab="Tariff" id="fm-tariff"><p class="cap">tariff.json (excerpt)</p><pre data-json class="tall">{
+  "oqf": "0.1",
+  "tariff": { "id": "demo_outdoor", "version": "2026.1", "currency": "EUR" },
   "products": {
     "bioclim_px": {
       "profile": "pergola",
       "properties": [
         { "id": "width", "type": "number", "unit": "MMT",
           "min": 2000, "max": 7000, "default": 4000 },
-        { "id": "projection", "type": "number", "unit": "MMT",
-          "min": 2000, "max": 4500, "default": 3500 }
+        { "id": "lighting", "type": "choice", "default": "none",
+          "values": [ { "id": "none" }, { "id": "led", "price": "420.00" } ] }
       ],
       "components": [
-        { "id": "left_screen", "accepts": ["screen_zip"], "max": 1,
-          "bind": { "width": { "expr": "side_screen_width", "locked": true } } }
+        { "id": "left_screen", "accepts": ["screen_zip"], "max": 1 }
       ],
       "lines": [
         { "id": "base", "kind": "base",
@@ -151,119 +453,198 @@
       ]
     }
   }
-}</pre></div>
-      <div class="codewrap"><p class="cap">result (excerpt)</p>
-<pre data-json aria-label="Excerpt of the calculation result in JSON">{
+}</pre><p class="fine">Prices are strings, decimal and exact. Units are UN/CEFACT codes (MMT, KGM, MTK).</p></section>
+        <section class="tabpanel" data-tab="Configured item" id="fm-item"><p class="cap">Result of evaluating a pergola with its defaults (excerpt)</p><pre data-json class="tall">{
   "status": "ok",
-  "unitTotal": "8310.00",
+  "product": "bioclim_px",
+  "properties": [
+    { "id": "width", "value": 4000, "origin": "default" },
+    { "id": "lighting", "value": "none", "allowed": ["none", "led"] }
+  ],
   "lines": [
-    { "id": "base", "amount": "8310.00", "discountCode": "pergola" },
+    { "id": "base", "kind": "base", "amount": "8310.00" },
     { "id": "eco_pmcb", "kind": "eco", "amount": "5.58",
       "scheme": "FR-REP-PMCB" }
   ],
-  "eco": [
-    { "scheme": "FR-REP-PMCB", "unitAmount": "5.58", "total": "5.58" }
-  ],
-  "measures": [
-    { "id": "weight", "unit": "KGM", "value": 310 }
+  "unitTotal": "8310.00",
+  "eco": [ { "scheme": "FR-REP-PMCB", "unitAmount": "5.58" } ],
+  "measures": [ { "id": "weight", "unit": "KGM", "value": 310 } ],
+  "orderCode": "PX-4000x3500-ral7016",
+  "visual": {
+    "type": "pergola/bioclimatic",
+    "width": 4000, "depth": 3500, "height": 2500, "posts": 4,
+    "structureColor": { "ral": "7016" }, "bladeAngle": 0
+  }
+}</pre><p class="fine">Lines, totals, the eco-contribution apart from the total, measures, and the <code>visual</code> object a 3D renderer draws.</p></section>
+        <section class="tabpanel" data-tab="Order" id="fm-order"><p class="cap">order.json (excerpt)</p><pre data-json class="tall">{
+  "oqf": "0.1",
+  "order": { "id": "D-2026-00417", "date": "2026-11-12", "reference": "Smith site" },
+  "dealer": { "id": "GB-0042", "name": "Northern Shutters (fictitious)" },
+  "tariff": { "id": "demo_outdoor", "version": "2026.1", "sha256": "f600ed4c…b7134" },
+  "items": [
+    {
+      "line": 1,
+      "mark": "South terrace",
+      "input": {
+        "product": "bioclim_px", "stage": "order",
+        "values": { "width": 4500, "lighting": "led", "front_closure": "screen" },
+        "components": {
+          "left_screen": [ { "product": "screen_zip", "values": { "fabric": "s1_black" } } ]
+        }
+      },
+      "result": { "status": "ok", "unitTotal": "…", "lines": [ "…" ] }
+    }
   ]
-}</pre>
-        <p class="sub" style="margin:14px 0 0;font-size:15px">Total excluding tax: <b>8 310,00</b>. The eco-contribution of 5,58 is listed apart and is not in the total.</p>
+}</pre><p class="fine">Each item keeps its input and the result computed for it, so the supplier can check the price.</p></section>
       </div>
     </div>
   </div>
 </section>
 
-<section id="proof">
+<section id="who" class="band">
   <div class="wrap">
-    <p class="eyebrow">Proof, not trust</p>
-    <h2>A price list that carries its own tests.</h2>
+    <div class="head">
+      <p class="eyebrow">Who it is for</p>
+      <h2>One format, three ways to use it</h2>
+    </div>
+    <div class="cols3">
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-factory"/></svg><h3>Manufacturers</h3><p class="tagline">Publish once</p><p>Describe your price list one time. Every software that reads OQF computes the same price, the same options and the same messages.</p>
+        <ul><li>Grids, options, rules, eco-contributions</li><li>Test cases that prove the prices</li><li><a href="https://github.com/openquoteformat/spec/tree/main/examples">Start from a CC0 example</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>Software vendors</h3><p class="tagline">One reader</p><p>Read every supplier’s price list with the same code, and check your own reader against the conformance suite.</p>
+        <ul><li><a href="https://github.com/openquoteformat/tools">Reference reader and <code>oqf</code> CLI</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">Conformance suite</a></li><li><a href="/viewer/">Embeddable viewer and React component</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><h3>Integrators and AI</h3><p class="tagline">Convert and prove</p><p>The format is strict and small enough for a model to write correctly. The agent proposes; the validator and the cases decide.</p>
+        <ul><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief.md">The AI brief</a></li><li><a href="https://github.com/openquoteformat/agent-kit">The conversion kit (agent kit)</a></li><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-assisted-authoring.md">AI-assisted authoring guide</a></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What a package holds</p>
+      <h2>Everything a program needs to quote a configurable product</h2>
+      <p class="sub">Tags give the section of the specification: <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a>.</p>
+    </div>
+    <div class="features">
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span class="ref">§7, §9</span><h3>Price grids and formulas</h3><p>Dimensions, per m², percentages, minimums, rounding, on request, net lines.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-opt"/></svg><span class="ref">§5, §10</span><h3>Options and rules</h3><p>Incompatibilities, visibility, allowed values, messages that forbid, warn or inform.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-nest"/></svg><span class="ref">§6</span><h3>Products inside products</h3><p>A screen on the left of a pergola, with its own options and prices.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span class="ref">§2.7, §3.1</span><h3>Translations and country codes</h3><p>ISO tags such as fr-BE, one catalogue per language, plural-aware messages.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-market"/></svg><span class="ref">§3.1</span><h3>Markets: hide, block, warn</h3><p>A choice, a product or an eco-contribution that applies to some countries only.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="ref">§4.5, §4.6</span><h3>Performances and certifications</h3><p>Uw, acoustic insulation, wind class, CE and other marks, some depending on the size.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span class="ref">§9.7</span><h3>Eco-contribution per scheme</h3><p>Priced per kilogram or per piece, listed apart from the totals, passed on without discount.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="ref">§4.4</span><h3>Measures</h3><p>Weight in KGM, areas and counts, added up over the components.</p></div>
+      <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><span class="ref">§12.1</span><h3>3D visual descriptor</h3><p>Typed members from product profiles, so a renderer can draw 2D and 3D previews.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Proof, not trust</p>
+      <h2>A price list that carries its own tests</h2>
+    </div>
     <div class="proof">
-      <ul class="steps">
-        <li><h3>Conformance cases</h3><p>Each case is an input and the expected result to the cent. A program is conformant when it passes them all. The specification ships a <a href="https://github.com/openquoteformat/spec/tree/main/conformance">conformance suite</a>.</p></li>
-        <li><h3><code>oqf validate</code></h3><p>Checks the structure, the references, the expressions and the manifest hashes.</p></li>
-        <li><h3><code>oqf test</code></h3><p>Replays the cases and compares every amount.</p></li>
-        <li><h3><code>oqf bench</code></h3><p>Compares the package with the printed prices: one row per price, a constant ratio flags a general price change instead of many mistakes.</p></li>
-        <li><h3><code>oqf verdict</code></h3><p>One answer for people and programs: <code>VERDICT: SUCCESS</code> or <code>VERDICT: FAILED</code>, with the reason.</p></li>
-      </ul>
+      <div>
+        <div class="bigcheck"><div class="n">93 / 93<small>Showcase cases pass</small></div><p>The showcase package ships 93 cases, with the expected result to the cent. The reference reader passes them all.</p></div>
+        <ul class="steps">
+          <li><h3>Conformance suite</h3><p>Each case is an input and the expected result. A program is conformant when it passes them all. The specification ships a <a href="https://github.com/openquoteformat/spec/tree/main/conformance">suite</a>.</p></li>
+          <li><h3><code>oqf validate</code></h3><p>Checks the structure, the references, the expressions and the manifest hashes.</p></li>
+          <li><h3><code>oqf test</code></h3><p>Replays the cases and compares every amount.</p></li>
+          <li><h3><code>oqf bench</code></h3><p>Compares the package with the printed prices, one row per price: a constant ratio flags a general price change instead of many mistakes.</p></li>
+          <li><h3><code>oqf verdict</code></h3><p>One answer for people and programs: <code>VERDICT: SUCCESS</code> or <code>VERDICT: FAILED</code>, with the reason.</p></li>
+        </ul>
+      </div>
       <div>
         <p class="cap">terminal</p>
-<pre class="term">$ node bin/oqf.js validate pergola/tariff.json
-valid (0 warning(s))
+<pre class="term">$ oqf validate showcase-en/tariff.json
+valid: yes; errors: 0; warnings: 0
 
-$ node bin/oqf.js test pergola/tariff.json pergola/cases.json
-  PASS p1-pergola-defaults
-  PASS p2-pergola-with-screens
+$ oqf test showcase-en/tariff.json showcase-en/conformance/cases.json
+  PASS win_basic-defaults
+  PASS win_basic-rich
+  PASS win_basic-over-max
   ...
-9 passed, 0 failed
+cases: 1 file(s), 93 passed, 0 failed
 
-$ node bin/oqf.js verdict pergola/tariff.json pergola/cases.json
-<span class="pass">VERDICT: SUCCESS</span> (valid, 9 case(s) pass, 0 warning(s))</pre>
-        <p class="sub" style="margin-top:14px;font-size:15px">Guarantees written in the specification: the same result everywhere, nothing chosen or corrected silently, and a missing price blocks instead of counting as zero.</p>
+$ oqf verdict showcase-en/tariff.json showcase-en/conformance/cases.json
+<span class="pass">VERDICT: SUCCESS</span> (valid, 93 case(s) pass, 0 warning(s))</pre>
+        <p class="fine">Written in the specification: the same result everywhere, nothing chosen or corrected silently, and a missing price blocks instead of counting as zero.</p>
+        <figure class="shot" style="margin-bottom:0"><img src="/assets/screens/test-cases.webp" width="1200" height="516" loading="lazy" decoding="async" alt="The viewer’s test cases tab: 93 of 93 cases pass"></figure>
+        <p class="fine">The viewer replays the test cases in the browser (screenshot of the English interface).</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="ai">
+<section id="import" class="band">
   <div class="wrap">
-    <p class="eyebrow">Made for AI</p>
-    <h2>An AI converts the PDF. The proof decides if it is right.</h2>
-    <p class="sub">The format is strict and small enough for a model to write correctly. The agent proposes, the validator and the cases decide.</p>
+    <div class="head">
+      <p class="eyebrow">Bring your existing price lists</p>
+      <h2>Three ways into OQF</h2>
+      <p class="sub">Nobody retypes a price list by hand. Pick the path that matches the source you have.</p>
+    </div>
     <div class="cols3">
-      <div class="note"><h3>The AI brief</h3><p>One short document to give a model: the shape of a package, copyable examples all checked by the reference reader, and the rule to never invent a number. <a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief.md">Read the brief</a>.</p></div>
-      <div class="note"><h3>The agent kit</h3><p>A skill, small tools and a played example workspace. Give it a price list and its PDFs: it converts, brings package and paper together by their numbers, and ends with a verdict. <a href="https://github.com/openquoteformat/agent-kit">Open the kit</a>.</p></div>
-      <div class="note"><h3>Questions, not guesses</h3><p>What the agent hesitates on becomes a question, kept from one run to the next, so a person answers once. <a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-assisted-authoring.md">AI-assisted authoring</a>.</p></div>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><h3>PDF price lists</h3><p class="tagline">Open AI conversion kit, free</p><p>An AI agent reads the PDF, writes the package, brings it together with the paper by the numbers and ends with a verdict. What it doubts becomes a question for a person.</p><ul><li><a href="https://github.com/openquoteformat/agent-kit">Open the agent kit</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><h3>Spreadsheets</h3><p class="tagline">Excel and CSV: conversion guide</p><p>A step-by-step guide to turn grids, option lists and surcharges into tables, properties and price lines, and to pin the prices with test cases.</p><ul><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/converting-existing-tariffs.md">Read the conversion guide</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Quoting software exports</h3><p class="tagline">Fast converters, commercial service</p><p>Compatible with the main quoting software on the market: fast converters for the price lists of the joinery and outdoor trades are available as a commercial service.</p><ul><li><a href="mailto:openquoteformat@gmail.com?subject=Conversion">Ask for a conversion</a></li></ul></article>
+    </div>
+    <div class="offer">
+      <h3>Commercial offer</h3>
+      <ul>
+        <li><b>Commercial licence of the tools</b><span>To integrate the reader, the viewer or the 3D engine into closed-source products or services.</span></li>
+        <li><b>Conversion service</b><span>We convert your price lists to validated OQF packages, with their test cases.</span></li>
+        <li><b>“OQF compatible” label</b><span>For software vendors whose reader passes the conformance suite, on request.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-sm" href="mailto:openquoteformat@gmail.com">Contact us</a></p>
     </div>
   </div>
 </section>
 
 <section id="start">
   <div class="wrap">
-    <p class="eyebrow">Get started</p>
-    <h2>Try a price list in your browser, then validate your own.</h2>
-    <p class="sub">Start in your browser, with nothing to install. Or validate from the command line: Node 22 or later, no dependency.</p>
-    <div class="tryit">
-      <div>
-        <h3>Open the viewer</h3>
-        <p>Drop a <code>tariff.json</code>, a package folder or a zip on the page, or open the example price list. Configure a product, see the price, replay the test cases. Everything runs in your browser; nothing is uploaded.</p>
-        <div class="btns" style="margin-top:18px"><a class="btn btn-primary" href="viewer/">Open the viewer</a><a class="btn" href="viewer/oqf-viewer.html" download>Download for offline use</a></div>
-      </div>
-      <div>
-        <h3>Share a link to a price list</h3>
-        <p>Host your <code>tariff.json</code> (or a package <code>.zip</code>) on an https server that allows cross-origin reads, as GitHub Pages does, and give the viewer its address:</p>
-        <div class="copy-row"><pre data-copy>https://openquoteformat.github.io/viewer/?url=https://example.com/tariff.json</pre></div>
-        <p style="margin-top:10px">Try it: <a href="viewer/?url=https://openquoteformat.github.io/viewer/examples/window/tariff.json">the window example, opened from its address</a>.</p>
-      </div>
+    <div class="head">
+      <p class="eyebrow">Use it in your product</p>
+      <h2>Everything here is yours to use</h2>
+      <p class="sub">The showcase, the viewer and the 3D preview are examples and reference tools. Manufacturers, software vendors and integrators are the ones who put them to work.</p>
     </div>
-    <div class="start">
-      <div class="step"><div><h3>Clone the specification and the tools</h3><p>Keep them side by side: the tools read the examples of the specification.</p>
+    <div class="use">
+      <article class="u"><h3>Start from an example</h3><p>Copy one of the CC0 example packages and replace the products and prices with yours.</p><a href="https://github.com/openquoteformat/spec/tree/main/examples">Browse the examples</a></article>
+      <article class="u"><h3>Validate with oqf</h3><p>Run <code>oqf validate</code> and <code>oqf test</code>, and write test cases that pin your prices.</p><a href="https://github.com/openquoteformat/tools/tree/main/reader">The reference reader</a></article>
+      <article class="u"><h3>Embed the viewer</h3><p>Put the viewer in an iframe, or the React component in your app, next to your own screens.</p><a href="https://github.com/openquoteformat/tools/tree/main/viewer-html">Viewer and component</a></article>
+      <article class="u"><h3>Licence for the tools</h3><p>The tools are AGPL-3.0. For closed-source products or services, ask for a commercial licence.</p><a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></article>
+    </div>
+    <div class="cta2">
+      <div><h3>Validate a price list from the command line</h3><p>Node 22 or later, no dependency.</p>
 <div class="copy-row"><pre data-copy>git clone https://github.com/openquoteformat/spec
-git clone https://github.com/openquoteformat/tools</pre></div></div></div>
-      <div class="step"><div><h3>Validate a price list</h3><p>Point the reader at a tariff, or at a package directory.</p>
-<div class="copy-row"><pre data-copy>cd tools/reader
-node bin/oqf.js validate ../../spec/examples/pergola/tariff.json</pre></div></div></div>
-      <div class="step"><div><h3>Replay its test cases</h3><p>Then try the same price list in the local viewer.</p>
-<div class="copy-row"><pre data-copy>node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples/pergola/cases.json
-node ../viewer/bin/oqf-view.js ../../spec/examples/pergola/tariff.json</pre></div></div></div>
+git clone https://github.com/openquoteformat/tools
+cd tools/reader
+node bin/oqf.js validate ../../spec/examples/pergola/tariff.json
+node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples/pergola/cases.json</pre></div></div>
+      <div><h3>Share a link to a price list</h3><p>Host your <code>tariff.json</code> (or a package zip) on an https server that allows cross-origin reads, and give the viewer its address. Everything runs in the browser; nothing is uploaded.</p>
+<div class="copy-row"><pre data-copy>https://openquoteformat.org/viewer/?url=https://example.com/tariff.json</pre></div>
+        <div class="btns" style="margin-top:16px"><a class="btn btn-primary btn-sm" href="/viewer/">Open the viewer</a><a class="btn btn-sm" href="/viewer/oqf-viewer.html" download>Download for offline use</a></div></div>
     </div>
-    <p class="sub" style="margin-top:28px">Converting a price list of your own: see the <a href="https://github.com/openquoteformat/agent-kit#quick-start-and-tests">agent kit quick start</a>.</p>
   </div>
 </section>
 
-<section id="repos">
+<section id="repos" class="band">
   <div class="wrap">
-    <p class="eyebrow">Repositories</p>
-    <h2>Three repositories, one format.</h2>
-    <div class="cards" style="margin-top:28px">
-      <article class="card"><h3>spec</h3><p>The specification, JSON Schemas, examples (window, door, shutter, pergola), product profiles, conformance suite and guides.</p><a class="more" href="https://github.com/openquoteformat/spec">github.com/openquoteformat/spec</a><div class="lic">Text CC BY 4.0 · schemas, examples, tests CC0</div></article>
-      <article class="card"><h3>tools</h3><p>The reference reader and the <code>oqf</code> command line, plus a local viewer to try a price list and build a price bench.</p><a class="more" href="https://github.com/openquoteformat/tools">github.com/openquoteformat/tools</a><div class="lic">AGPL-3.0 or commercial licence</div></article>
-      <article class="card"><h3>agent-kit</h3><p>The kit that lets an AI agent convert a supplier's price list to an OQF package and prove the result.</p><a class="more" href="https://github.com/openquoteformat/agent-kit">github.com/openquoteformat/agent-kit</a><div class="lic">AGPL-3.0 or commercial licence</div></article>
+    <div class="head">
+      <p class="eyebrow">Repositories</p>
+      <h2>Four repositories, one format</h2>
+    </div>
+    <div class="cards">
+      <article class="card"><h3>spec</h3><p>The specification, JSON Schemas, examples, product profiles, conformance suite and guides.</p><a class="more" href="https://github.com/openquoteformat/spec">openquoteformat/spec</a><div class="lic">Text CC BY 4.0 · schemas, examples, tests CC0</div></article>
+      <article class="card"><h3>tools</h3><p>The reference reader, the <code>oqf</code> command line, and the viewer: a single HTML page, a React component, a live-folder mode.</p><a class="more" href="https://github.com/openquoteformat/tools">openquoteformat/tools</a><div class="lic">AGPL-3.0 or commercial licence</div></article>
+      <article class="card"><h3>agent-kit</h3><p>The kit that lets an AI agent convert a supplier’s price list to an OQF package and prove the result.</p><a class="more" href="https://github.com/openquoteformat/agent-kit">openquoteformat/agent-kit</a><div class="lic">AGPL-3.0 or commercial licence</div></article>
+      <article class="card"><h3>render-3d</h3><p>The 3D preview engine: procedural models of joinery and outdoor products, drawn from the <code>visual</code> of a configured item. Being published.</p><a class="more" href="https://github.com/openquoteformat/render-3d">openquoteformat/render-3d</a><div class="lic">AGPL-3.0 or commercial licence</div></article>
     </div>
     <div class="two">
-      <div><h3>Implementation promise</h3><p>Anyone may implement the specification (readers, writers, converters, validators; closed or open source) free of charge, and the maintainer will not assert any rights against conforming implementations. The name and the OQF conformance label remain controlled: use them to say "reads OpenQuote Format 0.1", not to imply endorsement. See <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p></div>
-      <div><h3>Licences for the code</h3><p>The tools and the agent kit are dual-licensed: AGPL-3.0-only, or a commercial licence for organisations that want to use the code in closed-source products or services. Personal use and small open-source projects stay free under the AGPL.</p>
-      <p>Questions, feedback, commercial licence: <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
+      <div><h3>Implementation promise</h3><p>Anyone may implement the specification (readers, writers, converters, validators; closed or open source) free of charge, and the maintainer will not assert any rights against conforming implementations. The name and the conformance label remain controlled: use them to say “reads OpenQuote Format 0.1”, not to imply endorsement. See <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
+        <p>The specification is written in English, the only normative version. Read it here: <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a></p></div>
+      <div><h3>Licences for the code</h3><p>The tools, the agent kit and the 3D engine are dual-licensed: AGPL-3.0-only, or a commercial licence for organisations that want to use the code in closed-source products or services. Personal use and small open-source projects stay free under the AGPL.</p><p>Questions, feedback, commercial licence: <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
     </div>
   </div>
 </section>
@@ -274,7 +655,7 @@ node ../viewer/bin/oqf-view.js ../../spec/examples/pergola/tariff.json</pre></di
     <div><b style="color:var(--ink)">OpenQuote Format</b><br>0.1 working draft. The format may still change before 1.0.</div>
     <ul>
       <li>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-      <li>Tools and agent kit: AGPL-3.0 or commercial</li>
+      <li>Tools, agent kit, 3D engine: AGPL-3.0 or commercial</li>
       <li><a href="https://github.com/openquoteformat">GitHub</a></li>
       <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
     </ul>

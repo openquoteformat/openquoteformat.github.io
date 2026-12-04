@@ -1,0 +1,16 @@
+{
+  "id": "acoustic",
+  "label": "Acoustic double glazing",
+  "price": { "rate": "55.00", "quantity": "width * height / 1000000", "unit": "MTK" },
+  "markets": {
+    "only": ["FR"],
+    "mode": "warn",
+    "message": { "en": "Acoustic glazing is made in France: a longer lead time applies in Belgium." }
+  }
+},
+{
+  "id": "frosted",
+  "label": "Frosted (obscured)",
+  "price": { "rate": "28.00", "quantity": "width * height / 1000000", "unit": "MTK" },
+  "markets": { "except": ["BE"], "mode": "hide" }
+}

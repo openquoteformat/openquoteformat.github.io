@@ -1,0 +1,20 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "showcase_en", "version": "1", "currency": "EUR",
+    "defaultLanguage": "en", "languages": ["en", "fr", "fr-BE", "de"],
+    "markets": ["FR", "BE", "DE"], "defaultMarket": "FR",
+    "translations": { "de": "translations/de.json", "fr-BE": "translations/fr-BE.json" }
+  },
+  "products": {
+    "rs_comfort": {
+      "profile": "roller-shutter",
+      "rules": [
+        { "id": "solar_foam", "effect": "forbid", "on": "operation",
+          "combination": { "of": ["operation", "slat"],
+                           "forbidden": [["motor_solar", "alu_foam"]] },
+          "message": { "en": "The solar motor cannot lift insulated aluminium slats: choose a radio motor." } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>og</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;background:#f2f4f7;color:#0f1b2a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;position:relative;
+ background-image:linear-gradient(rgba(31,79,191,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,79,191,.08) 1px,transparent 1px);background-size:32px 32px}
+.frame{position:absolute;inset:28px;border:3px solid #0f1b2a}
+.left{position:absolute;left:76px;top:84px;width:600px}
+.brand{font:600 22px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#1f4fbf}
+h1{font-size:68px;line-height:1.02;letter-spacing:-.03em;margin:26px 0 0;font-weight:760}
+h1 em{font-style:normal;color:#1f4fbf}
+p{font-size:26px;line-height:1.4;color:#51607a;margin:26px 0 0;max-width:540px}
+.sheet{position:absolute;right:76px;top:76px;width:420px;height:340px;background:#e4ecfb;border:3px solid #0f1b2a;display:grid;place-items:center}
+.sheet img{width:94%;height:auto}
+.dim{position:absolute;color:#1f4fbf;font:500 15px ui-monospace,Menlo,monospace}
+.tb{position:absolute;left:31px;right:31px;bottom:31px;height:84px;border-top:3px solid #0f1b2a;display:grid;grid-template-columns:repeat(4,1fr);font:15px ui-monospace,Menlo,monospace;background:#fff}
+.tb div{padding:14px 22px;border-right:1px solid #c9d2e0}
+.tb span{display:block;color:#51607a;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.tb b{font-size:20px}
+.ok b{color:#13734f}
+</style>
+<div class="frame"></div>
+<div class="left"><div class="brand">OpenQuote Format · OQF</div>
+<h1 id="h">One price list. <em>Every software.</em> The same price.</h1>
+<p id="p">An open format for configurable product price lists, with the tests inside.</p></div>
+<div class="sheet"><img src="../assets/gallery/pergola.png" alt=""></div>
+<div class="dim" style="right:76px;top:424px;width:420px;text-align:center;border-top:2px solid #1f4fbf;padding-top:6px">4000 mm</div>
+<div class="tb"><div><span id="t1">Package</span><b id="v1">showcase_en 1</b></div><div><span>Format</span><b>OQF 0.1</b></div><div><span id="t3">Total excl. tax</span><b id="v3">6,069.00 EUR</b></div><div class="ok"><span id="t4">Conformance cases</span><b id="v4">93 of 93 pass</b></div></div>
+<script>if(location.search.includes("lang=fr")){const f=(i,v)=>document.getElementById(i).innerHTML=v;f("h","Un tarif. <em>Tous les logiciels.</em> Le même prix.");f("p","Un format ouvert pour les tarifs de produits configurables, avec les tests dedans.");f("t1","Paquet");f("v1","showcase_fr 1");f("t3","Total HT");f("v3","6\u00a0069,00\u00a0€");f("t4","Cas de conformité");f("v4","93 sur 93 réussis");document.documentElement.lang="fr"}</script>

@@ -1,0 +1,16 @@
+"performances": {
+  "wind_class": {
+    "label": { "en": "Wind resistance class" },
+    "value": "if slat == 'pvc' then (if width <= 1800 then '3' else '2') else (if width <= 2500 then '4' else '3')",
+    "standard": "EN 13659"
+  },
+  "thermal_delta_r": {
+    "value": "match slat { 'pvc' => 0.15; 'alu' => 0.13; 'alu_foam' => 0.2 }",
+    "unitText": "m²·K/W", "standard": "EN 13125"
+  }
+},
+"certifications": [
+  { "id": "ce", "scheme": "CE", "reference": "EN 13659" },
+  { "id": "qualicoat", "scheme": "QUALICOAT",
+    "when": "slat != 'pvc' and colour != 'other'" }
+]

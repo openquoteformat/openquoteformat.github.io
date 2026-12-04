@@ -1,0 +1,9 @@
+{
+  "tariff": {
+    "id": "showcase_fr",
+    "label": { "fr": "Tarif vitrine : menuiseries, fermetures, protections solaires et extérieur (fournisseur fictif, prix fictifs)",
+               "en": "Showcase tariff: openings, shutters, screens and outdoor (fictitious supplier, fictitious prices)" },
+    "defaultLanguage": "fr",
+    "languages": ["fr", "fr-BE", "en", "de"]
+  }
+}

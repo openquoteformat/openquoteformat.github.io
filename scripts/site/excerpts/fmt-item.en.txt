@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "product": "bioclim_px",
+  "properties": [
+    { "id": "width", "value": 4000, "origin": "default" },
+    { "id": "lighting", "value": "none", "allowed": ["none", "led"] }
+  ],
+  "lines": [
+    { "id": "base", "kind": "base", "amount": "8310.00" },
+    { "id": "eco_pmcb", "kind": "eco", "amount": "5.58",
+      "scheme": "FR-REP-PMCB" }
+  ],
+  "unitTotal": "8310.00",
+  "eco": [ { "scheme": "FR-REP-PMCB", "unitAmount": "5.58" } ],
+  "measures": [ { "id": "weight", "unit": "KGM", "value": 310 } ],
+  "orderCode": "PX-4000x3500-ral7016",
+  "visual": {
+    "type": "pergola/bioclimatic",
+    "width": 4000, "depth": 3500, "height": 2500, "posts": 4,
+    "structureColor": { "ral": "7016" }, "bladeAngle": 0
+  }
+}
