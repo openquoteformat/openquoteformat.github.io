@@ -1,0 +1,23 @@
+"components": [
+  {
+    "id": "fronts",
+    "accepts": ["front_laminate", "front_lacquer", "front_oak"],
+    "presentWhen": true,
+    "bind": {
+      "width":  { "expr": "width_mm", "locked": true },
+      "height": { "expr": "carcass_height - 4", "locked": true }
+    }
+  },
+  {
+    "id": "top",
+    "accepts": ["worktop"],
+    "presentWhen": "with_worktop",
+    "bind": {
+      "length": { "expr": "width_mm", "locked": true },
+      "depth": { "expr": "620" },
+      "sink_cutout": { "expr": "layout == 'sink'", "locked": true }
+    }
+  },
+  { "id": "inserts", "accepts": ["cutlery_insert"], "max": 3,
+    "visibleWhen": "drawers > 0" }
+]

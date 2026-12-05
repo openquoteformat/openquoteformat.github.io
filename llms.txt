@@ -1,0 +1,47 @@
+# OpenQuote Format (OQF)
+
+> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.1 is a working draft. The specification is under CC BY 4.0; the reference reader and viewer are free software.
+
+Key facts:
+
+- A price list is a `tariff.json` file (plus optional images and translations), validated by JSON Schemas.
+- Prices come from grids (dimension × dimension) and from a small expression language (`if`, `match`, `round`, `count`, `any_of`…); options can depend on other options (`allowedWhen`, `visibleWhen`, conditional defaults).
+- Products nest: a component accepts other products (a pergola holds screens, a bicycle holds wheels that hold tyres, a wardrobe holds bays).
+- `cases.json` travels with the price list: each case is an input and the expected result (status, total, lines, messages). A conforming reader passes all of them.
+- A `visual` block describes the configured product so a 2D or 3D renderer can draw it.
+- Example suppliers and prices are fictitious.
+
+## Specification
+
+- [OQF 0.1, normative text (English)](https://raw.githubusercontent.com/openquoteformat/spec/main/spec/0.1/en/oqf-0.1.md): the format, its semantics and conformance rules
+- [Foundations](https://raw.githubusercontent.com/openquoteformat/spec/main/spec/0.1/en/part-0-foundations.md): package, identifiers, numbers and money
+- [Orders](https://raw.githubusercontent.com/openquoteformat/spec/main/spec/0.1/en/part-2-order.md): sending a configured product to the supplier
+- [JSON Schemas](https://github.com/openquoteformat/spec/tree/main/schemas/0.1): tariff, cases, result, order, translation, manifest
+- [Conformance suite](https://github.com/openquoteformat/spec/tree/main/conformance/0.1): valid and invalid packages with expected results
+
+## Guides
+
+- [Overview](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/overview.md)
+- [Implementing a reader](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/implementing-a-reader.md)
+- [Converting existing price lists](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/converting-existing-tariffs.md)
+- [Brief for an AI assistant writing an OQF price list](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/ai-brief.md)
+- [Product profiles](https://github.com/openquoteformat/spec/tree/main/profiles): common properties for roller shutters, awnings, pergolas, gates, garage doors…
+
+## Examples
+
+- [All examples](https://github.com/openquoteformat/spec/tree/main/examples): each folder has `tariff.json` and `cases.json`
+- [Showcase](https://github.com/openquoteformat/spec/tree/main/examples/showcase): one bilingual price list covering eleven product families
+- [Bicycle](https://github.com/openquoteformat/spec/tree/main/examples/bicycle): nested components (bike → wheel → tyre)
+- [Fitted wardrobe](https://github.com/openquoteformat/spec/tree/main/examples/fitted-wardrobe): bays placed by position, shared blocks
+
+## Tools
+
+- [Online viewer](https://openquoteformat.org/viewer/): open a price list, configure a product, see the price lines and a 3D preview, in the browser
+- [Reference reader and viewer](https://github.com/openquoteformat/tools): validate, evaluate and test a price list (`oqf validate | eval | test`)
+- [3D renderer](https://github.com/openquoteformat/render-3d)
+- [Agent kit](https://github.com/openquoteformat/agent-kit): help for converting a price list with an AI assistant
+
+## Optional
+
+- [Site in French](https://openquoteformat.org/fr/)
+- [Patent pledge](https://github.com/openquoteformat/spec/blob/main/PATENTS.md)

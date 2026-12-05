@@ -2,7 +2,7 @@
 //   node scripts/build-pages.mjs
 // Writes index.html, 404.html (English) and fr/index.html, fr/404.html (French). The output is committed:
 // the site stays plain static files. Run it again after editing anything in scripts/site/ or after make-gallery.mjs.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import S from './site/strings.mjs';
@@ -33,16 +33,41 @@ const excerpt = (name, L) => {
 };
 
 // ---------- data blocks ----------
-const FAMILIES = [ // [file, product id, string key]
-  ['window', 'win_comfort', 'p_window'], ['entrance-door', 'door_premium', 'p_door'], ['garage-door', 'gd_comfort', 'p_garage'], ['roller-shutter', 'rs_comfort', 'p_shutter'],
-  ['swing-shutter', 'sw_comfort', 'p_swing'], ['venetian-blind', 'vb_comfort', 'p_blind'], ['awning', 'aw_comfort', 'p_awning'], ['zip-screen', 'zs_comfort', 'p_zip'],
-  ['insect-screen', 'is_comfort', 'p_insect'], ['pergola', 'pg_bio', 'p_pergola'], ['gate', 'gt_complete', 'p_gate'],
-];
-const gallery = (L) => FAMILIES.map(([f, id, k]) => {
-  const ext = existsSync(join(SITE, 'assets/gallery', `${f}.png`)) ? 'png' : 'svg';
-  const name = t(k, L);
-  return `      <a class="pcard" href="/viewer/#example=${L.ex}&amp;product=${id}${L.vq}"><div class="pimg"><img src="/assets/gallery/${f}.${ext}" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>${name}</h3><code>${id}</code></div></a>`;
-}).join('\n') + `\n      <a class="pcard" href="/viewer/#example=${L.ex}${L.vq}" style="background:var(--ink);color:var(--paper)"><div class="pimg" style="background:none;border-color:var(--paper);padding:20px;text-align:center"><span style="font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-key)">${t('gal_all_k', L)}</span><b style="display:block;font-size:2.6rem;line-height:1;margin-top:8px">24</b></div><div class="meta"><h3>${t('gal_all', L)}</h3><code style="color:inherit;opacity:.8">showcase_${L.exlang}</code></div></a>`;
+// Live 3D carousel: slides from assets/carousel.json (scripts/make-carousel.mjs). The strip and the first slide are written
+// in the page, so it works without JavaScript (links to the viewer); site.js loads the 3D plugin when the section shows.
+const CAROUSEL = existsSync(join(SITE, 'assets/carousel.json')) ? JSON.parse(readFileSync(join(SITE, 'assets/carousel.json'), 'utf8')) : [];
+// the viewer, opened on the configuration the slide shows
+const slideHref = (s, L) => `/viewer/#example=${s.example}&amp;${(s.state ?? `product=${s.product}`).replace(/&/g, '&amp;')}${L.vq}`;
+// the product page of a slide: /products/city-bike/, /fr/produits/velo-de-ville/
+const PDIR = ['products', 'produits'];
+const prodPath = (s, L) => `${L.base}/${PDIR[L.i]}/${s.slug[L.i]}/`;
+const shareImg = (s, L) => `/assets/share/${s.slug[L.i]}-openquote-format.jpg`;
+const money = (v, cur, L) => new Intl.NumberFormat(L.code === 'fr' ? 'fr-FR' : 'en-GB', { style: 'currency', currency: cur }).format(Number(v));
+const kids = (s, L) => s.children.map(([n, lab]) => `${n}&nbsp;×&nbsp;${esc(lab[L.i])}`).join(', ');
+const carousel = (L) => {
+  if (!CAROUSEL.length) return '';
+  const s0 = CAROUSEL[0];
+  const strip = CAROUSEL.map((s, i) => `        <a class="cthumb" role="tab" href="${s.slug ? prodPath(s, L) : slideHref(s, L)}" title="${esc(s.name[L.i])}" data-i="${i}" aria-selected="${i ? 'false' : 'true'}">${s.image ? `<img src="${s.image}" width="160" height="120" loading="lazy" decoding="async" alt="${esc(t('prod_alt', L).replace('{name}', s.name[L.i]))}">` : ''}<span>${esc(s.name[L.i])}</span></a>`).join('\n');
+  return `    <div class="carousel" id="carousel" data-i="${L.i}" data-vq="${L.vq}" data-contains="${esc(t('car_contains', L))}">
+      <div class="cstage" id="cstage">
+        <div class="c3d" id="c3d"></div>
+        ${s0.image ? `<img class="cposter" id="cposter" src="${s0.image}" width="800" height="600" alt="" decoding="async">` : ''}
+        <div class="ccap" id="ccap">
+          <span class="ctrade" id="ctrade">${esc(s0.trade[L.i])}</span>
+          <h3 id="cname">${esc(s0.name[L.i])}</h3>
+          <p class="ckids" id="ckids">${s0.children.length ? `${esc(t('car_contains', L))} ${kids(s0, L)}` : ''}</p>
+          <p class="cprice"><span id="cprice">${money(s0.total, s0.currency, L)}</span> <small>${esc(t('car_excl', L))}</small></p>
+          <a class="btn btn-primary btn-sm" id="cgo" href="${slideHref(s0, L)}">${esc(t('car_go', L))} →</a>
+        </div>
+        <button type="button" class="cnav prev" id="cprev" aria-label="${esc(t('car_prev', L))}">‹</button>
+        <button type="button" class="cnav next" id="cnext" aria-label="${esc(t('car_next', L))}">›</button>
+        <div class="cbar"><i id="cbar"></i></div>
+      </div>
+      <div class="cstrip" role="tablist" aria-label="${esc(t('car_strip', L))}">
+${strip}
+      </div>
+    </div>`;
+};
 
 const NEWS = [ // [icon, [title en, fr], [sub en, fr]]
   ['globe', ['Translations and country codes', 'Traductions et codes pays'], ['ISO language tags such as fr-BE, one catalogue per language', 'Étiquettes de langue ISO comme fr-BE, un catalogue par langue']],
@@ -98,11 +123,14 @@ const EXAMPLES = [ // id in the viewer, folder on GitHub, tab label, title, bull
     h: ['A made-to-measure shutter, with its performances', 'Un volet sur mesure, avec ses performances'],
     b: ['One block shared by two products; priced options and conditional defaults', 'A colour list driven by a table; a price per square metre and a percentage', 'Options that exclude each other; an option needed only at order stage; a dealer charge', 'Performances: a wind class that depends on the width, a thermal resistance', 'Certifications: CE, and a coating label that applies only to some colours'],
     fb: ['Un bloc partagé par deux produits ; options chiffrées et défauts conditionnels', 'Une liste de couleurs pilotée par une table ; un prix au mètre carré et un pourcentage', 'Des options qui s’excluent ; une option demandée seulement à la commande ; un frais revendeur', 'Performances : une classe de vent qui dépend de la largeur, une résistance thermique', 'Certifications : CE, et un label de laquage qui ne vaut que pour certaines couleurs'] },
-  { id: () => null, dir: 'bicycle', tab: ['Bicycle', 'Vélo'], ex: 'ex-bicycle', n: [4, 12, 4],
-    h: ['Another trade: no width, no height', 'Un autre métier : ni largeur ni hauteur'],
-    b: ['Three levels: bike, then wheel, then tyre', 'Several panniers in one component', 'A rule that reads two levels up', 'A component hidden by an option', 'Shows that nothing in the format is specific to joinery'],
-    fb: ['Trois niveaux : vélo, roue, pneu', 'Plusieurs sacoches dans un même composant', 'Une règle qui lit deux niveaux au-dessus', 'Un composant masqué par une option', 'Montre que rien dans le format n’est propre à la menuiserie'],
-    url: 'https://raw.githubusercontent.com/openquoteformat/spec/main/examples/bicycle/tariff.json' },
+  { id: () => 'kitchen-cabinet', dir: 'kitchen-cabinet', tab: ['Furniture', 'Mobilier'], ex: 'ex-furniture', n: [6, 23, 5],
+    h: ['Furniture made of products', 'Des meubles faits de produits'],
+    b: ['A kitchen cabinet whose fronts, worktop and inserts are products of their own, sized by the cabinet', 'One component accepts three front products; the worktop is priced per metre, its sink cut-out set by the cabinet', 'A bathroom vanity with basin top, mirror cabinet and taps; its rules read the children', 'An office bench with one desktop per seat, screens and pedestals', 'A fitted wardrobe split into bays, each a product, behind sliding or hinged doors; all four drawn in 3D'],
+    fb: ['Un meuble de cuisine dont façades, plan de travail et range-couverts sont des produits, dimensionnés par le meuble', 'Un composant accepte trois produits de façade ; le plan est au mètre, sa découpe d’évier fixée par le meuble', 'Un meuble de salle de bain avec plan vasque, armoire de toilette et mitigeurs ; ses règles lisent les enfants', 'Un bench de bureau avec un plateau par poste, écrans et caissons', 'Un dressing sur mesure partagé en travées, chacune un produit, derrière des portes coulissantes ou battantes ; les quatre dessinés en 3D'] },
+  { id: () => 'bicycle', dir: 'bicycle', tab: ['Bicycle', 'Vélo'], ex: 'ex-bicycle', n: [4, 12, 5],
+    h: ['Another trade: no width, no height', 'Un autre métier : ni largeur ni hauteur'],
+    b: ['Three levels: bike, then wheel, then tyre', 'Several panniers in one component', 'A rule that reads two levels up', 'A component hidden by an option', 'Drawn in 3D: shows that nothing in the format is specific to joinery'],
+    fb: ['Trois niveaux : vélo, roue, pneu', 'Plusieurs sacoches dans un même composant', 'Une règle qui lit deux niveaux au-dessus', 'Un composant masqué par une option', 'Dessiné en 3D : montre que rien dans le format n’est propre à la menuiserie'] },
 ];
 const examples = (L) => EXAMPLES.map((e) => {
   let href;
@@ -123,12 +151,38 @@ const examples = (L) => EXAMPLES.map((e) => {
       </section>`;
 }).join('\n');
 
+// icons and app manifest, shared by every page
+const HEAD_ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">`;
+
+// ---------- structured data (schema.org, JSON-LD) ----------
+// Facts only: no rating, no price for sale, no person. The organisation is the project itself.
+const ORIGIN = 'https://openquoteformat.org';
+function jsonld(L) {
+  const page = `${ORIGIN}${L.base}/`, lang = L.code;
+  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: `${ORIGIN}/favicon.svg`, sameAs: ['https://github.com/openquoteformat'] };
+  const graph = [
+    org,
+    { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'OpenQuote Format', alternateName: 'OQF', url: `${ORIGIN}/`, description: t('ld_site', L), inLanguage: ['en', 'fr'], publisher: { '@id': org['@id'] } },
+    { '@type': 'WebPage', '@id': page, url: page, name: t('meta_title', L), description: t('meta_desc', L), inLanguage: lang, isPartOf: { '@id': `${ORIGIN}/#site` },
+      primaryImageOfPage: `${ORIGIN}/og${L.ogSuffix}.png`, about: { '@id': `${ORIGIN}/#spec` } },
+    { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#viewer`, name: 'OpenQuote Format viewer', url: `${ORIGIN}/viewer/`, description: t('ld_viewer', L),
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': org['@id'] } },
+    { '@type': 'TechArticle', '@id': `${ORIGIN}/#spec`, headline: t('ld_spec', L), name: t('ld_spec', L), description: t('ld_spec_desc', L), version: '0.1',
+      url: `${GH}/blob/main/spec/0.1/en/oqf-0.1.md`, inLanguage: 'en', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
+    { '@type': 'Dataset', '@id': `${ORIGIN}/#examples`, name: t('ld_data', L), description: t('ld_data_desc', L), url: `${GH}/tree/main/examples`,
+      license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true, creator: { '@id': org['@id'] }, inLanguage: ['en', 'fr', 'de'],
+      keywords: ['price list', 'configurable products', 'CPQ', 'JSON', 'tarif', 'menuiserie'],
+      distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${GH}/tree/main/examples` }] },
+  ];
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+}
+
 // ---------- render ----------
 const template = readFileSync(join(SRC, 'page.html'), 'utf8');
 function render(L) {
-  const blocks = { GALLERY: gallery(L), NEWS: news(L), FEATURES: features(L), EXAMPLES: examples(L) };
+  const blocks = { HEAD_ICONS, JSONLD: jsonld(L), CAROUSEL: carousel(L), NEWS: news(L), FEATURES: features(L), EXAMPLES: examples(L) };
   return template
-    .replace(/\{\{([A-Z]+)\}\}/g, (_, k) => blocks[k] ?? (() => { throw new Error(`block ${k}`); })())
+    .replace(/\{\{([A-Z_]+)\}\}/g, (_, k) => blocks[k] ?? (() => { throw new Error(`block ${k}`); })())
     .replace(/\{\{@([\w-]+)\}\}/g, (_, n) => excerpt(n, L))
     .replace(/\{\{L\.(\w+)\}\}/g, (_, k) => { if (!(k in L)) throw new Error(`L.${k}`); return L[k]; })
     .replace(/\{\{(\w+)\}\}/g, (_, k) => t(k, L));
@@ -143,12 +197,102 @@ function notFound(L) {
 <p><a class="btn btn-primary" href="${L.base}/">${t('nf_btn', L)}</a></p></main></body></html>
 `;
 }
+// ---------- product pages (one per slide and language): share picture, breadcrumb, link to the configured product ----------
+function productPage(s, L) {
+  const O = LANGS[L.code === 'en' ? 'fr' : 'en'];
+  const url = `${ORIGIN}${prodPath(s, L)}`, name = s.name[L.i], price = money(s.total, s.currency, L);
+  const k = s.children.length ? `${t('car_contains', L)} ${s.children.map(([n, lab]) => `${n} × ${lab[L.i]}`).join(', ')}.` : '';
+  const title = `${name} · ${t('prod_title', L)} · OpenQuote Format`;
+  const desc = `${t('prod_desc', L).replace('{name}', name).replace('{trade}', s.trade[L.i].toLowerCase())} ${k} ${price} ${t('car_excl', L)}.`.replace(/\s+/g, ' ').trim();
+  const img = `${ORIGIN}${shareImg(s, L)}`, alt = t('prod_alt', L).replace('{name}', name);
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: L.code, isPartOf: { '@id': `${ORIGIN}/#site` }, about: { '@id': `${ORIGIN}/#examples` },
+      primaryImageOfPage: { '@type': 'ImageObject', contentUrl: img, width: 1200, height: 630, caption: alt } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'OpenQuote Format', item: `${ORIGIN}${L.base}/` },
+      { '@type': 'ListItem', position: 2, name: t('gal_eyebrow', L), item: `${ORIGIN}${L.base}/#gallery` },
+      { '@type': 'ListItem', position: 3, name, item: url }] }] };
+  const kidsList = s.children.length ? `<h2>${esc(t('prod_kids', L))}</h2><ul class="pkids">${s.children.map(([n, lab]) => `<li><b>${n}&nbsp;×</b> ${esc(lab[L.i])}</li>`).join('')}</ul>` : '';
+  return `<!doctype html>
+<html lang="${L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="${L.code}" href="${url}"><link rel="alternate" hreflang="${O.code}" href="${ORIGIN}${prodPath(s, O)}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${prodPath(s, LANGS.en)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="${L.og}">
+<meta property="og:title" content="${esc(name)} · OpenQuote Format"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(name)} · OpenQuote Format"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(alt)}">
+${HEAD_ICONS}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="${prodPath(s, LANGS.en)}"${L.code === 'en' ? ' aria-current="page"' : ''} lang="en" data-lang="en">EN</a><a href="${prodPath(s, LANGS.fr)}"${L.code === 'fr' ? ' aria-current="page"' : ''} lang="fr" data-lang="fr">FR</a></nav></div></header>
+<main class="wrap prod" id="main">
+  <nav class="crumbs" aria-label="${esc(t('prod_crumbs', L))}"><a href="${L.base}/">OpenQuote Format</a> › <a href="${L.base}/#gallery">${esc(t('gal_eyebrow', L))}</a> › <span>${esc(name)}</span></nav>
+  <div class="pgrid">
+    <figure><img src="${s.image ?? shareImg(s, L)}" width="800" height="600" alt="${esc(alt)}" title="${esc(alt)}" decoding="async"><figcaption>${esc(t('prod_fig', L))}</figcaption></figure>
+    <div>
+      <p class="eyebrow">${esc(s.trade[L.i])}</p>
+      <h1>${esc(name)}</h1>
+      <p class="plead">${esc(t('prod_lead', L))}</p>
+      ${kidsList}
+      <p class="cprice">${price} <small>${esc(t('car_excl', L))} · ${esc(t('prod_fict', L))}</small></p>
+      <p class="btns"><a class="btn btn-primary" href="${slideHref(s, L)}">${esc(t('car_go', L))} →</a> <a class="btn" href="https://github.com/openquoteformat/spec/tree/main/examples/${s.example}">${esc(t('ex_files', L))}</a></p>
+    </div>
+  </div>
+  <p class="pmore"><a href="${L.base}/#gallery">← ${esc(t('prod_back', L))}</a></p>
+</main>
+</body></html>
+`;
+}
+
 mkdirSync(join(SITE, 'fr'), { recursive: true });
+for (const L of [LANGS.en, LANGS.fr]) {
+  rmSync(join(SITE, L.base.slice(1), PDIR[L.i]), { recursive: true, force: true }); // pages of removed products go away
+  for (const s of CAROUSEL) {
+    if (!s.slug) continue;
+    const dir = join(SITE, prodPath(s, L));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), withAnalytics(productPage(s, L)));
+  }
+}
 writeFileSync(join(SITE, 'index.html'), withAnalytics(render(LANGS.en)));
 writeFileSync(join(SITE, 'fr', 'index.html'), withAnalytics(render(LANGS.fr)));
 writeFileSync(join(SITE, '404.html'), withAnalytics(notFound(LANGS.en)));
 writeFileSync(join(SITE, 'fr', '404.html'), withAnalytics(notFound(LANGS.fr)));
 // the hosted viewer is a copy of tools/viewer-html/dist/oqf-viewer-3d.html: add the measurement again after each copy
 const hosted = join(SITE, 'viewer', 'index.html');
-if (existsSync(hosted)) writeFileSync(hosted, withAnalytics(readFileSync(hosted, 'utf8')));
-console.log('pages built: index.html, fr/index.html, 404.html, fr/404.html');
+// one address for the viewer in search results: both copies point to /viewer/
+const canon = (h) => h.replace(/<link rel="canonical"[^>]*>\n?/, '').replace('</title>', `</title>\n<link rel="canonical" href="${ORIGIN}/viewer/">`);
+if (existsSync(hosted)) writeFileSync(hosted, withAnalytics(canon(readFileSync(hosted, 'utf8'))));
+const copy = join(SITE, 'viewer', 'oqf-viewer.html');
+if (existsSync(copy)) writeFileSync(copy, canon(readFileSync(copy, 'utf8')));
+// web app manifest (name and icons when the site is added to a home screen)
+writeFileSync(join(SITE, 'site.webmanifest'), JSON.stringify({ name: 'OpenQuote Format', short_name: 'OQF', description: S.meta_desc[0], start_url: '/', scope: '/', display: 'browser',
+  background_color: '#0c1a33', theme_color: '#0c1a33', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2) + '\n');
+// security.txt (RFC 9116): where to report a security problem; valid one year from the build
+mkdirSync(join(SITE, '.well-known'), { recursive: true });
+const expires = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+writeFileSync(join(SITE, '.well-known', 'security.txt'), `Contact: https://github.com/openquoteformat/spec/security/advisories/new\nExpires: ${expires}\nPreferred-Languages: en, fr\nCanonical: ${ORIGIN}/.well-known/security.txt\n`);
+// robots.txt and sitemap.xml (with the language versions of each page)
+// AI assistants and their search crawlers are welcome: the format is meant to be read and reused. /llms.txt is their summary.
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
+  'Google-Extended', 'Applebot-Extended', 'Applebot', 'Bingbot', 'DuckAssistBot', 'MistralAI-User', 'CCBot', 'meta-externalagent'];
+writeFileSync(join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n\n# Summary for AI assistants: ${ORIGIN}/llms.txt\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+const day = new Date().toISOString().slice(0, 10);
+const alt = `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/"/><xhtml:link rel="alternate" hreflang="fr" href="${ORIGIN}/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/"/>`;
+writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${ORIGIN}/</loc><lastmod>${day}</lastmod>${alt}</url>
+  <url><loc>${ORIGIN}/fr/</loc><lastmod>${day}</lastmod>${alt}</url>
+  <url><loc>${ORIGIN}/viewer/</loc><lastmod>${day}</lastmod></url>
+  <url><loc>${ORIGIN}/llms.txt</loc><lastmod>${day}</lastmod></url>
+${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => {
+  const a = [LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${prodPath(s, M)}"/>`).join('');
+  return `  <url><loc>${ORIGIN}${prodPath(s, L)}</loc><lastmod>${day}</lastmod>${a}<image:image><image:loc>${ORIGIN}${shareImg(s, L)}</image:loc></image:image></url>`;
+})).join('\n')}
+</urlset>
+`);
+console.log('pages built: index.html, fr/index.html, 404.html, fr/404.html, robots.txt, sitemap.xml');

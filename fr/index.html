@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenQuote Format (OQF) : un format ouvert pour les tarifs de produits configurables</title>
-<meta name="description" content="Un seul paquet JSON décrit un tarif de produits configurables : grilles, formules, options, règles, éco-contributions, traductions. Tout logiciel calcule le même prix au centime, preuve à l’appui. Essayez le visualiseur dans votre navigateur.">
+<meta name="description" content="Format JSON ouvert pour les tarifs de produits configurables : options, règles, éco-contributions. Tous les logiciels calculent le même prix. Visualiseur gratuit.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="canonical" href="https://openquoteformat.org/fr/">
 <link rel="alternate" hreflang="en" href="https://openquoteformat.org/">
 <link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/">
@@ -19,10 +19,17 @@
 <meta property="og:description" content="Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur et aperçu 3D inclus. Version de travail 0.1.">
 <meta property="og:url" content="https://openquoteformat.org/fr/">
 <meta property="og:image" content="https://openquoteformat.org/og-fr.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenQuote Format : une pergola cotée et un cartouche indiquant 93 cas de conformité sur 93 réussis">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenQuote Format : publiez le tarif une fois, tous les logiciels le calculent pareil">
+<meta name="twitter:description" content="Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur et aperçu 3D inclus. Version de travail 0.1.">
+<meta name="twitter:image" content="https://openquoteformat.org/og-fr.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/","logo":"https://openquoteformat.org/favicon.svg","sameAs":["https://github.com/openquoteformat"]},{"@type":"WebSite","@id":"https://openquoteformat.org/#site","name":"OpenQuote Format","alternateName":"OQF","url":"https://openquoteformat.org/","description":"Format ouvert pour les tarifs de produits configurables","inLanguage":["en","fr"],"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"WebPage","@id":"https://openquoteformat.org/fr/","url":"https://openquoteformat.org/fr/","name":"OpenQuote Format (OQF) : un format ouvert pour les tarifs de produits configurables","description":"Format JSON ouvert pour les tarifs de produits configurables : options, règles, éco-contributions. Tous les logiciels calculent le même prix. Visualiseur gratuit.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"},"primaryImageOfPage":"https://openquoteformat.org/og-fr.png","about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"SoftwareApplication","@id":"https://openquoteformat.org/#viewer","name":"OpenQuote Format viewer","url":"https://openquoteformat.org/viewer/","description":"Ouvrez un tarif OpenQuote Format dans le navigateur, configurez un produit, voyez les lignes de prix, les règles et un aperçu 3D. Gratuit, fonctionne hors ligne en un seul fichier.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"TechArticle","@id":"https://openquoteformat.org/#spec","headline":"Spécification OpenQuote Format 0.1","name":"Spécification OpenQuote Format 0.1","description":"Le texte normatif d’OpenQuote Format : produits, propriétés, grilles et formules de prix, options, règles, composants, éco-contributions, traductions et cas de test de conformité.","version":"0.1","url":"https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@id":"https://openquoteformat.org/#org"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"Dataset","@id":"https://openquoteformat.org/#examples","name":"Tarifs d’exemple OpenQuote Format","description":"Tarifs fictifs de produits configurables au format OpenQuote Format (JSON), chacun avec ses cas de test : fenêtres, portes, volets roulants et battants, stores bannes, pergolas, portails, portes de garage, stores, meubles de cuisine et de salle de bain, bench de bureau, dressings, vélos et une voiture avec finitions et packs d’options. Fournisseurs et prix fictifs.","url":"https://github.com/openquoteformat/spec/tree/main/examples","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://openquoteformat.org/#org"},"inLanguage":["en","fr","de"],"keywords":["price list","configurable products","CPQ","JSON","tarif","menuiserie"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://github.com/openquoteformat/spec/tree/main/examples"}]}]}</script>
 <link rel="preload" as="image" href="/assets/screens/hero-pergola-fr-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/screens/hero-pergola-fr-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
@@ -67,7 +74,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/fr/"><img src="/favicon.svg" alt="" width="28" height="28">OpenQuote Format</a>
+    <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
     <nav class="main" aria-label="Principale">
       <a href="#gallery">Produits</a>
       <a href="#demo">Démo en direct</a>
@@ -155,24 +162,45 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Galerie de produits</p>
-      <h2>Onze familles de produits, un seul format</h2>
-      <p class="sub">Le tarif de démonstration va des fenêtres aux portails. Choisissez un produit pour le configurer dans le visualiseur.</p>
+      <h2>Fenêtres, meubles, voitures : un seul format</h2>
+      <p class="sub">Chaque image ci-dessous est dessinée en direct par le moteur 3D à partir du tarif lui-même. Cliquez sur un produit pour le configurer et voir les produits qu’il contient.</p>
     </div>
-    <div class="gallery">
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=win_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/window.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Fenêtre</h3><code>win_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=door_premium&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/entrance-door.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Porte d’entrée</h3><code>door_premium</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=gd_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/garage-door.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Porte de garage</h3><code>gd_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=rs_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/roller-shutter.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Volet roulant</h3><code>rs_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=sw_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/swing-shutter.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Volet battant</h3><code>sw_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=vb_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/venetian-blind.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Store vénitien</h3><code>vb_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=aw_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/awning.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Store banne</h3><code>aw_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=zs_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/zip-screen.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Brise-soleil zip</h3><code>zs_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=is_comfort&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/insect-screen.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Moustiquaire</h3><code>is_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=pg_bio&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/pergola.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Pergola</h3><code>pg_bio</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=gt_complete&amp;lang=fr"><div class="pimg"><img src="/assets/gallery/gate.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Portail</h3><code>gt_complete</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;lang=fr" style="background:var(--ink);color:var(--paper)"><div class="pimg" style="background:none;border-color:var(--paper);padding:20px;text-align:center"><span style="font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-key)">Tout le catalogue</span><b style="display:block;font-size:2.6rem;line-height:1;margin-top:8px">24</b></div><div class="meta"><h3>Tous les produits dans le visualiseur</h3><code style="color:inherit;opacity:.8">showcase_undefined</code></div></a>
+    <div class="carousel" id="carousel" data-i="1" data-vq="&amp;lang=fr" data-contains="Contient">
+      <div class="cstage" id="cstage">
+        <div class="c3d" id="c3d"></div>
+        <img class="cposter" id="cposter" src="/assets/gallery/window.png" width="800" height="600" alt="" decoding="async">
+        <div class="ccap" id="ccap">
+          <span class="ctrade" id="ctrade">Menuiserie</span>
+          <h3 id="cname">Fenêtre</h3>
+          <p class="ckids" id="ckids"></p>
+          <p class="cprice"><span id="cprice">613,00 €</span> <small>HT, tel que configuré</small></p>
+          <a class="btn btn-primary btn-sm" id="cgo" href="/viewer/#example=showcase&amp;product=win_comfort&amp;lang=fr">Configurer ce produit →</a>
+        </div>
+        <button type="button" class="cnav prev" id="cprev" aria-label="Produit précédent">‹</button>
+        <button type="button" class="cnav next" id="cnext" aria-label="Produit suivant">›</button>
+        <div class="cbar"><i id="cbar"></i></div>
+      </div>
+      <div class="cstrip" role="tablist" aria-label="Produits">
+        <a class="cthumb" role="tab" href="/fr/produits/fenetre/" title="Fenêtre" data-i="0" aria-selected="true"><img src="/assets/gallery/window.png" width="160" height="120" loading="lazy" decoding="async" alt="Fenêtre dessiné en 3D à partir de son tarif OpenQuote Format"><span>Fenêtre</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/pergola-avec-stores/" title="Pergola avec stores" data-i="1" aria-selected="false"><img src="/assets/gallery/pergola.png" width="160" height="120" loading="lazy" decoding="async" alt="Pergola avec stores dessiné en 3D à partir de son tarif OpenQuote Format"><span>Pergola avec stores</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/berline-finitions-et-packs/" title="Berline, finitions et packs" data-i="2" aria-selected="false"><img src="/assets/gallery/ex-car.png" width="160" height="120" loading="lazy" decoding="async" alt="Berline, finitions et packs dessiné en 3D à partir de son tarif OpenQuote Format"><span>Berline, finitions et packs</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/meuble-de-cuisine/" title="Meuble de cuisine" data-i="3" aria-selected="false"><img src="/assets/gallery/ex-kitchen-cabinet.png" width="160" height="120" loading="lazy" decoding="async" alt="Meuble de cuisine dessiné en 3D à partir de son tarif OpenQuote Format"><span>Meuble de cuisine</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/velo-de-ville/" title="Vélo de ville" data-i="4" aria-selected="false"><img src="/assets/gallery/ex-bicycle.png" width="160" height="120" loading="lazy" decoding="async" alt="Vélo de ville dessiné en 3D à partir de son tarif OpenQuote Format"><span>Vélo de ville</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/porte-de-garage/" title="Porte de garage" data-i="5" aria-selected="false"><img src="/assets/gallery/garage-door.png" width="160" height="120" loading="lazy" decoding="async" alt="Porte de garage dessiné en 3D à partir de son tarif OpenQuote Format"><span>Porte de garage</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/dressing-sur-mesure/" title="Dressing sur mesure" data-i="6" aria-selected="false"><img src="/assets/gallery/ex-fitted-wardrobe.png" width="160" height="120" loading="lazy" decoding="async" alt="Dressing sur mesure dessiné en 3D à partir de son tarif OpenQuote Format"><span>Dressing sur mesure</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/volet-roulant/" title="Volet roulant" data-i="7" aria-selected="false"><img src="/assets/gallery/roller-shutter.png" width="160" height="120" loading="lazy" decoding="async" alt="Volet roulant dessiné en 3D à partir de son tarif OpenQuote Format"><span>Volet roulant</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/bench-de-bureau/" title="Bench de bureau" data-i="8" aria-selected="false"><img src="/assets/gallery/ex-office-bench.png" width="160" height="120" loading="lazy" decoding="async" alt="Bench de bureau dessiné en 3D à partir de son tarif OpenQuote Format"><span>Bench de bureau</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/store-banne/" title="Store banne" data-i="9" aria-selected="false"><img src="/assets/gallery/awning.png" width="160" height="120" loading="lazy" decoding="async" alt="Store banne dessiné en 3D à partir de son tarif OpenQuote Format"><span>Store banne</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/meuble-de-salle-de-bain/" title="Meuble de salle de bain" data-i="10" aria-selected="false"><img src="/assets/gallery/ex-bathroom-vanity.png" width="160" height="120" loading="lazy" decoding="async" alt="Meuble de salle de bain dessiné en 3D à partir de son tarif OpenQuote Format"><span>Meuble de salle de bain</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/porte-d-entree/" title="Porte d’entrée" data-i="11" aria-selected="false"><img src="/assets/gallery/entrance-door.png" width="160" height="120" loading="lazy" decoding="async" alt="Porte d’entrée dessiné en 3D à partir de son tarif OpenQuote Format"><span>Porte d’entrée</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/portail/" title="Portail" data-i="12" aria-selected="false"><img src="/assets/gallery/gate.png" width="160" height="120" loading="lazy" decoding="async" alt="Portail dessiné en 3D à partir de son tarif OpenQuote Format"><span>Portail</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/store-venitien/" title="Store vénitien" data-i="13" aria-selected="false"><img src="/assets/gallery/venetian-blind.png" width="160" height="120" loading="lazy" decoding="async" alt="Store vénitien dessiné en 3D à partir de son tarif OpenQuote Format"><span>Store vénitien</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/volet-battant/" title="Volet battant" data-i="14" aria-selected="false"><img src="/assets/gallery/swing-shutter.png" width="160" height="120" loading="lazy" decoding="async" alt="Volet battant dessiné en 3D à partir de son tarif OpenQuote Format"><span>Volet battant</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/brise-soleil-zip/" title="Brise-soleil zip" data-i="15" aria-selected="false"><img src="/assets/gallery/zip-screen.png" width="160" height="120" loading="lazy" decoding="async" alt="Brise-soleil zip dessiné en 3D à partir de son tarif OpenQuote Format"><span>Brise-soleil zip</span></a>
+        <a class="cthumb" role="tab" href="/fr/produits/moustiquaire/" title="Moustiquaire" data-i="16" aria-selected="false"><img src="/assets/gallery/insect-screen.png" width="160" height="120" loading="lazy" decoding="async" alt="Moustiquaire dessiné en 3D à partir de son tarif OpenQuote Format"><span>Moustiquaire</span></a>
+      </div>
     </div>
-    <p class="fine">Les images sont produites par le moteur d’aperçu 3D à partir de la configuration par défaut de chaque produit ; des dessins les remplacent pour les familles que le moteur ne couvre pas encore.</p>
+    <p class="fine">La menuiserie d’abord, mais rien dans le format n’est propre à un métier : une voiture avec ses finitions et ses packs, des meubles faits d’autres produits, un vélo avec ses roues et ses pneus. Les prix sont fictifs.</p>
   </div>
 </section>
 
@@ -238,7 +266,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Exemples</p>
-      <h2>Sept paquets d’exemple pour démarrer</h2>
+      <h2>Dix paquets d’exemple pour démarrer</h2>
       <p class="sub">Chacun est complet, avec ses cas de test. Ils sont publiés sous CC0 : copiez, modifiez et republiez-les librement.</p>
     </div>
     <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><b>Ce sont des exemples</b>, avec des produits et des prix fictifs. Copiez-les, adaptez-les, construisez les vôtres.</span></p>
@@ -374,14 +402,48 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 ]</pre></div>
         </div>
       </section>
+      <section class="tabpanel" data-tab="Mobilier" id="ex-kitchen-cabinet">
+        <div class="panelgrid">
+          <div>
+            <h3>Des meubles faits de produits</h3>
+            <p class="cap" style="margin-top:14px">Ce qu’il montre</p>
+            <ul class="f"><li>Un meuble de cuisine dont façades, plan de travail et range-couverts sont des produits, dimensionnés par le meuble</li><li>Un composant accepte trois produits de façade ; le plan est au mètre, sa découpe d’évier fixée par le meuble</li><li>Un meuble de salle de bain avec plan vasque, armoire de toilette et mitigeurs ; ses règles lisent les enfants</li><li>Un bench de bureau avec un plateau par poste, écrans et caissons</li><li>Un dressing sur mesure partagé en travées, chacune un produit, derrière des portes coulissantes ou battantes ; les quatre dessinés en 3D</li></ul>
+            <div class="nums"><div><b>6</b><span>produits</span></div><div><b>23</b><span>propriétés</span></div><div class="pass"><b>5</b><span>cas</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=kitchen-cabinet">Ouvrir dans le visualiseur</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/kitchen-cabinet">Voir les fichiers</a></div>
+          </div>
+          <div><p class="cap">Extrait (simplifié)</p><pre data-json class="tall">"components": [
+  {
+    "id": "fronts",
+    "accepts": ["front_laminate", "front_lacquer", "front_oak"],
+    "presentWhen": true,
+    "bind": {
+      "width":  { "expr": "width_mm", "locked": true },
+      "height": { "expr": "carcass_height - 4", "locked": true }
+    }
+  },
+  {
+    "id": "top",
+    "accepts": ["worktop"],
+    "presentWhen": "with_worktop",
+    "bind": {
+      "length": { "expr": "width_mm", "locked": true },
+      "depth": { "expr": "620" },
+      "sink_cutout": { "expr": "layout == 'sink'", "locked": true }
+    }
+  },
+  { "id": "inserts", "accepts": ["cutlery_insert"], "max": 3,
+    "visibleWhen": "drawers &gt; 0" }
+]</pre></div>
+        </div>
+      </section>
       <section class="tabpanel" data-tab="Vélo" id="ex-bicycle">
         <div class="panelgrid">
           <div>
-            <h3>Un autre métier : ni largeur ni hauteur</h3>
+            <h3>Un autre métier : ni largeur ni hauteur</h3>
             <p class="cap" style="margin-top:14px">Ce qu’il montre</p>
-            <ul class="f"><li>Trois niveaux : vélo, roue, pneu</li><li>Plusieurs sacoches dans un même composant</li><li>Une règle qui lit deux niveaux au-dessus</li><li>Un composant masqué par une option</li><li>Montre que rien dans le format n’est propre à la menuiserie</li></ul>
-            <div class="nums"><div><b>4</b><span>produits</span></div><div><b>12</b><span>propriétés</span></div><div class="pass"><b>4</b><span>cas</span></div></div>
-            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/?url=https://raw.githubusercontent.com/openquoteformat/spec/main/examples/bicycle/tariff.json">Ouvrir dans le visualiseur</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">Voir les fichiers</a></div>
+            <ul class="f"><li>Trois niveaux : vélo, roue, pneu</li><li>Plusieurs sacoches dans un même composant</li><li>Une règle qui lit deux niveaux au-dessus</li><li>Un composant masqué par une option</li><li>Dessiné en 3D : montre que rien dans le format n’est propre à la menuiserie</li></ul>
+            <div class="nums"><div><b>4</b><span>produits</span></div><div><b>12</b><span>propriétés</span></div><div class="pass"><b>5</b><span>cas</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=bicycle">Ouvrir dans le visualiseur</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">Voir les fichiers</a></div>
           </div>
           <div><p class="cap">Extrait (simplifié)</p><pre data-json class="tall">{
   "id": "no_studs_on_race",

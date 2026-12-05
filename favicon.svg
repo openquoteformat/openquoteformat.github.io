@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#0f1b2a"/><g fill="none" stroke="#8fb4ff" stroke-width="3" stroke-linecap="round"><rect x="14" y="18" width="36" height="28" rx="2"/><path d="M14 52h36M14 49v6M50 49v6"/></g><circle cx="50" cy="18" r="5" fill="#8fb4ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5fd6"/><stop offset="1" stop-color="#0c1a33"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe7ff"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- a configurable product: an isometric block -->
+  <path d="M30 9 L51 20 L30 31 L9 20 Z" fill="url(#top)"/>
+  <path d="M9 20 L30 31 L30 55 L9 44 Z" fill="#9dbcff"/>
+  <path d="M51 20 L30 31 L30 55 L51 44 Z" fill="#5d8bf0"/>
+  <path d="M9 32 L30 43 L51 32" fill="none" stroke="#0c1a33" stroke-opacity=".25" stroke-width="1.4"/>
+  <!-- the same price, proved: a check badge -->
+  <circle cx="48" cy="48" r="11" fill="#22c58b" stroke="#0c1a33" stroke-width="2.5"/>
+  <path d="M42.5 48.2 L46.4 52 L53.5 44.6" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

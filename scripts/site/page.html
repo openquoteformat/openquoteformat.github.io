@@ -6,7 +6,7 @@
 <title>{{meta_title}}</title>
 <meta name="description" content="{{meta_desc}}">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{HEAD_ICONS}}
 <link rel="canonical" href="https://openquoteformat.org{{L.base}}/">
 <link rel="alternate" hreflang="en" href="https://openquoteformat.org/">
 <link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/">
@@ -19,10 +19,17 @@
 <meta property="og:description" content="{{og_desc}}">
 <meta property="og:url" content="https://openquoteformat.org{{L.base}}/">
 <meta property="og:image" content="https://openquoteformat.org/og{{L.ogSuffix}}.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{og_alt}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{og_title}}">
+<meta name="twitter:description" content="{{og_desc}}">
+<meta name="twitter:image" content="https://openquoteformat.org/og{{L.ogSuffix}}.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
+{{JSONLD}}
 <link rel="preload" as="image" href="/assets/screens/hero-pergola{{L.shotSuffix}}-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/screens/hero-pergola{{L.shotSuffix}}-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
@@ -66,7 +73,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{L.base}}/"><img src="/favicon.svg" alt="" width="28" height="28">OpenQuote Format</a>
+    <a class="brand" href="{{L.base}}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
     <nav class="main" aria-label="{{nav_label}}">
       <a href="#gallery">{{nav_products}}</a>
       <a href="#demo">{{nav_demo}}</a>
@@ -157,9 +164,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       <h2>{{gal_h2}}</h2>
       <p class="sub">{{gal_sub}}</p>
     </div>
-    <div class="gallery">
-{{GALLERY}}
-    </div>
+{{CAROUSEL}}
     <p class="fine">{{gal_fine}}</p>
   </div>
 </section>

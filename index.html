@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenQuote Format (OQF): an open format for configurable product price lists</title>
-<meta name="description" content="One JSON package describes a configurable product price list: grids, formulas, options, rules, eco-contributions, translations. Any software computes the same price to the cent, proved by test cases. Try the viewer in your browser.">
+<meta name="description" content="Open JSON format for configurable product price lists: options, rules, eco-contributions. Every software prices it the same, to the cent. Free viewer.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="canonical" href="https://openquoteformat.org/">
 <link rel="alternate" hreflang="en" href="https://openquoteformat.org/">
 <link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/">
@@ -19,10 +19,17 @@
 <meta property="og:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.1 working draft.">
 <meta property="og:url" content="https://openquoteformat.org/">
 <meta property="og:image" content="https://openquoteformat.org/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenQuote Format: a pergola with its dimensions and a title block reading 93 of 93 conformance cases pass">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenQuote Format: publish the price list once, every software prices it the same">
+<meta name="twitter:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.1 working draft.">
+<meta name="twitter:image" content="https://openquoteformat.org/og.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/","logo":"https://openquoteformat.org/favicon.svg","sameAs":["https://github.com/openquoteformat"]},{"@type":"WebSite","@id":"https://openquoteformat.org/#site","name":"OpenQuote Format","alternateName":"OQF","url":"https://openquoteformat.org/","description":"Open format for configurable product price lists","inLanguage":["en","fr"],"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"WebPage","@id":"https://openquoteformat.org/","url":"https://openquoteformat.org/","name":"OpenQuote Format (OQF): an open format for configurable product price lists","description":"Open JSON format for configurable product price lists: options, rules, eco-contributions. Every software prices it the same, to the cent. Free viewer.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"},"primaryImageOfPage":"https://openquoteformat.org/og.png","about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"SoftwareApplication","@id":"https://openquoteformat.org/#viewer","name":"OpenQuote Format viewer","url":"https://openquoteformat.org/viewer/","description":"Open an OpenQuote Format price list in the browser, configure a product, see the price lines, the rules and a 3D preview. Free, works offline in one file.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"TechArticle","@id":"https://openquoteformat.org/#spec","headline":"OpenQuote Format 0.1 specification","name":"OpenQuote Format 0.1 specification","description":"The normative text of OpenQuote Format: products, properties, price grids and formulas, options, rules, components, eco-contributions, translations and conformance test cases.","version":"0.1","url":"https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@id":"https://openquoteformat.org/#org"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"Dataset","@id":"https://openquoteformat.org/#examples","name":"OpenQuote Format example price lists","description":"Fictitious configurable product price lists in OpenQuote Format (JSON), each with its test cases: windows, doors, roller and swing shutters, awnings, pergolas, gates, garage doors, blinds, kitchen and bathroom furniture, office benches, fitted wardrobes, bicycles and a car with trims and option packs. Suppliers and prices are fictitious.","url":"https://github.com/openquoteformat/spec/tree/main/examples","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://openquoteformat.org/#org"},"inLanguage":["en","fr","de"],"keywords":["price list","configurable products","CPQ","JSON","tarif","menuiserie"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://github.com/openquoteformat/spec/tree/main/examples"}]}]}</script>
 <link rel="preload" as="image" href="/assets/screens/hero-pergola-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/screens/hero-pergola-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
@@ -67,7 +74,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">OpenQuote Format</a>
+    <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
     <nav class="main" aria-label="Main">
       <a href="#gallery">Products</a>
       <a href="#demo">Live demo</a>
@@ -155,24 +162,45 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Product gallery</p>
-      <h2>Eleven product families, one format</h2>
-      <p class="sub">The showcase price list covers windows to gates. Pick a product to configure it in the viewer.</p>
+      <h2>Windows, furniture, cars: one format</h2>
+      <p class="sub">Every picture below is drawn live by the 3D engine from the price list itself. Click a product to configure it and see the products inside it.</p>
     </div>
-    <div class="gallery">
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=win_comfort"><div class="pimg"><img src="/assets/gallery/window.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Window</h3><code>win_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=door_premium"><div class="pimg"><img src="/assets/gallery/entrance-door.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Entrance door</h3><code>door_premium</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=gd_comfort"><div class="pimg"><img src="/assets/gallery/garage-door.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Garage door</h3><code>gd_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=rs_comfort"><div class="pimg"><img src="/assets/gallery/roller-shutter.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Roller shutter</h3><code>rs_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=sw_comfort"><div class="pimg"><img src="/assets/gallery/swing-shutter.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Swing shutter</h3><code>sw_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=vb_comfort"><div class="pimg"><img src="/assets/gallery/venetian-blind.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Venetian blind</h3><code>vb_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=aw_comfort"><div class="pimg"><img src="/assets/gallery/awning.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Awning</h3><code>aw_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=zs_comfort"><div class="pimg"><img src="/assets/gallery/zip-screen.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Zip screen</h3><code>zs_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=is_comfort"><div class="pimg"><img src="/assets/gallery/insect-screen.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Insect screen</h3><code>is_comfort</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=pg_bio"><div class="pimg"><img src="/assets/gallery/pergola.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Pergola</h3><code>pg_bio</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase&amp;product=gt_complete"><div class="pimg"><img src="/assets/gallery/gate.png" width="800" height="600" loading="lazy" decoding="async" alt=""></div><div class="meta"><h3>Gate</h3><code>gt_complete</code></div></a>
-      <a class="pcard" href="/viewer/#example=showcase" style="background:var(--ink);color:var(--paper)"><div class="pimg" style="background:none;border-color:var(--paper);padding:20px;text-align:center"><span style="font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c-key)">The whole catalogue</span><b style="display:block;font-size:2.6rem;line-height:1;margin-top:8px">24</b></div><div class="meta"><h3>All products in the viewer</h3><code style="color:inherit;opacity:.8">showcase_undefined</code></div></a>
+    <div class="carousel" id="carousel" data-i="0" data-vq="" data-contains="Contains">
+      <div class="cstage" id="cstage">
+        <div class="c3d" id="c3d"></div>
+        <img class="cposter" id="cposter" src="/assets/gallery/window.png" width="800" height="600" alt="" decoding="async">
+        <div class="ccap" id="ccap">
+          <span class="ctrade" id="ctrade">Joinery</span>
+          <h3 id="cname">Window</h3>
+          <p class="ckids" id="ckids"></p>
+          <p class="cprice"><span id="cprice">€613.00</span> <small>excl. tax, as configured</small></p>
+          <a class="btn btn-primary btn-sm" id="cgo" href="/viewer/#example=showcase&amp;product=win_comfort">Configure this product →</a>
+        </div>
+        <button type="button" class="cnav prev" id="cprev" aria-label="Previous product">‹</button>
+        <button type="button" class="cnav next" id="cnext" aria-label="Next product">›</button>
+        <div class="cbar"><i id="cbar"></i></div>
+      </div>
+      <div class="cstrip" role="tablist" aria-label="Products">
+        <a class="cthumb" role="tab" href="/products/window/" title="Window" data-i="0" aria-selected="true"><img src="/assets/gallery/window.png" width="160" height="120" loading="lazy" decoding="async" alt="Window drawn in 3D from its OpenQuote Format price list"><span>Window</span></a>
+        <a class="cthumb" role="tab" href="/products/pergola-with-screens/" title="Pergola with screens" data-i="1" aria-selected="false"><img src="/assets/gallery/pergola.png" width="160" height="120" loading="lazy" decoding="async" alt="Pergola with screens drawn in 3D from its OpenQuote Format price list"><span>Pergola with screens</span></a>
+        <a class="cthumb" role="tab" href="/products/sedan-trims-and-packs/" title="Sedan, trims and packs" data-i="2" aria-selected="false"><img src="/assets/gallery/ex-car.png" width="160" height="120" loading="lazy" decoding="async" alt="Sedan, trims and packs drawn in 3D from its OpenQuote Format price list"><span>Sedan, trims and packs</span></a>
+        <a class="cthumb" role="tab" href="/products/kitchen-cabinet/" title="Kitchen cabinet" data-i="3" aria-selected="false"><img src="/assets/gallery/ex-kitchen-cabinet.png" width="160" height="120" loading="lazy" decoding="async" alt="Kitchen cabinet drawn in 3D from its OpenQuote Format price list"><span>Kitchen cabinet</span></a>
+        <a class="cthumb" role="tab" href="/products/city-bike/" title="City bike" data-i="4" aria-selected="false"><img src="/assets/gallery/ex-bicycle.png" width="160" height="120" loading="lazy" decoding="async" alt="City bike drawn in 3D from its OpenQuote Format price list"><span>City bike</span></a>
+        <a class="cthumb" role="tab" href="/products/garage-door/" title="Garage door" data-i="5" aria-selected="false"><img src="/assets/gallery/garage-door.png" width="160" height="120" loading="lazy" decoding="async" alt="Garage door drawn in 3D from its OpenQuote Format price list"><span>Garage door</span></a>
+        <a class="cthumb" role="tab" href="/products/fitted-wardrobe/" title="Fitted wardrobe" data-i="6" aria-selected="false"><img src="/assets/gallery/ex-fitted-wardrobe.png" width="160" height="120" loading="lazy" decoding="async" alt="Fitted wardrobe drawn in 3D from its OpenQuote Format price list"><span>Fitted wardrobe</span></a>
+        <a class="cthumb" role="tab" href="/products/roller-shutter/" title="Roller shutter" data-i="7" aria-selected="false"><img src="/assets/gallery/roller-shutter.png" width="160" height="120" loading="lazy" decoding="async" alt="Roller shutter drawn in 3D from its OpenQuote Format price list"><span>Roller shutter</span></a>
+        <a class="cthumb" role="tab" href="/products/office-bench/" title="Office bench" data-i="8" aria-selected="false"><img src="/assets/gallery/ex-office-bench.png" width="160" height="120" loading="lazy" decoding="async" alt="Office bench drawn in 3D from its OpenQuote Format price list"><span>Office bench</span></a>
+        <a class="cthumb" role="tab" href="/products/awning/" title="Awning" data-i="9" aria-selected="false"><img src="/assets/gallery/awning.png" width="160" height="120" loading="lazy" decoding="async" alt="Awning drawn in 3D from its OpenQuote Format price list"><span>Awning</span></a>
+        <a class="cthumb" role="tab" href="/products/bathroom-vanity/" title="Bathroom vanity" data-i="10" aria-selected="false"><img src="/assets/gallery/ex-bathroom-vanity.png" width="160" height="120" loading="lazy" decoding="async" alt="Bathroom vanity drawn in 3D from its OpenQuote Format price list"><span>Bathroom vanity</span></a>
+        <a class="cthumb" role="tab" href="/products/entrance-door/" title="Entrance door" data-i="11" aria-selected="false"><img src="/assets/gallery/entrance-door.png" width="160" height="120" loading="lazy" decoding="async" alt="Entrance door drawn in 3D from its OpenQuote Format price list"><span>Entrance door</span></a>
+        <a class="cthumb" role="tab" href="/products/gate/" title="Gate" data-i="12" aria-selected="false"><img src="/assets/gallery/gate.png" width="160" height="120" loading="lazy" decoding="async" alt="Gate drawn in 3D from its OpenQuote Format price list"><span>Gate</span></a>
+        <a class="cthumb" role="tab" href="/products/venetian-blind/" title="Venetian blind" data-i="13" aria-selected="false"><img src="/assets/gallery/venetian-blind.png" width="160" height="120" loading="lazy" decoding="async" alt="Venetian blind drawn in 3D from its OpenQuote Format price list"><span>Venetian blind</span></a>
+        <a class="cthumb" role="tab" href="/products/swing-shutter/" title="Swing shutter" data-i="14" aria-selected="false"><img src="/assets/gallery/swing-shutter.png" width="160" height="120" loading="lazy" decoding="async" alt="Swing shutter drawn in 3D from its OpenQuote Format price list"><span>Swing shutter</span></a>
+        <a class="cthumb" role="tab" href="/products/zip-screen/" title="Zip screen" data-i="15" aria-selected="false"><img src="/assets/gallery/zip-screen.png" width="160" height="120" loading="lazy" decoding="async" alt="Zip screen drawn in 3D from its OpenQuote Format price list"><span>Zip screen</span></a>
+        <a class="cthumb" role="tab" href="/products/insect-screen/" title="Insect screen" data-i="16" aria-selected="false"><img src="/assets/gallery/insect-screen.png" width="160" height="120" loading="lazy" decoding="async" alt="Insect screen drawn in 3D from its OpenQuote Format price list"><span>Insect screen</span></a>
+      </div>
     </div>
-    <p class="fine">Pictures are generated by the 3D preview engine from each product’s default configuration; drawings stand in where the engine does not cover a family yet.</p>
+    <p class="fine">Joinery first, but nothing in the format is specific to one trade: a car with its trims and packs, furniture made of other products, a bicycle with its wheels and tyres. Prices are fictitious.</p>
   </div>
 </section>
 
@@ -238,7 +266,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Examples</p>
-      <h2>Seven example packages to start from</h2>
+      <h2>Ten example packages to start from</h2>
       <p class="sub">Each one is complete, with its test cases. They are released under CC0: copy, change and republish them freely.</p>
     </div>
     <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><b>These are examples</b> with fictitious products and prices. Copy them, adapt them, build your own.</span></p>
@@ -374,14 +402,48 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 ]</pre></div>
         </div>
       </section>
+      <section class="tabpanel" data-tab="Furniture" id="ex-kitchen-cabinet">
+        <div class="panelgrid">
+          <div>
+            <h3>Furniture made of products</h3>
+            <p class="cap" style="margin-top:14px">What it demonstrates</p>
+            <ul class="f"><li>A kitchen cabinet whose fronts, worktop and inserts are products of their own, sized by the cabinet</li><li>One component accepts three front products; the worktop is priced per metre, its sink cut-out set by the cabinet</li><li>A bathroom vanity with basin top, mirror cabinet and taps; its rules read the children</li><li>An office bench with one desktop per seat, screens and pedestals</li><li>A fitted wardrobe split into bays, each a product, behind sliding or hinged doors; all four drawn in 3D</li></ul>
+            <div class="nums"><div><b>6</b><span>products</span></div><div><b>23</b><span>properties</span></div><div class="pass"><b>5</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=kitchen-cabinet">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/kitchen-cabinet">View the files</a></div>
+          </div>
+          <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">"components": [
+  {
+    "id": "fronts",
+    "accepts": ["front_laminate", "front_lacquer", "front_oak"],
+    "presentWhen": true,
+    "bind": {
+      "width":  { "expr": "width_mm", "locked": true },
+      "height": { "expr": "carcass_height - 4", "locked": true }
+    }
+  },
+  {
+    "id": "top",
+    "accepts": ["worktop"],
+    "presentWhen": "with_worktop",
+    "bind": {
+      "length": { "expr": "width_mm", "locked": true },
+      "depth": { "expr": "620" },
+      "sink_cutout": { "expr": "layout == 'sink'", "locked": true }
+    }
+  },
+  { "id": "inserts", "accepts": ["cutlery_insert"], "max": 3,
+    "visibleWhen": "drawers &gt; 0" }
+]</pre></div>
+        </div>
+      </section>
       <section class="tabpanel" data-tab="Bicycle" id="ex-bicycle">
         <div class="panelgrid">
           <div>
             <h3>Another trade: no width, no height</h3>
             <p class="cap" style="margin-top:14px">What it demonstrates</p>
-            <ul class="f"><li>Three levels: bike, then wheel, then tyre</li><li>Several panniers in one component</li><li>A rule that reads two levels up</li><li>A component hidden by an option</li><li>Shows that nothing in the format is specific to joinery</li></ul>
-            <div class="nums"><div><b>4</b><span>products</span></div><div><b>12</b><span>properties</span></div><div class="pass"><b>4</b><span>cases</span></div></div>
-            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/?url=https://raw.githubusercontent.com/openquoteformat/spec/main/examples/bicycle/tariff.json">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">View the files</a></div>
+            <ul class="f"><li>Three levels: bike, then wheel, then tyre</li><li>Several panniers in one component</li><li>A rule that reads two levels up</li><li>A component hidden by an option</li><li>Drawn in 3D: shows that nothing in the format is specific to joinery</li></ul>
+            <div class="nums"><div><b>4</b><span>products</span></div><div><b>12</b><span>properties</span></div><div class="pass"><b>5</b><span>cases</span></div></div>
+            <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="/viewer/#example=bicycle">Open in the viewer</a><a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">View the files</a></div>
           </div>
           <div><p class="cap">Excerpt (simplified)</p><pre data-json class="tall">{
   "id": "no_studs_on_race",

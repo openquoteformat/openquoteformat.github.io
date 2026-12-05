@@ -1,0 +1,4 @@
+Contact: https://github.com/openquoteformat/spec/security/advisories/new
+Expires: 2027-12-05T08:22:36Z
+Preferred-Languages: en, fr
+Canonical: https://openquoteformat.org/.well-known/security.txt

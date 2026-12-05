@@ -1,0 +1,6 @@
+mon-tarif/
+├─ manifest.json    empreintes
+├─ tariff.json      prix
+├─ translations/    fr-BE, de…
+├─ media/           images
+└─ conformance/     cas de test

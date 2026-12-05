@@ -25,6 +25,16 @@ const FAMILIES = {
   'insect-screen': 'is_comfort', pergola: 'pg_bio', gate: 'gt_complete',
 };
 
+// other example tariffs of spec/examples: file -> [folder, input of the thumbnail] (a case id of its cases.json, or an input)
+const EXTRA = {
+  'ex-kitchen-cabinet': ['kitchen-cabinet', 'k2-another-front-product'],
+  'ex-bathroom-vanity': ['bathroom-vanity', 'b2-double-basin-and-cabinet'],
+  'ex-office-bench': ['office-bench', 'o2-six-seats-electric'],
+  'ex-fitted-wardrobe': ['fitted-wardrobe', 'w2-four-bays-mirror'],
+  'ex-bicycle': ['bicycle', { product: 'city_bike', values: { colour: 'red' }, components: { bags: [{}, {}] } }],
+  'ex-car': ['car', 'c4-premium-pack-price-changes'],
+};
+
 const PAGE = `<!doctype html><meta charset=utf-8><body style="margin:0">
 <script src="/render-3d/dist/oqf-3d-plugin.js"></script>
 <script type="module">
@@ -39,6 +49,13 @@ window.renderAll = async () => {
       const item = evaluate(tariff, { product, values: {} });
       out[family] = await OQF3D.thumbnail(item, { width: ${W}, height: ${H} });
     } catch (e) { out[family] = { error: String(e && e.message || e) }; }
+  }
+  for (const [file, [dir, input]] of Object.entries(${JSON.stringify(EXTRA)})) {
+    try {
+      const t = loadTariff(await (await fetch('/spec/examples/' + dir + '/tariff.json')).json(), { readInclude: async () => ({}) });
+      const inp = typeof input === 'string' ? (await (await fetch('/spec/examples/' + dir + '/cases.json')).json()).cases.find((c) => c.id === input).input : input;
+      out[file] = await OQF3D.thumbnail(evaluate(t, inp), { width: ${W}, height: ${H} });
+    } catch (e) { out[file] = { error: String(e && e.message || e) }; }
   }
   return out;
 };

@@ -1,0 +1,27 @@
+{
+  "name": "OpenQuote Format",
+  "short_name": "OQF",
+  "description": "Open JSON format for configurable product price lists: options, rules, eco-contributions. Every software prices it the same, to the cent. Free viewer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0c1a33",
+  "theme_color": "#0c1a33",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
