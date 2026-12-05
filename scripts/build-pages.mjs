@@ -159,7 +159,7 @@ const HEAD_ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><l
 const ORIGIN = 'https://openquoteformat.org';
 function jsonld(L) {
   const page = `${ORIGIN}${L.base}/`, lang = L.code;
-  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: `${ORIGIN}/favicon.svg`, sameAs: ['https://github.com/openquoteformat'] };
+  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: `${ORIGIN}/favicon.svg`, sameAs: ['https://github.com/openquoteformat', 'https://mastodon.social/@openquoteformat', 'https://bsky.app/profile/openquoteformat.org'] };
   const graph = [
     org,
     { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'OpenQuote Format', alternateName: 'OQF', url: `${ORIGIN}/`, description: t('ld_site', L), inLanguage: ['en', 'fr'], publisher: { '@id': org['@id'] } },
