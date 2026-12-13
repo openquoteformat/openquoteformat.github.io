@@ -1,0 +1,51 @@
+// The cases of the dealer conditions page, on the fictitious example spec/examples/dealer-conditions (Part 1 sections 13.1, 13.3, 13.4).
+// Shared by build-pages.mjs (the page: text, JSON excerpt, numbers from the reader, link to the viewer) and make-condition-shots.mjs
+// (the screenshots of the viewer). `hash`: the viewer state after `#example=dealer-conditions&`; `prep`: a script run in the viewer before
+// the screenshot; `link`: the viewer state the page links to, when it is not `hash`; `shot`: the element to capture; `excerpt`: the files and members shown as JSON; `price`: the input priced by the reader.
+export const DC_EXAMPLE = 'dealer-conditions';
+const openRange = (name) => `(async () => { [...document.querySelectorAll('.rcard')].find((e) => e.innerText.includes(${JSON.stringify(name)})).click(); await new Promise((r) => setTimeout(r, 500)); return 1; })()`;
+const market = (m) => `(async () => { const s = [...document.querySelectorAll('select')].find((x) => [...x.options].some((o) => o.value === ${JSON.stringify(m)})); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, ${JSON.stringify(m)}); s.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 400)); return 1; })()`;
+export const DC_CASES = [
+  { id: 'layers', hash: 'product=pergola&v.lighting=true&odate=2027-05-15', shot: '.titleblock', excerpt: { layers: ['id', 'layer', 'validFrom', 'validTo', 'codes'] },
+    price: { input: { product: 'pergola', values: { lighting: true } }, date: '2027-05-15' },
+    t: ['Supplier, program and dealer added up', 'Fournisseur, logiciel et revendeur cumulés'],
+    p: ['Three files, one per layer. Their discounts follow each other in cascade, the coefficient is the one of the last layer that gives one, and the viewer shows the purchase after each layer.',
+      'Trois fichiers, un par couche. Leurs remises s’enchaînent en cascade, le coefficient est celui de la dernière couche qui en donne un, et le visualiseur montre l’achat après chaque couche.'] },
+  { id: 'product-hidden', hash: 'odate=2027-05-15', prep: openRange('Screens'), shot: '.catalogue .grid', excerpt: { restriction: 'no-indoor' },
+    t: ['A product hidden by the dealer', 'Un produit masqué par le revendeur'],
+    p: ['`mode: hide`: the indoor screen is not in the catalogue at all. Only the zip screen is listed in the range.',
+      '`mode: hide` : le screen intérieur n’apparaît pas du tout dans le catalogue. Seul le screen zip est listé dans la gamme.'] },
+  { id: 'product-greyed', hash: 'odate=2027-05-15', prep: openRange('Pergolas'), shot: '.catalogue .grid', excerpt: { restriction: 'xl-certified' },
+    price: { input: { product: 'pergola_xl' }, date: '2027-05-15' },
+    t: ['A product greyed out by the supplier', 'Un produit grisé par le fournisseur'],
+    p: ['`mode: block` (the default): the pergola XL stays in the catalogue, greyed out, with the reason and the layer that decided it. An item of it is `blocked`.',
+      '`mode: block` (par défaut) : la pergola XL reste dans le catalogue, grisée, avec la raison et la couche qui l’a décidé. Un article de ce produit est `blocked`.'] },
+  { id: 'option-blocked', hash: 'product=pergola&odate=2027-05-15', shot: '[data-prop=heating]', excerpt: { restriction: 'heating-certified' },
+    t: ['An option blocked', 'Une option bloquée'],
+    p: ['A target with `property` and no `value`: the heater keeps its default (off), cannot be changed, and says why.',
+      'Une cible avec `property` et sans `value` : le chauffage garde sa valeur par défaut (éteint), ne peut pas être changé, et dit pourquoi.'] },
+  { id: 'value-warned', hash: 'product=awning&v.fabric=striped&odate=2027-05-15', shot: '[data-prop=fabric]', excerpt: { restriction: 'striped-delay' },
+    price: { input: { product: 'awning', values: { fabric: 'striped' } }, date: '2027-05-15' },
+    t: ['A value with a warning', 'Une valeur avec un avertissement'],
+    p: ['`mode: warn`: the striped fabric can still be chosen and is priced; the viewer flags it with the supplier’s text.',
+      '`mode: warn` : la toile rayée peut toujours être choisie et elle est chiffrée ; le visualiseur la signale avec le texte du fournisseur.'] },
+  { id: 'by-country', hash: 'odate=2027-05-15', link: 'product=screen_zip&market=BE&odate=2027-05-15', prep: `(async () => { await ${market('BE')}; await ${openRange('Screens')}; return 1; })()`, shot: '.catalogue .grid', excerpt: { restriction: 'screens-be' },
+    price: { input: { product: 'screen_zip', market: 'FR' }, date: '2027-05-15' },
+    t: ['A restriction in one country', 'Une restriction dans un pays'],
+    p: ['`markets: ["BE"]`: in Belgium the zip screen is not orderable; in France it is, and priced as usual.',
+      '`markets: ["BE"]` : en Belgique le screen zip n’est pas commandable ; en France il l’est, et chiffré comme d’habitude.'] },
+  { id: 'discount-period', hash: 'product=pergola&v.lighting=true&odate=2027-03-15', shot: '.panel--agreements .agrlist', excerpt: { agreement: true },
+    price: { input: { product: 'pergola', values: { lighting: true } }, date: '2027-03-15', agreement: true }, out: { date: '2027-05-15' },
+    t: ['A discount between two dates', 'Une remise entre deux dates'],
+    p: ['An agreement of the supplier gives 5 % on the pergolas in March and April, after all the layers. The order date decides: in its period it applies, after it the agreement is inactive (`out-of-period`).',
+      'Un accord du fournisseur donne 5 % sur les pergolas en mars et avril, après toutes les couches. La date de commande décide : dans sa période il s’applique, après, l’accord est inactif (`out-of-period`).'] },
+  { id: 'conflict', hash: 'product=pergola&odate=2027-05-15', shot: '[data-prop=color]', excerpt: { restriction: ['anthracite-stop', 'anthracite-note', 'bronze-delay', 'bronze-not-quoted'] },
+    t: ['Two layers disagree: the strictest wins', 'Deux couches en désaccord : la plus stricte l’emporte'],
+    p: ['The supplier blocks anthracite, the dealer only warns: blocked, by the supplier. The supplier warns about bronze, the dealer blocks it: blocked, by the dealer. A layer never lifts a restriction of another.',
+      'Le fournisseur bloque l’anthracite, le revendeur ne fait que le signaler : bloqué, par le fournisseur. Le fournisseur signale le bronze, le revendeur le bloque : bloqué, par le revendeur. Une couche ne lève jamais la restriction d’une autre.'] },
+  { id: 'layer-out-of-period', hash: 'product=pergola&odate=2027-08-01', shot: '.panel--layers', excerpt: { layers: ['id', 'layer', 'validFrom', 'validTo'] },
+    price: { input: { product: 'pergola' }, date: '2027-08-01', refused: true },
+    t: ['A layer out of its period', 'Une couche hors de sa période'],
+    p: ['On 1 August 2027 the dealer’s own conditions have ended. The viewer marks the layer “not in force” and the reader refuses to price: it never prices with only some of the layers.',
+      'Le 1er août 2027, les conditions propres du revendeur ont pris fin. Le visualiseur marque la couche « pas en vigueur » et le lecteur refuse de chiffrer : il ne chiffre jamais avec une partie des couches seulement.'] },
+];

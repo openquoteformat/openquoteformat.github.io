@@ -185,6 +185,8 @@ export default {
   codelic_h: ['Licences for the code', 'Licences du code'],
   codelic_p: ['The tools, the agent kit and the 3D engine are dual-licensed: AGPL-3.0-only, or a commercial licence for organisations that want to use the code in closed-source products or services. Personal use and small open-source projects stay free under the AGPL.', 'Les outils, le kit d’agent et le moteur 3D sont en double licence : AGPL-3.0 seule, ou licence commerciale pour les organisations qui veulent utiliser le code dans des produits ou services fermés. L’usage personnel et les petits projets open source restent libres sous AGPL.'],
   contact_p: ['Questions, feedback, commercial licence:', 'Questions, retours, licence commerciale :'],
+  foot_agr: ['<a href="/agreements/">Supplier agreements</a>', '<a href="/fr/accords/">Accords particuliers</a>'],
+  foot_dc: ['<a href="/dealer-conditions/">Dealer conditions</a>', '<a href="/fr/conditions/">Conditions du revendeur</a>'],
   foot_status: ['0.1 working draft. The format may still change before 1.0.', 'Version de travail 0.1. Le format peut encore changer avant la 1.0.'],
   foot_spec: ['Specification text:', 'Texte de la spécification :'],
   foot_code: ['Tools, agent kit, 3D engine: AGPL-3.0 or commercial', 'Outils, kit d’agent, moteur 3D : AGPL-3.0 ou commerciale'],

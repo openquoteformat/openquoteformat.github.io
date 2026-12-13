@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer conditions · OpenQuote Format</title>
+<meta name="description" content="Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results.">
+<link rel="canonical" href="https://openquoteformat.org/dealer-conditions/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/dealer-conditions/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/conditions/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/dealer-conditions/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dealer conditions · OpenQuote Format"><meta property="og:description" content="Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results."><meta property="og:url" content="https://openquoteformat.org/dealer-conditions/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/dealer-conditions/","url":"https://openquoteformat.org/dealer-conditions/","name":"Dealer conditions · OpenQuote Format","description":"Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"},"about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Dealer conditions","item":"https://openquoteformat.org/dealer-conditions/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="/dealer-conditions/" aria-current="page" lang="en" data-lang="en">EN</a><a href="/fr/conditions/" lang="fr" data-lang="fr">FR</a></nav></div></header>
+<main class="wrap prod agr dc" id="main">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/">OpenQuote Format</a> › <span>Dealer conditions</span></nav>
+  <p class="eyebrow">Format 0.1</p>
+  <h1>Dealer conditions</h1>
+  <p class="plead">A discount between two dates, a product the dealer may not quote, a value being withdrawn, the conditions of the supplier and of the dealer added up: concrete examples of what the dealer conditions can say, with the numbers the reference reader gives.</p>
+  <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Everything below uses a fictitious supplier (Veltra Shading) and fictitious price lists. The results are produced by the reference reader when this page is built, on the example and the conformance fixtures linked on this page; the screenshots are the viewer on the same files.</span></p>
+
+  <h2 id="cases">Every case, in the viewer</h2>
+  <p>One fictitious example holds them all: a price list, three conditions files (supplier, buying group, dealer) and a supplier agreement. For each case: the part of the files that says it, what the viewer shows, the numbers of the reference reader, and a link that opens the viewer on it.</p>
+  <ul class="dccases">
+<li class="dccase" id="case-layers">
+  <h3>Supplier, program and dealer added up</h3>
+  <p>Three files, one per layer. Their discounts follow each other in cascade, the coefficient is the one of the last layer that gives one, and the viewer shows the purchase after each layer.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "veltra-dealers-2027",
+  "layer": "supplier",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-12-31",
+  "codes": {
+    "pergola": { "discounts": [ "35" ], "coefficient": "1.8" },
+    "accessory": { "discounts": [ "20" ], "coefficient": "2" },
+    "*": { "discounts": [ "30" ], "coefficient": "1.7" }
+  }
+}</pre><p class="dcfile"><code>conditions/2-program.json</code></p><pre>{
+  "id": "buying-group",
+  "layer": "program",
+  "codes": { "*": { "discounts": [ "3" ] } }
+}</pre><p class="dcfile"><code>conditions/3-dealer.json</code></p><pre>{
+  "id": "dealer-own-2027",
+  "layer": "dealer",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-06-30",
+  "codes": { "pergola": { "discounts": [ "2.5" ], "coefficient": "2.2" } }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15"><img src="/assets/screens/conditions/layers-en.webp" alt="Supplier, program and dealer added up" loading="lazy"></a></figure>
+  </div>
+  <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>ok</code> · list 4693.33 · after the supplier 3153.16 · after the program 3063.07 · after the dealer 2996.70 · <b>purchase 2996.70</b> · <b>sale 6541.01</b></p>
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-product-hidden">
+  <h3>A product hidden by the dealer</h3>
+  <p><code>mode: hide</code>: the indoor screen is not in the catalogue at all. Only the zip screen is listed in the range.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/3-dealer.json</code></p><pre>{
+  "id": "no-indoor",
+  "target": { "product": "screen_indoor" },
+  "mode": "hide",
+  "reason": "not-offered",
+  "message": {
+    "en": "We do not sell indoor screens.",
+    "fr": "Nous ne vendons pas de screens intérieurs."
+  }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15"><img src="/assets/screens/conditions/product-hidden-en.webp" alt="A product hidden by the dealer" loading="lazy"></a></figure>
+  </div>
+  
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-product-greyed">
+  <h3>A product greyed out by the supplier</h3>
+  <p><code>mode: block</code> (the default): the pergola XL stays in the catalogue, greyed out, with the reason and the layer that decided it. An item of it is <code>blocked</code>.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "xl-certified",
+  "target": { "product": "pergola_xl" },
+  "mode": "block",
+  "reason": "certified-dealers",
+  "message": {
+    "en": "Pergola XL: certified dealers only.",
+    "fr": "Pergola XL : réservée aux revendeurs certifiés."
+  }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15"><img src="/assets/screens/conditions/product-greyed-en.webp" alt="A product greyed out by the supplier" loading="lazy"></a></figure>
+  </div>
+  <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>blocked</code> · list 7450.00 · after the supplier 4842.50 · after the program 4697.23 · after the dealer 4579.79 · <b>purchase 4579.79</b> · <b>sale 10075.54</b></p>
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-option-blocked">
+  <h3>An option blocked</h3>
+  <p>A target with <code>property</code> and no <code>value</code>: the heater keeps its default (off), cannot be changed, and says why.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "heating-certified",
+  "target": { "product": "pergola", "property": "heating" },
+  "mode": "block",
+  "reason": "certified-dealers",
+  "message": {
+    "en": "The heater is installed by certified dealers only.",
+    "fr": "Le chauffage est posé par les revendeurs certifiés seulement."
+  }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15"><img src="/assets/screens/conditions/option-blocked-en.webp" alt="An option blocked" loading="lazy"></a></figure>
+  </div>
+  
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-value-warned">
+  <h3>A value with a warning</h3>
+  <p><code>mode: warn</code>: the striped fabric can still be chosen and is priced; the viewer flags it with the supplier’s text.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "striped-delay",
+  "target": { "property": "fabric", "value": "striped" },
+  "mode": "warn",
+  "reason": "delay",
+  "message": {
+    "en": "Striped fabric: six weeks of delay.",
+    "fr": "Toile rayée : six semaines de délai."
+  }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15"><img src="/assets/screens/conditions/value-warned-en.webp" alt="A value with a warning" loading="lazy"></a></figure>
+  </div>
+  <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>ok</code> · list 1770.00 · after the supplier 1239.00 · after the program 1201.83 · after the dealer 1201.83 · <b>purchase 1201.83</b> · <b>sale 2043.12</b></p>
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-by-country">
+  <h3>A restriction in one country</h3>
+  <p><code>markets: ["BE"]</code>: in Belgium the zip screen is not orderable; in France it is, and priced as usual.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "screens-be",
+  "target": { "range": "screens" },
+  "markets": [ "BE" ],
+  "mode": "block",
+  "reason": "market",
+  "message": {
+    "en": "Screens are not sold in Belgium.",
+    "fr": "Les screens ne sont pas vendus en Belgique."
+  }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15"><img src="/assets/screens/conditions/by-country-en.webp" alt="A restriction in one country" loading="lazy"></a></figure>
+  </div>
+  <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · market FR · status <code>ok</code> · list 990.00 · after the supplier 693.00 · after the program 672.21 · after the dealer 672.21 · <b>purchase 672.21</b> · <b>sale 1142.76</b></p>
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-discount-period">
+  <h3>A discount between two dates</h3>
+  <p>An agreement of the supplier gives 5 % on the pergolas in March and April, after all the layers. The order date decides: in its period it applies, after it the agreement is inactive (<code>out-of-period</code>).</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>agreements/spring-2027.json</code></p><pre>{
+  "agreement": {
+    "id": "spring-2027",
+    "version": "1",
+    "label": {
+      "en": "Spring 2027 on pergolas",
+      "fr": "Printemps 2027 sur les pergolas"
+    },
+    "validFrom": "2027-03-01",
+    "validTo": "2027-04-30"
+  },
+  "advantages": [
+    {
+      "id": "spring-pergolas",
+      "label": {
+        "en": "5 % on pergolas, March and April",
+        "fr": "5 % sur les pergolas en mars et avril"
+      },
+      "target": { "range": "pergolas" },
+      "effect": { "discount": [ 5 ] }
+    }
+  ]
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15"><img src="/assets/screens/conditions/discount-period-en.webp" alt="A discount between two dates" loading="lazy"></a></figure>
+  </div>
+  <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-03-15</b> · status <code>ok</code> · list 4693.33 · after the supplier 3153.16 · after the program 3063.07 · after the dealer 2996.70 · agreement <code>active</code> · <b>purchase 2854.37</b> · <b>sale 6230.47</b></p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>ok</code> · list 4693.33 · after the supplier 3153.16 · after the program 3063.07 · after the dealer 2996.70 · agreement <code>inactive</code> · <b>purchase 2996.70</b> · <b>sale 6541.01</b></p>
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-conflict">
+  <h3>Two layers disagree: the strictest wins</h3>
+  <p>The supplier blocks anthracite, the dealer only warns: blocked, by the supplier. The supplier warns about bronze, the dealer blocks it: blocked, by the dealer. A layer never lifts a restriction of another.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "anthracite-stop",
+  "target": { "property": "color", "value": "anthracite" },
+  "mode": "block",
+  "reason": "discontinued",
+  "message": {
+    "en": "Anthracite is discontinued.",
+    "fr": "L’anthracite n’est plus fabriqué."
+  }
+}</pre><p class="dcfile"><code>conditions/3-dealer.json</code></p><pre>{
+  "id": "anthracite-note",
+  "target": { "property": "color", "value": "anthracite" },
+  "mode": "warn",
+  "reason": "delay",
+  "message": {
+    "en": "Anthracite: ask for stock.",
+    "fr": "Anthracite : demander le stock."
+  }
+}</pre><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "bronze-delay",
+  "target": { "property": "color", "value": "bronze" },
+  "mode": "warn",
+  "reason": "delay",
+  "message": {
+    "en": "Bronze: eight weeks of delay.",
+    "fr": "Bronze : huit semaines de délai."
+  }
+}</pre><p class="dcfile"><code>conditions/3-dealer.json</code></p><pre>{
+  "id": "bronze-not-quoted",
+  "target": { "property": "color", "value": "bronze" },
+  "mode": "block",
+  "reason": "dealer-choice",
+  "message": {
+    "en": "We do not quote bronze.",
+    "fr": "Nous ne chiffrons pas le bronze."
+  }
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15"><img src="/assets/screens/conditions/conflict-en.webp" alt="Two layers disagree: the strictest wins" loading="lazy"></a></figure>
+  </div>
+  
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15">Open in the viewer →</a></p>
+</li>
+<li class="dccase" id="case-layer-out-of-period">
+  <h3>A layer out of its period</h3>
+  <p>On 1 August 2027 the dealer’s own conditions have ended. The viewer marks the layer “not in force” and the reader refuses to price: it never prices with only some of the layers.</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">In the files</p><p class="dcfile"><code>conditions/1-supplier.json</code></p><pre>{
+  "id": "veltra-dealers-2027",
+  "layer": "supplier",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-12-31"
+}</pre><p class="dcfile"><code>conditions/2-program.json</code></p><pre>{ "id": "buying-group", "layer": "program" }</pre><p class="dcfile"><code>conditions/3-dealer.json</code></p><pre>{
+  "id": "dealer-own-2027",
+  "layer": "dealer",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-06-30"
+}</pre></div>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01"><img src="/assets/screens/conditions/layer-out-of-period-en.webp" alt="A layer out of its period" loading="lazy"></a></figure>
+  </div>
+  <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-08-01</b> · refused</p><pre>the dealer conditions 'dealer-own-2027': these conditions are not in force on 2027-08-01: they are valid from 2026-12-01 to 2027-06-30</pre>
+  <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01">Open in the viewer →</a></p>
+</li>
+  </ul>
+  <p class="btns"><a class="btn" href="https://github.com/openquoteformat/spec/tree/main/examples/dealer-conditions">The example on GitHub</a></p>
+
+  <h2>A discount between two dates</h2>
+  <p>Two ways, depending on what changes. When the conditions change as a whole (a new price list of the dealer every year), the conditions carry the dates. When a discount covers part of the year or part of the tariff (an autumn promotion on a range), it is an advantage of a supplier agreement with a period.</p>
+  <h3>(a) The conditions have dates</h3>
+  <p>Conditions with <code>validFrom</code> and <code>validTo</code>. The program gives the reader the date of the order at the supplier; out of the period the reader refuses the conditions instead of applying them quietly.</p>
+  <pre data-json>{
+  "oqf": "0.1",
+  "supplier": "veltra",
+  "validFrom": "2026-01-01",
+  "validTo": "2027-12-31",
+  "codes": {
+    "std": {
+      "discounts": [
+        "40"
+      ],
+      "coefficient": "2"
+    }
+  }
+}</pre>
+  <p>On 2026-06-15 the reader applies them. On 2028-01-10 it refuses:</p>
+  <pre>these conditions are not in force on 2028-01-10: they are valid from 2026-01-01 to 2027-12-31</pre>
+  <h3>(b) An advantage with a period</h3>
+  <p>An agreement (§13.1) holds an advantage of 5 % on the range awnings, between 2026-09-01 and 2026-10-31. It acts on the purchase price, after the 40 % of the conditions, and the coefficient of 2 follows.</p>
+  <pre data-json>{
+  "oqf": "0.1",
+  "agreement": {
+    "id": "autumn-2026",
+    "version": "1",
+    "validFrom": "2026-09-01",
+    "validTo": "2026-12-31"
+  },
+  "supplier": "veltra",
+  "tariff": {
+    "id": "veltra_shades"
+  },
+  "advantages": [
+    {
+      "id": "autumn-awnings",
+      "period": {
+        "from": "2026-09-01",
+        "to": "2026-10-31"
+      },
+      "target": {
+        "range": "awnings"
+      },
+      "effect": {
+        "discount": [
+          5
+        ]
+      }
+    }
+  ]
+}</pre>
+  <p>The same awning with the wired motor (list amount 1300.00), priced by the reader on two dates:</p>
+  <table><thead><tr><th>Order date</th><th>List</th><th>Purchase</th><th>Sale</th><th>The advantage</th></tr></thead><tbody><tr><td>2026-10-15</td><td>1300.00</td><td>741.00</td><td>1482.00</td><td><code>{ "status": "active", "appliedOn": "2026-10-15", "applied": [ "autumn-awnings" ], "inactive": [] }</code></td></tr><tr><td>2026-11-15</td><td>1300.00</td><td>780.00</td><td>1560.00</td><td><code>{ "status": "active", "appliedOn": "2026-11-15", "applied": [], "inactive": [ { "advantage": "autumn-awnings", "reason": "out-of-period" } ] }</code></td></tr></tbody></table>
+  <p>In October the advantage is applied. In November it is inactive with the reason <code>out-of-period</code>: only the discount of the conditions remains, and the trace says so.</p>
+
+  <h2>Restricting products, ranges, options and values</h2>
+  <p>The conditions file may carry a <code>restrictions</code> array: what the dealer may not quote. Each restriction has a <code>target</code> (a product, a range, an option, or one value of an option), a <code>mode</code>, who decided it (<code>by</code>: <code>supplier</code>, <code>program</code> or <code>dealer</code>), a <code>reason</code> key and a <code>message</code> shown to the user; <code>markets</code>, <code>exceptMarkets</code> and <code>period</code> limit where and when it applies.</p>
+  <ul class="pkids"><li><code>block</code> (the default): visible but greyed out, with the reason.</li><li><code>hide</code>: removed.</li><li><code>warn</code>: allowed, with a warning.</li></ul>
+  <p>One example for each case, taken from the fixture: the restriction, then what the reader returns.</p>
+  <ul class="agrcards">
+<li class="agrcard"><h3>A product hidden</h3><p>The XL awning is not offered: it is left out of the listing, and an item of it is blocked and flagged hidden.</p><p><b>The restriction</b></p><pre>{ "id": "no-xl", "target": { "product": "awning_xl" }, "mode": "hide", "reason": "not-offered" }</pre><p><b>The reader returns</b></p><pre>{ "listing": { "awnings.products": [ "awning" ] }, "item": { "status": "blocked", "hidden": true, "messages": [ { "code": "restricted", "severity": "error", "restriction": "no-xl", "mode": "hide", "by": "supplier", "reason": "not-offered", "text": "The product 'Awning XL' is not available: excluded by the conditions of the dealer." } ] } }</pre></li>
+<li class="agrcard"><h3>A range blocked in one country</h3><p>The screens are blocked in Belgium only (<code>markets</code>): listed greyed out there, available elsewhere.</p><p><b>The restriction</b></p><pre>{ "id": "screens-be", "target": { "range": "screens" }, "markets": [ "BE" ], "mode": "block", "reason": "market", "message": { "en": "Screens are not sold in Belgium through this dealer.", "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur." } }</pre><p><b>The reader returns</b></p><pre>{ "be": { "id": "screens", "available": false, "restriction": { "restriction": "screens-be", "mode": "block", "by": "supplier", "reason": "market", "text": "Screens are not sold in Belgium through this dealer." } }, "fr": { "id": "screens", "available": true } }</pre></li>
+<li class="agrcard"><h3>An option blocked</h3><p>The heater stays visible with its default (off), cannot be changed, and says why.</p><p><b>The restriction</b></p><pre>{ "id": "no-heater", "target": { "product": "awning", "property": "heater" }, "mode": "block", "reason": "not-offered", "message": "Heaters are not in your contract." }</pre><p><b>The reader returns</b></p><pre>{ "id": "heater", "visible": true, "value": false, "restrictions": [ { "restriction": "no-heater", "mode": "block", "by": "supplier", "reason": "not-offered", "text": "Heaters are not in your contract." } ] }</pre></li>
+<li class="agrcard"><h3>An option hidden by the dealer itself</h3><p><code>by: dealer</code>: the dealer decides not to quote LED strips. The option is not visible and gives no line.</p><p><b>The restriction</b></p><pre>{ "id": "no-led", "target": { "property": "led" }, "mode": "hide", "by": "dealer", "reason": "dealer-choice", "message": "We do not quote LED strips." }</pre><p><b>The reader returns</b></p><pre>{ "id": "led", "visible": false, "value": null }</pre></li>
+<li class="agrcard"><h3>A value blocked, with a reason</h3><p>The radio motor is discontinued: it is not in <code>allowed</code>, and it is listed in <code>restrictions</code> with its text, so a program can show it greyed out.</p><p><b>The restriction</b></p><pre>{ "id": "radio-gone", "target": { "property": "operation", "value": "radio" }, "mode": "block", "reason": "discontinued", "message": "Radio motor discontinued: choose the wired motor." }</pre><p><b>The reader returns</b></p><pre>{ "id": "operation", "visible": true, "value": "motor", "allowed": [ "manual", "motor" ], "restrictions": [ { "value": "radio", "restriction": "radio-gone", "mode": "block", "by": "supplier", "reason": "discontinued", "text": "Radio motor discontinued: choose the wired motor." } ] }</pre></li>
+<li class="agrcard"><h3>A value hidden</h3><p>The wood effect is hidden: it is not in <code>allowed</code>, so it is never chosen, and a program leaves it out of the list.</p><p><b>The restriction</b></p><pre>{ "id": "no-wood", "target": { "range": "awnings", "property": "color", "value": "wood" }, "mode": "hide", "reason": "not-offered", "message": "Wood effect is not offered." }</pre><p><b>The reader returns</b></p><pre>{ "id": "color", "allowed": [ "white", "anthracite" ] }</pre></li>
+<li class="agrcard"><h3>A value with a warning, set by the program</h3><p>Anthracite is still allowed and priced; choosing it adds a warning.</p><p><b>The restriction</b></p><pre>{ "id": "anthracite-delay", "target": { "property": "color", "value": "anthracite" }, "mode": "warn", "by": "program", "reason": "delay", "message": "Anthracite: six weeks of delay." }</pre><p><b>The reader returns</b></p><pre>{ "status": "ok", "purchaseTotal": "630.00", "messages": [ { "code": "restricted", "severity": "warning", "on": "color", "restriction": "anthracite-delay", "mode": "warn", "by": "program", "reason": "delay", "text": "Anthracite: six weeks of delay." } ] }</pre></li>
+<li class="agrcard"><h3>A restriction with a period</h3><p>The screens cannot be ordered in January and February 2027 (the date is the order date given by the program).</p><p><b>The restriction</b></p><pre>{ "id": "screens-winter", "target": { "range": "screens" }, "period": { "from": "2027-01-01", "to": "2027-02-28" }, "mode": "block", "reason": "season", "message": "Screens cannot be ordered in January and February 2027." }</pre><p><b>The reader returns</b></p><pre>{ "2027-01-15": { "status": "blocked", "messages": [ { "code": "restricted", "severity": "error", "restriction": "screens-winter", "mode": "block", "by": "supplier", "reason": "season", "text": "Screens cannot be ordered in January and February 2027." } ] }, "2026-06-15": { "status": "ok" } }</pre></li>
+  </ul>
+
+  <h2>Two ways to show it</h2>
+  <p>The reader gives the data; the program draws it. A value in <code>allowed</code> is offered (flagged when its mode is <code>warn</code>); a value that is not allowed is greyed out with its text when its mode is <code>block</code>, and left out when it is <code>hide</code>. This static mock is built from the result of the reader on the awning.</p>
+  <div class="dcmodes">
+  <div class="mock" aria-label="block: greyed out, with the reason"><h3>block: greyed out, with the reason</h3><fieldset><legend>Operation</legend><div class="opt "><input type="radio" name="m-operation" aria-label="Crank"><span class="lab">Crank</span></div><div class="opt "><input type="radio" name="m-operation" checked aria-label="Wired motor"><span class="lab">Wired motor</span></div><div class="opt off"><input type="radio" name="m-operation" disabled aria-label="Radio motor"><span class="lab">Radio motor</span><span class="why">Radio motor discontinued: choose the wired motor.</span></div></fieldset><fieldset><div class="opt off"><input type="checkbox" disabled aria-label="Heater"><span class="lab">Heater</span><span class="why">Heaters are not in your contract.</span></div></fieldset></div>
+  <div class="mock" aria-label="warn and hide: flagged, or not shown"><h3>warn and hide: flagged, or not shown</h3><fieldset><legend>Frame colour</legend><div class="opt "><input type="radio" name="m-color" checked aria-label="White"><span class="lab">White</span></div><div class="opt warn"><input type="radio" name="m-color" aria-label="Anthracite"><span class="lab">Anthracite</span><span class="why">⚠ Anthracite: six weeks of delay.</span></div></fieldset><p class="gone">Not shown: Wood effect, LED strip</p></div>
+</div>
+
+  <h2>When an input forces a restricted value</h2>
+  <p>A restricted value is never used, and never dropped in silence. Here the input asks for the discontinued radio motor: it is listed in <code>rejected</code>, the option keeps its default, the item gets the message <code>restricted</code> (an error, with the reason) and its status is <code>blocked</code>.</p>
+  <pre>{ "product": "awning", "values": { "operation": "radio", "color": "white" } }</pre><pre>{ "status": "blocked", "rejected": [ { "property": "operation", "value": "radio" } ], "operation": { "value": "manual", "origin": "default" }, "messages": [ { "code": "restricted", "severity": "error", "on": "operation", "restriction": "radio-gone", "mode": "block", "by": "supplier", "reason": "discontinued", "text": "Radio motor discontinued: choose the wired motor." } ] }</pre>
+  <p>The same goes for a hidden option: the LED strip turned on by the input is refused, and the dealer’s own text comes back.</p>
+  <pre>{ "product": "awning", "values": { "led": true } }</pre><pre>{ "status": "blocked", "rejected": [ { "property": "led", "value": true } ], "messages": [ { "code": "restricted", "severity": "error", "on": "led", "restriction": "no-led", "mode": "hide", "by": "dealer", "reason": "dealer-choice", "text": "We do not quote LED strips." } ] }</pre>
+  <p>The default rule: a restricted value is never a default. The colour of the awning lists the wood effect first, and the wood effect is hidden: the reader skips it and takes the next candidate.</p>
+  <pre>{ "default": [ "wood", "white" ] }</pre><pre>{ "value": "white", "origin": "default" }</pre>
+
+  <h2>Supplier, program and dealer: conditions in layers</h2>
+  <p>The same kind of file can come from several hands: the supplier grants its discounts, a buying group (a program) adds its own, and the dealer adds a discount of its own and sets its sale coefficient. Each file names its <code>layer</code>. Given together, they are applied supplier, then program, then dealer, whatever the order: the discounts follow each other in cascade, and the line is rounded once.</p>
+  <pre>{ "oqf": "0.1", "id": "veltra-dealers-2027", "layer": "supplier", "supplier": "veltra", "validFrom": "2027-01-01", "validTo": "2027-12-31", "codes": { "pergola": { "discounts": [ "35" ], "coefficient": "1.8" }, "accessory": { "discounts": [ "20" ], "coefficient": "2" }, "*": { "discounts": [ "30" ], "coefficient": "1.7" } } }</pre><pre>{ "oqf": "0.1", "id": "buying-group", "layer": "program", "supplier": "veltra", "codes": { "*": { "discounts": [ "3" ] } } }</pre><pre>{ "oqf": "0.1", "id": "dealer-own-2027", "layer": "dealer", "supplier": "veltra", "validFrom": "2027-01-01", "validTo": "2027-06-30", "codes": { "pergola": { "discounts": [ "2.5" ], "coefficient": "2.2" } } }</pre>
+  <p>On 2027-03-15, a pergola with LED lighting, list price 4693.33. Each column is the purchase after a layer, as the reader traces it on every line (<code>layers</code>) and on the item (<code>purchaseByLayer</code>):</p>
+  <table><thead><tr><th>Line</th><th>List</th><th>After the supplier</th><th>After the program</th><th>After the dealer</th><th>Coefficient</th><th>Sale</th></tr></thead><tbody><tr><td>Pergola</td><td>4210.00</td><td>2736.50</td><td>2654.41</td><td>2588.04</td><td>2.2 (dealer)</td><td>5693.69</td></tr><tr><td>Installation kit (net)</td><td>150.00</td><td>150.00</td><td>150.00</td><td>150.00</td><td>2.2 (dealer)</td><td>330.00</td></tr><tr><td>LED lighting</td><td>333.33</td><td>266.66</td><td>258.66</td><td>258.66</td><td>2 (supplier)</td><td>517.32</td></tr><tr><th>Total</th><th>4693.33</th><th>3153.16</th><th>3063.07</th><th>2996.70</th><th></th><th>6541.01</th></tr></tbody></table>
+  <p>The coefficient is the one of the last layer that gives one for the code: 2.2 of the dealer on the pergola lines, 2 of the supplier on the lighting, for which the dealer wrote nothing. The net installation kit takes no discount from any layer. Without the buying group, the same pergola is bought 3084.75 and sold 6733.12.</p>
+  <p>Restrictions add up the same way, and the strictest wins. The supplier warns about bronze and the dealer blocks it: blocked, by the dealer. The supplier blocks anthracite and the dealer only warns about it: a layer never lifts a restriction of another, so it stays blocked by the supplier.</p>
+  <pre>{ "layer": "supplier", "id": "anthracite-stop", "target": { "property": "color", "value": "anthracite" }, "mode": "block" }</pre><pre>{ "layer": "supplier", "id": "bronze-delay", "target": { "property": "color", "value": "bronze" }, "mode": "warn" }</pre><pre>{ "layer": "dealer", "id": "bronze-not-quoted", "target": { "property": "color", "value": "bronze" }, "mode": "block" }</pre><pre>{ "layer": "dealer", "id": "anthracite-note", "target": { "property": "color", "value": "anthracite" }, "mode": "warn" }</pre><pre>{ "id": "color", "value": "white", "allowed": [ "white" ], "restrictions": [ { "value": "anthracite", "restriction": "anthracite-stop", "mode": "block", "by": "supplier", "reason": "discontinued", "text": "Anthracite is discontinued." }, { "value": "bronze", "restriction": "bronze-not-quoted", "mode": "block", "by": "dealer", "reason": "dealer-choice", "text": "We do not quote bronze." } ] }</pre>
+  <p>Each layer has its own dates. On 2027-08-01 the dealer’s own conditions have ended: the reader refuses the whole, it never prices with only some of the layers.</p>
+  <pre>the dealer conditions 'dealer-own-2027': these conditions are not in force on 2027-08-01: they are valid from 2027-01-01 to 2027-06-30</pre>
+
+  <h2>Read more</h2>
+  <p class="btns"><a class="btn btn-primary" href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md#13-dealer-conditions">§13 Dealer conditions</a> <a class="btn" href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md#131-supplier-agreements">§13.1 Supplier agreements</a> <a class="btn" href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md#133-restrictions">§13.3 Restrictions</a> <a class="btn" href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md#134-layers-of-conditions">§13.4 Layers of conditions</a> <a class="btn" href="https://github.com/openquoteformat/spec/tree/main/conformance/0.1/valid/dealer-restrictions">Conformance fixture on GitHub</a> <a class="btn" href="https://github.com/openquoteformat/spec/tree/main/conformance/0.1/valid/conditions-layers">Fixture of the layers on GitHub</a></p>
+  <p><a href="/agreements/">Supplier agreements</a></p>
+  <p class="pmore"><a href="/">← Back to the home page</a></p>
+</main>
+</body></html>

@@ -2,9 +2,10 @@
 //   node scripts/build-pages.mjs
 // Writes index.html, 404.html (English) and fr/index.html, fr/404.html (French). The output is committed:
 // the site stays plain static files. Run it again after editing anything in scripts/site/ or after make-gallery.mjs.
+import { DC_CASES, DC_EXAMPLE } from './condition-cases.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import S from './site/strings.mjs';
 
 const SITE = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
@@ -159,7 +160,7 @@ const HEAD_ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><l
 const ORIGIN = 'https://openquoteformat.org';
 function jsonld(L) {
   const page = `${ORIGIN}${L.base}/`, lang = L.code;
-  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: `${ORIGIN}/favicon.svg`, sameAs: ['https://github.com/openquoteformat', 'https://mastodon.social/@openquoteformat', 'https://bsky.app/profile/openquoteformat.org'] };
+  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: `${ORIGIN}/favicon.svg`, sameAs: ['https://github.com/openquoteformat', 'https://mastodon.social/@openquoteformat', 'https://bsky.app/profile/openquoteformat.org', 'https://x.com/openquoteformat'] };
   const graph = [
     org,
     { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'OpenQuote Format', alternateName: 'OQF', url: `${ORIGIN}/`, description: t('ld_site', L), inLanguage: ['en', 'fr'], publisher: { '@id': org['@id'] } },
@@ -248,6 +249,498 @@ ${HEAD_ICONS}
 `;
 }
 
+
+// ---------- supplier agreements page (Part 1 section 13.1): what they are for, the fictitious examples, links that open the viewer ----------
+const AGR_DIR = ['agreements', 'accords'];
+const agrPath = (L) => `${L.base}/${AGR_DIR[L.i]}/`;
+const AGR_BASE = 'example=supplier-agreements&product=screen_zip&market=BE';
+const AGR = {
+  title: ['Supplier agreements · OpenQuote Format', 'Accords particuliers · OpenQuote Format'],
+  h1: ['Supplier agreements', 'Accords particuliers'],
+  lead: ['Promotions, negotiated prices, a lower franco, offered fees, a code to type: what a supplier grants to some dealers, in a file of its own, without touching the price list.',
+    'Promotions, prix négociés, franco abaissé, frais offerts, code à saisir : ce qu’un fournisseur accorde à certains revendeurs, dans un fichier à part, sans toucher au tarif.'],
+  desc: ['Supplier agreements in OpenQuote Format: season discounts, net prices, offered fees and promo codes on the purchase price, with fictitious examples you can open in the viewer.',
+    'Les accords particuliers dans OpenQuote Format : remises de saison, prix nets, frais offerts et codes promo sur le prix d’achat, avec des exemples fictifs à ouvrir dans le visualiseur.'],
+  forH: ['What it is for', 'À quoi ça sert'],
+  forP: ['An agreement acts on the purchase price only: the price list stays the same for everyone, the dealer conditions (discount and coefficient) come first, then the advantages of the agreements apply. The sale price follows from the coefficient. The supplier always recalculates the order: the dealer’s program shows the advantages, the supplier’s answer decides.',
+    'Un accord n’agit que sur le prix d’achat : le tarif reste le même pour tous, les conditions du revendeur (remise et coefficient) passent d’abord, puis les avantages des accords s’appliquent. Le prix de vente découle du coefficient. Le fournisseur recalcule toujours la commande : le programme du revendeur montre les avantages, la réponse du fournisseur fait foi.'],
+  threeH: ['Three documents', 'Trois documents'],
+  three: [['The price list', 'the products, options and list prices, the same for everyone.'], ['The dealer conditions', 'the discount and the coefficient of the dealer, by discount code.'], ['The supplier agreement', 'the advantages granted for a period, to some dealers, groups or markets, with its own code if needed.']],
+  threeFr: [['Le tarif', 'les produits, options et prix catalogue, les mêmes pour tous.'], ['Les conditions du revendeur', 'la remise et le coefficient du revendeur, par code de remise.'], ['L’accord particulier', 'les avantages accordés pour une période, à certains revendeurs, groupes ou marchés, avec son propre code si besoin.']],
+  exH: ['Fictitious examples', 'Exemples fictifs'],
+  exP: ['Each link opens the viewer on the example price list with its five agreements loaded. The supplier, the prices and the codes are invented.',
+    'Chaque lien ouvre le visualiseur sur le tarif d’exemple avec ses cinq accords chargés. Le fournisseur, les prix et les codes sont inventés.'],
+  open: ['Open in the viewer', 'Ouvrir dans le visualiseur'],
+  codes: ['The code to try: AUTOMNE26. Type it in the “Add a code” field of the Supplier agreements panel; the viewer says why a code is refused (unknown, expired, another product).',
+    'Le code à essayer : AUTOMNE26. Saisissez-le dans le champ « Ajouter un code » du panneau Accords particuliers ; le visualiseur dit pourquoi un code est refusé (inconnu, expiré, autre produit).'],
+  dateH: ['The date that counts', 'La date qui compte'],
+  dateP: ['The advantages are priced for the day the order is launched at the supplier, not for today. The viewer plans that day (today plus 30 days by default, adjustable) and warns when a promotion ends before it.',
+    'Les avantages sont chiffrés pour le jour où la commande est lancée chez le fournisseur, pas pour aujourd’hui. Le visualiseur prévoit ce jour (aujourd’hui plus 30 jours par défaut, réglable) et prévient quand une promotion se termine avant.'],
+  views: ['Dealer view: the purchase price, the discount and the name of each advantage. Customer view: the sale price, and only the advantages the supplier marked as visible.',
+    'Vue revendeur : le prix d’achat, la remise et le nom de chaque avantage. Vue client : le prix de vente, et seulement les avantages que le fournisseur a marqués comme visibles.'],
+  spec: ['Read the specification (§13.1, §13.2)', 'Lire la spécification (§13.1, §13.2)'],
+  files: ['Example files on GitHub', 'Fichiers d’exemple sur GitHub'],
+  back: ['Back to the home page', 'Retour à l’accueil'],
+  dc: ['Discounts between two dates and products the dealer may not quote are in the dealer conditions:', 'Les remises entre deux dates et les produits que le revendeur ne peut pas chiffrer sont dans les conditions du revendeur :'],
+  list: [
+    [['A season discount, and a better one in the same group', 'Une remise de saison, et une meilleure dans le même groupe'], ['5 % on the range screens until 31 October, 8 % loyalty bonus in the same group: only the better one applies. 584.25 becomes 537.51.', '5 % sur la gamme stores-écrans jusqu’au 31 octobre, 8 % de fidélité dans le même groupe : seule la meilleure s’applique. 584,25 devient 537,51.'], '&odate=2026-10-02'],
+    [['A discount on a colour', 'Une remise sur une couleur'], ['The RAL 7016 supplement at half price, for the awning.', 'Le supplément RAL 7016 à moitié prix, pour le store banne.'], '&odate=2026-10-02&product=awning'],
+    [['The net price of a model for one client', 'Le prix net d’un modèle pour un client'], ['Dealer D-0042 buys the zip screen at 740.00 net: an exclusive advantage, the other discounts are refused and say so.', 'Le revendeur D-0042 achète le store zip à 740,00 net : un avantage exclusif, les autres remises sont refusées et le disent.'], '&odate=2026-10-02&dealer=D-0042'],
+    [['A lower franco for a country', 'Un franco abaissé pour un pays'], ['Carriage free in Belgium from 300 instead of 500.', 'Port gratuit en Belgique dès 300 au lieu de 500.'], '&odate=2026-10-02'],
+    [['Lacquering fees offered for a period', 'Frais de laquage offerts pendant une période'], ['The set-up fee is offered in November, and shown to the customer. Change the order date to see it start and stop.', 'Les frais de mise en route sont offerts en novembre, et montrés au client. Changez la date de commande pour les voir commencer et s’arrêter.'], '&odate=2026-11-10'],
+    [['A promo code to type', 'Un code promo à saisir'], ['3 % on everything, only with the code AUTOMNE26: without it the advantage waits, with it the price drops.', '3 % sur tout, seulement avec le code AUTOMNE26 : sans lui l’avantage attend, avec lui le prix baisse.'], '&odate=2026-10-02&code=AUTOMNE26'],
+    [['A refused combination', 'Un cumul refusé'], ['With the exclusive net price, the trade-show code is refused: the viewer shows which advantage and why.', 'Avec le prix net exclusif, le code du salon est refusé : le visualiseur montre quel avantage et pourquoi.'], '&odate=2026-10-02&dealer=D-0042&code=AUTOMNE26'],
+  ],
+};
+function agreementsPage(L) {
+  const O = LANGS[L.code === 'en' ? 'fr' : 'en'];
+  const url = `${ORIGIN}${agrPath(L)}`, i = L.i, a = AGR;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': url, url, name: a.title[i], description: a.desc[i], inLanguage: L.code, isPartOf: { '@id': `${ORIGIN}/#site` }, about: { '@id': `${ORIGIN}/#spec` } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'OpenQuote Format', item: `${ORIGIN}${L.base}/` },
+      { '@type': 'ListItem', position: 2, name: a.h1[i], item: url }] }] };
+  const three = (L.code === 'fr' ? a.threeFr : a.three).map(([h, p]) => `<li><b>${esc(h)}</b> : ${esc(p)}</li>`).join('');
+  const cards = a.list.map(([h, p, q]) => `<li class="agrcard"><h3>${esc(h[i])}</h3><p>${esc(p[i])}</p><p><a class="btn btn-sm" href="/viewer/#${AGR_BASE}${q.replace(/&/g, '&amp;')}${L.vq}">${esc(a.open[i])} →</a></p></li>`).join('\n');
+  return `<!doctype html>
+<html lang="${L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(a.title[i])}</title>
+<meta name="description" content="${esc(a.desc[i])}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="${L.code}" href="${url}"><link rel="alternate" hreflang="${O.code}" href="${ORIGIN}${agrPath(O)}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${agrPath(LANGS.en)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="${L.og}">
+<meta property="og:title" content="${esc(a.h1[i])} · OpenQuote Format"><meta property="og:description" content="${esc(a.desc[i])}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${ORIGIN}/og${L.ogSuffix}.png"><meta name="twitter:card" content="summary_large_image">
+${HEAD_ICONS}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="${agrPath(LANGS.en)}"${L.code === 'en' ? ' aria-current="page"' : ''} lang="en" data-lang="en">EN</a><a href="${agrPath(LANGS.fr)}"${L.code === 'fr' ? ' aria-current="page"' : ''} lang="fr" data-lang="fr">FR</a></nav></div></header>
+<main class="wrap prod agr" id="main">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="${L.base}/">OpenQuote Format</a> › <span>${esc(a.h1[i])}</span></nav>
+  <p class="eyebrow">${L.code === 'fr' ? 'Format 0.1' : 'Format 0.1'}</p>
+  <h1>${esc(a.h1[i])}</h1>
+  <p class="plead">${esc(a.lead[i])}</p>
+  <h2>${esc(a.forH[i])}</h2>
+  <p>${esc(a.forP[i])}</p>
+  <h2>${esc(a.threeH[i])}</h2>
+  <ul class="pkids">${three}</ul>
+  <h2>${esc(a.exH[i])}</h2>
+  <p>${esc(a.exP[i])}</p>
+  <ul class="agrcards">
+${cards}
+  </ul>
+  <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>${esc(a.codes[i])}</span></p>
+  <h2>${esc(a.dateH[i])}</h2>
+  <p>${esc(a.dateP[i])}</p>
+  <p>${esc(a.views[i])}</p>
+  <p>${esc(a.dc[i])} <a href="${dcPath(L)}">${esc(DCS.h1[i])}</a>.</p>
+  <p class="btns"><a class="btn btn-primary" href="${GH}/blob/main/spec/0.1/${L.code}/oqf-0.1${L.code === 'fr' ? '.fr' : ''}.md">${esc(a.spec[i])}</a> <a class="btn" href="${GH}/tree/main/examples/supplier-agreements">${esc(a.files[i])}</a></p>
+  <p class="pmore"><a href="${L.base}/">← ${esc(a.back[i])}</a></p>
+</main>
+</body></html>
+`;
+}
+
+// ---------- dealer conditions page (Part 1 sections 13, 13.1, 13.3): dated discounts and restrictions ----------
+// Every number and result fragment on this page is computed here, at build time, by the reference reader (tools/reader) on the
+// conformance fixture spec/conformance/0.1/valid/dealer-restrictions (same cases as the conformance suite). Nothing is typed by hand.
+const ROOT = resolve(process.env.OQF_ROOT ?? join(SITE, '..'));
+const READER = await import(pathToFileURL(join(ROOT, 'tools/reader/src/index.js')).href);
+const FIX = join(ROOT, 'spec/conformance/0.1/valid/dealer-restrictions');
+const DC_DIR = ['dealer-conditions', 'conditions'];
+const dcPath = (L) => `${L.base}/${DC_DIR[L.i]}/`;
+// a JSON value on one line, with spaces: { "a": 1, "b": [ 2, 3 ] }
+const oneline = (v) => Array.isArray(v) ? (v.length ? `[ ${v.map(oneline).join(', ')} ]` : '[]')
+  : v && typeof v === 'object' ? (Object.keys(v).length ? `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${oneline(x)}`).join(', ')} }` : '{}') : JSON.stringify(v);
+// JSON indented, with the short objects and arrays kept on one line (an excerpt stays readable)
+const pretty = (v, ind = '') => {
+  const one = oneline(v);
+  if (one.length + ind.length <= 72 || v === null || typeof v !== 'object') return one;
+  const pad = ind + '  ';
+  if (Array.isArray(v)) return `[\n${v.map((x) => pad + pretty(x, pad)).join(',\n')}\n${ind}]`;
+  return `{\n${Object.entries(v).map(([k, x]) => `${pad}${JSON.stringify(k)}: ${pretty(x, pad)}`).join(',\n')}\n${ind}}`;
+};
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+
+/** the layers of conditions (section 13.4), from the fixture spec/conformance/0.1/valid/conditions-layers: the reader computes it all */
+function layerFacts(L) {
+  const { loadTariff, evaluate, applyConditions } = READER;
+  const dir = join(ROOT, 'spec/conformance/0.1/valid/conditions-layers');
+  const tariff = loadTariff(join(dir, 'tariff.json'));
+  const cases = JSON.parse(readFileSync(join(dir, 'cases.json'), 'utf8')).cases;
+  const cas = (id) => { const c = cases.find((x) => x.id === id); if (!c) throw new Error(`conformance case ${id} not found`); return c; };
+  const language = L.code;
+  const run = (c) => {
+    const input = { ...c.input, language };
+    const ev = evaluate(tariff, input, { conditions: c.conditions, date: c.context.date });
+    return applyConditions(tariff, ev, c.conditions, { ...c.context, agreements: c.agreements ?? [] });
+  };
+  const three = cas('three-layers');
+  const r = run(three);
+  const two = run(cas('supplier-and-dealer'));
+  const conflicts = run(cas('restriction-conflicts'));
+  let refusal = '';
+  try { run(cas('dealer-layer-out-of-period')); } catch (e) { refusal = e.message; }
+  if (!refusal) throw new Error('a layer out of its period was not refused by the reader');
+  // the documents as they are shown: prices only (their restrictions are shown with the conflicts)
+  const docs = three.conditions.map((d) => pick(d, ['oqf', 'id', 'layer', 'supplier', 'validFrom', 'validTo', 'codes']));
+  const restrictions = three.conditions.flatMap((d) => (d.restrictions ?? []).filter((x) => x.target.property === 'color').map((x) => ({ layer: d.layer, ...pick(x, ['id', 'target', 'mode']) })));
+  return {
+    docs, date: three.context.date, refusalDate: cas('dealer-layer-out-of-period').context.date, refusal, restrictions,
+    lines: r.lines.map((l) => ({ id: l.id, label: l.label, amount: l.amount, net: l.net === true, after: l.layers.map((e) => e.purchase), coefficient: [...l.layers].reverse().find((e) => e.coefficient)?.coefficient ?? '1', from: [...l.layers].reverse().find((e) => e.coefficient)?.layer ?? null, sale: l.sale })),
+    byLayer: r.purchaseByLayer.map((e) => e.purchaseTotal), unitTotal: r.unitTotal, saleTotal: r.saleTotal,
+    two: { purchaseTotal: two.purchaseTotal, saleTotal: two.saleTotal },
+    color: pick(conflicts.properties.find((x) => x.id === 'color'), ['id', 'value', 'allowed', 'restrictions']),
+  };
+}
+
+/**
+ * The cases of the example spec/examples/dealer-conditions (scripts/condition-cases.mjs), as the page shows them: the JSON excerpt of the
+ * files, and the numbers of the reference reader (purchase after each layer, purchase, sale; or its refusal), for one language.
+ */
+function exampleCases(L) {
+  const { loadTariff, evaluate, applyConditions } = READER;
+  const dir = join(ROOT, 'spec/examples', DC_EXAMPLE);
+  const read = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  const tariff = loadTariff(join(dir, 'tariff.json'));
+  const files = ['conditions/1-supplier.json', 'conditions/2-program.json', 'conditions/3-dealer.json'];
+  const layers = files.map(read);
+  const agreement = read('agreements/spring-2027.json');
+  const price = (p, date = p.date) => {
+    const input = { ...p.input, language: L.code };
+    try {
+      const ev = evaluate(tariff, input, { conditions: layers, date });
+      const r = applyConditions(tariff, ev, layers, { date, ...(p.agreement ? { agreements: [agreement] } : {}) });
+      return { date, market: ev.market, status: ev.status, unitTotal: r.unitTotal, byLayer: r.purchaseByLayer.map((e) => [e.layer, e.purchaseTotal]), purchaseTotal: r.purchaseTotal, saleTotal: r.saleTotal, agreement: p.agreement ? r.agreements[0].status : undefined };
+    } catch (e) { return { date, refused: e.message }; }
+  };
+  return DC_CASES.map((k) => {
+    const ex = [];
+    if (k.excerpt.layers) layers.forEach((d, n) => ex.push({ file: files[n], json: pick(d, k.excerpt.layers) }));
+    for (const id of [k.excerpt.restriction].flat().filter(Boolean)) {
+      const n = layers.findIndex((d) => (d.restrictions ?? []).some((r) => r.id === id));
+      if (n < 0) throw new Error(`restriction ${id} not in the example`);
+      ex.push({ file: files[n], json: layers[n].restrictions.find((r) => r.id === id) });
+    }
+    if (k.excerpt.agreement) ex.push({ file: 'agreements/spring-2027.json', json: { agreement: agreement.agreement, advantages: agreement.advantages } });
+    const out = { ...k, ex };
+    if (k.price) {
+      out.result = price(k.price);
+      if (k.price.refused && !out.result.refused) throw new Error(`case ${k.id}: the reader did not refuse`);
+      if (k.out) out.result2 = price(k.price, k.out.date);
+    }
+    return out;
+  });
+}
+
+/** everything the page shows that comes from the reader, for one language */
+function dcFacts(L) {
+  const { loadTariff, evaluate, applyConditions, listForMarket } = READER;
+  const tariff = loadTariff(join(FIX, 'tariff.json'));
+  const tdoc = JSON.parse(readFileSync(join(FIX, 'tariff.json'), 'utf8'));
+  const cases = JSON.parse(readFileSync(join(FIX, 'cases.json'), 'utf8')).cases;
+  const cas = (id) => { const c = cases.find((x) => x.id === id); if (!c) throw new Error(`conformance case ${id} not found`); return c; };
+  const language = L.code;
+  // the way the conformance runner does it (tools/reader/src/conformance.js): evaluate with the restrictions, then price with the conditions
+  const run = (c, over = {}) => {
+    const input = { ...c.input, language, ...over };
+    const ev = evaluate(tariff, input, { conditions: c.conditions, date: c.context.date });
+    return applyConditions(tariff, ev, c.conditions, { ...c.context, agreements: c.agreements ?? [] });
+  };
+  const base = cas('restrictions-listed');
+  const conds = base.conditions;
+  const restr = (id) => conds.restrictions.find((r) => r.id === id);
+  const prop = (res, id) => res.properties.find((p) => p.id === id);
+  const listed = run(base);
+  const entry = (id) => pick(prop(listed, id), ['id', 'visible', 'value', 'allowed', 'restrictions']);
+  const msg = (res) => res.messages;
+  const list = (market, date) => listForMarket(tariff, market, { conditions: conds, date, language });
+  const rangeEntry = (lst, id) => { const r = lst.ranges.find((x) => x.id === id); return pick(r, ['id', 'available', 'restriction']); };
+  // dated conditions: accepted on one date, refused after validTo (the reader's own message)
+  const inForce = base.context.date, after = '2028-01-10';
+  let refusal = '';
+  try { applyConditions(tariff, evaluate(tariff, base.input, { conditions: conds, date: after }), conds, { date: after }); } catch (e) { refusal = e.message; }
+  if (!refusal) throw new Error('conditions out of their period were not refused by the reader');
+  // dated advantage: two dates
+  const inP = cas('discount-in-period'), outP = cas('discount-out-of-period');
+  const dated = [inP, outP].map((c) => { const r = run(c); return { date: c.context.date, unitTotal: r.unitTotal, purchaseTotal: r.purchaseTotal, saleTotal: r.saleTotal, agreement: pick(r.agreements[0], ['status', 'appliedOn', 'applied', 'inactive']) }; });
+  const hidden = run(cas('product-hidden'));
+  const forced = run(cas('value-blocked-forced')), forcedHide = run(cas('value-hidden-forced')), forcedOpt = run(cas('option-hidden-forced'));
+  const dflt = run(cas('default-restricted'));
+  const warned = run(cas('value-warned'));
+  const winter = run(cas('product-blocked-in-period')), summer = run(cas('product-other-market'));
+  const shown = (c) => c.conditions.codes;
+  const listFR = list('FR', base.context.date), listBE = list('BE', base.context.date);
+  return {
+    cases: exampleCases(L),
+    layers: layerFacts(L),
+    tdoc, conds, restr, shown,
+    condHeader: pick(conds, ['oqf', 'supplier', 'validFrom', 'validTo', 'codes']), inForce, after, refusal,
+    agreement: inP.agreements[0], dated, codeStd: conds.codes.std,
+    cards: {
+      'no-xl': { listing: { 'awnings.products': listFR.ranges.find((r) => r.id === 'awnings').products.map((p) => p.id) },
+        item: { status: hidden.status, hidden: hidden.hidden, messages: msg(hidden) } },
+      'screens-be': { be: rangeEntry(listBE, 'screens'), fr: rangeEntry(listFR, 'screens') },
+      'no-heater': entry('heater'),
+      'no-led': entry('led'),
+      'radio-gone': entry('operation'),
+      'no-wood': { id: 'color', allowed: prop(listed, 'color').allowed },
+      'anthracite-delay': { status: warned.status, purchaseTotal: warned.purchaseTotal, messages: msg(warned) },
+      'screens-winter': { [winter.date ?? cas('product-blocked-in-period').context.date]: { status: winter.status, messages: msg(winter) },
+        [base.context.date]: { status: summer.status } },
+    },
+    forced: { input: cas('value-blocked-forced').input, out: { status: forced.status, rejected: forced.rejected, operation: pick(prop(forced, 'operation'), ['value', 'origin']), messages: msg(forced) } },
+    forcedHide: { input: cas('value-hidden-forced').input, out: { status: forcedHide.status, rejected: forcedHide.rejected, messages: msg(forcedHide) } },
+    forcedOpt: { input: cas('option-hidden-forced').input, out: { status: forcedOpt.status, rejected: forcedOpt.rejected, messages: msg(forcedOpt) } },
+    dflt: { rule: tdoc.products.awning.properties.find((p) => p.id === 'color').default, out: pick(prop(dflt, 'color'), ['value', 'origin']) },
+    listed,
+  };
+}
+const DCS = {
+  title: ['Dealer conditions · OpenQuote Format', 'Conditions du revendeur · OpenQuote Format'],
+  h1: ['Dealer conditions', 'Conditions du revendeur'],
+  lead: ['A discount between two dates, a product the dealer may not quote, a value being withdrawn, the conditions of the supplier and of the dealer added up: concrete examples of what the dealer conditions can say, with the numbers the reference reader gives.',
+    'Une remise entre deux dates, un produit que le revendeur ne peut pas chiffrer, une valeur en cours de retrait, les conditions du fournisseur et du revendeur cumulées : des exemples concrets de ce que disent les conditions du revendeur, avec les chiffres que donne le lecteur de référence.'],
+  desc: ['Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results.',
+    'Les conditions du revendeur dans OpenQuote Format : remises datées, et restrictions qui masquent, grisent ou signalent produits, gammes, options et valeurs. Exemples fictifs avec les résultats du lecteur.'],
+  note: ['Everything below uses a fictitious supplier (Veltra Shading) and fictitious price lists. The results are produced by the reference reader when this page is built, on the example and the conformance fixtures linked on this page; the screenshots are the viewer on the same files.',
+    'Tout ce qui suit utilise un fournisseur fictif (Veltra Shading) et des tarifs fictifs. Les résultats sont produits par le lecteur de référence à la construction de cette page, sur l’exemple et les jeux de conformité indiqués sur cette page ; les captures sont celles du visualiseur sur les mêmes fichiers. Les messages des jeux de conformité sont en anglais.'],
+  hx: ['Every case, in the viewer', 'Chaque cas, dans le visualiseur'],
+  px: ['One fictitious example holds them all: a price list, three conditions files (supplier, buying group, dealer) and a supplier agreement. For each case: the part of the files that says it, what the viewer shows, the numbers of the reference reader, and a link that opens the viewer on it.',
+    'Un seul exemple fictif les réunit tous : un tarif, trois fichiers de conditions (fournisseur, centrale d’achat, revendeur) et un accord du fournisseur. Pour chaque cas : la partie des fichiers qui le dit, ce que montre le visualiseur, les chiffres du lecteur de référence, et un lien qui ouvre le visualiseur dessus.'],
+  inFile: ['In the files', 'Dans les fichiers'], seen: ['In the viewer', 'Dans le visualiseur'], nums: ['The reader gives', 'Le lecteur donne'],
+  openV: ['Open in the viewer', 'Ouvrir dans le visualiseur'], exFiles: ['The example on GitHub', 'L’exemple sur GitHub'],
+  numL: { market: ['market', 'marché'], date: ['order date', 'date de commande'], status: ['status', 'statut'], list: ['list', 'catalogue'], after: ['after the', 'après le'], purchase: ['purchase', 'achat'], sale: ['sale', 'vente'], refused: ['refused', 'refusé'], agreement: ['agreement', 'accord'] },
+  layerWord: { supplier: ['supplier', 'fournisseur'], program: ['program', 'logiciel'], dealer: ['dealer', 'revendeur'] },
+  h1a: ['A discount between two dates', 'Une remise entre deux dates'],
+  p1a: ['Two ways, depending on what changes. When the conditions change as a whole (a new price list of the dealer every year), the conditions carry the dates. When a discount covers part of the year or part of the tariff (an autumn promotion on a range), it is an advantage of a supplier agreement with a period.',
+    'Deux façons, selon ce qui change. Quand les conditions changent en bloc (un nouveau tarif du revendeur chaque année), ce sont les conditions qui portent les dates. Quand une remise couvre une partie de l’année ou du tarif (une promotion d’automne sur une gamme), c’est un avantage d’un accord particulier, avec une période.'],
+  ha: ['The conditions have dates', 'Les conditions ont des dates'],
+  pa1: ['Conditions with `validFrom` and `validTo`. The program gives the reader the date of the order at the supplier; out of the period the reader refuses the conditions instead of applying them quietly.',
+    'Des conditions avec `validFrom` et `validTo`. Le programme donne au lecteur la date de la commande chez le fournisseur ; hors de la période, le lecteur refuse les conditions au lieu de les appliquer en silence.'],
+  pa2: ['On {inForce} the reader applies them. On {after} it refuses:', 'Le {inForce}, le lecteur les applique. Le {after}, il les refuse :'],
+  hb: ['An advantage with a period', 'Un avantage avec une période'],
+  pb1: ['An agreement (§13.1) holds an advantage of {pct} % on the range awnings, between {from} and {to}. It acts on the purchase price, after the {cpct} % of the conditions, and the coefficient of {coef} follows.',
+    'Un accord (§13.1) porte un avantage de {pct} % sur la gamme awnings, du {from} au {to}. Il agit sur le prix d’achat, après les {cpct} % des conditions, et le coefficient de {coef} suit.'],
+  pb2: ['The same awning with the wired motor (list amount {list}), priced by the reader on two dates:', 'Le même store avec le moteur filaire (montant catalogue {list}), chiffré par le lecteur à deux dates :'],
+  th: [['Order date', 'List', 'Purchase', 'Sale', 'The advantage'], ['Date de commande', 'Catalogue', 'Achat', 'Vente', 'L’avantage']],
+  pb3: ['In October the advantage is applied. In November it is inactive with the reason `out-of-period`: only the discount of the conditions remains, and the trace says so.',
+    'En octobre l’avantage est appliqué. En novembre il est inactif, avec la raison `out-of-period` : il ne reste que la remise des conditions, et la trace le dit.'],
+  h2: ['Restricting products, ranges, options and values', 'Restreindre produits, gammes, options et valeurs'],
+  p2: ['The conditions file may carry a `restrictions` array: what the dealer may not quote. Each restriction has a `target` (a product, a range, an option, or one value of an option), a `mode`, who decided it (`by`: `supplier`, `program` or `dealer`), a `reason` key and a `message` shown to the user; `markets`, `exceptMarkets` and `period` limit where and when it applies.',
+    'Le fichier de conditions peut porter un tableau `restrictions` : ce que le revendeur ne peut pas chiffrer. Chaque restriction a une `target` (un produit, une gamme, une option ou une valeur d’une option), un `mode`, qui l’a décidée (`by` : `supplier`, `program` ou `dealer`), une clé `reason` et un `message` montré à l’utilisateur ; `markets`, `exceptMarkets` et `period` limitent où et quand elle s’applique.'],
+  modes: [['`block` (the default): visible but greyed out, with the reason.', '`hide`: removed.', '`warn`: allowed, with a warning.'],
+    ['`block` (par défaut) : visible mais grisé, avec la raison.', '`hide` : retiré.', '`warn` : autorisé, avec un avertissement.']],
+  p2b: ['One example for each case, taken from the fixture: the restriction, then what the reader returns.', 'Un exemple pour chaque cas, tiré du jeu de conformité : la restriction, puis ce que renvoie le lecteur.'],
+  rest: ['The restriction', 'La restriction'], ret: ['The reader returns', 'Le lecteur renvoie'],
+  cards: {
+    'no-xl': [['A product hidden', 'Un produit masqué'], ['The XL awning is not offered: it is left out of the listing, and an item of it is blocked and flagged hidden.', 'Le store XL n’est pas proposé : il disparaît de la liste, et un article de ce produit est bloqué et marqué masqué.']],
+    'screens-be': [['A range blocked in one country', 'Une gamme bloquée dans un pays'], ['The screens are blocked in Belgium only (`markets`): listed greyed out there, available elsewhere.', 'Les screens sont bloqués en Belgique seulement (`markets`) : listés grisés là-bas, disponibles ailleurs.']],
+    'no-heater': [['An option blocked', 'Une option bloquée'], ['The heater stays visible with its default (off), cannot be changed, and says why.', 'Le chauffage reste visible avec sa valeur par défaut (éteint), ne peut pas être changé, et dit pourquoi.']],
+    'no-led': [['An option hidden by the dealer itself', 'Une option masquée par le revendeur lui-même'], ['`by: dealer`: the dealer decides not to quote LED strips. The option is not visible and gives no line.', '`by: dealer` : le revendeur décide de ne pas chiffrer les rubans LED. L’option n’est pas visible et ne donne aucune ligne.']],
+    'radio-gone': [['A value blocked, with a reason', 'Une valeur bloquée, avec une raison'], ['The radio motor is discontinued: it is not in `allowed`, and it is listed in `restrictions` with its text, so a program can show it greyed out.', 'Le moteur radio est abandonné : il n’est plus dans `allowed`, et il est listé dans `restrictions` avec son texte, un programme peut donc l’afficher grisé.']],
+    'no-wood': [['A value hidden', 'Une valeur masquée'], ['The wood effect is hidden: it is not in `allowed`, so it is never chosen, and a program leaves it out of the list.', 'L’effet bois est masqué : il n’est pas dans `allowed`, il n’est donc jamais choisi, et un programme l’omet de la liste.']],
+    'anthracite-delay': [['A value with a warning, set by the program', 'Une valeur avec avertissement, posée par le programme'], ['Anthracite is still allowed and priced; choosing it adds a warning.', 'L’anthracite reste autorisé et chiffré ; le choisir ajoute un avertissement.']],
+    'screens-winter': [['A restriction with a period', 'Une restriction avec une période'], ['The screens cannot be ordered in January and February 2027 (the date is the order date given by the program).', 'Les screens ne peuvent pas être commandés en janvier et février 2027 (la date est celle de la commande, donnée par le programme).']],
+  },
+  h3: ['Two ways to show it', 'Deux façons de le montrer'],
+  p3: ['The reader gives the data; the program draws it. A value in `allowed` is offered (flagged when its mode is `warn`); a value that is not allowed is greyed out with its text when its mode is `block`, and left out when it is `hide`. This static mock is built from the result of the reader on the awning.',
+    'Le lecteur donne les données ; le programme les dessine. Une valeur de `allowed` est proposée (signalée si son mode est `warn`) ; une valeur non autorisée est grisée avec son texte si son mode est `block`, et omise s’il est `hide`. Cette maquette statique est construite à partir du résultat du lecteur sur le store.'],
+  mockA: ['block: greyed out, with the reason', 'block : grisé, avec la raison'], mockB: ['warn and hide: flagged, or not shown', 'warn et hide : signalé, ou absent'],
+  gone: ['Not shown:', 'Absent de la liste :'],
+  h4: ['When an input forces a restricted value', 'Quand une entrée force une valeur restreinte'],
+  p4: ['A restricted value is never used, and never dropped in silence. Here the input asks for the discontinued radio motor: it is listed in `rejected`, the option keeps its default, the item gets the message `restricted` (an error, with the reason) and its status is `blocked`.',
+    'Une valeur restreinte n’est jamais utilisée, ni écartée en silence. Ici l’entrée demande le moteur radio abandonné : il est listé dans `rejected`, l’option garde sa valeur par défaut, l’article reçoit le message `restricted` (une erreur, avec la raison) et son statut est `blocked`.'],
+  p4b: ['The same goes for a hidden option: the LED strip turned on by the input is refused, and the dealer’s own text comes back.', 'Il en va de même pour une option masquée : le ruban LED activé par l’entrée est refusé, et le texte du revendeur revient.'],
+  p4c: ['The default rule: a restricted value is never a default. The colour of the awning lists the wood effect first, and the wood effect is hidden: the reader skips it and takes the next candidate.', 'La règle du défaut : une valeur restreinte n’est jamais un défaut. La couleur du store liste l’effet bois en premier, et l’effet bois est masqué : le lecteur le saute et prend le candidat suivant.'],
+  h6: ['Supplier, program and dealer: conditions in layers', 'Fournisseur, programme et revendeur : des conditions en couches'],
+  p6: ['The same kind of file can come from several hands: the supplier grants its discounts, a buying group (a program) adds its own, and the dealer adds a discount of its own and sets its sale coefficient. Each file names its `layer`. Given together, they are applied supplier, then program, then dealer, whatever the order: the discounts follow each other in cascade, and the line is rounded once.',
+    'Le même type de fichier peut venir de plusieurs mains : le fournisseur accorde ses remises, une centrale d’achat (un programme) ajoute les siennes, et le revendeur ajoute une remise à lui et fixe son coefficient de vente. Chaque fichier nomme sa couche (`layer`). Donnés ensemble, ils s’appliquent fournisseur, puis programme, puis revendeur, quel que soit l’ordre : les remises s’enchaînent en cascade, et la ligne est arrondie une seule fois.'],
+  p6b: ['On {date}, a pergola with LED lighting, list price {list}. Each column is the purchase after a layer, as the reader traces it on every line (`layers`) and on the item (`purchaseByLayer`):',
+    'Le {date}, une pergola avec éclairage LED, prix catalogue {list}. Chaque colonne est l’achat après une couche, tel que le lecteur le trace sur chaque ligne (`layers`) et sur l’article (`purchaseByLayer`) :'],
+  th6: [['Line', 'List', 'After the supplier', 'After the program', 'After the dealer', 'Coefficient', 'Sale'], ['Ligne', 'Catalogue', 'Après le fournisseur', 'Après le programme', 'Après le revendeur', 'Coefficient', 'Vente']],
+  tot: ['Total', 'Total'],
+  layerName: { supplier: ['supplier', 'fournisseur'], program: ['program', 'programme'], dealer: ['dealer', 'revendeur'] },
+  p6c: ['The coefficient is the one of the last layer that gives one for the code: 2.2 of the dealer on the pergola lines, 2 of the supplier on the lighting, for which the dealer wrote nothing. The net installation kit takes no discount from any layer. Without the buying group, the same pergola is bought {p2} and sold {s2}.',
+    'Le coefficient est celui de la dernière couche qui en donne un pour le code : 2,2 du revendeur sur les lignes de pergola, 2 du fournisseur sur l’éclairage, pour lequel le revendeur n’a rien écrit. Le kit de pose net ne prend aucune remise d’aucune couche. Sans la centrale, la même pergola est achetée {p2} et vendue {s2}.'],
+  p6d: ['Restrictions add up the same way, and the strictest wins. The supplier warns about bronze and the dealer blocks it: blocked, by the dealer. The supplier blocks anthracite and the dealer only warns about it: a layer never lifts a restriction of another, so it stays blocked by the supplier.',
+    'Les restrictions s’additionnent de la même façon, et la plus stricte l’emporte. Le fournisseur signale le bronze et le revendeur le bloque : bloqué, par le revendeur. Le fournisseur bloque l’anthracite et le revendeur ne fait que le signaler : une couche ne lève jamais la restriction d’une autre, il reste donc bloqué par le fournisseur.'],
+  p6e: ['Each layer has its own dates. On {date} the dealer’s own conditions have ended: the reader refuses the whole, it never prices with only some of the layers.',
+    'Chaque couche a ses propres dates. Le {date}, les conditions propres du revendeur ont pris fin : le lecteur refuse l’ensemble, il ne chiffre jamais avec une partie des couches seulement.'],
+  s134: ['§13.4 Layers of conditions', '§13.4 Couches de conditions'],
+  fixture2: ['Fixture of the layers on GitHub', 'Jeu des couches sur GitHub'],
+  h5: ['Read more', 'Pour aller plus loin'],
+  s13: ['§13 Dealer conditions', '§13 Conditions du revendeur'], s131: ['§13.1 Supplier agreements', '§13.1 Accords particuliers'], s133: ['§13.3 Restrictions', '§13.3 Restrictions'],
+  fixture: ['Conformance fixture on GitHub', 'Jeu de conformité sur GitHub'],
+  agr: ['Supplier agreements', 'Accords particuliers'],
+  back: ['Back to the home page', 'Retour à l’accueil'],
+};
+const dcSub = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const dcMd = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); // `code` in the strings
+function dcMock(F, L) {
+  const awning = F.tdoc.products.awning.properties;
+  const lab = (pid) => awning.find((p) => p.id === pid);
+  const props = Object.fromEntries(F.listed.properties.map((p) => [p.id, p]));
+  const row = (cls, ctrl, text, why) => `<div class="opt ${cls}">${ctrl}<span class="lab">${esc(text)}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}</div>`;
+  const choice = (pid) => {
+    const def = lab(pid), p = props[pid];
+    const rs = new Map((p.restrictions ?? []).filter((r) => r.value).map((r) => [r.value, r]));
+    const rows = def.values.map((v) => {
+      const r = rs.get(v.id), ok = p.allowed.includes(v.id);
+      if (!ok && r?.mode !== 'block') return null; // not allowed and not greyed out: left out (mode hide)
+      const ctrl = `<input type="radio" name="m-${pid}"${p.value === v.id ? ' checked' : ''}${ok ? '' : ' disabled'} aria-label="${esc(v.label)}">`;
+      return row(!ok ? 'off' : r?.mode === 'warn' ? 'warn' : '', ctrl, v.label, r ? (r.mode === 'warn' ? `⚠ ${r.text}` : r.text) : '');
+    }).filter(Boolean).join('');
+    return `<fieldset><legend>${esc(def.label)}</legend>${rows}</fieldset>`;
+  };
+  const flag = (pid) => {
+    const def = lab(pid), p = props[pid];
+    if (p.visible === false) return null;
+    const r = (p.restrictions ?? []).find((x) => !x.value);
+    return `<fieldset>${row(r ? 'off' : '', `<input type="checkbox"${r ? ' disabled' : ''} aria-label="${esc(def.label)}">`, def.label, r?.text)}</fieldset>`;
+  };
+  const notShown = [];
+  for (const def of awning) {
+    const p = props[def.id];
+    if (p.visible === false) notShown.push(def.label);
+    else for (const v of def.values ?? []) if (!p.allowed?.includes(v.id) && !(p.restrictions ?? []).some((r) => r.value === v.id && r.mode === 'block')) notShown.push(v.label);
+  }
+  const d = DCS;
+  return `<div class="dcmodes">
+  <div class="mock" aria-label="${esc(d.mockA[L.i])}"><h3>${esc(d.mockA[L.i])}</h3>${choice('operation')}${flag('heater')}</div>
+  <div class="mock" aria-label="${esc(d.mockB[L.i])}"><h3>${esc(d.mockB[L.i])}</h3>${choice('color')}<p class="gone">${esc(d.gone[L.i])} ${esc(notShown.join(', '))}</p></div>
+</div>`;
+}
+/** one case of the example: text, JSON excerpt, the viewer's screenshot, the reader's numbers, a link to the viewer */
+function dcCase(k, L) {
+  const i = L.i, d = DCS, n = d.numL;
+  const href = `/viewer/#example=${DC_EXAMPLE}&${k.link ?? k.hash}${L.code === 'fr' ? '&ui=fr&lang=fr' : ''}`.replace(/&/g, '&amp;');
+  const nums = (r) => {
+    if (!r) return '';
+    if (r.refused) return `<p class="dcnum"><b>${esc(n.date[i])} ${r.date}</b> · ${esc(n.refused[i])}</p><pre>${esc(r.refused)}</pre>`;
+    const parts = [`<b>${esc(n.date[i])} ${r.date}</b>`, ...(k.id === 'by-country' ? [`${esc(n.market[i])} ${r.market}`] : []), `${esc(n.status[i])} <code>${r.status}</code>`, `${esc(n.list[i])} ${r.unitTotal}`,
+      ...r.byLayer.map(([l, v]) => `${esc(n.after[i])} ${esc(d.layerWord[l][i])} ${v}`),
+      ...(r.agreement ? [`${esc(n.agreement[i])} <code>${r.agreement}</code>`] : []),
+      `<b>${esc(n.purchase[i])} ${r.purchaseTotal}</b>`, `<b>${esc(n.sale[i])} ${r.saleTotal}</b>`];
+    return `<p class="dcnum">${parts.join(' · ')}</p>`;
+  };
+  const img = `/assets/screens/conditions/${k.id}-${L.code}.webp`;
+  return `<li class="dccase" id="case-${k.id}">
+  <h3>${esc(k.t[i])}</h3>
+  <p>${dcMd(k.p[i])}</p>
+  <div class="dccase__body">
+    <div><p class="dclabel">${esc(d.inFile[i])}</p>${k.ex.map((e) => `<p class="dcfile"><code>${esc(e.file)}</code></p><pre>${esc(pretty(e.json))}</pre>`).join('')}</div>
+    <figure><p class="dclabel">${esc(d.seen[i])}</p><a href="${href}"><img src="${img}" alt="${esc(k.t[i])}" loading="lazy"></a></figure>
+  </div>
+  ${k.result ? `<p class="dclabel">${esc(d.nums[i])}</p>${nums(k.result)}${nums(k.result2)}` : ''}
+  <p><a class="btn btn-sm" href="${href}">${esc(d.openV[i])} →</a></p>
+</li>`;
+}
+
+function dealerConditionsPage(L) {
+  const O = LANGS[L.code === 'en' ? 'fr' : 'en'];
+  const url = `${ORIGIN}${dcPath(L)}`, i = L.i, d = DCS, F = dcFacts(L);
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': url, url, name: d.title[i], description: d.desc[i], inLanguage: L.code, isPartOf: { '@id': `${ORIGIN}/#site` }, about: { '@id': `${ORIGIN}/#spec` } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'OpenQuote Format', item: `${ORIGIN}${L.base}/` },
+      { '@type': 'ListItem', position: 2, name: d.h1[i], item: url }] }] };
+  const json = (v) => `<pre data-json>${esc(JSON.stringify(v, null, 2))}</pre>`;
+  const line = (v) => `<pre>${esc(oneline(v))}</pre>`;
+  const ag = F.agreement.advantages[0], pct = ag.effect.discount[0], coef = F.codeStd.coefficient;
+  const sub = { inForce: F.inForce, after: F.after, pct, from: ag.period.from, to: ag.period.to, cpct: F.codeStd.discounts[0], coef, list: F.dated[0].unitTotal };
+  const rows = F.dated.map((r) => `<tr><td>${r.date}</td><td>${r.unitTotal}</td><td>${r.purchaseTotal}</td><td>${r.saleTotal}</td><td><code>${esc(oneline(r.agreement))}</code></td></tr>`).join('');
+  const cards = Object.keys(d.cards).map((id) => {
+    const [h, p] = d.cards[id];
+    return `<li class="agrcard"><h3>${esc(h[i])}</h3><p>${dcMd(p[i])}</p><p><b>${esc(d.rest[i])}</b></p>${line(F.restr(id))}<p><b>${esc(d.ret[i])}</b></p>${line(F.cards[id])}</li>`;
+  }).join('\n');
+  const specBase = `${GH}/blob/main/spec/0.1/${L.code}/oqf-0.1${L.code === 'fr' ? '.fr' : ''}.md`;
+  const anchors = L.code === 'fr' ? { s13: '#13-conditions-du-revendeur', s131: '#131-accords-particuliers-des-fournisseurs' } : { s13: '#13-dealer-conditions', s131: '#131-supplier-agreements' };
+  return `<!doctype html>
+<html lang="${L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(d.title[i])}</title>
+<meta name="description" content="${esc(d.desc[i])}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="${L.code}" href="${url}"><link rel="alternate" hreflang="${O.code}" href="${ORIGIN}${dcPath(O)}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${dcPath(LANGS.en)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="${L.og}">
+<meta property="og:title" content="${esc(d.h1[i])} · OpenQuote Format"><meta property="og:description" content="${esc(d.desc[i])}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${ORIGIN}/og${L.ogSuffix}.png"><meta name="twitter:card" content="summary_large_image">
+${HEAD_ICONS}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="${dcPath(LANGS.en)}"${L.code === 'en' ? ' aria-current="page"' : ''} lang="en" data-lang="en">EN</a><a href="${dcPath(LANGS.fr)}"${L.code === 'fr' ? ' aria-current="page"' : ''} lang="fr" data-lang="fr">FR</a></nav></div></header>
+<main class="wrap prod agr dc" id="main">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="${L.base}/">OpenQuote Format</a> › <span>${esc(d.h1[i])}</span></nav>
+  <p class="eyebrow">Format 0.1</p>
+  <h1>${esc(d.h1[i])}</h1>
+  <p class="plead">${esc(d.lead[i])}</p>
+  <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>${esc(d.note[i])}</span></p>
+
+  <h2 id="cases">${esc(d.hx[i])}</h2>
+  <p>${esc(d.px[i])}</p>
+  <ul class="dccases">
+${F.cases.map((k) => dcCase(k, L)).join('\n')}
+  </ul>
+  <p class="btns"><a class="btn" href="${GH}/tree/main/examples/${DC_EXAMPLE}">${esc(d.exFiles[i])}</a></p>
+
+  <h2>${esc(d.h1a[i])}</h2>
+  <p>${esc(d.p1a[i])}</p>
+  <h3>(a) ${esc(d.ha[i])}</h3>
+  <p>${dcMd(d.pa1[i])}</p>
+  ${json(F.condHeader)}
+  <p>${esc(dcSub(d.pa2[i], sub))}</p>
+  <pre>${esc(F.refusal)}</pre>
+  <h3>(b) ${esc(d.hb[i])}</h3>
+  <p>${esc(dcSub(d.pb1[i], sub))}</p>
+  ${json(F.agreement)}
+  <p>${esc(dcSub(d.pb2[i], sub))}</p>
+  <table><thead><tr>${d.th[i].map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+  <p>${dcMd(d.pb3[i])}</p>
+
+  <h2>${esc(d.h2[i])}</h2>
+  <p>${dcMd(d.p2[i])}</p>
+  <ul class="pkids">${d.modes[i].map((m) => `<li>${dcMd(m)}</li>`).join('')}</ul>
+  <p>${esc(d.p2b[i])}</p>
+  <ul class="agrcards">
+${cards}
+  </ul>
+
+  <h2>${esc(d.h3[i])}</h2>
+  <p>${dcMd(d.p3[i])}</p>
+  ${dcMock(F, L)}
+
+  <h2>${esc(d.h4[i])}</h2>
+  <p>${dcMd(d.p4[i])}</p>
+  ${line(F.forced.input)}${line(F.forced.out)}
+  <p>${esc(d.p4b[i])}</p>
+  ${line(F.forcedOpt.input)}${line(F.forcedOpt.out)}
+  <p>${dcMd(d.p4c[i])}</p>
+  ${line({ default: F.dflt.rule })}${line(F.dflt.out)}
+
+  <h2>${esc(d.h6[i])}</h2>
+  <p>${dcMd(d.p6[i])}</p>
+  ${F.layers.docs.map((x) => line(x)).join('')}
+  <p>${dcMd(dcSub(d.p6b[i], { date: F.layers.date, list: F.layers.unitTotal }))}</p>
+  <table><thead><tr>${d.th6[i].map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${F.layers.lines.map((l) => `<tr><td>${esc(l.label ?? l.id)}</td><td>${l.amount}</td>${l.after.map((x) => `<td>${x}</td>`).join('')}<td>${l.coefficient}${l.from ? ` (${esc(d.layerName[l.from][i])})` : ''}</td><td>${l.sale}</td></tr>`).join('')}<tr><th>${esc(d.tot[i])}</th><th>${F.layers.unitTotal}</th>${F.layers.byLayer.map((x) => `<th>${x}</th>`).join('')}<th></th><th>${F.layers.saleTotal}</th></tr></tbody></table>
+  <p>${esc(dcSub(d.p6c[i], { p2: F.layers.two.purchaseTotal, s2: F.layers.two.saleTotal }))}</p>
+  <p>${esc(d.p6d[i])}</p>
+  ${F.layers.restrictions.map((x) => line(x)).join('')}${line(F.layers.color)}
+  <p>${esc(dcSub(d.p6e[i], { date: F.layers.refusalDate }))}</p>
+  <pre>${esc(F.layers.refusal)}</pre>
+
+  <h2>${esc(d.h5[i])}</h2>
+  <p class="btns"><a class="btn btn-primary" href="${specBase}${anchors.s13}">${esc(d.s13[i])}</a> <a class="btn" href="${specBase}${anchors.s131}">${esc(d.s131[i])}</a> <a class="btn" href="${specBase}#133-restrictions">${esc(d.s133[i])}</a> <a class="btn" href="${specBase}#134-${L.code === 'fr' ? 'couches-de-conditions' : 'layers-of-conditions'}">${esc(d.s134[i])}</a> <a class="btn" href="${GH}/tree/main/conformance/0.1/valid/dealer-restrictions">${esc(d.fixture[i])}</a> <a class="btn" href="${GH}/tree/main/conformance/0.1/valid/conditions-layers">${esc(d.fixture2[i])}</a></p>
+  <p><a href="${agrPath(L)}">${esc(d.agr[i])}</a></p>
+  <p class="pmore"><a href="${L.base}/">← ${esc(d.back[i])}</a></p>
+</main>
+</body></html>
+`;
+}
+
 mkdirSync(join(SITE, 'fr'), { recursive: true });
 for (const L of [LANGS.en, LANGS.fr]) {
   rmSync(join(SITE, L.base.slice(1), PDIR[L.i]), { recursive: true, force: true }); // pages of removed products go away
@@ -257,6 +750,16 @@ for (const L of [LANGS.en, LANGS.fr]) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), withAnalytics(productPage(s, L)));
   }
+}
+for (const L of [LANGS.en, LANGS.fr]) {
+  const dir = join(SITE, agrPath(L));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), withAnalytics(agreementsPage(L)));
+}
+for (const L of [LANGS.en, LANGS.fr]) {
+  const dir = join(SITE, dcPath(L));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), withAnalytics(dealerConditionsPage(L)));
 }
 writeFileSync(join(SITE, 'index.html'), withAnalytics(render(LANGS.en)));
 writeFileSync(join(SITE, 'fr', 'index.html'), withAnalytics(render(LANGS.fr)));
@@ -287,6 +790,7 @@ writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${ORIGIN}/</loc><lastmod>${day}</lastmod>${alt}</url>
   <url><loc>${ORIGIN}/fr/</loc><lastmod>${day}</lastmod>${alt}</url>
+  ${[agrPath, dcPath].flatMap((pathOf) => [LANGS.en, LANGS.fr].map((L) => `<url><loc>${ORIGIN}${pathOf(L)}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${pathOf(M)}"/>`).join('')}</url>`)).join('\n  ')}
   <url><loc>${ORIGIN}/viewer/</loc><lastmod>${day}</lastmod></url>
   <url><loc>${ORIGIN}/llms.txt</loc><lastmod>${day}</lastmod></url>
 ${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => {

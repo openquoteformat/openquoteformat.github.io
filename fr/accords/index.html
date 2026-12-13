@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accords particuliers · OpenQuote Format</title>
+<meta name="description" content="Les accords particuliers dans OpenQuote Format : remises de saison, prix nets, frais offerts et codes promo sur le prix d’achat, avec des exemples fictifs à ouvrir dans le visualiseur.">
+<link rel="canonical" href="https://openquoteformat.org/fr/accords/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/accords/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/agreements/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/agreements/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Accords particuliers · OpenQuote Format"><meta property="og:description" content="Les accords particuliers dans OpenQuote Format : remises de saison, prix nets, frais offerts et codes promo sur le prix d’achat, avec des exemples fictifs à ouvrir dans le visualiseur."><meta property="og:url" content="https://openquoteformat.org/fr/accords/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/accords/","url":"https://openquoteformat.org/fr/accords/","name":"Accords particuliers · OpenQuote Format","description":"Les accords particuliers dans OpenQuote Format : remises de saison, prix nets, frais offerts et codes promo sur le prix d’achat, avec des exemples fictifs à ouvrir dans le visualiseur.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"},"about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Accords particuliers","item":"https://openquoteformat.org/fr/accords/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="/agreements/" lang="en" data-lang="en">EN</a><a href="/fr/accords/" aria-current="page" lang="fr" data-lang="fr">FR</a></nav></div></header>
+<main class="wrap prod agr" id="main">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="/fr/">OpenQuote Format</a> › <span>Accords particuliers</span></nav>
+  <p class="eyebrow">Format 0.1</p>
+  <h1>Accords particuliers</h1>
+  <p class="plead">Promotions, prix négociés, franco abaissé, frais offerts, code à saisir : ce qu’un fournisseur accorde à certains revendeurs, dans un fichier à part, sans toucher au tarif.</p>
+  <h2>À quoi ça sert</h2>
+  <p>Un accord n’agit que sur le prix d’achat : le tarif reste le même pour tous, les conditions du revendeur (remise et coefficient) passent d’abord, puis les avantages des accords s’appliquent. Le prix de vente découle du coefficient. Le fournisseur recalcule toujours la commande : le programme du revendeur montre les avantages, la réponse du fournisseur fait foi.</p>
+  <h2>Trois documents</h2>
+  <ul class="pkids"><li><b>Le tarif</b> : les produits, options et prix catalogue, les mêmes pour tous.</li><li><b>Les conditions du revendeur</b> : la remise et le coefficient du revendeur, par code de remise.</li><li><b>L’accord particulier</b> : les avantages accordés pour une période, à certains revendeurs, groupes ou marchés, avec son propre code si besoin.</li></ul>
+  <h2>Exemples fictifs</h2>
+  <p>Chaque lien ouvre le visualiseur sur le tarif d’exemple avec ses cinq accords chargés. Le fournisseur, les prix et les codes sont inventés.</p>
+  <ul class="agrcards">
+<li class="agrcard"><h3>Une remise de saison, et une meilleure dans le même groupe</h3><p>5 % sur la gamme stores-écrans jusqu’au 31 octobre, 8 % de fidélité dans le même groupe : seule la meilleure s’applique. 584,25 devient 537,51.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-10-02&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+<li class="agrcard"><h3>Une remise sur une couleur</h3><p>Le supplément RAL 7016 à moitié prix, pour le store banne.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-10-02&amp;product=awning&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+<li class="agrcard"><h3>Le prix net d’un modèle pour un client</h3><p>Le revendeur D-0042 achète le store zip à 740,00 net : un avantage exclusif, les autres remises sont refusées et le disent.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-10-02&amp;dealer=D-0042&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+<li class="agrcard"><h3>Un franco abaissé pour un pays</h3><p>Port gratuit en Belgique dès 300 au lieu de 500.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-10-02&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+<li class="agrcard"><h3>Frais de laquage offerts pendant une période</h3><p>Les frais de mise en route sont offerts en novembre, et montrés au client. Changez la date de commande pour les voir commencer et s’arrêter.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-11-10&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+<li class="agrcard"><h3>Un code promo à saisir</h3><p>3 % sur tout, seulement avec le code AUTOMNE26 : sans lui l’avantage attend, avec lui le prix baisse.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-10-02&amp;code=AUTOMNE26&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+<li class="agrcard"><h3>Un cumul refusé</h3><p>Avec le prix net exclusif, le code du salon est refusé : le visualiseur montre quel avantage et pourquoi.</p><p><a class="btn btn-sm" href="/viewer/#example=supplier-agreements&product=screen_zip&market=BE&amp;odate=2026-10-02&amp;dealer=D-0042&amp;code=AUTOMNE26&amp;lang=fr">Ouvrir dans le visualiseur →</a></p></li>
+  </ul>
+  <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Le code à essayer : AUTOMNE26. Saisissez-le dans le champ « Ajouter un code » du panneau Accords particuliers ; le visualiseur dit pourquoi un code est refusé (inconnu, expiré, autre produit).</span></p>
+  <h2>La date qui compte</h2>
+  <p>Les avantages sont chiffrés pour le jour où la commande est lancée chez le fournisseur, pas pour aujourd’hui. Le visualiseur prévoit ce jour (aujourd’hui plus 30 jours par défaut, réglable) et prévient quand une promotion se termine avant.</p>
+  <p>Vue revendeur : le prix d’achat, la remise et le nom de chaque avantage. Vue client : le prix de vente, et seulement les avantages que le fournisseur a marqués comme visibles.</p>
+  <p>Les remises entre deux dates et les produits que le revendeur ne peut pas chiffrer sont dans les conditions du revendeur : <a href="/fr/conditions/">Conditions du revendeur</a>.</p>
+  <p class="pmore"><a href="/fr/">← Retour à l’accueil</a></p>
+</main>
+</body></html>
