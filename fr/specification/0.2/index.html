@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.2 · Spécification</title>
+<meta name="description" content="OpenQuote Format 0.2, brouillon de travail : partie 0 fondations, partie 1 base, partie 2 commande, partie 3 impression, annexe A référence des fonctions. À lire en ligne ou en PDF.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.2/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.2/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.2/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.2/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="OpenQuote Format 0.2 · Spécification"><meta property="og:description" content="OpenQuote Format 0.2, brouillon de travail : partie 0 fondations, partie 1 base, partie 2 commande, partie 3 impression, annexe A référence des fonctions. À lire en ligne ou en PDF."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.2/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.2/","url":"https://openquoteformat.org/fr/specification/0.2/","name":"OpenQuote Format 0.2 · Spécification","description":"OpenQuote Format 0.2, brouillon de travail : partie 0 fondations, partie 1 base, partie 2 commande, partie 3 impression, annexe A référence des fonctions. À lire en ligne ou en PDF.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"OpenQuote Format 0.2","item":"https://openquoteformat.org/fr/specification/0.2/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/specification/0.2/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL COURANT 0.2</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/specification/0.2/changes/">Changements depuis la 0.1</a>
+    <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Version précédente : 0.1 sur GitHub</a>
+    <a class="dl" href="/specification/0.2/pdf/openquote-format-0.2-fr.pdf">Télécharger en PDF (PDF)</a></div></div>
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1>OpenQuote Format 0.2</h1><p class="lead2">Brouillon de travail. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.</p>
+<h2>Les parties</h2><div class="tbl"><table><tbody><tr><th><a href="/fr/specification/0.2/part-0/">Partie 0 · Fondations</a></th><td>Références, termes, classes de conformité, modules facultatifs, versions et changements depuis la 0.1.</td><td><a href="/specification/0.2/part-0/" hreflang="en">EN</a></td></tr><tr><th><a href="/fr/specification/0.2/part-1/">Partie 1 · Base</a></th><td>Le document de tarif, les expressions, le calcul, le résultat, les conditions du revendeur, les accords particuliers, les cas de conformité.</td><td><a href="/specification/0.2/part-1/" hreflang="en">EN</a></td></tr><tr><th><a href="/fr/specification/0.2/part-2/">Partie 2 · Commande</a></th><td>Envoyer un produit configuré au fournisseur, et l’accusé de réception.</td><td><a href="/specification/0.2/part-2/" hreflang="en">EN</a></td></tr><tr><th><a href="/fr/specification/0.2/part-3/">Partie 3 · Impression (module facultatif)</a></th><td>Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.</td><td><a href="/specification/0.2/part-3/" hreflang="en">EN</a></td></tr><tr><th><a href="/fr/specification/0.2/annex-a/">Annexe A · Référence des fonctions</a></th><td>Chaque balise et chaque filtre des gabarits d’impression, avec paramètres, droits et exemples. Généré depuis le catalogue des fonctions.</td><td><a href="/specification/0.2/annex-a/" hreflang="en">EN</a></td></tr><tr><th><a href="/fr/specification/0.2/part-4-factory/">Partie 4 · Usine (réservée, annoncée pour la 0.3)</a></th><td>Une note, non normative : les noms réservés pour les bons de commande fournisseur, prévus pour la 0.3.</td><td><a href="/specification/0.2/part-4-factory/" hreflang="en">EN</a></td></tr></tbody></table></div>
+<p><a href="/fr/specification/0.2/changes/"><b>Changements de la 0.1 à la 0.2</b></a> · <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Lire la 0.1 sur GitHub</a></p>
+<h2>Télécharger toute la spécification</h2><p>Un PDF avec une page de garde, un sommaire avec numéros de page et toutes les parties. Il est fabriqué avec l’outil d’impression de ce projet, à partir des mêmes fichiers Markdown.</p><div class="btnrow"><a class="btn " href="/specification/0.2/pdf/openquote-format-0.2-en.pdf" download>Spécification 0.2, anglais (PDF) · 2.7 MB</a><a class="btn btn-primary" href="/specification/0.2/pdf/openquote-format-0.2-fr.pdf" download>Spécification 0.2, français (PDF) · 2.8 MB</a></div>
+<h2>À côté du texte</h2>
+<ul class="cards2">
+<li><h3>Référence des fonctions, une page par fonction</h3><p>39 fonctions, chacune avec ses exemples rendus.</p><a class="more" href="/fr/functions/">Ouvrir →</a></li>
+<li><h3>Galerie d’impression</h3><p>Chaque exemple dans chaque style d’impression, en français et en anglais.</p><a class="more" href="/fr/print/gallery/">Ouvrir →</a></li>
+<li><h3>Guides</h3><p>Imprimer votre tarif, écrire un modèle d’impression, écrire un moteur de rendu.</p><a class="more" href="/fr/guides/">Ouvrir →</a></li>
+<li><h3>Schémas JSON 0.2</h3><p>Schémas de chaque document, avec ceux du module d’impression.</p><a class="more" href="https://github.com/openquoteformat/spec/tree/main/schemas/0.2">GitHub →</a></li>
+<li><h3>Suite de conformité 0.2 : module d’impression</h3><p>Paquets valides et invalides, un paquet invalide par règle.</p><a class="more" href="https://github.com/openquoteformat/spec/tree/main/conformance/0.2/print">GitHub →</a></li>
+<li><h3>Le catalogue des fonctions (JSON, CC0)</h3><p>La source unique de la référence des fonctions.</p><a class="more" href="https://github.com/openquoteformat/spec/blob/main/print/0.2/functions.json">GitHub →</a></li>
+</ul>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

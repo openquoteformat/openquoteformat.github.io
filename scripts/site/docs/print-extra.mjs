@@ -71,7 +71,7 @@ export function buildPrintExtra() {
       const steps = T.s_steps.map((x) => `<li>${esc(x[i])}</li>`).join('');
       const main = `<h1>${esc(t('s_h1', L))}</h1><p class="lead2">${esc(t('s_lead', L))}</p>
 ${NOTICE(t('s_info', L))}
-<p><a class="btn btn-sm" href="${L.base}/spec/0.2/part-3/#${SLUG.s14[i]}">${i ? 'Lire la partie 3, §14' : 'Read Part 3, §14'} →</a> <a class="btn btn-sm" href="${GH}/tree/main/print/0.2/starters">GitHub</a></p>
+<p><a class="btn btn-sm" href="${L.base}/specification/0.2/part-3/#${SLUG.s14[i]}">${i ? 'Lire la partie 3, §14' : 'Read Part 3, §14'} →</a> <a class="btn btn-sm" href="${GH}/tree/main/print/0.2/starters">GitHub</a></p>
 <h2 id="how">${esc(t('s_how', L))}</h2><ol>${steps}</ol><p>${esc(t('s_rights', L))}</p>
 <pre><code>cp -r spec/print/0.2/starters/classic   my-package/print/models/classic
 cp    spec/print/0.2/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>

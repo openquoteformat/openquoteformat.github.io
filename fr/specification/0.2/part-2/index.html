@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.2 : partie 2, la commande</title>
+<meta name="description" content="Envoyer un produit configuré au fournisseur, et l’accusé de réception.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.2/part-2/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.2/part-2/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.2/part-2/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.2/part-2/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="OpenQuote Format 0.2 : partie 2, la commande"><meta property="og:description" content="Envoyer un produit configuré au fournisseur, et l’accusé de réception."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.2/part-2/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.2/part-2/","url":"https://openquoteformat.org/fr/specification/0.2/part-2/","name":"OpenQuote Format 0.2 : partie 2, la commande","description":"Envoyer un produit configuré au fournisseur, et l’accusé de réception.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/fr/specification/0.2/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.2 : partie 2, la commande (brouillon de travail)","item":"https://openquoteformat.org/fr/specification/0.2/part-2/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.2 : partie 2, la commande (brouillon de travail)","inLanguage":"fr","version":"0.2","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/specification/0.2/part-2/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-objet":"1-scope","2-document-de-commande":"2-order-document","3-règles-dune-commande":"3-rules-of-an-order","4-contrôle-dune-commande":"4-checking-an-order","5-accusé-de-réception":"5-acknowledgement","6-hors-version-02":"6-not-in-02"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL COURANT 0.2</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/specification/0.2/changes/">Changements depuis la 0.1</a>
+    <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Version précédente : 0.1 sur GitHub</a>
+    <a class="dl" href="/specification/0.2/pdf/openquote-format-0.2-fr.pdf">Télécharger en PDF (PDF)</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts" aria-label="Parties"><a href="/fr/specification/0.2/part-0/">Partie 0 · Fondations</a><a href="/fr/specification/0.2/part-1/">Partie 1 · Base</a><a href="/fr/specification/0.2/part-2/" aria-current="page">Partie 2 · Commande</a><a href="/fr/specification/0.2/part-3/">Partie 3 · Impression (module facultatif)</a><a href="/fr/specification/0.2/annex-a/">Annexe A · Référence des fonctions</a><a href="/fr/specification/0.2/part-4-factory/">Partie 4 · Usine (réservée, annoncée pour la 0.3)</a></nav><ul><li><a href="#1-objet" data-lvl="2">1. Objet</a></li><li><a href="#2-document-de-commande" data-lvl="2">2. Document de commande</a></li><li><a href="#3-règles-dune-commande" data-lvl="2">3. Règles d’une commande</a></li><li><a href="#4-contrôle-dune-commande" data-lvl="2">4. Contrôle d’une commande</a></li><li><a href="#5-accusé-de-réception" data-lvl="2">5. Accusé de réception</a></li><li><a href="#6-hors-version-02" data-lvl="2">6. Hors version 0.2</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-02--partie-2-la-commande-brouillon-de-travail">OpenQuote Format 0.2 : partie 2, la commande (brouillon de travail)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.2/fr/part-2-order.fr.md">Source sur GitHub</a></p>
+<p>Statut : <strong>brouillon de travail 0.2</strong>. Ce fichier est la <strong>traduction française</strong> du texte normatif anglais <a href="/specification/0.2/part-2/">part-2-order.md</a>. En cas de différence, le texte anglais fait foi.</p>
+<p>La partie 1 (<a href="/fr/specification/0.2/part-1/">oqf-0.2.fr.md</a>) définit le tarif et le résultat d’une configuration. Cette partie définit comment des articles configurés sont <strong>envoyés au fournisseur</strong> et comment le fournisseur <strong>répond</strong>, sans que rien soit ressaisi. Les numéros de section de la partie 1 sont écrits « partie 1 §n ».</p>
+<p>Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, PEUT se lisent comme MUST, MUST NOT, SHOULD, MAY dans la RFC 2119.</p>
+<p>Sommaire : 1 Objet · 2 Document de commande · 3 Règles d’une commande · 4 Contrôle d’une commande · 5 Accusé de réception · 6 Hors version 0.2</p>
+<hr>
+<h2 id="1-objet">1. Objet<a class="anchor" href="#1-objet" aria-label="#">#</a></h2>
+<p>Une <strong>commande</strong> porte un ou plusieurs articles configurés d’un revendeur à un fournisseur, avec l’identité du tarif qui a servi à les configurer. Un <strong>accusé de réception</strong> est la réponse du fournisseur.</p>
+<p>La façon dont les documents voyagent (fichier, courriel, service web, EDI) n’est pas définie ici. Les deux documents sont en JSON, UTF-8, décrits par <code>schemas/0.2/order.schema.json</code> et <code>schemas/0.2/acknowledgement.schema.json</code>.</p>
+<p>Une commande ne porte pas les conditions du revendeur (partie 1 §13), ni le contenu des accords particuliers du fournisseur (partie 1 §13.1) : le fournisseur connaît ce qu’il a accordé. Elle nomme les accords sur lesquels le revendeur s’est appuyé, et les codes tapés, pour que le fournisseur puisse recalculer.</p>
+<hr>
+<h2 id="2-document-de-commande">2. Document de commande<a class="anchor" href="#2-document-de-commande" aria-label="#">#</a></h2>
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.2&quot;,
+  &quot;order&quot;: {
+    &quot;id&quot;: &quot;D-2026-00417&quot;, &quot;date&quot;: &quot;2026-11-12&quot;,
+    &quot;reference&quot;: &quot;Chantier Martin&quot;, &quot;requestedDelivery&quot;: &quot;2026-12-08&quot;,
+    &quot;comment&quot;: &quot;Livraison le matin&quot;
+  },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;demo&quot; },
+  &quot;dealer&quot;: {
+    &quot;id&quot;: &quot;FR-80-0042&quot;, &quot;name&quot;: &quot;Fermetures du Nord&quot;, &quot;account&quot;: &quot;C01234&quot;,
+    &quot;contact&quot;: { &quot;name&quot;: &quot;A. Durand&quot;, &quot;email&quot;: &quot;commandes@example.com&quot;, &quot;phone&quot;: &quot;+33 3 00 00 00 00&quot; }
+  },
+  &quot;delivery&quot;: {
+    &quot;name&quot;: &quot;Fermetures du Nord, dépôt&quot;,
+    &quot;address&quot;: { &quot;lines&quot;: [&quot;12 rue des Ateliers&quot;], &quot;postalCode&quot;: &quot;80000&quot;, &quot;city&quot;: &quot;Amiens&quot;, &quot;country&quot;: &quot;FR&quot; },
+    &quot;contact&quot;: { &quot;name&quot;: &quot;Réception&quot;, &quot;phone&quot;: &quot;+33 3 00 00 00 01&quot; },
+    &quot;instructions&quot;: &quot;Quai n° 2&quot;
+  },
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_outdoor&quot;, &quot;version&quot;: &quot;2026.1&quot;, &quot;sha256&quot;: &quot;…&quot; },
+  &quot;items&quot;: [
+    { &quot;line&quot;: 1, &quot;mark&quot;: &quot;Terrasse sud&quot;,
+      &quot;input&quot;: { &quot;product&quot;: &quot;bioclim_px&quot;, &quot;stage&quot;: &quot;order&quot;, &quot;values&quot;: { &quot;width&quot;: 4500, &quot;drain_side&quot;: &quot;left&quot; } },
+      &quot;result&quot;: { &quot;…&quot;: &quot;the result of Part 1 §12 for this input&quot; } }
+  ]
+}
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oqf</code></td>
+<td>version de la spécification</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>order.id</code></td>
+<td>numéro de commande du revendeur : chaîne non vide de 64 caractères au plus</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>order.date</code></td>
+<td>date à laquelle le revendeur émet la commande (date ISO 8601)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>order.reference</code></td>
+<td>texte libre : chantier, dossier du client final</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>order.requestedDelivery</code></td>
+<td>date de livraison demandée</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>order.comment</code></td>
+<td>texte libre pour le fournisseur</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>order.market</code></td>
+<td>le marché des lignes et des règles de panier (partie 1 §9.9) : un code de pays ou <code>null</code> ; l’absence signifie le marché par défaut du tarif</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>supplier.id</code></td>
+<td>le fournisseur à qui la commande est adressée (une clé, partie 1 §2.1)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>dealer.id</code></td>
+<td>l’identifiant du revendeur (chaîne non vide)</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>dealer.name</code>, <code>dealer.account</code>, <code>dealer.contact</code></td>
+<td>nom, numéro de compte client chez le fournisseur, contact</td>
+<td><code>name</code> oui</td>
+</tr>
+<tr>
+<td><code>delivery</code></td>
+<td>où livrer : <code>name</code>, <code>address</code>, <code>contact</code>, <code>instructions</code></td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>tariff</code></td>
+<td>le tarif qui a servi à configurer les articles : <code>id</code>, <code>version</code> et <code>sha256</code></td>
+<td><code>id</code>, <code>version</code> oui</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>les articles commandés, au moins un</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>basket</code></td>
+<td>les lignes que le tarif définit pour la commande dans son ensemble (partie 1 §9.9) : <code>{ &quot;lines&quot;, &quot;itemsTotal&quot;, &quot;total&quot; }</code>, ci-dessous</td>
+<td>lorsque le tarif a <code>basketLines</code> ou <code>basketRules</code></td>
+</tr>
+<tr>
+<td><code>agreements</code></td>
+<td>les accords particuliers du fournisseur (partie 1 §13.1) que le programme du revendeur a appliqués aux prix de la commande : <code>[{ &quot;id&quot;, &quot;version&quot;, &quot;codes&quot;? }]</code>, <code>codes</code> étant les codes tapés</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>purchaseTotal</code></td>
+<td>le total d’achat obtenu par le programme du revendeur avec les conditions et les accords (chaîne décimale) ; indicatif</td>
+<td>non</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un <strong>contact</strong> est <code>{ &quot;name&quot;?, &quot;email&quot;?, &quot;phone&quot;? }</code>. Une <strong>adresse</strong> est <code>{ &quot;lines&quot;: [1 à 4 chaînes], &quot;postalCode&quot;?, &quot;city&quot;, &quot;country&quot; }</code>, <code>country</code> étant un code ISO 3166-1 alpha-2.</p>
+<p><code>tariff.sha256</code> est l’empreinte SHA-256, en hexadécimal minuscule, des octets de <code>manifest.json</code> pour un paquet, ou du document de tarif quand le tarif est un document seul. Elle DEVRAIT être présente. Les empreintes se comparent sans tenir compte de la casse.</p>
+<p>Un <strong>article commandé</strong> (une entrée de <code>items</code>, partie 0 §3) a :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>numéro de ligne dans la commande : entier d’au moins 1, unique dans la commande</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>mark</code></td>
+<td>texte libre qui repère l’article sur le chantier (« Fenêtre cuisine »)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>l’entrée de la partie 1 §11.1, avec <code>stage</code> égal à <code>order</code></td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>le résultat de la partie 1 §12 pour cette entrée</td>
+<td>oui</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le <strong>panier</strong> d’une commande est ce que le tarif ajoute aux articles dans leur ensemble : des frais de mise en route dus une fois par commande, un port, une remise sur la quantité de la commande (partie 1 §9.9). Il a les membres du résultat d’un panier qui ne dépendent d’aucun texte : <code>lines</code> (les lignes du panier, comme les lignes d’un article, partie 1 §12), <code>itemsTotal</code> (la somme des <code>total</code> des articles, contribution écologique exclue) et <code>total</code> (<code>itemsTotal</code> plus les lignes). Les articles sont ceux de la commande, calculés ensemble par le tarif ; le programme du revendeur écrit ce qu’il a obtenu.</p>
+<pre><code class="language-json">&quot;basket&quot;: { &quot;lines&quot;: [ { &quot;id&quot;: &quot;carriage&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;amount&quot;: &quot;45.00&quot;, &quot;discountCode&quot;: &quot;std&quot;, &quot;visibility&quot;: &quot;customer&quot; } ],
+            &quot;itemsTotal&quot;: &quot;300.00&quot;, &quot;total&quot;: &quot;345.00&quot; }
+</code></pre>
+<p>La quantité d’un article commandé est <code>input.quantity</code>. Le <strong>marché</strong> d’un article commandé est <code>input.market</code> et <code>result.market</code> (partie 1 §3.1) : chaque article a le sien, puisqu’une commande peut contenir des articles vendus dans des pays différents ; le pays de l’adresse de livraison n’est pas le marché, sauf si l’entrée le dit.</p>
+<hr>
+<h2 id="3-règles-dune-commande">3. Règles d’une commande<a class="anchor" href="#3-règles-dune-commande" aria-label="#">#</a></h2>
+<ol>
+<li>Une commande est pour <strong>un fournisseur et une version de tarif</strong>. Des articles configurés avec plusieurs tarifs vont dans plusieurs commandes.</li>
+<li><code>tariff.id</code> et <code>tariff.version</code> de la commande, et <code>result.tariff</code> de chaque article commandé, DOIVENT être égaux.</li>
+<li>Chaque article commandé DOIT avoir <code>input.stage</code> égal à <code>order</code>, et son <code>result.status</code> DOIT être <code>ok</code> : une configuration bloquée, ou sur demande, ne peut pas être commandée.</li>
+<li>Chaque <code>result</code> DOIT être le résultat du calcul de son <code>input</code> avec la version de tarif nommée (§4).</li>
+<li>Les numéros <code>line</code> DOIVENT être uniques.
+5a. Lorsque le tarif a <code>basketLines</code> ou <code>basketRules</code> (partie 1 §9.9), la commande DOIT porter <code>basket</code>, et le panier que le tarif donne pour les articles de la commande DOIT avoir le statut <code>ok</code> : une règle de panier qui interdit, ou une ligne de panier indisponible ou sur demande, refuse la commande comme le fait un article bloqué.</li>
+<li>La version de tarif qui s’applique est celle qui est valide à la <strong>date de commande au fournisseur</strong> (partie 0 §3, partie 1 §3) : la date à laquelle le fournisseur enregistre la commande. Un revendeur DEVRAIT recalculer ses articles commandés avec la version valide à <code>order.date</code> avant l’envoi, et prévenir l’utilisateur quand un montant a changé depuis le devis.</li>
+</ol>
+<hr>
+<h2 id="4-contrôle-dune-commande">4. Contrôle d’une commande<a class="anchor" href="#4-contrôle-dune-commande" aria-label="#">#</a></h2>
+<p>Un programme <strong>contrôle</strong> une commande par rapport à un tarif comme suit. La commande est <strong>acceptée par le contrôle</strong> quand aucune étape n’échoue.</p>
+<ol>
+<li>
+<p>La commande respecte le schéma.</p>
+</li>
+<li>
+<p>Les <code>supplier.id</code>, <code>tariff.id</code> et <code>tariff.version</code> du tarif sont ceux de la commande. Quand <code>tariff.sha256</code> est présent et que le tarif est disponible avec ses octets, l’empreinte correspond (les empreintes se comparent sans tenir compte de la casse).</p>
+</li>
+<li>
+<p>Les règles du §3 sont respectées.</p>
+</li>
+<li>
+<p>Pour chaque article commandé, le calcul de <code>input</code> avec le tarif donne un résultat <strong>égal</strong> à <code>result</code> : les mêmes <code>product</code>, <code>stage</code>, <code>market</code>, <code>hidden</code>, <code>quantity</code>, <code>status</code>, <code>unitTotal</code>, <code>total</code> et <code>orderCode</code> ; les mêmes propriétés avec les mêmes <code>visible</code>, <code>value</code> et <code>origin</code> ; les mêmes lignes avec les mêmes <code>id</code>, <code>kind</code>, <code>amount</code>, <code>discountCode</code>, <code>visibility</code> et <code>net</code> (absent compte pour <code>false</code>), dans le même ordre ; les mêmes <code>eco</code> (la contribution écologique par éco-organisme, partie 1 §9.7 : les mêmes <code>scheme</code>, <code>taxCategory</code>, <code>unitAmount</code> et <code>total</code>, dans le même ordre, et aucun lorsqu’il n’y en a pas) et les mêmes <code>measures</code> (partie 1 §4.4 : les mêmes <code>id</code>, <code>unit</code>, <code>value</code> et <code>total</code>, dans le même ordre) ; les mêmes <code>performances</code> (partie 1 §4.5 : les mêmes <code>id</code>, <code>value</code>, <code>unit</code>, <code>unitText</code> et <code>standard</code>, dans le même ordre, et aucune lorsqu’il n’y en a pas) et les mêmes <code>certifications</code> (partie 1 §4.6 : les mêmes <code>id</code>, <code>scheme</code>, <code>reference</code>, <code>level</code> et <code>validTo</code>, dans le même ordre, et aucune lorsqu’il n’y en a pas) ; notez que <code>unitTotal</code> et <code>total</code> n’incluent pas la contribution écologique ; les mêmes messages par <code>code</code>, <code>rule</code>, <code>severity</code> et <code>on</code>, dans n’importe quel ordre ; et de même pour chaque exemplaire de chaque composant, récursivement (l'<code>assembly</code> d’une entrée de composant, partie 1 §6, est déclaré par le tarif, ne change aucun calcul et n’est pas comparé ; une commande est présentée comme un seul article avec ses exemplaires dessous, partie 1 §12.4). Les nombres sont comparés numériquement, les montants comme du texte. <code>text</code>, <code>label</code> et <code>visual</code> ne sont pas comparés. Un exemplaire est calculé à l’étape de son parent (partie 1 §11.1) : le <code>stage</code> comparé pour un exemplaire est donc celui de l’article commandé.</p>
+</li>
+<li>
+<p>Lorsque la commande porte <code>basket</code>, ou que le tarif a <code>basketLines</code> ou <code>basketRules</code>, les articles de la commande (leur <code>input</code>, dans l’ordre de <code>items</code>) sont calculés ensemble comme un panier (partie 1 §9.9, avec le marché <code>order.market</code>). Le statut du panier est <code>ok</code> (§3 règle 5a), et <code>basket</code> a les mêmes <code>lines</code> (les mêmes <code>id</code>, <code>kind</code>, <code>amount</code>, <code>discountCode</code>, <code>visibility</code>, <code>net</code> (absent compte pour <code>false</code>) et <code>taxCategory</code>, dans le même ordre), le même <code>itemsTotal</code> et le même <code>total</code>. Les montants sont comparés comme du texte.</p>
+</li>
+</ol>
+<p><strong>Accords et total d’achat.</strong> Le contrôle d’une commande compare des montants catalogue, jamais des prix d’achat : <code>agreements</code> et <code>purchaseTotal</code> n’y prennent donc aucune part. Quand la commande porte <code>agreements</code>, le fournisseur DEVRAIT recalculer les prix d’achat avec ses propres conditions et les accords en vigueur à la date où il enregistre la commande (partie 1 §13.2), quel que soit ce qu’a obtenu le programme du revendeur : un code faux, un accord terminé ou qui n’est pas celui du revendeur donne un autre prix, et un écart avec <code>purchaseTotal</code> n’est pas une erreur de la commande ; le fournisseur le dit dans le <code>message</code> de l’accusé de réception (§5).</p>
+<p>Le contrôle ne compare pas les dates : la version de tarif qui s’applique est décidée par le fournisseur (§3 règle 6).</p>
+<p>Un fournisseur DOIT contrôler une commande avant de l’enregistrer. Une différence à l’étape 4 signifie que le programme du revendeur et le tarif ne sont pas d’accord : la commande est refusée, jamais corrigée en silence.</p>
+<hr>
+<h2 id="5-accusé-de-réception">5. Accusé de réception<a class="anchor" href="#5-accusé-de-réception" aria-label="#">#</a></h2>
+<p>Le fournisseur répond à une commande par un accusé de réception.</p>
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.2&quot;,
+  &quot;acknowledgement&quot;: {
+    &quot;order&quot;: &quot;D-2026-00417&quot;, &quot;supplierOrder&quot;: &quot;AR-88412&quot;, &quot;date&quot;: &quot;2026-11-13&quot;,
+    &quot;status&quot;: &quot;accepted&quot;, &quot;plannedDelivery&quot;: &quot;2026-12-10&quot;, &quot;comment&quot;: &quot;&quot;
+  },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;demo&quot; },
+  &quot;dealer&quot;: { &quot;id&quot;: &quot;FR-80-0042&quot; },
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_outdoor&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;items&quot;: [ { &quot;line&quot;: 1, &quot;status&quot;: &quot;accepted&quot; } ]
+}
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acknowledgement.order</code></td>
+<td>le <code>order.id</code> auquel on répond</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>acknowledgement.supplierOrder</code></td>
+<td>le numéro de commande propre au fournisseur</td>
+<td>sauf en cas de refus</td>
+</tr>
+<tr>
+<td><code>acknowledgement.date</code></td>
+<td>date à laquelle le fournisseur a enregistré ou refusé la commande</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>acknowledgement.status</code></td>
+<td><code>accepted</code>, <code>accepted-with-changes</code> ou <code>rejected</code></td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>acknowledgement.plannedDelivery</code>, <code>comment</code></td>
+<td>date de livraison prévue, texte libre</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>tariff</code></td>
+<td>la version de tarif que le fournisseur a appliquée</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>une entrée par ligne de la commande</td>
+<td>oui</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une entrée des <code>items</code> d’un accusé de réception a <code>line</code>, <code>status</code> (<code>accepted</code>, <code>changed</code>, <code>rejected</code>), et :</p>
+<ul>
+<li>quand il est <code>changed</code> : <code>result</code>, le résultat que le fournisseur applique, et <code>differences</code>, un tableau de <code>{ &quot;path&quot;, &quot;ordered&quot;, &quot;acknowledged&quot; }</code> qui nomme ce qui a changé (par exemple <code>{ &quot;path&quot;: &quot;lines.base.amount&quot;, &quot;ordered&quot;: &quot;9730.00&quot;, &quot;acknowledged&quot;: &quot;9890.00&quot; }</code>). Un <code>path</code> nomme un membre du résultat de l’article commandé, avec des noms séparés par des points : <code>status</code>, <code>unitTotal</code>, <code>total</code>, <code>properties.&lt;id&gt;.&lt;member&gt;</code>, <code>lines.&lt;id&gt;.&lt;member&gt;</code>, <code>eco.&lt;scheme&gt;.&lt;member&gt;</code>, <code>measures.&lt;id&gt;.&lt;member&gt;</code>, <code>performances.&lt;id&gt;.&lt;member&gt;</code>, <code>certifications.&lt;id&gt;.&lt;member&gt;</code>, <code>messages</code>, et <code>components.&lt;id&gt;[&lt;index&gt;].&lt;path&gt;</code> pour un exemplaire (l’indice compte à partir de 0) ;</li>
+<li>quand il est <code>rejected</code> ou <code>changed</code> : <code>message</code>, un texte pour le revendeur.</li>
+</ul>
+<p>Règles :</p>
+<ol>
+<li><code>status</code> vaut <code>accepted</code> quand chaque entrée est <code>accepted</code> ; <code>rejected</code> quand le fournisseur refuse la commande en entier, chaque entrée étant alors <code>rejected</code> (une commande dont toutes les entrées sont <code>rejected</code> est refusée en entier) ; sinon <code>accepted-with-changes</code>.</li>
+<li>Quand le fournisseur applique une autre version de tarif que celle de la commande (§3 règle 6), <code>tariff</code> la nomme, et chaque entrée dont le résultat diffère est <code>changed</code>.</li>
+<li>Une commande <code>accepted-with-changes</code> n’engage personne tant que le revendeur n’a pas accepté les changements. La façon dont cet accord est donné n’est pas définie ici.</li>
+</ol>
+<hr>
+<h2 id="6-hors-version-02">6. Hors version 0.2<a class="anchor" href="#6-hors-version-02" aria-label="#">#</a></h2>
+<p>Les modifications d’une commande enregistrée, les livraisons partielles, une ligne de panier choisie par le revendeur (un mode de livraison : les articles portent leurs propres choix), le panier dans un accusé de réception (un fournisseur qui change une ligne de panier le dit dans <code>message</code>), les factures, les bons de livraison, et la correspondance avec EDIFACT ORDERS / ORDRSP et openTRANS. Une correspondance PEUT être publiée à part.</p>
+<nav class="pagernav" aria-label="Parties"><a href="/fr/specification/0.2/part-1/">← Partie 1 · Base</a><a href="/fr/specification/0.2/part-3/">Partie 3 · Impression (module facultatif) →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

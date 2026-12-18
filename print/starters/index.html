@@ -19,7 +19,7 @@
 <header class="top docs-top"><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
   <nav class="main" aria-label="Main">
-      <a href="/spec/">Specification</a>
+      <a href="/specification/">Specification</a>
       <a href="/print/" aria-current="page">Print</a>
       <a href="/functions/">Functions</a>
       <a href="/guides/">Guides</a>
@@ -27,14 +27,14 @@
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/print/starters/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
   </nav>
-</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/" aria-current="page">Print</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/" aria-current="page">Print</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 
 <main class="wrap docs wide" id="main">
 
 <article class="doc">
 <h1>Starter models</h1><p class="lead2">Five styles and four page layouts, with no brand and no hand-written amount: every price is asked of the reader. They are CC0: copy them, change them, sell what you make with them. Below, each one printed on the roller-shutter example.</p>
 <p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Informative: Part 3 §14 describes the starters; they are not required by the specification.</span></p>
-<p><a class="btn btn-sm" href="/spec/0.2/part-3/#14-styles-and-themes">Read Part 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters">GitHub</a></p>
+<p><a class="btn btn-sm" href="/specification/0.2/part-3/#14-styles-and-themes">Read Part 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters">GitHub</a></p>
 <h2 id="how">How to copy a starter</h2><ol><li>Copy the folder of a style into print/models/&lt;name&gt;/ of your package (for example print/models/classic/).</li><li>Copy the files layouts/*.liquid into print/shared/layouts/ (only if you call the page layouts), and the rules of layouts/layouts.css into your style sheet.</li><li>List the model in print/manifest.json (path, template &quot;main.liquid&quot;, rights), then seal the files in the package manifest.</li><li>Make it yours: a model of your own with &quot;extends&quot;: &quot;models/classic/settings.json&quot;, its own theme variables (§4.3), its logo, its fonts.</li></ol><p>Rights a starter needs: tariff.read and price.compute.</p>
 <pre><code>cp -r spec/print/0.2/starters/classic   my-package/print/models/classic
 cp    spec/print/0.2/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>

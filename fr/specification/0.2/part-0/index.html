@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.2 : partie 0, les fondations</title>
+<meta name="description" content="Références, termes, classes de conformité, modules facultatifs, versions et changements depuis la 0.1.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.2/part-0/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.2/part-0/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.2/part-0/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.2/part-0/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="OpenQuote Format 0.2 : partie 0, les fondations"><meta property="og:description" content="Références, termes, classes de conformité, modules facultatifs, versions et changements depuis la 0.1."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.2/part-0/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.2/part-0/","url":"https://openquoteformat.org/fr/specification/0.2/part-0/","name":"OpenQuote Format 0.2 : partie 0, les fondations","description":"Références, termes, classes de conformité, modules facultatifs, versions et changements depuis la 0.1.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/fr/specification/0.2/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.2 : partie 0, les fondations (brouillon de travail)","item":"https://openquoteformat.org/fr/specification/0.2/part-0/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.2 : partie 0, les fondations (brouillon de travail)","inLanguage":"fr","version":"0.2","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/specification/0.2/part-0/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-parties":"1-parts","2-références-normatives":"2-normative-references","3-termes-et-définitions":"3-terms-and-definitions","4-conformité":"4-conformance","41-documents":"41-documents","42-programmes":"42-programs","43-déclarations":"43-claims","44-extensions":"44-extensions","45-modules-facultatifs":"45-optional-modules","5-versions":"5-versions","6-changements-depuis-la-01":"6-changes-from-01"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL COURANT 0.2</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/specification/0.2/changes/">Changements depuis la 0.1</a>
+    <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Version précédente : 0.1 sur GitHub</a>
+    <a class="dl" href="/specification/0.2/pdf/openquote-format-0.2-fr.pdf">Télécharger en PDF (PDF)</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts" aria-label="Parties"><a href="/fr/specification/0.2/part-0/" aria-current="page">Partie 0 · Fondations</a><a href="/fr/specification/0.2/part-1/">Partie 1 · Base</a><a href="/fr/specification/0.2/part-2/">Partie 2 · Commande</a><a href="/fr/specification/0.2/part-3/">Partie 3 · Impression (module facultatif)</a><a href="/fr/specification/0.2/annex-a/">Annexe A · Référence des fonctions</a><a href="/fr/specification/0.2/part-4-factory/">Partie 4 · Usine (réservée, annoncée pour la 0.3)</a></nav><ul><li><a href="#1-parties" data-lvl="2">1. Parties</a></li><li><a href="#2-références-normatives" data-lvl="2">2. Références normatives</a></li><li><a href="#3-termes-et-définitions" data-lvl="2">3. Termes et définitions</a></li><li><a href="#4-conformité" data-lvl="2">4. Conformité</a></li><li><a href="#41-documents" data-lvl="3" class="sub">4.1 Documents</a></li><li><a href="#42-programmes" data-lvl="3" class="sub">4.2 Programmes</a></li><li><a href="#43-déclarations" data-lvl="3" class="sub">4.3 Déclarations</a></li><li><a href="#44-extensions" data-lvl="3" class="sub">4.4 Extensions</a></li><li><a href="#45-modules-facultatifs" data-lvl="3" class="sub">4.5 Modules facultatifs</a></li><li><a href="#5-versions" data-lvl="2">5. Versions</a></li><li><a href="#6-changements-depuis-la-01" data-lvl="2">6. Changements depuis la 0.1</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-02--partie-0-les-fondations-brouillon-de-travail">OpenQuote Format 0.2 : partie 0, les fondations (brouillon de travail)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.2/fr/part-0-foundations.fr.md">Source sur GitHub</a></p>
+<p>Statut : <strong>brouillon de travail 0.2</strong>. Ce fichier est la <strong>traduction française</strong> du texte normatif anglais <a href="/specification/0.2/part-0/">part-0-foundations.md</a>. En cas de différence, le texte anglais fait foi.</p>
+<p>Cette partie donne ce sur quoi les autres s’appuient : les documents auxquels elles renvoient, le sens des mots qu’elles emploient, et ce que veut dire « être conforme ».</p>
+<p>Sommaire : 1 Parties · 2 Références normatives · 3 Termes et définitions · 4 Conformité · 5 Versions · 6 Changements depuis la 0.1</p>
+<hr>
+<h2 id="1-parties">1. Parties<a class="anchor" href="#1-parties" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>part-0-foundations.fr.md</code></td>
+<td>Références, termes, conformité (ce fichier)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>oqf-0.2.fr.md</code></td>
+<td>Base : document de tarif, expressions, calcul, résultat, conditions du revendeur, leurs couches et leurs restrictions, accords particuliers, cas de conformité</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>part-2-order.fr.md</code></td>
+<td>Commande et accusé de réception (module facultatif)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>part-3-print.fr.md</code></td>
+<td>Impression : documents faits à partir d’un paquet, en HTML et en PDF (module facultatif)</td>
+</tr>
+<tr>
+<td>A</td>
+<td><code>annex-a-functions.fr.md</code></td>
+<td>Référence des fonctions de la partie 3, générée à partir de <code>print/0.2/functions.json</code> (normative)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>(réservée)</td>
+<td>Usine : bons de commande fournisseur. Annoncée pour la 0.3, hors de la 0.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les profils (<code>profiles/</code>), les guides (<code>guides/</code>) et les notes de conception (<code>spec/0.2/en/notes/</code>, dont l’annonce de la partie 4) ne sont pas normatifs.</p>
+<hr>
+<h2 id="2-références-normatives">2. Références normatives<a class="anchor" href="#2-références-normatives" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Référence</th>
+<th>Sert à</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFC 2119, <em>Key words for use in RFCs to Indicate Requirement Levels</em></td>
+<td>DOIT, NE DOIT PAS, DEVRAIT, PEUT</td>
+</tr>
+<tr>
+<td>RFC 8259, <em>The JavaScript Object Notation (JSON) Data Interchange Format</em></td>
+<td>tous les documents</td>
+</tr>
+<tr>
+<td>RFC 3629, <em>UTF-8, a transformation format of ISO 10646</em></td>
+<td>l’encodage de tous les documents</td>
+</tr>
+<tr>
+<td>JSON Schema, draft 2020-12</td>
+<td>les schémas de <code>schemas/0.2/</code></td>
+</tr>
+<tr>
+<td>Le standard Unicode</td>
+<td>points de code, ordre des textes, correspondance simple de casse</td>
+</tr>
+<tr>
+<td>ISO 4217, <em>Codes pour la représentation des monnaies</em></td>
+<td><code>tariff.currency</code></td>
+</tr>
+<tr>
+<td>ISO 8601-1, dates du calendrier sous la forme <code>AAAA-MM-JJ</code></td>
+<td>toutes les dates</td>
+</tr>
+<tr>
+<td>BCP 47 (RFC 5646), <em>Tags for Identifying Languages</em>, restreint comme le dit la partie 1 §2.7</td>
+<td>les balises de langue des libellés, des descriptions et des catalogues</td>
+</tr>
+<tr>
+<td>RFC 4647, <em>Matching of Language Tags</em>, section 3.4 (recherche)</td>
+<td>la chaîne de repli d’un texte (partie 1 §2.3)</td>
+</tr>
+<tr>
+<td>ISO 639-1 (codes de langue à deux lettres ; ISO 639-2/3 lorsqu’une langue n’en a pas) et ISO 15924 (écritures à quatre lettres)</td>
+<td>la langue et l’écriture d’une balise de locale</td>
+</tr>
+<tr>
+<td>Règles de pluriel du CLDR Unicode et ICU MessageFormat (le sous-ensemble de la partie 1 §2.9)</td>
+<td>les catégories de pluriel et les libellés de message à arguments</td>
+</tr>
+<tr>
+<td>Langage de gabarit Liquid (LiquidJS 10 l’implémente)</td>
+<td>les gabarits de la partie 3 §5</td>
+</tr>
+<tr>
+<td>CommonMark</td>
+<td>les pages Markdown de la partie 3 §6</td>
+</tr>
+<tr>
+<td>HTML Living Standard ; CSS Paged Media Module Level 3 ; CSS Fragmentation Module Level 3</td>
+<td>les documents de la partie 3 et leurs pages</td>
+</tr>
+<tr>
+<td>ISO 32000 (PDF) et ISO 19005 (PDF/A)</td>
+<td>la sortie PDF de la partie 3 §8 et §11</td>
+</tr>
+<tr>
+<td>ISO/IEC 18004 (code QR)</td>
+<td><code>qrcode</code> de la partie 3 §11.1</td>
+</tr>
+<tr>
+<td>Recommandation 20 de la CEE-ONU, <em>Codes des unités de mesure utilisées dans le commerce international</em></td>
+<td>les unités</td>
+</tr>
+<tr>
+<td>ISO 3166-1, codes de pays alpha-2 (en majuscules, codes attribués seulement)</td>
+<td>les marchés, le pays d’une balise de locale et les adresses (partie 1 §2.7)</td>
+</tr>
+<tr>
+<td>FIPS 180-4, <em>Secure Hash Standard</em> (SHA-256)</td>
+<td>les empreintes des fichiers d’un paquet et des tarifs</td>
+</tr>
+<tr>
+<td>RFC 6902, <em>JavaScript Object Notation (JSON) Patch</em>, et RFC 6901, <em>JavaScript Object Notation (JSON) Pointer</em></td>
+<td>pour information : les changements d’un visuel (partie 1 §12.2)</td>
+</tr>
+<tr>
+<td>Spécification du format ZIP (APPNOTE), entrées compressées (deflate) ou stockées</td>
+<td>le paquet <code>.oqf</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour information : EN 12216 (fermetures, stores extérieurs et stores intérieurs : terminologie), EN 12433 (portes industrielles, commerciales et de garage, et portails : terminologie) et EN 12519 (fenêtres et portes pour piétons : terminologie) sont la base du vocabulaire des profils.</p>
+<hr>
+<h2 id="3-termes-et-définitions">3. Termes et définitions<a class="anchor" href="#3-termes-et-définitions" aria-label="#">#</a></h2>
+<p><strong>tarif</strong> : la description, par un fournisseur, de produits qu’on peut configurer et de leurs prix, pour une période.</p>
+<p><strong>document de tarif</strong> : le document JSON qui contient un tarif (partie 1 §3).</p>
+<p><strong>paquet</strong> : un document de tarif avec ses parties, ses cas de conformité et ses médias, sous forme de dossier ou d’archive ZIP (partie 1 §1.1).</p>
+<p><strong>fournisseur</strong> : celui qui publie un tarif et qui fabrique ou fournit les produits.</p>
+<p><strong>revendeur</strong> : celui qui configure des produits pour un client final, les achète au fournisseur et les revend.</p>
+<p><strong>client final</strong> : celui à qui le revendeur vend.</p>
+<p><strong>produit</strong> : tout ce qu’on peut configurer et chiffrer (partie 1 §4).</p>
+<p><strong>bloc</strong> : un ensemble de définitions partagé par plusieurs produits (partie 1 §4).</p>
+<p><strong>définition effective</strong> : la définition d’un produit une fois ses blocs fusionnés (partie 1 §4.1).</p>
+<p><strong>propriété</strong> : ce que l’utilisateur choisit ou saisit : un choix, un nombre, un oui ou non, un texte (partie 1 §5).</p>
+<p><strong>valeur</strong> : un des choix d’une propriété de type choix ; aussi, le contenu courant de toute propriété.</p>
+<p><strong>option</strong> : dans le langage du métier, une propriété dont les valeurs ont un prix. Ce n’est pas une construction à part du format.</p>
+<p><strong>composant</strong> : une place, dans un produit, où peut aller un autre produit (partie 1 §6).</p>
+<p><strong>exemplaire</strong> : un produit placé dans un composant.</p>
+<p><strong>article</strong> : un produit en cours de calcul avec son entrée : le produit racine d’un calcul, ou un exemplaire.</p>
+<p><strong>article commandé</strong> : une entrée de <code>items</code> d’une commande : une entrée de calcul et le résultat calculé pour elle (partie 2 §2).</p>
+<p><strong>position</strong> : une des places nommées qu’un composant représente quand il porte <code>positions</code> (partie 1 §6) : les quatre côtés d’une pergola, par exemple. Chaque position donne un composant, et les exemplaires qu’on y place sont des exemplaires ordinaires.</p>
+<p><strong>portée</strong> : les noms qu’une expression peut lire dans un article : ses propriétés, ses valeurs calculées, ses constantes, <code>quantity</code>, <code>position</code> et <code>index</code> (partie 1 §8.4).</p>
+<p><strong>table</strong> : des données lues par les expressions : une grille ou une table de rangées (partie 1 §7).</p>
+<p><strong>expression</strong> : une formule du langage de la partie 1 §8.</p>
+<p><strong>règle</strong> : une condition qui, quand elle est vraie, donne un message qui interdit, avertit ou informe (partie 1 §10).</p>
+<p><strong>ligne de prix</strong> : un montant produit par le calcul, avec son code remise (partie 1 §9).</p>
+<p><strong>code remise</strong> : la catégorie d’une ligne de prix, à laquelle sont rattachées les conditions d’un revendeur.</p>
+<p><strong>conditions du revendeur</strong> : les remises et les coefficients convenus entre un fournisseur et un revendeur ; elles ne font pas partie d’un tarif (partie 1 §13).</p>
+<p><strong>couche de conditions</strong> : l’un de plusieurs documents de conditions appliqués ensemble en cascade, détenu par le fournisseur, par un programme (une centrale d’achat) ou par le revendeur lui-même : leurs remises s’enchaînent et leurs restrictions s’additionnent (partie 1 §13.4).</p>
+<p><strong>restriction</strong> : un produit, une gamme, une option ou une valeur que les conditions du revendeur retirent de ce qu’un revendeur peut chiffrer, caché, grisé avec une raison ou signalé ; décidé par le fournisseur, par le programme ou par le revendeur lui-même (partie 1 §13.3).</p>
+<p><strong>accord particulier</strong> : un document dans lequel un fournisseur accorde des avantages sur le prix d’achat (une promotion sur une gamme, un prix net négocié, un franco), pour une période et pour certains revendeurs, groupes, marchés ou un code ; il ne fait pas partie d’un tarif (partie 1 §13.1).</p>
+<p><strong>étape</strong> : <code>quote</code> ou <code>order</code> : le calcul est fait pour chiffrer, ou pour fabriquer (partie 1 §5.6).</p>
+<p><strong>entrée</strong> : ce que l’utilisateur a explicitement choisi ou saisi, donné à un calcul (partie 1 §11.1).</p>
+<p><strong>résultat</strong>, <strong>article configuré</strong> : ce que rend un calcul pour un article (partie 1 §12).</p>
+<p><strong>cas de conformité</strong> : une entrée avec le résultat attendu pour elle (partie 1 §14).</p>
+<p><strong>balise de locale</strong> : une langue, ou une langue telle qu’employée dans un pays, écrite <code>fr</code>, <code>fr-BE</code>, <code>zh-Hant-TW</code> (partie 1 §2.7).</p>
+<p><strong>marché</strong> : un pays (un code ISO 3166-1 alpha-2) où des produits se vendent, qui porte les règles de ce pays (partie 1 §3.1).</p>
+<p><strong>catalogue</strong> : un fichier des textes d’une locale, tenu hors du document de tarif (partie 1 §2.8).</p>
+<p><strong>commande</strong> : des articles configurés envoyés par un revendeur à un fournisseur (partie 2).</p>
+<p><strong>accusé de réception</strong> : la réponse du fournisseur à une commande (partie 2).</p>
+<p><strong>date de commande au fournisseur</strong> : la date à laquelle le fournisseur enregistre une commande (partie 2 §3). La version d’un tarif qui s’applique à une commande est celle qui est valide à cette date (partie 1 §3).</p>
+<p><strong>lecteur</strong> : un programme qui calcule des tarifs.</p>
+<p><strong>valideur</strong> : un programme qui décide si un tarif est valide (partie 1 §15).</p>
+<p><strong>convertisseur</strong> : un programme ou une méthode qui produit un tarif à partir d’une autre description. Les convertisseurs sont hors de cette spécification.</p>
+<p><strong>profil</strong> : le vocabulaire commun d’un type de produit : ses éléments, ses composants, ses codes de sens.</p>
+<p><strong>code de sens</strong> : un code qui dit ce qu’est une propriété, une valeur ou un composant, quel que soit le nom que lui donne le fournisseur.</p>
+<p><strong>identifiant</strong>, <strong>clé</strong>, <strong>identifiant de valeur</strong> : les trois sortes de noms (partie 1 §2.1).</p>
+<p><strong>module</strong> : une partie facultative d’un paquet, avec son propre dossier et sa propre conformité (§4.5). La partie 3 est le module <code>print</code>.</p>
+<p><strong>module d’impression</strong>, <strong>moteur de rendu d’impression</strong>, <strong>modèle d’impression</strong>, <strong>gabarit</strong>, <strong>balise</strong>, <strong>marque de montant</strong> : partie 3 §1.3.</p>
+<hr>
+<h2 id="4-conformité">4. Conformité<a class="anchor" href="#4-conformité" aria-label="#">#</a></h2>
+<h3 id="41-documents">4.1 Documents<a class="anchor" href="#41-documents" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Est conforme quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document de tarif</strong></td>
+<td>il respecte son schéma et les règles 1 à 9 et 11 de la partie 1 §15</td>
+</tr>
+<tr>
+<td><strong>Paquet</strong></td>
+<td>son organisation et son manifeste suivent la partie 1 §1.1, son document de tarif est conforme, et chaque cas de ses fichiers de conformité passe (règle 10)</td>
+</tr>
+<tr>
+<td><strong>Résultat</strong></td>
+<td>il est ce que donne la partie 1 §11 pour une entrée et un tarif conforme</td>
+</tr>
+<tr>
+<td><strong>Fichier de conformité</strong>, <strong>document de conditions</strong>, <strong>document d’accord</strong></td>
+<td>ils suivent la partie 1 §14, §13, §13.1 et leurs schémas</td>
+</tr>
+<tr>
+<td><strong>Commande</strong>, <strong>accusé de réception</strong></td>
+<td>ils suivent la partie 2 et leurs schémas ; pour une commande, le contrôle de la partie 2 §4 l’accepte</td>
+</tr>
+<tr>
+<td><strong>Module d’impression</strong></td>
+<td>le dossier <code>print/</code> d’un paquet suit la partie 3 §2 à §4, ses documents correspondent à leurs schémas, et les règles P1 à P9 de la partie 3 §15 tiennent</td>
+</tr>
+<tr>
+<td><strong>Document imprimé</strong></td>
+<td>il est fait par un moteur de rendu d’impression et passe le contrôle de la partie 3 §13</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-programmes">4.2 Programmes<a class="anchor" href="#42-programmes" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Est conforme quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valideur</strong></td>
+<td>il déclare valide tout document de tarif conforme, et invalide tout autre</td>
+</tr>
+<tr>
+<td><strong>Lecteur, niveau 1 (chiffrage)</strong></td>
+<td>il refuse les tarifs invalides ; pour tout tarif conforme et toute entrée, il rend le résultat de la partie 1 §11 et §12 ; il passe tous les cas de <code>examples/</code> et de <code>conformance/</code> ; quand il applique les conditions du revendeur, il suit la partie 1 §13, applique leurs restrictions (§13.3) et applique plusieurs documents comme des couches en cascade (§13.4), et quand il applique des accords particuliers, la partie 1 §13.1. Il lit un paquet donné sous forme de dossier et un document de tarif seul ; la lecture de la forme ZIP (<code>.oqf</code>) est facultative</td>
+</tr>
+<tr>
+<td><strong>Lecteur, niveau 2 (commande)</strong></td>
+<td>niveau 1, et il écrit des commandes conformes et contrôle les commandes comme dans la partie 2 §4</td>
+</tr>
+<tr>
+<td><strong>Moteur de rendu d’impression</strong></td>
+<td>il met en œuvre la partie 3 et l’annexe A, demande chaque montant à un lecteur de niveau 1, marque chaque montant (partie 3 §7.2) et offre le contrôle de la partie 3 §13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un lecteur qui ignore le dossier <code>print/</code> d’un paquet est conforme : la partie 3 est un module (§4.5). Un lecteur est libre pour tout ce que cette spécification ne définit pas : la façon de montrer les choix, leur ordre, les images, en deux ou en trois dimensions.</p>
+<h3 id="43-déclarations">4.3 Déclarations<a class="anchor" href="#43-déclarations" aria-label="#">#</a></h3>
+<p>Une déclaration de conformité donne la version de la spécification, la classe et, pour un lecteur, le niveau : « lecteur OpenQuote Format 0.2 conforme, niveau 2 » ou « moteur de rendu d’impression OpenQuote Format 0.2 conforme ». Tant que la spécification est un brouillon de travail, une déclaration nomme aussi le brouillon sur lequel elle a été faite, et ne vaut que pour ce brouillon.</p>
+<h3 id="44-extensions">4.4 Extensions<a class="anchor" href="#44-extensions" aria-label="#">#</a></h3>
+<p>Un document PEUT porter des membres dont le nom commence par <code>x-</code>. Un lecteur DOIT ignorer les membres d’extension qu’il ne connaît pas : il ne les vérifie pas et ne les calcule pas. Une extension NE DOIT PAS changer le résultat d’un calcul. Un document qui a besoin d’une extension pour être calculé correctement n’est pas conforme. Une exception : un membre <code>print</code>, ou un membre dont le nom commence par <code>x-print</code>, à la racine d’un document de tarif n’est pas ignoré ; il rend le document invalide (partie 3, règle P4).</p>
+<p>Cela vaut pour tout objet JSON que cette spécification définit avec une liste fixe de membres, y compris les formes de prix, les axes et les colonnes de table, les candidates de défaut, les combinaisons et les nœuds de la forme JSON des expressions (partie 1 §8.7). Cela ne vaut pas pour un objet dont les membres sont des noms choisis par l’auteur (<code>products</code>, <code>blocks</code>, <code>tables</code>, <code>constants</code>, <code>measures</code>, <code>data</code>, <code>bind</code>, <code>visual</code>, les <code>values</code> et les <code>components</code> d’une entrée, les <code>properties</code> et les <code>components</code> d’un résultat attendu, les <code>codes</code> des conditions du revendeur, les <code>tables</code> d’un accord) ni pour les langues d’un libellé ou d’un texte de description, ni pour les variantes d’une description : un nom y est un identifiant, une clé ou une balise de langue, jamais une extension.</p>
+<h3 id="45-modules-facultatifs">4.5 Modules facultatifs<a class="anchor" href="#45-modules-facultatifs" aria-label="#">#</a></h3>
+<p>Le noyau est la partie 1. Toute autre partie est un <strong>module</strong> : un programme peut n’en mettre aucun, un ou plusieurs en œuvre, et un paquet peut porter les fichiers d’aucun, d’un ou de plusieurs.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Partie</th>
+<th>Dossier d’un paquet</th>
+<th>Nom dans <code>modules</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>commande</td>
+<td>2</td>
+<td>aucun (les commandes sont des documents séparés)</td>
+<td>aucun</td>
+</tr>
+<tr>
+<td>impression</td>
+<td>3</td>
+<td><code>print/</code></td>
+<td><code>print</code></td>
+</tr>
+<tr>
+<td>usine</td>
+<td>4, réservée pour la 0.3</td>
+<td><code>factory/</code></td>
+<td><code>factory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Règles :</p>
+<ol>
+<li>Un lecteur de niveau 1 qui ignore un module reste conforme. Un module NE DOIT PAS changer le résultat d’une évaluation (partie 1 §11).</li>
+<li>Le membre <code>modules</code> du manifeste d’un paquet liste les modules dont il porte le dossier (partie 1 §1.1). Un paquet qui porte <code>print/</code> DOIT lister <code>print</code>. Un lecteur ignore un nom de module qu’il ne connaît pas.</li>
+<li>Les fichiers d’un module sont des fichiers du paquet : ils sont dans <code>files</code> avec leurs empreintes (partie 1 §1.1).</li>
+<li>Les noms <code>factory</code> et <code>factory/</code> sont réservés : un paquet de la 0.2 NE DOIT PAS les employer pour autre chose, et aucun schéma de la 0.2 ne définit ce qu’ils contiennent.</li>
+<li>Un document de tarif ne porte rien pour aucun module (partie 3 §1.2).</li>
+</ol>
+<hr>
+<h2 id="5-versions">5. Versions<a class="anchor" href="#5-versions" aria-label="#">#</a></h2>
+<p>La version de la spécification s’écrit <code>majeure.mineure</code> dans le membre <code>oqf</code> de chaque document.</p>
+<ul>
+<li>Un changement de version <strong>mineure</strong> ne fait qu’ajouter : un tarif conforme à <code>1.2</code> est conforme à <code>1.3</code>.</li>
+<li>Un changement de version <strong>majeure</strong> peut casser la compatibilité.</li>
+<li>Avant <code>1.0</code>, toute version peut casser la compatibilité. La <code>0.2</code> a été faite pour être un sur-ensemble de la <code>0.1</code> : tout document <code>0.1</code> est valide en <code>0.2</code> une fois son membre <code>oqf</code> changé (§6), mais cela n’est pas promis pour les versions suivantes.</li>
+</ul>
+<p>Un lecteur indique les versions qu’il accepte et DOIT refuser un document dont il n’accepte pas la version.</p>
+<hr>
+<h2 id="6-changements-depuis-la-01">6. Changements depuis la 0.1<a class="anchor" href="#6-changements-depuis-la-01" aria-label="#">#</a></h2>
+<p>La 0.2 est la 0.1 plus un module facultatif. Rien dans les parties 0, 1 et 2 ne change, sauf ce qui est listé ici (et les nouvelles lignes des §1 à §4 de cette partie) ; un programme qui met en œuvre la 0.1 et ignore <code>print/</code> met en œuvre la 0.2.</p>
+<ul>
+<li><strong>Changé</strong> : la partie 2 (commande et accusé de réception) devient un module facultatif (§4.5). Son texte est inchangé ; ce qui change, c’est qu’un lecteur de niveau 1 n’a pas à la mettre en œuvre, et qu’un lecteur de niveau 2 le fait.</li>
+<li><strong>Changé</strong> : partie 1 §1.1 (paquet) : l’arborescence liste <code>print/</code>, le manifeste a le membre <code>modules</code>, et les fichiers d’un module sont listés dans <code>files</code> avec leurs empreintes comme tout autre fichier du paquet.</li>
+<li><strong>Changé</strong> : chemins et identifiants : la spécification est dans <code>spec/0.2/</code>, la partie 1 est <code>oqf-0.2.fr.md</code>, les schémas sont dans <code>schemas/0.2/</code> avec la base de <code>$id</code> de ce dossier, et les renvois à <code>spec/0.1/</code>, <code>schemas/0.1/</code> et <code>oqf-0.1.md</code> suivent. La suite de conformité reste dans <code>conformance/0.1/</code>.</li>
+<li><strong>Ajouté</strong> : la partie 3 (impression) et l’annexe A (référence des fonctions), avec leurs schémas <code>print-manifest.schema.json</code>, <code>print-settings.schema.json</code> et <code>functions.schema.json</code>.</li>
+<li><strong>Ajouté</strong> : le membre <code>modules</code> du manifeste du paquet (partie 1 §1.1) et le §4.5 de cette partie (modules facultatifs, classes de conformité du module d’impression et du moteur de rendu).</li>
+<li><strong>Ajouté</strong> : le dossier <code>print/</code> dans l’arborescence d’un paquet (partie 1 §1.1), la règle que ses fichiers ont leur empreinte dans <code>files</code>, et la règle P4 (un tarif ne porte rien pour l’impression).</li>
+<li><strong>Réservé</strong> : le nom de module <code>factory</code> et le dossier <code>factory/</code> (partie 4, annoncée pour la 0.3).</li>
+<li><strong>Versions indépendantes</strong> : la version du manifeste d’un paquet et celle de son tarif sont indépendantes. Un manifeste de la 0.2 (avec <code>modules</code>) PEUT accompagner un tarif dont <code>oqf</code> vaut <code>&quot;0.1&quot;</code>, et un lecteur de la 0.2 lit un tarif de la 0.1 (les schémas de la 0.2 acceptent les deux).</li>
+<li><strong>Changé</strong> : les chaînes de version. Les schémas de la 0.2 acceptent <code>&quot;oqf&quot;: &quot;0.1&quot;</code> et <code>&quot;oqf&quot;: &quot;0.2&quot;</code>.</li>
+<li><strong>Inchangé</strong> : le document de tarif, les expressions, le calcul, les résultats, les conditions du revendeur, les accords particuliers, les cas de conformité, la commande et l’accusé de réception.</li>
+</ul>
+<nav class="pagernav" aria-label="Parties"><span></span><a href="/fr/specification/0.2/part-1/">Partie 1 · Base →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

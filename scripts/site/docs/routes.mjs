@@ -24,14 +24,14 @@ export function makeRoute(specRoot) {
   return (abs) => {
     const rel = relative(specRoot, abs).split(sep).join('/');
     for (const p of SPEC_PARTS) {
-      if (rel === `spec/0.2/en/${p.en}`) return `/spec/0.2/${p.key}/`;
-      if (rel === `spec/0.2/fr/${p.fr}`) return `/fr/spec/0.2/${p.key}/`;
+      if (rel === `spec/0.2/en/${p.en}`) return `/specification/0.2/${p.key}/`;
+      if (rel === `spec/0.2/fr/${p.fr}`) return `/fr/specification/0.2/${p.key}/`;
     }
-    if (rel === 'spec/0.2/README.md') return '/spec/0.2/';
-    if (rel === 'spec/0.2/fr/README.fr.md') return '/fr/spec/0.2/';
+    if (rel === 'spec/0.2/README.md') return '/specification/0.2/';
+    if (rel === 'spec/0.2/fr/README.fr.md') return '/fr/specification/0.2/';
     let m = /^spec\/0\.2\/assets\/(.+)$/.exec(rel);
-    if (m) return '/spec/0.2/assets/' + m[1].replace(/\.fr\.(svg|png)$/, '-fr.$1');
-    if (rel === 'spec/0.2' || rel === 'spec/0.2/en' || rel === 'spec/0.2/fr') return rel.endsWith('fr') ? '/fr/spec/0.2/' : '/spec/0.2/';
+    if (m) return '/specification/0.2/assets/' + m[1].replace(/\.fr\.(svg|png)$/, '-fr.$1');
+    if (rel === 'spec/0.2' || rel === 'spec/0.2/en' || rel === 'spec/0.2/fr') return rel.endsWith('fr') ? '/fr/specification/0.2/' : '/specification/0.2/';
     m = /^guides\/([\w-]+?)(\.fr)?\.md$/.exec(rel);
     if (m && GUIDES.includes(m[1])) return `${m[2] ? '/fr' : ''}/guides/${m[1]}/`;
     if (rel === 'guides/README.md') return '/guides/';

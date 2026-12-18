@@ -29,13 +29,13 @@ export const W = {
 };
 export const w = (k, L) => { const v = W[k]; if (!v) throw new Error(`missing docs word ${k}`); return v[L.i]; };
 
-const NAV = [['spec', '/spec/'], ['print', '/print/'], ['functions', '/functions/'], ['guides', '/guides/'], ['viewer', '/viewer/']];
+const NAV = [['spec', '/specification/'], ['print', '/print/'], ['functions', '/functions/'], ['guides', '/guides/'], ['viewer', '/viewer/']];
 
 /** The two routes of a page: its English route, written once; the French one is /fr + route. */
 export const urlOf = (L, route) => `${L.base}${route}`;
 
 /**
- * A full page. `route` is the English route ('/spec/0.2/part-3/'); the French page lives at '/fr' + route.
+ * A full page. `route` is the English route ('/specification/0.2/part-3/'); the French page lives at '/fr' + route.
  * @param {object} o  L, route, title, desc, nav ('spec'|'print'|…), main (HTML of the content), toc (HTML of the side column), banner (HTML),
  *                    wide (no side column), altMap (heading id of this page -> id on the other language page), ld (extra JSON-LD nodes),
  *                    og (image path), scripts ([src]), kind ('article'|'website'), noindex

@@ -19,7 +19,7 @@
 <header class="top docs-top"><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
   <nav class="main" aria-label="Main">
-      <a href="/spec/">Specification</a>
+      <a href="/specification/">Specification</a>
       <a href="/print/">Print</a>
       <a href="/functions/">Functions</a>
       <a href="/guides/" aria-current="page">Guides</a>
@@ -27,7 +27,7 @@
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/implementing-a-print-renderer/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-the-six-pieces":"1-les-six-pièces","2-the-rule-that-matters-the-renderer-never-computes-a-price":"2-la-règle-qui-compte--le-moteur-ne-calcule-jamais-un-prix","3-build-the-functions-from-the-catalogue":"3-construire-les-fonctions-à-partir-du-catalogue","4-the-conformance-suite":"4-la-suite-de-conformité","5-the-pdf-step":"5-létape-pdf","6-the-check":"6-le-contrôle","7-a-route-that-works":"7-un-chemin-qui-marche"}'>FR</a></span>
   </nav>
-</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 
 <main class="wrap docs" id="main">
 <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-the-six-pieces">1. The six pieces</a></li><li><a href="#2-the-rule-that-matters-the-renderer-never-computes-a-price">2. The rule that matters: the renderer never computes a price</a></li><li><a href="#3-build-the-functions-from-the-catalogue">3. Build the functions from the catalogue</a></li><li><a href="#4-the-conformance-suite">4. The conformance suite</a></li><li><a href="#5-the-pdf-step">5. The PDF step</a></li><li><a href="#6-the-check">6. The check</a></li><li><a href="#7-a-route-that-works">7. A route that works</a></li></ul></details></aside>
@@ -35,7 +35,7 @@
 <h1 id="implementing-a-print-renderer">Implementing a print renderer</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.md">Source on GitHub</a></p>
 <blockquote>
-<p>Guide, not normative. The rules are in <a href="/spec/0.2/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/spec/0.2/annex-a/">function reference</a>.</p>
+<p>Guide, not normative. The rules are in <a href="/specification/0.2/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/specification/0.2/annex-a/">function reference</a>.</p>
 </blockquote>
 <p>For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an <strong>optional module</strong> (Part 0 §4.5): a reader that ignores <code>print/</code> stays conformant. This guide is a route through what a <strong>print renderer</strong> must do (Part 0 §4.2: it implements Part 3 and Annex A, asks every amount of a reader of level 1, marks every amount, and offers the check).</p>
 <p>You already need a reader of level 1 (<a href="/guides/implementing-a-reader/">implementing a reader</a>). The reference implementation is the folder <code>print/</code> of the <a href="https://github.com/openquoteformat/tools">tools repository</a>: a small JavaScript program.</p>

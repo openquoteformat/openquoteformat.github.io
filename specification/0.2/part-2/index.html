@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.2 — Part 2: Order</title>
+<meta name="description" content="Sending a configured product to the supplier, and the acknowledgement.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/specification/0.2/part-2/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.2/part-2/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.2/part-2/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.2/part-2/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenQuote Format 0.2 — Part 2: Order"><meta property="og:description" content="Sending a configured product to the supplier, and the acknowledgement."><meta property="og:url" content="https://openquoteformat.org/specification/0.2/part-2/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.2/part-2/","url":"https://openquoteformat.org/specification/0.2/part-2/","name":"OpenQuote Format 0.2 — Part 2: Order","description":"Sending a configured product to the supplier, and the acknowledgement.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/specification/0.2/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.2 — Part 2: Order (working draft)","item":"https://openquoteformat.org/specification/0.2/part-2/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.2 — Part 2: Order (working draft)","inLanguage":"en","version":"0.2","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/" aria-current="page">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.2/part-2/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-scope":"1-objet","2-order-document":"2-document-de-commande","3-rules-of-an-order":"3-règles-dune-commande","4-checking-an-order":"4-contrôle-dune-commande","5-acknowledgement":"5-accusé-de-réception","6-not-in-02":"6-hors-version-02"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/" aria-current="page">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF CURRENT WORKING DRAFT 0.2</b>
+    <span>The English text is normative; the French text is its mirror.</span>
+    <a href="/specification/0.2/changes/">Changes from 0.1</a>
+    <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Previous version: 0.1 on GitHub</a>
+    <a class="dl" href="/specification/0.2/pdf/openquote-format-0.2-en.pdf">Download as PDF (PDF)</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts" aria-label="Parts"><a href="/specification/0.2/part-0/">Part 0 · Foundations</a><a href="/specification/0.2/part-1/">Part 1 · Core</a><a href="/specification/0.2/part-2/" aria-current="page">Part 2 · Order</a><a href="/specification/0.2/part-3/">Part 3 · Print (optional module)</a><a href="/specification/0.2/annex-a/">Annex A · Function reference</a><a href="/specification/0.2/part-4-factory/">Part 4 · Factory (reserved, announced for 0.3)</a></nav><ul><li><a href="#1-scope" data-lvl="2">1. Scope</a></li><li><a href="#2-order-document" data-lvl="2">2. Order document</a></li><li><a href="#3-rules-of-an-order" data-lvl="2">3. Rules of an order</a></li><li><a href="#4-checking-an-order" data-lvl="2">4. Checking an order</a></li><li><a href="#5-acknowledgement" data-lvl="2">5. Acknowledgement</a></li><li><a href="#6-not-in-02" data-lvl="2">6. Not in 0.2</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-02--part-2-order-working-draft">OpenQuote Format 0.2 — Part 2: Order (working draft)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.2/en/part-2-order.md">Source on GitHub</a></p>
+<p>Status: <strong>working draft 0.2</strong>. This file is normative, in English.</p>
+<p>Part 1 (<a href="/specification/0.2/part-1/">oqf-0.2.md</a>) defines the tariff and the result of a configuration. This part defines how configured items are <strong>sent to the supplier</strong> and how the supplier <strong>answers</strong>, without anything being typed again. Section numbers of Part 1 are written &quot;Part 1 §n&quot;.</p>
+<p>The key words MUST, MUST NOT, SHOULD, MAY are to be read as in RFC 2119.</p>
+<p>Contents: 1 Scope · 2 Order document · 3 Rules of an order · 4 Checking an order · 5 Acknowledgement · 6 Not in 0.2</p>
+<hr>
+<h2 id="1-scope">1. Scope<a class="anchor" href="#1-scope" aria-label="#">#</a></h2>
+<p>An <strong>order</strong> carries one or more configured items from a dealer to a supplier, with the identity of the tariff they were configured with. An <strong>acknowledgement</strong> is the supplier's answer.</p>
+<p>How the documents travel (file, e-mail, web service, EDI) is not defined here. Both documents are JSON, UTF-8, described by <code>schemas/0.2/order.schema.json</code> and <code>schemas/0.2/acknowledgement.schema.json</code>.</p>
+<p>An order does not carry dealer conditions (Part 1 §13), nor the content of the supplier agreements (Part 1 §13.1): the supplier knows what it granted. It names the agreements the dealer relied on, and the codes typed, so that the supplier can recalculate.</p>
+<hr>
+<h2 id="2-order-document">2. Order document<a class="anchor" href="#2-order-document" aria-label="#">#</a></h2>
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.2&quot;,
+  &quot;order&quot;: {
+    &quot;id&quot;: &quot;D-2026-00417&quot;, &quot;date&quot;: &quot;2026-11-12&quot;,
+    &quot;reference&quot;: &quot;Smith site&quot;, &quot;requestedDelivery&quot;: &quot;2026-12-08&quot;,
+    &quot;comment&quot;: &quot;Morning delivery&quot;
+  },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;demo&quot; },
+  &quot;dealer&quot;: {
+    &quot;id&quot;: &quot;GB-0042&quot;, &quot;name&quot;: &quot;Northern Shutters&quot;, &quot;account&quot;: &quot;C01234&quot;,
+    &quot;contact&quot;: { &quot;name&quot;: &quot;A. Taylor&quot;, &quot;email&quot;: &quot;commandes@example.com&quot;, &quot;phone&quot;: &quot;+44 20 7946 0000&quot; }
+  },
+  &quot;delivery&quot;: {
+    &quot;name&quot;: &quot;Northern Shutters, depot&quot;,
+    &quot;address&quot;: { &quot;lines&quot;: [&quot;12 Workshop Street&quot;], &quot;postalCode&quot;: &quot;AB1 2CD&quot;, &quot;city&quot;: &quot;Exampleton&quot;, &quot;country&quot;: &quot;GB&quot; },
+    &quot;contact&quot;: { &quot;name&quot;: &quot;Reception&quot;, &quot;phone&quot;: &quot;+44 20 7946 0001&quot; },
+    &quot;instructions&quot;: &quot;Dock no. 2&quot;
+  },
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_outdoor&quot;, &quot;version&quot;: &quot;2026.1&quot;, &quot;sha256&quot;: &quot;…&quot; },
+  &quot;items&quot;: [
+    { &quot;line&quot;: 1, &quot;mark&quot;: &quot;Terrasse sud&quot;,
+      &quot;input&quot;: { &quot;product&quot;: &quot;bioclim_px&quot;, &quot;stage&quot;: &quot;order&quot;, &quot;values&quot;: { &quot;width&quot;: 4500, &quot;drain_side&quot;: &quot;left&quot; } },
+      &quot;result&quot;: { &quot;…&quot;: &quot;the result of Part 1 §12 for this input&quot; } }
+  ]
+}
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oqf</code></td>
+<td>specification version</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>order.id</code></td>
+<td>the dealer's order number: a non-empty string of at most 64 characters</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>order.date</code></td>
+<td>date the dealer issues the order (ISO 8601 date)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>order.reference</code></td>
+<td>free text: site, end customer file</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>order.requestedDelivery</code></td>
+<td>requested delivery date</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>order.comment</code></td>
+<td>free text for the supplier</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>order.market</code></td>
+<td>the market of the basket lines and rules (Part 1 §9.9): a country code or <code>null</code>; absent means the default market of the tariff</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>supplier.id</code></td>
+<td>the supplier the order is for (a key, Part 1 §2.1)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>dealer.id</code></td>
+<td>the dealer's identifier (a non-empty string)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>dealer.name</code>, <code>dealer.account</code>, <code>dealer.contact</code></td>
+<td>name, customer account number at the supplier, contact</td>
+<td><code>name</code> yes</td>
+</tr>
+<tr>
+<td><code>delivery</code></td>
+<td>where to deliver: <code>name</code>, <code>address</code>, <code>contact</code>, <code>instructions</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>tariff</code></td>
+<td>the tariff the items were configured with: <code>id</code>, <code>version</code>, and <code>sha256</code></td>
+<td><code>id</code>, <code>version</code> yes</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>the ordered items, at least one</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>basket</code></td>
+<td>the lines the tariff defines for the order as a whole (Part 1 §9.9): <code>{ &quot;lines&quot;, &quot;itemsTotal&quot;, &quot;total&quot; }</code>, below</td>
+<td>when the tariff has <code>basketLines</code> or <code>basketRules</code></td>
+</tr>
+<tr>
+<td><code>agreements</code></td>
+<td>the supplier agreements (Part 1 §13.1) that the dealer's program applied to the prices of the order: <code>[{ &quot;id&quot;, &quot;version&quot;, &quot;codes&quot;? }]</code>, <code>codes</code> being the codes typed</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>purchaseTotal</code></td>
+<td>the purchase total the dealer's program obtained with the conditions and the agreements (decimal string); informative</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>contact</strong> is <code>{ &quot;name&quot;?, &quot;email&quot;?, &quot;phone&quot;? }</code>. An <strong>address</strong> is <code>{ &quot;lines&quot;: [1 to 4 strings], &quot;postalCode&quot;?, &quot;city&quot;, &quot;country&quot; }</code>, <code>country</code> being an ISO 3166-1 alpha-2 code.</p>
+<p><code>tariff.sha256</code> is the SHA-256, in lower-case hexadecimal, of the bytes of <code>manifest.json</code> for a package, or of the tariff document when the tariff is a single document. It SHOULD be present. Hashes are compared without regard to case.</p>
+<p>An <strong>ordered item</strong> (an entry of <code>items</code>, Part 0 §3) has:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>line number in the order: an integer of at least 1, unique in the order</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>mark</code></td>
+<td>free text that identifies the item on site (&quot;Kitchen window&quot;)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>the input of Part 1 §11.1, with <code>stage</code> equal to <code>order</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>the result of Part 1 §12 for that input</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>basket</strong> of an order is what the tariff adds to the items as a whole: a set-up fee due once per order, a carriage, a discount for the quantity of the order (Part 1 §9.9). It has the members of the result of a basket that depend on no text: <code>lines</code> (the lines of the basket, as the lines of an item, Part 1 §12), <code>itemsTotal</code> (the sum of the <code>total</code> of the items, eco-contribution excluded) and <code>total</code> (<code>itemsTotal</code> plus the lines). The items are those of the order, evaluated together by the tariff; the dealer's program writes what it obtained.</p>
+<pre><code class="language-json">&quot;basket&quot;: { &quot;lines&quot;: [ { &quot;id&quot;: &quot;carriage&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;amount&quot;: &quot;45.00&quot;, &quot;discountCode&quot;: &quot;std&quot;, &quot;visibility&quot;: &quot;customer&quot; } ],
+            &quot;itemsTotal&quot;: &quot;300.00&quot;, &quot;total&quot;: &quot;345.00&quot; }
+</code></pre>
+<p>The quantity of an ordered item is <code>input.quantity</code>. The <strong>market</strong> of an ordered item is <code>input.market</code> and <code>result.market</code> (Part 1 §3.1): each item has its own, since one order may hold items sold in different countries; the country of the delivery address is not the market unless the input says so.</p>
+<hr>
+<h2 id="3-rules-of-an-order">3. Rules of an order<a class="anchor" href="#3-rules-of-an-order" aria-label="#">#</a></h2>
+<ol>
+<li>An order is for <strong>one supplier and one tariff version</strong>. Items configured with several tariffs go in several orders.</li>
+<li><code>tariff.id</code> and <code>tariff.version</code> of the order, and <code>result.tariff</code> of every ordered item, MUST be equal.</li>
+<li>Every ordered item MUST have <code>input.stage</code> equal to <code>order</code>, and its <code>result.status</code> MUST be <code>ok</code>: a configuration that is blocked, or on request, cannot be ordered.</li>
+<li>Every <code>result</code> MUST be the result of evaluating its <code>input</code> with the named tariff version (§4).</li>
+<li><code>line</code> numbers MUST be unique.
+5a. When the tariff has <code>basketLines</code> or <code>basketRules</code> (Part 1 §9.9), the order MUST carry <code>basket</code>, and the basket the tariff gives for the items of the order MUST have the status <code>ok</code>: a basket rule that forbids, or a basket line that is unavailable or on request, refuses the order as a blocked item does.</li>
+<li>The tariff version that applies is the one valid on the <strong>supplier order date</strong> (Part 0 §3, Part 1 §3): the date on which the supplier registers the order. A dealer SHOULD re-evaluate its ordered items with the version valid on <code>order.date</code> before sending, and tell the user when an amount changed since the quote.</li>
+</ol>
+<hr>
+<h2 id="4-checking-an-order">4. Checking an order<a class="anchor" href="#4-checking-an-order" aria-label="#">#</a></h2>
+<p>A program <strong>checks</strong> an order against a tariff as follows. The order is <strong>accepted by the check</strong> when no step fails.</p>
+<ol>
+<li>
+<p>The order matches the schema.</p>
+</li>
+<li>
+<p>The tariff's <code>supplier.id</code>, <code>tariff.id</code> and <code>tariff.version</code> are those of the order. When <code>tariff.sha256</code> is present and the tariff is available with its bytes, the hash matches (hashes are compared without regard to case).</p>
+</li>
+<li>
+<p>The rules of §3 hold.</p>
+</li>
+<li>
+<p>For each ordered item, evaluating <code>input</code> with the tariff gives a result <strong>equal</strong> to <code>result</code>: the same <code>product</code>, <code>stage</code>, <code>market</code>, <code>hidden</code>, <code>quantity</code>, <code>status</code>, <code>unitTotal</code>, <code>total</code> and <code>orderCode</code>; the same properties with the same <code>visible</code>, <code>value</code> and <code>origin</code>; the same lines with the same <code>id</code>, <code>kind</code>, <code>amount</code>, <code>discountCode</code>, <code>visibility</code> and <code>net</code> (absent counts as <code>false</code>), in the same order; the same <code>eco</code> (the eco-contribution per scheme, Part 1 §9.7: the same <code>scheme</code>, <code>taxCategory</code>, <code>unitAmount</code> and <code>total</code>, in the same order, and none when there is none) and the same <code>measures</code> (Part 1 §4.4: the same <code>id</code>, <code>unit</code>, <code>value</code> and <code>total</code>, in the same order); the same <code>performances</code> (Part 1 §4.5: the same <code>id</code>, <code>value</code>, <code>unit</code>, <code>unitText</code> and <code>standard</code>, in the same order, and none when there is none) and the same <code>certifications</code> (Part 1 §4.6: the same <code>id</code>, <code>scheme</code>, <code>reference</code>, <code>level</code> and <code>validTo</code>, in the same order, and none when there is none); note that <code>unitTotal</code> and <code>total</code> do not include the eco-contribution; the same messages by <code>code</code>, <code>rule</code>, <code>severity</code> and <code>on</code>, in any order; and the same for every instance of every component, recursively (the <code>assembly</code> of a component entry, Part 1 §6, is declared by the tariff, changes no calculation and is not compared; an order is presented as one article with its instances under it, Part 1 §12.4). Numbers are compared numerically, amounts as text. <code>text</code>, <code>label</code> and <code>visual</code> are not compared. An instance is evaluated at the stage of its parent (Part 1 §11.1), so the <code>stage</code> compared for an instance is that of the ordered item.</p>
+</li>
+<li>
+<p>When the order carries <code>basket</code>, or the tariff has <code>basketLines</code> or <code>basketRules</code>, the items of the order (their <code>input</code>, in the order of <code>items</code>) are evaluated together as a basket (Part 1 §9.9, with the market <code>order.market</code>). The status of the basket is <code>ok</code> (§3 rule 5a), and <code>basket</code> has the same <code>lines</code> (the same <code>id</code>, <code>kind</code>, <code>amount</code>, <code>discountCode</code>, <code>visibility</code>, <code>net</code> (absent counts as <code>false</code>) and <code>taxCategory</code>, in the same order), the same <code>itemsTotal</code> and the same <code>total</code>. Amounts are compared as text.</p>
+</li>
+</ol>
+<p><strong>Agreements and purchase total.</strong> The check of an order compares list amounts, never purchase prices, so <code>agreements</code> and <code>purchaseTotal</code> take no part in it. When the order carries <code>agreements</code>, the supplier SHOULD recalculate the purchase prices with its own conditions and the agreements in force on the date on which it registers the order (Part 1 §13.2), whatever the dealer's program obtained: a code that is wrong, an agreement that ended or that is not the dealer's gives a different price, and a difference with <code>purchaseTotal</code> is not an error of the order; the supplier tells it in the <code>message</code> of the acknowledgement (§5).</p>
+<p>The check does not compare dates: which tariff version applies is decided by the supplier (§3 rule 6).</p>
+<p>A supplier MUST check an order before registering it. A difference at step 4 means the dealer's program and the tariff disagree: the order is refused, never silently corrected.</p>
+<hr>
+<h2 id="5-acknowledgement">5. Acknowledgement<a class="anchor" href="#5-acknowledgement" aria-label="#">#</a></h2>
+<p>The supplier answers an order with an acknowledgement.</p>
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.2&quot;,
+  &quot;acknowledgement&quot;: {
+    &quot;order&quot;: &quot;D-2026-00417&quot;, &quot;supplierOrder&quot;: &quot;AR-88412&quot;, &quot;date&quot;: &quot;2026-11-13&quot;,
+    &quot;status&quot;: &quot;accepted&quot;, &quot;plannedDelivery&quot;: &quot;2026-12-10&quot;, &quot;comment&quot;: &quot;&quot;
+  },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;demo&quot; },
+  &quot;dealer&quot;: { &quot;id&quot;: &quot;GB-0042&quot; },
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_outdoor&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;items&quot;: [ { &quot;line&quot;: 1, &quot;status&quot;: &quot;accepted&quot; } ]
+}
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acknowledgement.order</code></td>
+<td>the <code>order.id</code> being answered</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>acknowledgement.supplierOrder</code></td>
+<td>the supplier's own order number</td>
+<td>when not rejected</td>
+</tr>
+<tr>
+<td><code>acknowledgement.date</code></td>
+<td>date the supplier registered or refused the order</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>acknowledgement.status</code></td>
+<td><code>accepted</code>, <code>accepted-with-changes</code> or <code>rejected</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>acknowledgement.plannedDelivery</code>, <code>comment</code></td>
+<td>planned delivery date, free text</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>tariff</code></td>
+<td>the tariff version the supplier applied</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>one entry per line of the order</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>An entry of the <code>items</code> of an acknowledgement has <code>line</code>, <code>status</code> (<code>accepted</code>, <code>changed</code>, <code>rejected</code>), and:</p>
+<ul>
+<li>when <code>changed</code>: <code>result</code>, the result the supplier applies, and <code>differences</code>, an array of <code>{ &quot;path&quot;, &quot;ordered&quot;, &quot;acknowledged&quot; }</code> naming what changed (for example <code>{ &quot;path&quot;: &quot;lines.base.amount&quot;, &quot;ordered&quot;: &quot;9730.00&quot;, &quot;acknowledged&quot;: &quot;9890.00&quot; }</code>). A <code>path</code> names a member of the result of the ordered item with names separated by dots: <code>status</code>, <code>unitTotal</code>, <code>total</code>, <code>properties.&lt;id&gt;.&lt;member&gt;</code>, <code>lines.&lt;id&gt;.&lt;member&gt;</code>, <code>eco.&lt;scheme&gt;.&lt;member&gt;</code>, <code>measures.&lt;id&gt;.&lt;member&gt;</code>, <code>performances.&lt;id&gt;.&lt;member&gt;</code>, <code>certifications.&lt;id&gt;.&lt;member&gt;</code>, <code>messages</code>, and <code>components.&lt;id&gt;[&lt;index&gt;].&lt;path&gt;</code> for an instance (the index counts from 0);</li>
+<li>when <code>rejected</code> or <code>changed</code>: <code>message</code>, a text for the dealer.</li>
+</ul>
+<p>Rules:</p>
+<ol>
+<li><code>status</code> is <code>accepted</code> when every entry is <code>accepted</code>; <code>rejected</code> when the supplier refuses the order as a whole, every entry being then <code>rejected</code> (an order whose entries are all <code>rejected</code> is refused as a whole); otherwise <code>accepted-with-changes</code>.</li>
+<li>When the supplier applies a tariff version other than the one of the order (§3 rule 6), <code>tariff</code> names it and every entry whose result differs is <code>changed</code>.</li>
+<li>An order <code>accepted-with-changes</code> binds no one until the dealer agrees to the changes. How that agreement is given is not defined here.</li>
+</ol>
+<hr>
+<h2 id="6-not-in-02">6. Not in 0.2<a class="anchor" href="#6-not-in-02" aria-label="#">#</a></h2>
+<p>Changes to a registered order, partial deliveries, a basket line chosen by the dealer (a delivery mode: the items carry their own choices), the basket in an acknowledgement (a supplier that changes a basket line says it in <code>message</code>), invoices, delivery notes, and the mapping to EDIFACT ORDERS / ORDRSP and openTRANS. A mapping MAY be published separately.</p>
+<nav class="pagernav" aria-label="Parts"><a href="/specification/0.2/part-1/">← Part 1 · Core</a><a href="/specification/0.2/part-3/">Part 3 · Print (optional module) →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

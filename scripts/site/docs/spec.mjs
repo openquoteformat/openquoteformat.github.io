@@ -5,7 +5,7 @@ import { ctx, esc, page, emit, w } from './common.mjs';
 import { loadMarkdownIt, renderMarkdown } from './markdown.mjs';
 import { SPEC_PARTS, makeRoute } from './routes.mjs';
 
-export const PDF = { en: '/spec/0.2/pdf/openquote-format-0.2-en.pdf', fr: '/spec/0.2/pdf/openquote-format-0.2-fr.pdf' };
+export const PDF = { en: '/specification/0.2/pdf/openquote-format-0.2-en.pdf', fr: '/specification/0.2/pdf/openquote-format-0.2-fr.pdf' };
 const T = {
   spec_h1: ['Specification', 'Spécification'],
   spec_desc: ['The OpenQuote Format specification: version 0.2 (current working draft, with the optional print module) and the previous version 0.1.', 'La spécification OpenQuote Format : la version 0.2 (brouillon de travail courant, avec le module d’impression facultatif) et la version précédente 0.1.'],
@@ -54,13 +54,13 @@ function altMapOf(a, b) {
 export function specBanner(L, { pdf = true } = {}) {
   return `<div class="vbanner"><div class="wrap"><b>OQF ${esc(t('cur', L).toUpperCase())} 0.2</b>
     <span>${esc(w('v_normative', L))}</span>
-    <a href="${L.base}/spec/0.2/changes/">${esc(w('v_changes', L))}</a>
+    <a href="${L.base}/specification/0.2/changes/">${esc(w('v_changes', L))}</a>
     <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">${esc(w('v_prev', L))}</a>
     ${pdf && ctx.pdfExists?.[L.code] ? `<a class="dl" href="${PDF[L.code]}">${esc(w('v_pdf', L))} (PDF)</a>` : ''}</div></div>`;
 }
 
 function sideToc(L, key, toc) {
-  const parts = SPEC_PARTS.map((p) => `<a href="${L.base}/spec/0.2/${p.key}/"${p.key === key ? ' aria-current="page"' : ''}>${esc(p.title[L.i])}</a>`).join('');
+  const parts = SPEC_PARTS.map((p) => `<a href="${L.base}/specification/0.2/${p.key}/"${p.key === key ? ' aria-current="page"' : ''}>${esc(p.title[L.i])}</a>`).join('');
   const own = `<ul>${toc.filter((h) => h.level <= 3).map((h) => `<li><a href="#${h.id}" data-lvl="${h.level}"${h.level === 3 ? ' class="sub"' : ''}>${esc(h.text)}</a></li>`).join('')}</ul>`;
   return `<nav class="parts" aria-label="${esc(w('parts', L))}">${parts}</nav>${own}`;
 }
@@ -72,7 +72,7 @@ export function buildSpec() {
   const route = makeRoute(specRoot);
   const v02 = join(specRoot, 'spec', '0.2');
   // assets of the figures (the French versions are renamed: a file name with ".fr." is kept private by the publication script)
-  const out = join(SITE, 'spec', '0.2', 'assets');
+  const out = join(SITE, 'specification', '0.2', 'assets');
   mkdirSync(out, { recursive: true });
   for (const f of readdirSync(join(v02, 'assets'))) copyFileSync(join(v02, 'assets', f), join(out, f.replace(/\.fr\.(svg|png)$/, '-fr.$1')));
   ctx.pdfExists = { en: existsSync(join(SITE, PDF.en.slice(1))), fr: existsSync(join(SITE, PDF.fr.slice(1))) };
@@ -91,22 +91,22 @@ export function buildSpec() {
     SPEC_PARTS.forEach((p, n) => {
       const r = rendered[`${L.code}/${p.key}`], o = rendered[`${O.code}/${p.key}`];
       const prev = SPEC_PARTS[n - 1], next = SPEC_PARTS[n + 1];
-      const pager = `<nav class="pagernav" aria-label="${esc(w('parts', L))}">${prev ? `<a href="${L.base}/spec/0.2/${prev.key}/">← ${esc(prev.title[L.i])}</a>` : '<span></span>'}${next ? `<a href="${L.base}/spec/0.2/${next.key}/">${esc(next.title[L.i])} →</a>` : '<span></span>'}</nav>`;
+      const pager = `<nav class="pagernav" aria-label="${esc(w('parts', L))}">${prev ? `<a href="${L.base}/specification/0.2/${prev.key}/">← ${esc(prev.title[L.i])}</a>` : '<span></span>'}${next ? `<a href="${L.base}/specification/0.2/${next.key}/">${esc(next.title[L.i])} →</a>` : '<span></span>'}</nav>`;
       const src = `<p class="meta-line"><a href="${GH}/blob/main/spec/0.2/${L.code}/${L.code === 'en' ? p.en : p.fr}">${esc(w('source_gh', L))}</a></p>`;
       const html = page({
-        L, route: `/spec/0.2/${p.key}/`, nav: 'spec', title: r.h1.replace(/\s*\(working draft\)|\s*\(brouillon de travail\)/, ''), h1: r.h1,
-        desc: p.sum[L.i], banner: specBanner(L), toc: sideToc(L, p.key, r.toc), crumbs: [[w('nav_spec', L), `${L.base}/spec/`], ['0.2', `${L.base}/spec/0.2/`]],
+        L, route: `/specification/0.2/${p.key}/`, nav: 'spec', title: r.h1.replace(/\s*\(working draft\)|\s*\(brouillon de travail\)/, ''), h1: r.h1,
+        desc: p.sum[L.i], banner: specBanner(L), toc: sideToc(L, p.key, r.toc), crumbs: [[w('nav_spec', L), `${L.base}/specification/`], ['0.2', `${L.base}/specification/0.2/`]],
         altMap: altMapOf(r.toc, o.toc), main: r.html.replace('</h1>', `</h1>\n${src}`) + pager,
         ld: [{ '@type': 'TechArticle', headline: r.h1, inLanguage: L.code, version: '0.2', license: 'https://creativecommons.org/licenses/by/4.0/', isPartOf: { '@id': `${ctx.ORIGIN}/#spec` } }],
       });
-      emit(L, `/spec/0.2/${p.key}/`, html);
+      emit(L, `/specification/0.2/${p.key}/`, html);
     });
     // 0.2 index
-    const rows = SPEC_PARTS.map((p) => `<tr><th><a href="${L.base}/spec/0.2/${p.key}/">${esc(p.title[L.i])}</a></th><td>${esc(p.sum[L.i])}</td><td><a href="${O.base}/spec/0.2/${p.key}/" hreflang="${O.code}">${O.code.toUpperCase()}</a></td></tr>`).join('');
+    const rows = SPEC_PARTS.map((p) => `<tr><th><a href="${L.base}/specification/0.2/${p.key}/">${esc(p.title[L.i])}</a></th><td>${esc(p.sum[L.i])}</td><td><a href="${O.base}/specification/0.2/${p.key}/" hreflang="${O.code}">${O.code.toUpperCase()}</a></td></tr>`).join('');
     const pdfs = ['en', 'fr'].filter((c) => ctx.pdfExists[c]).map((c) => `<a class="btn ${c === L.code ? 'btn-primary' : ''}" href="${PDF[c]}" download>${esc(t('pdf_' + c, L))} · ${ctx.pdfSize?.[c] ?? ''}</a>`).join('');
     const main = `<h1>${esc(t('idx_h1', L))}</h1><p class="lead2">${esc(t('idx_lead', L))}</p>
 <h2>${esc(t('parts_h', L))}</h2><div class="tbl"><table><tbody>${rows}</tbody></table></div>
-<p><a href="${L.base}/spec/0.2/changes/"><b>${esc(t('changes', L))}</b></a> · <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">${esc(t('read01', L))}</a></p>
+<p><a href="${L.base}/specification/0.2/changes/"><b>${esc(t('changes', L))}</b></a> · <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">${esc(t('read01', L))}</a></p>
 ${pdfs ? `<h2>${esc(t('pdf_h', L))}</h2><p>${esc(t('pdf_p', L))}</p><div class="btnrow">${pdfs}</div>` : ''}
 <h2>${esc(t('beside_h', L))}</h2>
 <ul class="cards2">
@@ -117,16 +117,16 @@ ${pdfs ? `<h2>${esc(t('pdf_h', L))}</h2><p>${esc(t('pdf_p', L))}</p><div class="
 <li><h3>${esc(t('b_conf', L))}</h3><p>${L.code === 'en' ? 'Valid and invalid packages, one invalid package per rule.' : 'Paquets valides et invalides, un paquet invalide par règle.'}</p><a class="more" href="${GH}/tree/main/conformance/0.2/print">GitHub →</a></li>
 <li><h3>${esc(t('b_catalogue', L))}</h3><p>${L.code === 'en' ? 'The single source of the function reference.' : 'La source unique de la référence des fonctions.'}</p><a class="more" href="${GH}/blob/main/print/0.2/functions.json">GitHub →</a></li>
 </ul>`;
-    emit(L, '/spec/0.2/', page({ L, route: '/spec/0.2/', nav: 'spec', title: t('idx_h1', L) + ' · ' + w('nav_spec', L), h1: t('idx_h1', L), desc: t('idx_desc', L), banner: specBanner(L), main,
-      crumbs: [[w('nav_spec', L), `${L.base}/spec/`]] }));
+    emit(L, '/specification/0.2/', page({ L, route: '/specification/0.2/', nav: 'spec', title: t('idx_h1', L) + ' · ' + w('nav_spec', L), h1: t('idx_h1', L), desc: t('idx_desc', L), banner: specBanner(L), main,
+      crumbs: [[w('nav_spec', L), `${L.base}/specification/`]] }));
     // versions page
     const vmain = `<h1>${esc(t('spec_h1', L))}</h1><p class="lead2">${esc(t('spec_lead', L))}</p>
 <ul class="cards2">
-<li class="cur"><h3>0.2 <span class="pill">${esc(t('cur', L))}</span></h3><p>${esc(t('cur_p', L))}</p><div class="btnrow"><a class="btn btn-primary btn-sm" href="${L.base}/spec/0.2/">${esc(t('read02', L))}</a><a class="btn btn-sm" href="${L.base}/spec/0.2/changes/">${esc(t('changes', L))}</a></div></li>
+<li class="cur"><h3>0.2 <span class="pill">${esc(t('cur', L))}</span></h3><p>${esc(t('cur_p', L))}</p><div class="btnrow"><a class="btn btn-primary btn-sm" href="${L.base}/specification/0.2/">${esc(t('read02', L))}</a><a class="btn btn-sm" href="${L.base}/specification/0.2/changes/">${esc(t('changes', L))}</a></div></li>
 <li><h3>0.1 <span class="pill">${esc(t('prev', L))}</span></h3><p>${esc(t('prev_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${GH}/tree/main/spec/0.1">${esc(t('read01', L))}</a></div></li>
 </ul>
 <h2>${esc(t('parts_h', L))}</h2><div class="tbl"><table><tbody>${rows}</tbody></table></div>`;
-    emit(L, '/spec/', page({ L, route: '/spec/', nav: 'spec', title: t('spec_h1', L), h1: t('spec_h1', L), desc: t('spec_desc', L), main: vmain, kind: 'website' }));
+    emit(L, '/specification/', page({ L, route: '/specification/', nav: 'spec', title: t('spec_h1', L), h1: t('spec_h1', L), desc: t('spec_desc', L), main: vmain, kind: 'website' }));
     // changes page
     const r0 = rendered[`${L.code}/part-0`];
     const sec = /<h2 id="6-[^"]*">[\s\S]*?<\/h2>([\s\S]*)$/.exec(r0.html)?.[1] ?? '';
@@ -135,12 +135,12 @@ ${pdfs ? `<h2>${esc(t('pdf_h', L))}</h2><p>${esc(t('pdf_p', L))}</p><div class="
     const NEWROWS = ctx.changeRows(L);
     const cmain = `<h1>${esc(t('ch_h1', L))}</h1><p class="lead2">${esc(t('ch_lead', L))}</p>
 <h2>${esc(t('ch_new', L))}</h2><div class="tbl"><table><thead><tr><th>${esc(t('ch_th', L)[0])}</th><th>${esc(t('ch_th', L)[1])}</th></tr></thead><tbody>${NEWROWS.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>
-<h2>${esc(t('ch_norm', L))}</h2>${norm.replace(/href="#/g, `href="${L.base}/spec/0.2/part-0/#`)}
+<h2>${esc(t('ch_norm', L))}</h2>${norm.replace(/href="#/g, `href="${L.base}/specification/0.2/part-0/#`)}
 <h2>${esc(t('ch_same', L))}</h2><p>${esc(t('ch_same_p', L))}</p>
 <h2>${esc(t('ch_migrate', L))}</h2><p>${esc(t('ch_migrate_p', L))}</p>
-<p><a class="btn btn-primary btn-sm" href="${L.base}/spec/0.2/">${esc(t('read02', L))}</a> <a class="btn btn-sm" href="${GH}/tree/main/spec/0.1">${esc(t('read01', L))}</a></p>`;
-    emit(L, '/spec/0.2/changes/', page({ L, route: '/spec/0.2/changes/', nav: 'spec', title: t('ch_h1', L), h1: t('ch_h1', L), desc: t('ch_desc', L), banner: specBanner(L), main: cmain,
-      crumbs: [[w('nav_spec', L), `${L.base}/spec/`], ['0.2', `${L.base}/spec/0.2/`]] }));
+<p><a class="btn btn-primary btn-sm" href="${L.base}/specification/0.2/">${esc(t('read02', L))}</a> <a class="btn btn-sm" href="${GH}/tree/main/spec/0.1">${esc(t('read01', L))}</a></p>`;
+    emit(L, '/specification/0.2/changes/', page({ L, route: '/specification/0.2/changes/', nav: 'spec', title: t('ch_h1', L), h1: t('ch_h1', L), desc: t('ch_desc', L), banner: specBanner(L), main: cmain,
+      crumbs: [[w('nav_spec', L), `${L.base}/specification/`], ['0.2', `${L.base}/specification/0.2/`]] }));
   }
   return { problems, rendered };
 }

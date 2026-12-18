@@ -82,13 +82,13 @@ export function buildPrint() {
   if (!g) problems.push('print/gallery/gallery.json is missing: run scripts/make-print-gallery.mjs');
   for (const L of Object.values(LANGS)) {
     const i = L.i;
-    const A = (n) => `/spec/0.2/assets/${n}${i ? '-fr' : ''}.svg`;
+    const A = (n) => `/specification/0.2/assets/${n}${i ? '-fr' : ''}.svg`;
     const what = (i ? T.whatFr : T.what).map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
     const strip = g ? stripHtml(L, OVERVIEW_PICKS) : '';
     const legend = Object.entries(STYLES).slice(0, 5).map(([k, v]) => `<li><span class="pill s-${k}">${esc(v[i])}</span> ${esc(v[2 + i])}</li>`).join('');
     const main = `<h1>${esc(t('h1', L))}</h1><p class="lead2">${esc(t('lead', L))}</p>
 <p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${esc(t('opt', L))}</span></p>
-<div class="btnrow"><a class="btn btn-primary" href="${L.base}/print/gallery/">${esc(t('b_gallery', L))}</a><a class="btn" href="${L.base}/functions/">${esc(t('b_funcs', L))}</a><a class="btn" href="${L.base}/spec/0.2/part-3/">${esc(t('b_part3', L))}</a><a class="btn" href="${L.base}/guides/print-your-tariff/">${esc(t('b_guide', L))}</a><a class="btn" href="${L.base}/print/starters/">${esc(t('b_starters', L))}</a><a class="btn" href="${L.base}/print/engines/">${esc(t('b_engines', L))}</a></div>
+<div class="btnrow"><a class="btn btn-primary" href="${L.base}/print/gallery/">${esc(t('b_gallery', L))}</a><a class="btn" href="${L.base}/functions/">${esc(t('b_funcs', L))}</a><a class="btn" href="${L.base}/specification/0.2/part-3/">${esc(t('b_part3', L))}</a><a class="btn" href="${L.base}/guides/print-your-tariff/">${esc(t('b_guide', L))}</a><a class="btn" href="${L.base}/print/starters/">${esc(t('b_starters', L))}</a><a class="btn" href="${L.base}/print/engines/">${esc(t('b_engines', L))}</a></div>
 ${strip}
 <h2 id="what">${esc(t('what_h', L))}</h2><ul class="cards2">${what}</ul>
 <h2 id="chain">${esc(t('chain_h', L))}</h2><p>${esc(t('chain_p', L))}</p>

@@ -19,7 +19,7 @@
 <header class="top docs-top"><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
   <nav class="main" aria-label="Main">
-      <a href="/spec/">Specification</a>
+      <a href="/specification/">Specification</a>
       <a href="/print/">Print</a>
       <a href="/functions/">Functions</a>
       <a href="/guides/" aria-current="page">Guides</a>
@@ -27,7 +27,7 @@
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/overview/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"what-a-tariff-contains":"ce-que-contient-un-tarif","options-and-products-inside-products":"options-et-produits-dans-des-produits","how-the-price-is-calculated":"comment-le-prix-se-calcule","beyond-the-price":"au-delà-du-prix","what-is-guaranteed":"ce-qui-est-garanti","what-exists-today":"ce-qui-existe-aujourdhui","printing-optional-from-02":"imprimer-facultatif-à-partir-de-la-02","what-is-not-there-yet":"ce-qui-ny-est-pas-encore"}'>FR</a></span>
   </nav>
-</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 
 <main class="wrap docs" id="main">
 <aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#what-a-tariff-contains">What a tariff contains</a></li><li><a href="#options-and-products-inside-products">Options and products inside products</a></li><li><a href="#how-the-price-is-calculated">How the price is calculated</a></li><li><a href="#beyond-the-price">Beyond the price</a></li><li><a href="#what-is-guaranteed">What is guaranteed</a></li><li><a href="#what-exists-today">What exists today</a></li><li><a href="#printing-optional-from-02">Printing (optional, from 0.2)</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ul></details></aside>
@@ -37,7 +37,7 @@
 <blockquote>
 <p>Guide, not normative.</p>
 </blockquote>
-<p>A summary of the normative text: <a href="/spec/0.2/part-1/">oqf-0.2.md</a>.</p>
+<p>A summary of the normative text: <a href="/specification/0.2/part-1/">oqf-0.2.md</a>.</p>
 <h2 id="what-a-tariff-contains">What a tariff contains<a class="anchor" href="#what-a-tariff-contains" aria-label="#">#</a></h2>
 <p>A tariff is a <strong>package</strong>: a directory (or a <code>.oqf</code> zip) of JSON files, with the images beside them.</p>
 <div class="tbl"><table>
@@ -184,12 +184,12 @@
 </code></pre>
 <h2 id="printing-optional-from-02">Printing (optional, from 0.2)<a class="anchor" href="#printing-optional-from-02" aria-label="#">#</a></h2>
 <p>A package can carry a folder <code>print/</code> that says how its tariff is printed: price lists, product sheets, catalogues, as HTML and PDF. The tariff carries nothing for printing, and a printed price is never copied: every amount is asked from a reader when the document is made, and marked so that a check can ask for it again.</p>
-<p><img src="/spec/0.2/assets/build-chain.svg" alt="" loading="lazy"></p>
+<p><img src="/specification/0.2/assets/build-chain.svg" alt="" loading="lazy"></p>
 <p>An illustrative price list of the roller-shutter example, in two styles:</p>
-<p><img src="/spec/0.2/assets/render-classic.png" alt="" loading="lazy"></p>
-<p>Read <a href="/spec/0.2/part-3/">Part 3</a> (start with §1, §2 and §7), then the <a href="/spec/0.2/annex-a/">function reference</a>. A reader that ignores <code>print/</code> stays conformant.</p>
+<p><img src="/specification/0.2/assets/render-classic.png" alt="" loading="lazy"></p>
+<p>Read <a href="/specification/0.2/part-3/">Part 3</a> (start with §1, §2 and §7), then the <a href="/specification/0.2/annex-a/">function reference</a>. A reader that ignores <code>print/</code> stays conformant.</p>
 <h2 id="what-is-not-there-yet">What is not there yet<a class="anchor" href="#what-is-not-there-yet" aria-label="#">#</a></h2>
-<p>See §16 of <a href="/spec/0.2/part-3/">Part 3</a> for print, and the <a href="/spec/0.2/part-4-factory/">note on 0.3 (Factory)</a>; for the core, §16 of the <a href="/spec/0.2/part-1/">specification</a>.</p>
+<p>See §16 of <a href="/specification/0.2/part-3/">Part 3</a> for print, and the <a href="/specification/0.2/part-4-factory/">note on 0.3 (Factory)</a>; for the core, §16 of the <a href="/specification/0.2/part-1/">specification</a>.</p>
 
 </article>
 </main>

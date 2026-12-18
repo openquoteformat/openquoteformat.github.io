@@ -19,7 +19,7 @@
 <header class="top docs-top"><div class="wrap">
   <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
   <nav class="main" aria-label="Principale">
-      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/specification/">Spécification</a>
       <a href="/fr/print/">Impression</a>
       <a href="/fr/functions/">Fonctions</a>
       <a href="/fr/guides/" aria-current="page">Guides</a>
@@ -27,7 +27,7 @@
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Langue"><a href="/guides/implementing-a-print-renderer/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-les-six-pièces":"1-the-six-pieces","2-la-règle-qui-compte--le-moteur-ne-calcule-jamais-un-prix":"2-the-rule-that-matters-the-renderer-never-computes-a-price","3-construire-les-fonctions-à-partir-du-catalogue":"3-build-the-functions-from-the-catalogue","4-la-suite-de-conformité":"4-the-conformance-suite","5-létape-pdf":"5-the-pdf-step","6-le-contrôle":"6-the-check","7-un-chemin-qui-marche":"7-a-route-that-works"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
   </nav>
-</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
 
 <main class="wrap docs" id="main">
 <aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-les-six-pièces">1. Les six pièces</a></li><li><a href="#2-la-règle-qui-compte--le-moteur-ne-calcule-jamais-un-prix">2. La règle qui compte : le moteur ne calcule jamais un prix</a></li><li><a href="#3-construire-les-fonctions-à-partir-du-catalogue">3. Construire les fonctions à partir du catalogue</a></li><li><a href="#4-la-suite-de-conformité">4. La suite de conformité</a></li><li><a href="#5-létape-pdf">5. L’étape PDF</a></li><li><a href="#6-le-contrôle">6. Le contrôle</a></li><li><a href="#7-un-chemin-qui-marche">7. Un chemin qui marche</a></li></ul></details></aside>
@@ -35,7 +35,7 @@
 <h1 id="écrire-un-moteur-de-rendu-dimpression">Écrire un moteur de rendu d’impression</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.fr.md">Source sur GitHub</a></p>
 <blockquote>
-<p>Guide, non normatif. Les règles sont dans la <a href="/fr/spec/0.2/part-3/">partie 3, Impression</a> (surtout §5, §7, §10 et §13) et dans la <a href="/fr/spec/0.2/annex-a/">référence des fonctions</a>.</p>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.2/part-3/">partie 3, Impression</a> (surtout §5, §7, §10 et §13) et dans la <a href="/fr/specification/0.2/annex-a/">référence des fonctions</a>.</p>
 </blockquote>
 <p>Pour un éditeur de logiciel qui veut imprimer des tarifs OpenQuote Format depuis son programme : un outil de devis, un configurateur, une boutique en ligne. L’impression est un <strong>module facultatif</strong> (partie 0 §4.5) : un lecteur qui ignore <code>print/</code> reste conforme. Ce guide est un chemin à travers ce que doit faire un <strong>moteur de rendu d’impression</strong> (partie 0 §4.2 : il met en œuvre la partie 3 et l’annexe A, demande chaque montant à un lecteur de niveau 1, marque chaque montant, et offre le contrôle).</p>
 <p>Il vous faut déjà un lecteur de niveau 1 (<a href="/fr/guides/implementing-a-reader/">écrire un lecteur</a>). L’implémentation de référence est le dossier <code>print/</code> du <a href="https://github.com/openquoteformat/tools">dépôt tools</a> : un petit programme JavaScript.</p>

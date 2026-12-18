@@ -36,7 +36,7 @@ Key facts:
 
 ## Print module (0.2)
 
-- [Specification 0.2](https://openquoteformat.org/spec/0.2/): Parts 0 to 3 and Annex A, one page per part; PDF downloads in English and French
+- [Specification 0.2](https://openquoteformat.org/specification/0.2/): Parts 0 to 3 and Annex A, one page per part; PDF downloads in English and French
 - [Print overview](https://openquoteformat.org/print/): what print/ is, the chain from the tariff to the checked PDF, the three engines
 - [Print gallery](https://openquoteformat.org/print/gallery/): every example printed with several models, in English and French, with PDF download
 - [Function reference](https://openquoteformat.org/functions/): the 39 template functions, each with parameters and rendered examples

@@ -19,7 +19,7 @@
 <header class="top docs-top"><div class="wrap">
   <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
   <nav class="main" aria-label="Principale">
-      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/specification/">Spécification</a>
       <a href="/fr/print/" aria-current="page">Impression</a>
       <a href="/fr/functions/">Fonctions</a>
       <a href="/fr/guides/">Guides</a>
@@ -27,14 +27,14 @@
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Langue"><a href="/print/starters/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
   </nav>
-</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/" aria-current="page">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/" aria-current="page">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
 
 <main class="wrap docs wide" id="main">
 
 <article class="doc">
 <h1>Modèles de départ</h1><p class="lead2">Cinq styles et quatre mises en page, sans marque ni montant écrit à la main : chaque prix est demandé au lecteur. Ils sont CC0 : copiez-les, modifiez-les, vendez ce que vous en faites. Ci-dessous, chacun imprimé sur l’exemple des volets roulants.</p>
 <p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Informatif : la partie 3, §14, décrit les modèles de départ ; la spécification ne les impose pas.</span></p>
-<p><a class="btn btn-sm" href="/fr/spec/0.2/part-3/#14-styles-et-thèmes">Lire la partie 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters">GitHub</a></p>
+<p><a class="btn btn-sm" href="/fr/specification/0.2/part-3/#14-styles-et-thèmes">Lire la partie 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters">GitHub</a></p>
 <h2 id="how">Comment copier un modèle de départ</h2><ol><li>Copiez le dossier d’un style dans print/models/&lt;nom&gt;/ de votre paquet (par exemple print/models/classic/).</li><li>Copiez les fichiers layouts/*.liquid dans print/shared/layouts/ (seulement si vous appelez les mises en page), et les règles de layouts/layouts.css dans votre feuille de style.</li><li>Déclarez le modèle dans print/manifest.json (path, template « main.liquid », rights), puis scellez les fichiers dans le manifeste du paquet.</li><li>Faites-le vôtre : un modèle à vous avec &quot;extends&quot; : &quot;models/classic/settings.json&quot;, ses variables theme (§4.3), son logo, ses polices.</li></ol><p>Droits nécessaires à un modèle de départ : tariff.read et price.compute.</p>
 <pre><code>cp -r spec/print/0.2/starters/classic   my-package/print/models/classic
 cp    spec/print/0.2/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>

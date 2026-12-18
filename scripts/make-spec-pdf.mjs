@@ -3,7 +3,7 @@
 // The Markdown parts of spec/spec/0.2 are rendered to ONE HTML document (cover, contents with page numbers, the parts, the annex),
 // styled with scripts/site/spec-pdf.css (running footer "page n / N", fonts embedded from the examples of the spec repository),
 // then printed by `oqf print pdf`, which makes two passes to write the page numbers of the contents.
-// Output (published): spec/0.2/pdf/openquote-format-0.2-<lang>.pdf
+// Output (published): specification/0.2/pdf/openquote-format-0.2-<lang>.pdf
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,7 +81,7 @@ ${body}
 </body></html>`;
   copyFileSync(join(SITE, 'scripts/site/spec-pdf.css'), join(work, 'spec-pdf.css'));
   writeFileSync(join(work, 'index.html'), html);
-  const out = join(SITE, 'spec/0.2/pdf', `openquote-format-0.2-${lang}.pdf`);
+  const out = join(SITE, 'specification/0.2/pdf', `openquote-format-0.2-${lang}.pdf`);
   mkdirSync(dirname(out), { recursive: true });
   // the print tool of the project, through the `oqf` command of the reader
   execFileSync('node', [join(ROOT, 'tools/reader/bin/oqf.js'), 'print', 'pdf', join(work, 'index.html'), '--out', out], { stdio: 'inherit' });

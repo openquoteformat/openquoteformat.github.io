@@ -146,7 +146,7 @@ ${positions.length ? `<p>${esc(t('position', L))}: ${positions.join(', ')}</p>` 
 ${f.short ? `<p><b>${esc(t('short', L))}.</b> ${esc(t('shortp', L))} ${f.short.order.length ? f.short.order.map(code).join(', ') : esc(t('none', L))}.</p>` : ''}
 <h3>${esc(t('examples', L))}</h3>
 ${ex}
-<p class="meta-line"><a href="${L.base}/spec/0.2/annex-a/#${anchor(f)}">${esc(t('annex', L))}</a></p>
+<p class="meta-line"><a href="${L.base}/specification/0.2/annex-a/#${anchor(f)}">${esc(t('annex', L))}</a></p>
 </section>`;
   };
 
@@ -159,7 +159,7 @@ ${ex}
 <p class="meta-line">${esc(t('count', L).replace('{n}', fns.length).replace('{e}', nExamples))}</p>
 <div class="fnidx"><input type="search" id="fnq" placeholder="${esc(t('search', L))}" aria-label="${esc(t('search', L))}"> <button class="pill" type="button" data-kindfilter="">${esc(t('all', L))}</button><button class="pill tag" type="button" data-kindfilter="tag">${esc(KIND.tag[i])}</button><button class="pill filter" type="button" data-kindfilter="filter">${esc(KIND.filter[i])}</button></div>
 ${groups}
-<p class="meta-line"><a href="${L.base}/spec/0.2/annex-a/">${esc(t('annex', L))}</a> · <a href="${L.base}/spec/0.2/part-3/#${L.code === 'fr' ? '5-gabarits' : '5-templates'}">${esc(t('part3', L))}</a> · <a href="${GH}/blob/main/print/0.2/functions.json">functions.json</a></p>`;
+<p class="meta-line"><a href="${L.base}/specification/0.2/annex-a/">${esc(t('annex', L))}</a> · <a href="${L.base}/specification/0.2/part-3/#${L.code === 'fr' ? '5-gabarits' : '5-templates'}">${esc(t('part3', L))}</a> · <a href="${GH}/blob/main/print/0.2/functions.json">functions.json</a></p>`;
     emit(L, '/functions/', page({ L, route: '/functions/', nav: 'functions', title: t('h1', L), h1: t('h1', L), desc: t('desc', L), main, kind: 'website' }));
     names.forEach((name, n) => {
       const list = byName.get(name), f0 = list[0];

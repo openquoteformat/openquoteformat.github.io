@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Note : partie 4 « Usine », annoncée pour la 0.3 · OpenQuote Format</title>
+<meta name="description" content="Une note, non normative : les noms réservés pour les bons de commande fournisseur, prévus pour la 0.3.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.2/part-4-factory/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.2/part-4-factory/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.2/part-4-factory/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.2/part-4-factory/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Note : partie 4 « Usine », annoncée pour la 0.3 · OpenQuote Format"><meta property="og:description" content="Une note, non normative : les noms réservés pour les bons de commande fournisseur, prévus pour la 0.3."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.2/part-4-factory/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.2/part-4-factory/","url":"https://openquoteformat.org/fr/specification/0.2/part-4-factory/","name":"Note : partie 4 « Usine », annoncée pour la 0.3 · OpenQuote Format","description":"Une note, non normative : les noms réservés pour les bons de commande fournisseur, prévus pour la 0.3.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/fr/specification/0.2/"},{"@type":"ListItem","position":4,"name":"Note : partie 4 « Usine », annoncée pour la 0.3","item":"https://openquoteformat.org/fr/specification/0.2/part-4-factory/"}]},{"@type":"TechArticle","headline":"Note : partie 4 « Usine », annoncée pour la 0.3","inLanguage":"fr","version":"0.2","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/specification/0.2/part-4-factory/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"le-besoin":"the-need","ce-que-la-03-compte-ajouter":"what-03-intends-to-add","noms-réservés-par-la-02":"names-reserved-by-02","ce-qui-ne-changera-pas":"what-will-not-change"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL COURANT 0.2</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/specification/0.2/changes/">Changements depuis la 0.1</a>
+    <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Version précédente : 0.1 sur GitHub</a>
+    <a class="dl" href="/specification/0.2/pdf/openquote-format-0.2-fr.pdf">Télécharger en PDF (PDF)</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts" aria-label="Parties"><a href="/fr/specification/0.2/part-0/">Partie 0 · Fondations</a><a href="/fr/specification/0.2/part-1/">Partie 1 · Base</a><a href="/fr/specification/0.2/part-2/">Partie 2 · Commande</a><a href="/fr/specification/0.2/part-3/">Partie 3 · Impression (module facultatif)</a><a href="/fr/specification/0.2/annex-a/">Annexe A · Référence des fonctions</a><a href="/fr/specification/0.2/part-4-factory/" aria-current="page">Partie 4 · Usine (réservée, annoncée pour la 0.3)</a></nav><ul><li><a href="#le-besoin" data-lvl="2">Le besoin</a></li><li><a href="#ce-que-la-03-compte-ajouter" data-lvl="2">Ce que la 0.3 compte ajouter</a></li><li><a href="#noms-réservés-par-la-02" data-lvl="2">Noms réservés par la 0.2</a></li><li><a href="#ce-qui-ne-changera-pas" data-lvl="2">Ce qui ne changera pas</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="note--partie-4--usine--annoncée-pour-la-03">Note : partie 4 « Usine », annoncée pour la 0.3</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.2/fr/notes/0.3-factory.fr.md">Source sur GitHub</a></p>
+<p>Statut : <strong>annonce non normative</strong>. Rien dans cette note ne fait partie de la 0.2, et rien n’y est promis : la conception peut changer avant la 0.3. Elle sert à dire quels noms la 0.2 garde libres, pour qu’un paquet fait aujourd’hui n’entre pas en conflit avec elle. Le texte anglais est <a href="/specification/0.2/part-4-factory/">0.3-factory.md</a> ; en cas de différence, l’anglais prévaut.</p>
+<h2 id="le-besoin">Le besoin<a class="anchor" href="#le-besoin" aria-label="#">#</a></h2>
+<p>La commande d’un revendeur (partie 2) dit ce qui est acheté. L’atelier du fournisseur a souvent besoin de plus : un <strong>bon de commande fournisseur</strong> avec les données de fabrication (listes de coupe, couleurs par référence, sens d’ouverture d’une porte, choix de fixation), dans la mise en page propre du fournisseur, souvent un PDF que le revendeur remplit, parfois plusieurs bons pour une commande (un pour le volet, un autre pour le moteur, un autre pour le vitrage). Aujourd’hui cela vit hors du format, dans le logiciel de chaque fournisseur ou sur des formulaires papier.</p>
+<h2 id="ce-que-la-03-compte-ajouter">Ce que la 0.3 compte ajouter<a class="anchor" href="#ce-que-la-03-compte-ajouter" aria-label="#">#</a></h2>
+<p>Une quatrième partie, la <strong>partie 4 « Usine »</strong>, comme module facultatif au même titre que la partie 3 (partie 0 §4.5) :</p>
+<ul>
+<li><strong>Plusieurs bons par paquet.</strong> Un paquet peut porter plusieurs bons de commande, chacun lié aux produits (ou aux gammes) qu’il sert.</li>
+<li><strong>Un répartiteur en JavaScript.</strong> Un script lit un article configuré et décide quels bons s’appliquent, puis remplit chacun par des sous-scripts. Le script s’exécute dans un bac à sable sans réseau, avec la même discipline que le module d’impression : ses fichiers sont dans le manifeste du paquet avec leurs empreintes, ses bibliothèques sont dans le paquet, jamais une URL.</li>
+<li><strong>Un ou plusieurs PDF.</strong> Un bon est un modèle PDF ; une commande peut donner un PDF pour toute la commande ou un par bon.</li>
+<li><strong>Pré-remplissage sans validation.</strong> Les champs sont pré-remplis à partir de l’article configuré, comme les champs de formulaire PDF de la partie 3 §11.3. Le bon est une aide pour le revendeur ; il ne décide pas si une commande est valide. La validité reste au tarif et à la partie 2 §4.</li>
+</ul>
+<h2 id="noms-réservés-par-la-02">Noms réservés par la 0.2<a class="anchor" href="#noms-réservés-par-la-02" aria-label="#">#</a></h2>
+<ul>
+<li>le nom de module <strong><code>factory</code></strong> dans le membre <code>modules</code> du manifeste du paquet (partie 1 §1.1) ;</li>
+<li>le dossier <strong><code>factory/</code></strong> à la racine d’un paquet.</li>
+</ul>
+<p>Un paquet de la 0.2 NE DOIT PAS les employer pour autre chose. Un lecteur de la 0.2 ignore le nom et le dossier, comme tout module qu’il ne connaît pas (partie 0 §4.5). Aucun schéma de la 0.2 ne dit ce que contient <code>factory/</code>.</p>
+<h2 id="ce-qui-ne-changera-pas">Ce qui ne changera pas<a class="anchor" href="#ce-qui-ne-changera-pas" aria-label="#">#</a></h2>
+<p>Un tarif ne portera toujours rien pour les bons d’usine, comme il ne porte rien pour l’impression (partie 3 §1.2) : les bons sont dans <code>factory/</code>, et ils désignent les produits par leurs identifiants. Le résultat d’une évaluation n’en dépendra pas.</p>
+<nav class="pagernav" aria-label="Parties"><a href="/fr/specification/0.2/annex-a/">← Annexe A · Référence des fonctions</a><span></span></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>
