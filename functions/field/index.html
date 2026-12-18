@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>field · Function reference · OpenQuote Format</title>
+<meta name="description" content="A form field: an input on screen, and an anchor that the post-processing of the PDF turns into a real field (text, area, list, check box, radio), with an optional calculation. It needs the rights f…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/functions/field/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/field/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/field/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/field/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="field · Function reference · OpenQuote Format"><meta property="og:description" content="A form field: an input on screen, and an anchor that the post-processing of the PDF turns into a real field (text, area, list, check box, radio), with an optional calculation. It needs the rights f…"><meta property="og:url" content="https://openquoteformat.org/functions/field/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/functions/field/","url":"https://openquoteformat.org/functions/field/","name":"field · Function reference · OpenQuote Format","description":"A form field: an input on screen, and an anchor that the post-processing of the PDF turns into a real field (text, area, list, check box, radio), with an optional calculation. It needs the rights f…","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Function reference","item":"https://openquoteformat.org/functions/"},{"@type":"ListItem","position":3,"name":"field","item":"https://openquoteformat.org/functions/field/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/" aria-current="page">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/functions/field/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/" aria-current="page">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/functions/">← All functions</a></p><h1><code>field</code></h1><div class="chips"><span class="pill tag">tag</span><span class="pill">Document functions (QR code, PDF fields)</span><span class="pill">French alias: champ</span></div>
+<p class="meta-line">Rights: <code>forms.fill</code></p>
+<section id="fn-tag-field">
+<h2><code>field</code> <span class="pill tag">tag</span></h2>
+<p>A form field: an <code>input</code> on screen, and an anchor that the post-processing of the PDF turns into a real field (text, area, list, check box, radio), with an optional calculation. It needs the rights <code>forms.fill</code> (and <code>pdf.script</code> for <code>calc</code>), Part 3 §11.3.</p>
+<h3>How to write it</h3><pre><code class="language-liquid">{% field name: …, type: …, w: … %}
+{% champ name: …, type: …, w: … %}</code></pre>
+<h3>Parameters</h3><div class="tbl"><table><thead><tr><th>Parameter</th><th>French alias</th><th>Type</th><th>Required</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>name</code></td><td><code>text</code></td><td>yes</td><td></td><td></td><td>Name of the field (letters, digits, <code>_</code>, <code>-</code>).</td></tr><tr><td><code>type</code></td><td><code>type</code></td><td><code>list</code></td><td></td><td><code>"text"</code></td><td>one of <code>text</code>, <code>number</code>, <code>textarea</code>, <code>select</code>, <code>checkbox</code>, <code>radio</code></td><td>Type.</td></tr><tr><td><code>w</code></td><td><code>w</code></td><td><code>integer</code></td><td></td><td><code>40</code></td><td></td><td>Width in mm.</td></tr><tr><td><code>h</code></td><td><code>h</code></td><td><code>integer</code></td><td></td><td><code>7</code></td><td></td><td>Height in mm.</td></tr><tr><td><code>value</code></td><td><code>value</code></td><td><code>text</code></td><td></td><td></td><td></td><td>Initial value.</td></tr><tr><td><code>options</code></td><td><code>options</code></td><td><code>text</code></td><td></td><td></td><td></td><td>Choices &quot;a|b|c&quot; (type <code>select</code>).</td></tr><tr><td><code>group</code></td><td><code>group</code></td><td><code>text</code></td><td></td><td></td><td></td><td>Group of radio buttons.</td></tr><tr><td><code>readonly</code></td><td><code>readonly</code></td><td><code>boolean</code></td><td></td><td></td><td></td><td>Read only.</td></tr><tr><td><code>calc</code></td><td><code>calc</code></td><td><code>text</code></td><td></td><td></td><td></td><td>Calculation &quot;qty1*120.5&quot; over the names of other fields: <code>+ - * /</code>, <code>round2</code>, <code>min</code>, <code>max</code>.</td></tr></tbody></table></div>
+
+<p><b>Writes:</b> A <code>span</code> with the <code>input</code> and the anchor. (<code>inline</code>) Classes: <code>oqf-field</code>, <code>oqf-anchor</code>.</p>
+
+<h3>Examples</h3>
+<div class="ex" id="ex-tag-field-field-text">
+<h4>A text field of 60 mm.<small>Package: <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Template</h5><pre><code class="language-liquid">{% field name: "client", type: "text", w: 60 %}</code></pre></div>
+<div class="cell"><h5>Expected output</h5><pre><code class="language-html">&lt;span class="oqf-field" data-oqf-field='{"name":"client","type":"text","readonly":false}' style="width:60mm;height:7mm"&gt;&lt;input type="text" name="client" value=""&gt;&lt;a class="oqf-anchor" href="oqf-field:client" tabindex="-1" aria-hidden="true"&gt;&lt;/a&gt;&lt;/span&gt;</code></pre></div></div>
+<div class="view"><h5>Rendered</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendered: field 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class=&quot;oqf-field&quot; data-oqf-field='{&quot;name&quot;:&quot;client&quot;,&quot;type&quot;:&quot;text&quot;,&quot;readonly&quot;:false}' style=&quot;width:60mm;height:7mm&quot;&gt;&lt;input type=&quot;text&quot; name=&quot;client&quot; value=&quot;&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:client&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/spec/0.2/annex-a/#fn-tag-field">Annex A entry</a></p>
+</section>
+<nav class="pagernav"><a href="/functions/qrcode/">← qrcode</a><span></span></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

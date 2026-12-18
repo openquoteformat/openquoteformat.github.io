@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changements de la 0.1 à la 0.2 · OpenQuote Format</title>
+<meta name="description" content="Ce qui change entre OpenQuote Format 0.1 et 0.2 : le module d’impression facultatif, la référence des fonctions, le membre modules du manifeste de paquet ; et ce qui ne change pas.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/spec/0.2/changes/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/spec/0.2/changes/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/spec/0.2/changes/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/spec/0.2/changes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Changements de la 0.1 à la 0.2 · OpenQuote Format"><meta property="og:description" content="Ce qui change entre OpenQuote Format 0.1 et 0.2 : le module d’impression facultatif, la référence des fonctions, le membre modules du manifeste de paquet ; et ce qui ne change pas."><meta property="og:url" content="https://openquoteformat.org/fr/spec/0.2/changes/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/spec/0.2/changes/","url":"https://openquoteformat.org/fr/spec/0.2/changes/","name":"Changements de la 0.1 à la 0.2 · OpenQuote Format","description":"Ce qui change entre OpenQuote Format 0.1 et 0.2 : le module d’impression facultatif, la référence des fonctions, le membre modules du manifeste de paquet ; et ce qui ne change pas.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/spec/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/fr/spec/0.2/"},{"@type":"ListItem","position":4,"name":"Changements de la 0.1 à la 0.2","item":"https://openquoteformat.org/fr/spec/0.2/changes/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/spec/0.2/changes/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL COURANT 0.2</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/spec/0.2/changes/">Changements depuis la 0.1</a>
+    <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Version précédente : 0.1 sur GitHub</a>
+    <a class="dl" href="/spec/0.2/pdf/openquote-format-0.2-fr.pdf">Télécharger en PDF (PDF)</a></div></div>
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1>Changements de la 0.1 à la 0.2</h1><p class="lead2">La 0.2 est la 0.1 plus un module facultatif. Un programme qui met en œuvre la 0.1 et ignore le dossier print/ met en œuvre la 0.2.</p>
+<h2>Ce qui est nouveau, en pratique</h2><div class="tbl"><table><thead><tr><th>Où</th><th>Quoi</th></tr></thead><tbody><tr><th>Partie 3</th><td>Nouvelle partie <b>facultative</b> : le module d’impression (dossier <code>print/</code>, gabarits, balises de prix, pages Markdown, PDF, contrôle).</td></tr><tr><th>Annexe A</th><td>Référence des fonctions, générée depuis le catalogue : 39 fonctions, 49 exemples. <a href="/fr/functions/">Une page par fonction</a>.</td></tr><tr><th>Partie 0</th><td>La notion de <b>module facultatif</b> et ses classes de conformité (lecteur, validateur, moteur de rendu d’impression) ; version et changements.</td></tr><tr><th>Manifeste du paquet</th><td>Nouveau membre <code>modules</code> ; les fichiers de <code>print/</code> sont listés avec leur empreinte.</td></tr><tr><th>Schémas</th><td>Schémas 0.2 : manifeste d’impression, réglages de modèle, catalogue des fonctions.</td></tr><tr><th>Conformité</th><td>Suite <code>conformance/0.2/print/</code> : paquets valides et un paquet invalide par règle P1 à P9.</td></tr><tr><th>Exemples</th><td>11 exemples fictifs ont un dossier <code>print/</code> (trois à cinq modèles, en français et en anglais) : <a href="/fr/print/gallery/">70 PDF dans la galerie</a>.</td></tr><tr><th>Outils</th><td>La commande <code>oqf print</code> (build, pdf, check, validate, fields, preview, engines) ; le lecteur et le visualiseur sont inchangés.</td></tr><tr><th>Guides</th><td>Trois nouveaux guides : <a href="/fr/guides/print-your-tariff/">imprimer votre tarif</a>, <a href="/fr/guides/write-a-print-model/">écrire un modèle</a>, <a href="/fr/guides/implementing-a-print-renderer/">écrire un moteur de rendu</a>.</td></tr></tbody></table></div>
+<h2>La liste normative (partie 0, section 6)</h2><p>La 0.2 est la 0.1 plus un module facultatif. Rien dans les parties 0, 1 et 2 ne change, sauf ce qui est listé ici (et les nouvelles lignes des §1 à §4 de cette partie) ; un programme qui met en œuvre la 0.1 et ignore <code>print/</code> met en œuvre la 0.2.</p>
+<ul>
+<li><strong>Changé</strong> : la partie 2 (commande et accusé de réception) devient un module facultatif (§4.5). Son texte est inchangé ; ce qui change, c’est qu’un lecteur de niveau 1 n’a pas à la mettre en œuvre, et qu’un lecteur de niveau 2 le fait.</li>
+<li><strong>Changé</strong> : partie 1 §1.1 (paquet) : l’arborescence liste <code>print/</code>, le manifeste a le membre <code>modules</code>, et les fichiers d’un module sont listés dans <code>files</code> avec leurs empreintes comme tout autre fichier du paquet.</li>
+<li><strong>Changé</strong> : chemins et identifiants : la spécification est dans <code>spec/0.2/</code>, la partie 1 est <code>oqf-0.2.fr.md</code>, les schémas sont dans <code>schemas/0.2/</code> avec la base de <code>$id</code> de ce dossier, et les renvois à <code>spec/0.1/</code>, <code>schemas/0.1/</code> et <code>oqf-0.1.md</code> suivent. La suite de conformité reste dans <code>conformance/0.1/</code>.</li>
+<li><strong>Ajouté</strong> : la partie 3 (impression) et l’annexe A (référence des fonctions), avec leurs schémas <code>print-manifest.schema.json</code>, <code>print-settings.schema.json</code> et <code>functions.schema.json</code>.</li>
+<li><strong>Ajouté</strong> : le membre <code>modules</code> du manifeste du paquet (partie 1 §1.1) et le §4.5 de cette partie (modules facultatifs, classes de conformité du module d’impression et du moteur de rendu).</li>
+<li><strong>Ajouté</strong> : le dossier <code>print/</code> dans l’arborescence d’un paquet (partie 1 §1.1), la règle que ses fichiers ont leur empreinte dans <code>files</code>, et la règle P4 (un tarif ne porte rien pour l’impression).</li>
+<li><strong>Réservé</strong> : le nom de module <code>factory</code> et le dossier <code>factory/</code> (partie 4, annoncée pour la 0.3).</li>
+<li><strong>Versions indépendantes</strong> : la version du manifeste d’un paquet et celle de son tarif sont indépendantes. Un manifeste de la 0.2 (avec <code>modules</code>) PEUT accompagner un tarif dont <code>oqf</code> vaut <code>&quot;0.1&quot;</code>, et un lecteur de la 0.2 lit un tarif de la 0.1 (les schémas de la 0.2 acceptent les deux).</li>
+<li><strong>Changé</strong> : les chaînes de version. Les schémas de la 0.2 acceptent <code>&quot;oqf&quot;: &quot;0.1&quot;</code> et <code>&quot;oqf&quot;: &quot;0.2&quot;</code>.</li>
+<li><strong>Inchangé</strong> : le document de tarif, les expressions, le calcul, les résultats, les conditions du revendeur, les accords particuliers, les cas de conformité, la commande et l’accusé de réception.</li>
+</ul>
+<h2>Ce qui ne change pas</h2><p>Le document de tarif, les expressions, le calcul, les résultats, les conditions du revendeur, les accords particuliers, les cas de conformité, la commande et l’accusé de réception ne changent pas. La 0.1 reste en ligne telle que publiée : une version publiée n’est jamais modifiée.</p>
+<h2>Passer de la 0.1 à la 0.2</h2><p>Rien à faire pour continuer : un lecteur de la 0.2 lit un tarif de la 0.1. Pour employer le module d’impression, ajoutez un dossier print/ au paquet, listez ses fichiers dans le manifeste et ajoutez &quot;modules&quot; : [&quot;print&quot;].</p>
+<p><a class="btn btn-primary btn-sm" href="/fr/spec/0.2/">Lire la 0.2</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">Lire la 0.1 sur GitHub</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

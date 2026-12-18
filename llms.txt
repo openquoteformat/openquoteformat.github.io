@@ -1,6 +1,6 @@
 # OpenQuote Format (OQF)
 
-> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.1 is a working draft. The specification is under CC BY 4.0; the reference reader and viewer are free software.
+> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.2 is a working draft; it adds an optional print module (templates, price tags, PDF, a check that replays every printed amount). The specification is under CC BY 4.0; the reference reader and viewer are free software.
 
 Key facts:
 
@@ -33,6 +33,14 @@ Key facts:
 - [Showcase](https://github.com/openquoteformat/spec/tree/main/examples/showcase): one bilingual price list covering eleven product families
 - [Bicycle](https://github.com/openquoteformat/spec/tree/main/examples/bicycle): nested components (bike → wheel → tyre)
 - [Fitted wardrobe](https://github.com/openquoteformat/spec/tree/main/examples/fitted-wardrobe): bays placed by position, shared blocks
+
+## Print module (0.2)
+
+- [Specification 0.2](https://openquoteformat.org/spec/0.2/): Parts 0 to 3 and Annex A, one page per part; PDF downloads in English and French
+- [Print overview](https://openquoteformat.org/print/): what print/ is, the chain from the tariff to the checked PDF, the three engines
+- [Print gallery](https://openquoteformat.org/print/gallery/): every example printed with several models, in English and French, with PDF download
+- [Function reference](https://openquoteformat.org/functions/): the 39 template functions, each with parameters and rendered examples
+- [Guides](https://openquoteformat.org/guides/): print your tariff, write a print model, implement a print renderer
 
 ## Tools
 

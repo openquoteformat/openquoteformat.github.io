@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capacités des moteurs PDF · OpenQuote Format</title>
+<meta name="description" content="Ce que chaque moteur PDF (Chrome, Gotenberg, Paged.js) sait faire d’un document d’impression OpenQuote Format, capacité par capacité, tel que testé par l’implémentation de référence.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/print/engines/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/print/engines/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/print/engines/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/print/engines/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Capacités des moteurs PDF · OpenQuote Format"><meta property="og:description" content="Ce que chaque moteur PDF (Chrome, Gotenberg, Paged.js) sait faire d’un document d’impression OpenQuote Format, capacité par capacité, tel que testé par l’implémentation de référence."><meta property="og:url" content="https://openquoteformat.org/fr/print/engines/">
+<meta property="og:image" content="https://openquoteformat.org/og-print-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/print/engines/","url":"https://openquoteformat.org/fr/print/engines/","name":"Capacités des moteurs PDF · OpenQuote Format","description":"Ce que chaque moteur PDF (Chrome, Gotenberg, Paged.js) sait faire d’un document d’impression OpenQuote Format, capacité par capacité, tel que testé par l’implémentation de référence.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Impression","item":"https://openquoteformat.org/fr/print/"},{"@type":"ListItem","position":3,"name":"Capacités des moteurs PDF","item":"https://openquoteformat.org/fr/print/engines/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/" aria-current="page">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/print/engines/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/" aria-current="page">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1>Capacités des moteurs PDF</h1><p class="lead2">La spécification ne nomme aucun moteur PDF : tout programme qui transforme du HTML et du CSS Paged Media en PDF convient (partie 3, §8.6). Ce tableau est le résultat des tests de l’implémentation de référence. Il est tiré du README de l’outil d’impression : c’est toujours le tableau à jour.</p><p>Un document qui utilise toutes les capacités est imprimé par chaque moteur, et un test par capacité vérifie le PDF (<code>test/engines.test.js</code>). Un moteur non installé est ignoré proprement (Gotenberg : définir <code>GOTENBERG_URL</code> ; les tests ne le démarrent ni ne l’arrêtent jamais).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capacité</th>
+<th>Chrome</th>
+<th>Gotenberg</th>
+<th>Paged.js puis Chrome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formats de papier mixtes et pages nommées</td>
+<td>oui</td>
+<td>oui</td>
+<td><strong>non</strong> : toutes les pages prennent le premier format. Lacune comblée par une série de documents fusionnés (<code>pages.json</code>, testée pour tous les moteurs)</td>
+</tr>
+<tr>
+<td>Table des matières avec numéros de page</td>
+<td>oui (deux passes)</td>
+<td>oui (deux passes)</td>
+<td>oui, en <strong>une passe</strong> (<code>target-counter</code>)</td>
+</tr>
+<tr>
+<td>En-têtes et pieds courants (boîtes de marge)</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>« page n / N »</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Longs tableaux, ligne d’en-tête répétée</td>
+<td>oui</td>
+<td>oui</td>
+<td><strong>non</strong> (limite connue de Paged.js 0.4.3)</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Liens internes</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>QR code (vectoriel)</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Champs de formulaire PDF et calculs</td>
+<td>oui (post-traitement avec pdf-lib, le même pour tous les moteurs)</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Polices (incorporées, accents et symboles extraits)</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Série de documents fusionnés</td>
+<td>oui</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les deux lacunes de Paged.js sont gardées en tests <code>todo</code> : ils s’exécutent et signalent quand Paged.js les corrige. Sur la liste de prix de l’exemple <code>showcase</code> (546 montants), les trois moteurs ont retrouvé chaque montant dans le texte du PDF ; Paged.js a découpé le même document en 8 pages au lieu de 7 (sa propre pagination). <strong>Paged.js n’a d’intérêt que pour une table des matières en une passe ; Chrome reste le moteur par défaut.</strong></p>
+
+<h2 id="out">Hors de la 0.2</h2><p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>La page d’entrée print/index.html et ses paramètres dans le fragment de l’adresse (model, scope, range, product, selection, paper, lang, market, tax) ne font pas partie de la 0.2. Une implémentation de référence peut offrir une telle page comme commodité informative ; la 0.2 ne la définit pas (partie 3, §16).</span></p>
+<p class="meta-line">Source : README de l’outil d’impression : <a href="https://github.com/openquoteformat/tools/blob/main/print/README.fr.md">tools/print/README.fr.md</a> · <a href="/fr/print/">Retour à Impression</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

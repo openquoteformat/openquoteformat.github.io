@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>explain · Référence des fonctions · OpenQuote Format</title>
+<meta name="description" content="Une phrase en clair qui explique comment se forme le prix d’un produit ou d’une option, écrite depuis les formes de prix du tarif (partie 3 §7.6). Texte sans balise.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/functions/explain/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/explain/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/explain/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/explain/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="explain · Référence des fonctions · OpenQuote Format"><meta property="og:description" content="Une phrase en clair qui explique comment se forme le prix d’un produit ou d’une option, écrite depuis les formes de prix du tarif (partie 3 §7.6). Texte sans balise."><meta property="og:url" content="https://openquoteformat.org/fr/functions/explain/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/functions/explain/","url":"https://openquoteformat.org/fr/functions/explain/","name":"explain · Référence des fonctions · OpenQuote Format","description":"Une phrase en clair qui explique comment se forme le prix d'un produit ou d'une option, écrite depuis les formes de prix du tarif (partie 3 §7.6). Texte sans balise.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Référence des fonctions","item":"https://openquoteformat.org/fr/functions/"},{"@type":"ListItem","position":3,"name":"explain","item":"https://openquoteformat.org/fr/functions/explain/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/" aria-current="page">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/functions/explain/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/" aria-current="page">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/functions/">← Toutes les fonctions</a></p><h1><code>explain</code></h1><div class="chips"><span class="pill filter">filtre</span><span class="pill tag">balise</span><span class="pill">Explications et exemples chiffrés</span><span class="pill">Alias français : explication</span></div>
+<p class="meta-line">Droits : <code>tariff.read</code></p>
+<section id="fn-filter-explain">
+<h2><code>explain</code> <span class="pill filter">filtre</span></h2>
+<p>Une phrase en clair qui explique comment se forme le prix d’un produit ou d’une option, écrite depuis les formes de prix du tarif (partie 3 §7.6). Texte sans balise.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{{ value | explain }}
+{{ valeur | explication }}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>valeur</code></td><td><code>product-or-option</code></td><td>oui</td><td></td><td>source <code>option-paths</code></td><td>Produit, code article ou chemin d’option.</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>value</code></p>
+<p><b>Écrit :</b> La phrase. (<code>texte</code>)</p>
+
+<h3>Exemples</h3>
+<div class="ex" id="ex-filter-explain-explain-filter-product">
+<h4>Comment se forme le prix de base.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{{ "vr_alu37" | explain }}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">Le prix se lit dans un tableau selon la hauteur et la largeur. Une dimension comprise entre deux valeurs du tableau prend la valeur supérieure.</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : explain 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;Le prix se lit dans un tableau selon la hauteur et la largeur. Une dimension comprise entre deux valeurs du tableau prend la valeur supérieure.&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<div class="ex" id="ex-filter-explain-explain-filter-option">
+<h4>Comment s’applique un tarif à la surface.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{{ "vr_alu37.insect_screen" | explain }}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">38,00 € le m², surface arrondie au 0,5 m² supérieur, minimum facturé 1 m².</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : explain 2" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;38,00 € le m², surface arrondie au 0,5 m² supérieur, minimum facturé 1 m².&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/spec/0.2/annex-a/#fn-filter-explain">Entrée de l’annexe A</a></p>
+</section>
+<section id="fn-tag-explain">
+<h2><code>explain</code> <span class="pill tag">balise</span></h2>
+<p>L’explication d’un prix en bloc de paragraphes : les phrases de <code>explain</code>, un paragraphe chacune. Quand la forme de prix est une formule, la balise n’invente pas de phrase : elle renvoie à un exemple.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{% explain path: …, product: …, class: … %}
+{% explication chemin: …, produit: …, classe: … %}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>chemin</code></td><td><code>product-or-option</code></td><td></td><td></td><td>source <code>option-paths</code></td><td>Produit, code article ou chemin d’option (première valeur, ou <code>product:</code>).</td></tr><tr><td><code>product</code></td><td><code>produit</code></td><td><code>product</code></td><td></td><td></td><td>source <code>products</code></td><td>Un produit du tarif : son identifiant, son code article ou son libellé (« vr_alu37 », « VR37 »).</td></tr><tr><td><code>class</code></td><td><code>classe</code></td><td><code>css-class</code></td><td></td><td></td><td>source <code>css-classes</code></td><td>Classe(s) CSS ajoutée(s) à l’élément, pour le style du modèle (« house big »).</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>path</code></p>
+<p><b>Écrit :</b> Un <code>div</code> avec les paragraphes. (<code>bloc</code>) Classes CSS : <code>oqf-explain</code>.</p>
+
+<h3>Exemples</h3>
+<div class="ex" id="ex-tag-explain-explain-tag">
+<h4>L’explication du prix de base.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{% explain "vr_alu37" %}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">&lt;div class="oqf-explain" data-oqf="explain"&gt;&lt;p&gt;Le prix se lit dans un tableau selon la hauteur et la largeur. Une dimension comprise entre deux valeurs du tableau prend la valeur supérieure.&lt;/p&gt;&lt;/div&gt;</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : explain 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;oqf-explain&quot; data-oqf=&quot;explain&quot;&gt;&lt;p&gt;Le prix se lit dans un tableau selon la hauteur et la largeur. Une dimension comprise entre deux valeurs du tableau prend la valeur supérieure.&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/spec/0.2/annex-a/#fn-tag-explain">Entrée de l’annexe A</a></p>
+</section>
+<nav class="pagernav"><a href="/fr/functions/number/">← number</a><a href="/fr/functions/example/">example →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Écrire un modèle d’impression · OpenQuote Format</title>
+<meta name="description" content="Un modèle d’impression est une façon d’imprimer un tarif : une liste de prix, une fiche produit, un catalogue. Ce guide en construit un à partir de rien, avec l’exemple fictif des volets roulants (spec/examples/roller-shutter).">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/write-a-print-model/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/write-a-print-model/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/write-a-print-model/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/write-a-print-model/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Écrire un modèle d’impression · OpenQuote Format"><meta property="og:description" content="Un modèle d’impression est une façon d’imprimer un tarif : une liste de prix, une fiche produit, un catalogue. Ce guide en construit un à partir de rien, avec l’exemple fictif des volets roulants (spec/examples/roller-shutter)."><meta property="og:url" content="https://openquoteformat.org/fr/guides/write-a-print-model/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/write-a-print-model/","url":"https://openquoteformat.org/fr/guides/write-a-print-model/","name":"Écrire un modèle d'impression · OpenQuote Format","description":"Un modèle d'impression est une façon d'imprimer un tarif : une liste de prix, une fiche produit, un catalogue. Ce guide en construit un à partir de rien, avec l'exemple fictif des volets roulants (spec/examples/roller-shutter).","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Écrire un modèle d'impression","item":"https://openquoteformat.org/fr/guides/write-a-print-model/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/write-a-print-model/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-où-vit-un-modèle":"1-where-a-model-lives","2-déclarer-le-modèle":"2-declare-the-model","3-écrire-le-gabarit":"3-write-the-template","le-style":"style","4-les-langues":"4-languages","5-un-modèle-écrit-en-markdown":"5-a-model-written-in-markdown","6-des-tableaux-venus-de-data":"6-tables-from-data","7-vérifier-ce-que-vous-avez-écrit":"7-check-what-you-wrote"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-où-vit-un-modèle">1. Où vit un modèle</a></li><li><a href="#2-déclarer-le-modèle">2. Déclarer le modèle</a></li><li><a href="#3-écrire-le-gabarit">3. Écrire le gabarit</a></li><li><a href="#4-les-langues">4. Les langues</a></li><li><a href="#5-un-modèle-écrit-en-markdown">5. Un modèle écrit en Markdown</a></li><li><a href="#6-des-tableaux-venus-de-data">6. Des tableaux venus de data/</a></li><li><a href="#7-vérifier-ce-que-vous-avez-écrit">7. Vérifier ce que vous avez écrit</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="écrire-un-modèle-dimpression">Écrire un modèle d’impression</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/write-a-print-model.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/spec/0.2/part-3/">partie 3, Impression</a> ; chaque balise et chaque filtre est dans la <a href="/fr/spec/0.2/annex-a/">référence des fonctions</a>.</p>
+</blockquote>
+<p>Un <strong>modèle d’impression</strong> est une façon d’imprimer un tarif : une liste de prix, une fiche produit, un catalogue. Ce guide en construit un à partir de rien, avec l’exemple fictif des volets roulants (<code>spec/examples/roller-shutter</code>).</p>
+<h2 id="1-où-vit-un-modèle">1. Où vit un modèle<a class="anchor" href="#1-où-vit-un-modèle" aria-label="#">#</a></h2>
+<pre><code>print/
+  manifest.json                      les modèles, le papier, les droits
+  models/price-list/
+    settings.json                    style, papier, pied de page, ce qui s'affiche
+    main.liquid                      le gabarit (ou pages/*.md pour un modèle en Markdown)
+    style.css                        l'aspect de ce modèle
+  shared/layouts/flow.liquid         une mise en page extérieure partagée par les modèles
+  shared/theme.css                   couleurs et polices partagées par les modèles
+  locales/fr/…                       variantes françaises de n'importe quel fichier ci-dessus
+  data/spec.json                     tableaux à imprimer avec matrix, cell, price_text
+  images/  fonts/  libs/             fichiers du paquet, jamais des adresses
+</code></pre>
+<p>Tout ce qui est dans <code>print/</code> est un fichier du paquet : il est listé avec son <code>sha256</code> dans <code>files</code> du manifeste du paquet, et un octet changé est une nouvelle version du paquet (partie 3 §2.2).</p>
+<h2 id="2-déclarer-le-modèle">2. Déclarer le modèle<a class="anchor" href="#2-déclarer-le-modèle" aria-label="#">#</a></h2>
+<p>Dans <code>print/manifest.json</code>, un modèle est une entrée de <code>models</code> :</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;price-list&quot;,
+  &quot;label&quot;: { &quot;en&quot;: &quot;Price list (classic)&quot;, &quot;fr&quot;: &quot;Liste de prix (classique)&quot; },
+  &quot;pattern&quot;: &quot;price-list&quot;,
+  &quot;scopes&quot;: [&quot;tariff&quot;],
+  &quot;default&quot;: true,
+  &quot;path&quot;: &quot;models/price-list/&quot;,
+  &quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot; },
+  &quot;template&quot;: &quot;main.liquid&quot;,
+  &quot;rights&quot;: [&quot;price.compute&quot;, &quot;tariff.read&quot;]
+}
+</code></pre>
+<ul>
+<li><code>pattern</code> dit à quoi sert le modèle : <code>price-list</code> (tout le tarif), <code>product-sheet</code> (un produit), <code>catalogue</code> (des pages), <code>dense-list</code>. C’est une étiquette pour les personnes et les outils ; les modèles de la galerie l’emploient.</li>
+<li><code>scopes</code> dit ce que le modèle imprime : le <code>tariff</code>, un <code>product</code>, une gamme.</li>
+<li><code>template</code> est un fichier Liquid ; un modèle en Markdown emploie <code>pages</code> à la place (§5).</li>
+<li><code>rights</code> liste ce que le gabarit peut appeler (<code>tariff.read</code>, <code>price.compute</code>, <code>forms.fill</code>, …). Un gabarit qui appelle une fonction dont le droit n’est pas déclaré est refusé (règle P8).</li>
+</ul>
+<h2 id="3-écrire-le-gabarit">3. Écrire le gabarit<a class="anchor" href="#3-écrire-le-gabarit" aria-label="#">#</a></h2>
+<p>Le gabarit est du <a href="https://liquidjs.com/">LiquidJS</a> (le langage de Shopify et de Jekyll, proche de Twig). Il étend une mise en page et remplit son bloc <code>body</code> :</p>
+<pre><code class="language-liquid">{% layout &quot;layouts/flow&quot; %}
+{% block body %}
+  &lt;h1&gt;{{ tariff.label }}&lt;/h1&gt;
+
+  &lt;h2&gt;{{ &quot;vr_alu37&quot; | product }}&lt;/h2&gt;
+  &lt;p&gt;{% from product: &quot;vr_alu37&quot; %}&lt;/p&gt;
+
+  {% grid product: &quot;vr_alu37&quot;, widths: &quot;800-1600&quot;, heights: &quot;1000-1500&quot;, highlight: &quot;1200x1500&quot; %}
+  {% options product: &quot;vr_alu37&quot;, property: &quot;operation&quot;, width: 1200, height: 1500 %}
+  {% example product: &quot;vr_alu37&quot;, width: 2300, height: 2100, operation: &quot;radio&quot; %}
+{% endblock %}
+</code></pre>
+<ul>
+<li>Un <strong>filtre</strong> (<code>{{ &quot;vr_alu37&quot; | product }}</code>) trouve ou met en forme une valeur. Une <strong>balise</strong> (<code>{% grid … %}</code>) écrit un bloc de HTML. Les deux sont listés, avec leurs paramètres et un exemple chiffré, dans la <a href="/fr/functions/">référence des fonctions</a>.</li>
+<li>Chaque montant vient du lecteur. Vous ne pouvez pas en taper un, et vous ne le devez pas : la règle P1 refuse un gabarit qui contient un montant écrit à la main, et le contrôle trouve les montants hors d’une marque (P9).</li>
+<li>Les noms sont anglais. Les alias français (<code>{% grille produit: &quot;vr_alu37&quot; %}</code>) donnent la même sortie ; employez l’un ou l’autre, même dans un seul fichier.</li>
+<li>Ce que reçoit un gabarit (<code>tariff</code>, <code>lang</code>, <code>paper</code>, <code>settings</code>, <code>data</code>, …) est dans la partie 3 §5.5.</li>
+</ul>
+<h3 id="le-style">Le style<a class="anchor" href="#le-style" aria-label="#">#</a></h3>
+<p><code>settings.json</code> donne son aspect au modèle. Les classes <code>oqf-*</code> sont le contrat entre les balises et le CSS (partie 3 §4.3) ; un modèle ajoute ses propres classes et sa feuille de style :</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;price-list&quot;,
+  &quot;css&quot;: [&quot;style.css&quot;],
+  &quot;paper&quot;: &quot;A4-portrait&quot;,
+  &quot;theme&quot;: { &quot;--oqf-accent-color&quot;: &quot;#1f4d3a&quot; },
+  &quot;show&quot;: { &quot;cover&quot;: true, &quot;contents&quot;: true },
+  &quot;footer&quot;: { &quot;left&quot;: &quot;Aldermere&quot;, &quot;right&quot;: &quot;{pagination}&quot; }
+}
+</code></pre>
+<p>Les mêmes balises avec une autre feuille de style donnent une liste <strong>classique</strong> (empattements, filets, tableaux), une fiche <strong>moderne</strong> (sans empattement, beaucoup d’espace, couleurs franches), une page <strong>inventive</strong> de magazine (grandes photographies, grilles asymétriques), un <strong>catalogue</strong> ou une <strong>liste dense</strong> (petits caractères, beaucoup de colonnes). La <a href="/fr/print/gallery/">galerie</a> montre chacun d’eux.</p>
+<h2 id="4-les-langues">4. Les langues<a class="anchor" href="#4-les-langues" aria-label="#">#</a></h2>
+<p>Imprimer le même modèle en plusieurs langues se fait en deux temps :</p>
+<ol>
+<li>Les balises suivent la langue du build : libellés, formats de nombre (<code>1 234,50 €</code> en français, <code>1,234.50 €</code> en anglais) et phrases générées à partir des formes de prix.</li>
+<li>Le texte que vous écrivez suit <code>lang</code>, soit en ligne (<code>{% if lang == &quot;fr&quot; %}Tarif{% else %}Price list{% endif %}</code>), soit par un <strong>fichier de variante</strong> : <code>print/locales/fr/models/price-list/main.liquid</code> remplace le fichier de base quand on construit avec <code>--language fr</code>. <code>fr-BE</code> est essayé avant <code>fr</code>, puis la langue par défaut (partie 3 §6.6). Un modèle sans variante imprime le texte de base.</li>
+</ol>
+<p><code>defaultLocale</code> et <code>locales</code> du manifeste disent quelles langues le modèle offre.</p>
+<h2 id="5-un-modèle-écrit-en-markdown">5. Un modèle écrit en Markdown<a class="anchor" href="#5-un-modèle-écrit-en-markdown" aria-label="#">#</a></h2>
+<p>Un <strong>modèle de pages</strong> est un dossier de pages Markdown, une feuille chacune, dans l’ordre de leurs noms de fichier. Un auteur qui n’est pas développeur peut en écrire un. Les balises ont une forme courte (partie 3 §6.3) :</p>
+<pre><code class="language-markdown">---
+title: Volets roulants
+paper: A4 portrait
+---
+# Volet roulant alu 37
+
+[grid vr_alu37 widths=800-1600 dividers=auto]
+
+À partir de {price vr_alu37.base min}. Avec la commande radio : {price vr_alu37.operation.radio w1200 h1500}.
+
+[options vr_alu37 operation columns=2]
+
+::: note Bon à savoir
+Les prix sont en euros, hors taxes.
+:::
+</code></pre>
+<p>Dans le manifeste, ce modèle a <code>&quot;pages&quot;: [&quot;pages/01.md&quot;]</code> (un tableau des fichiers de pages) à la place de <code>&quot;template&quot;</code>, et ses pages peuvent avoir leur propre papier dans l’en-tête (<code>paper: A3 landscape</code>) : l’outil les fusionne en un seul PDF.</p>
+<h2 id="6-des-tableaux-venus-de-data">6. Des tableaux venus de <code>data/</code><a class="anchor" href="#6-des-tableaux-venus-de-data" aria-label="#">#</a></h2>
+<p>Un tableau qui n’est pas une grille de prix, comme un supplément de couleur, est un fichier de <code>print/data/</code>, offert aux gabarits sous le nom <code>data.&lt;fichier&gt;</code> :</p>
+<pre><code class="language-json">{ &quot;matrix&quot;: { &quot;groups&quot;: [{ &quot;product&quot;: &quot;win_basic&quot;, &quot;table&quot;: &quot;win_basic_price&quot;, &quot;rows&quot;: &quot;900-1500&quot;, &quot;columns&quot;: &quot;800-1500&quot; }] } }
+</code></pre>
+<pre><code class="language-liquid">{{ data.spec.matrix | matrix }}
+</code></pre>
+<p><code>matrix</code> imprime un tableau fait de grilles de prix, avec une sélection de lignes et de colonnes ; <code>cell</code> et <code>price_text</code> impriment une valeur d’un tableau, comme nombre ou comme <code>+8 %</code>. Chaque montant reste marqué et rejoué par le contrôle.</p>
+<h2 id="7-vérifier-ce-que-vous-avez-écrit">7. Vérifier ce que vous avez écrit<a class="anchor" href="#7-vérifier-ce-que-vous-avez-écrit" aria-label="#">#</a></h2>
+<pre><code>node tools/reader/bin/oqf.js print validate spec/examples/roller-shutter          # règles P1 à P9
+node tools/reader/bin/oqf.js print build    spec/examples/roller-shutter price-list --out /tmp/out
+node tools/reader/bin/oqf.js print pdf      /tmp/out --out /tmp/out/price-list.pdf
+node tools/reader/bin/oqf.js print check    spec/examples/roller-shutter /tmp/out --pdf /tmp/out/price-list.pdf
+</code></pre>
+<p><code>validate</code> lit vos fichiers ; <code>check</code> lit le résultat. Un modèle est terminé quand les deux se taisent. La suite : <a href="/fr/guides/print-your-tariff/">imprimer votre tarif</a>, et <a href="/fr/guides/implementing-a-print-renderer/">écrire un moteur de rendu</a> si votre propre logiciel doit le faire.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

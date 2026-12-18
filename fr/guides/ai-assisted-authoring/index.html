@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Écrire un tarif avec un assistant IA · OpenQuote Format</title>
+<meta name="description" content="Un assistant IA peut lire un tarif papier, un tarif informatique existant, ou les deux, et en tirer un paquet OpenQuote Format. Ce guide dit comment s’y prendre pour que le résultat soit digne de confiance.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/ai-assisted-authoring/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/ai-assisted-authoring/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/ai-assisted-authoring/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/ai-assisted-authoring/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Écrire un tarif avec un assistant IA · OpenQuote Format"><meta property="og:description" content="Un assistant IA peut lire un tarif papier, un tarif informatique existant, ou les deux, et en tirer un paquet OpenQuote Format. Ce guide dit comment s’y prendre pour que le résultat soit digne de confiance."><meta property="og:url" content="https://openquoteformat.org/fr/guides/ai-assisted-authoring/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/ai-assisted-authoring/","url":"https://openquoteformat.org/fr/guides/ai-assisted-authoring/","name":"Écrire un tarif avec un assistant IA · OpenQuote Format","description":"Un assistant IA peut lire un tarif papier, un tarif informatique existant, ou les deux, et en tirer un paquet OpenQuote Format. Ce guide dit comment s'y prendre pour que le résultat soit digne de confiance.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Écrire un tarif avec un assistant IA","item":"https://openquoteformat.org/fr/guides/ai-assisted-authoring/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/ai-assisted-authoring/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-à-quoi-sert-chaque-source":"1-what-each-source-is-good-for","2-méthode":"2-method","3-option-ou-produit-dans-un-produit":"3-option-or-product-inside-a-product","4-règles-pour-lassistant":"4-rules-for-the-assistant","5-doù-viennent-les-cas-de-conformité":"5-where-conformance-cases-come-from","6-la-boucle":"6-the-loop","7-instructions-à-donner-à-lassistant":"7-instructions-to-give-the-assistant","8-limites":"8-limits","9-comparer-deux-descriptions-du-même-tarif":"9-comparing-two-descriptions-of-the-same-tariff"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-à-quoi-sert-chaque-source">1. À quoi sert chaque source</a></li><li><a href="#2-méthode">2. Méthode</a></li><li><a href="#3-option-ou-produit-dans-un-produit">3. Option ou produit dans un produit</a></li><li><a href="#4-règles-pour-lassistant">4. Règles pour l’assistant</a></li><li><a href="#5-doù-viennent-les-cas-de-conformité">5. D’où viennent les cas de conformité</a></li><li><a href="#6-la-boucle">6. La boucle</a></li><li><a href="#7-instructions-à-donner-à-lassistant">7. Instructions à donner à l’assistant</a></li><li><a href="#8-limites">8. Limites</a></li><li><a href="#9-comparer-deux-descriptions-du-même-tarif">9. Comparer deux descriptions du même tarif</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="écrire-un-tarif-avec-un-assistant-ia">Écrire un tarif avec un assistant IA</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-assisted-authoring.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>Guide, non normatif. English : <a href="/guides/ai-assisted-authoring/">ai-assisted-authoring.md</a></p>
+</blockquote>
+<p>Un assistant IA peut lire un tarif papier, un tarif informatique existant, ou les deux, et en tirer un paquet OpenQuote Format. Ce guide dit comment s’y prendre pour que le résultat soit digne de confiance.</p>
+<p>Pour donner à un modèle tout le nécessaire en une courte lecture, avec des exemples vérifiés, utilise <a href="/fr/guides/ai-brief/">le résumé pour un modèle d’IA</a>.</p>
+<p>Le principe tient en une phrase : <strong>l’assistant propose, la preuve tranche.</strong> Rien de ce que l’assistant écrit n’est accepté parce que cela semble juste. C’est accepté parce que le valideur l’accepte et parce que les cas de conformité donnent les prix attendus.</p>
+<p>Pour qu’un agent déroule cette méthode seul, d’un tarif et de ses PDF jusqu’à un verdict, utilisez le <a href="https://github.com/openquoteformat/agent-kit/blob/main/README.fr.md">kit de conversion</a> : un skill, quelques outils, et <code>oqf verdict</code>.</p>
+<h2 id="1-à-quoi-sert-chaque-source">1. À quoi sert chaque source<a class="anchor" href="#1-à-quoi-sert-chaque-source" aria-label="#">#</a></h2>
+<p>La plupart des fournisseurs ont deux descriptions du même tarif, et aucune n’est complète.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Lui faire confiance pour</th>
+<th>Ne pas lui faire confiance pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tarif papier</strong> (PDF, catalogue, liste de prix)</td>
+<td>Les noms tels que les gens les disent, l’organisation des produits, ce qui est un produit dans un autre produit, les explications, les images, les tables de prix imprimées, les limites écrites</td>
+<td>Les règles non écrites : elles n’existent que dans la tête des gens ou dans le tarif informatique</td>
+</tr>
+<tr>
+<td><strong>Tarif informatique</strong> (tableur, données d’un configurateur existant, export d’ERP)</td>
+<td>Chaque règle, chaque limite, les prix exacts, les dépendances entre options</td>
+<td>Le sens : les libellés sont souvent cryptiques, les produits dans les produits sont aplatis en longues listes d’options</td>
+</tr>
+<tr>
+<td><strong>Exemples chiffrés</strong> (devis, commandes, résultats du système existant)</td>
+<td>Les résultats attendus : ils deviennent des cas de conformité</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Les personnes</strong> (le bureau d’études du fournisseur)</td>
+<td>Les réponses à ce que les documents ne disent pas</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand les deux descriptions sont disponibles :</p>
+<ul>
+<li><strong>les prix, les limites et les règles viennent du tarif informatique</strong> ;</li>
+<li><strong>les noms, la structure et le sens viennent du tarif papier</strong> ;</li>
+<li>quand elles divergent, l’assistant <strong>ne choisit pas</strong> : il liste la divergence pour une personne.</li>
+</ul>
+<h2 id="2-méthode">2. Méthode<a class="anchor" href="#2-méthode" aria-label="#">#</a></h2>
+<ol>
+<li><strong>Inventaire.</strong> Lister les gammes, les produits, et pour chaque produit ce que contiennent les sources (tables de prix, listes d’options, limites, notes). Rien n’est encore écrit dans le tarif.</li>
+<li><strong>Squelette.</strong> Gammes, produits, et <strong>produits dans des produits</strong> (§3 ci-dessous). Les options communes vont dans un bloc.</li>
+<li><strong>Propriétés et valeurs.</strong> Une propriété par chose que l’utilisateur choisit ou saisit. Des identifiants stables tirés du vocabulaire du métier, pas des positions dans la source.</li>
+<li><strong>Règles.</strong> Quand une valeur est proposée, les défauts, les choix obligatoires, les limites, les messages. Chaque règle est écrite à partir de la source qui l’énonce.</li>
+<li><strong>Prix.</strong> Grilles, montants fixes, tarifs à la mesure, pourcentages. Chaque ligne reçoit un code remise.</li>
+<li><strong>Sens.</strong> Des codes de sens tirés du profil du type de produit, et deux formulations pour chaque libellé : celle du métier, et une formulation simple pour le client final.</li>
+<li><strong>Cas de conformité.</strong> Tirés d’exemples chiffrés que l’assistant n’a <strong>pas</strong> calculés lui-même (§5).</li>
+<li><strong>Contrôle.</strong> Valider, lancer les cas, lire les écarts, corriger, recommencer.</li>
+<li><strong>Compte rendu.</strong> Ce qui a été converti, ce qui a été laissé de côté et pourquoi, chaque hypothèse, chaque question ouverte.</li>
+</ol>
+<h2 id="3-option-ou-produit-dans-un-produit">3. Option ou produit dans un produit<a class="anchor" href="#3-option-ou-produit-dans-un-produit" aria-label="#">#</a></h2>
+<p>Les tarifs papier montrent en général la structure que les tarifs informatiques ont perdue. Une page de pergola qui contient une section « stores latéraux » avec ses propres choix de toile, de coloris et de moteur décrit un produit dans un produit.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>L’écrire comme</th>
+<th>Quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Une option</strong> (une propriété avec un prix)</td>
+<td>Un accessoire simple chiffré à l’intérieur du produit : une télécommande, un supplément de coloris</td>
+</tr>
+<tr>
+<td><strong>Un composant</strong> (un produit dans le produit)</td>
+<td>La chose a ses propres options ou ses propres limites, ou est aussi vendue seule, ou peut être présente plusieurs fois</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un produit placé dans un composant peut lui-même contenir des produits ; la profondeur n’est pas limitée. Les dimensions et les coloris qui suivent le parent s’écrivent comme des liaisons, pas saisis deux fois.</p>
+<p><strong>Restructurer, ne pas recopier.</strong> Un tarif papier mal organisé vend en « option » ce qui est en réalité un produit : un screen zip rangé dans un tarif de pergola avec sa propre toile, sa couleur et sa motorisation, ou une option dont les choix contiennent d’autres options. Modélisez-le en composant (un sous-produit), pas en liste à plat comme sur le papier. Faites-le quand la chose a ses propres dimensions, options, motorisation ou limites, se vend aussi seule, ou peut être présente plusieurs fois ; ne le faites pas pour un simple accessoire à un seul prix. Exemple : « Côté : aucun / screen zip 3 m / screen zip 4 m », avec un choix de toile et de moteur sur la page suivante, devient un composant <code>side_screen</code> qui accepte le produit <code>screen_zip</code>, sa largeur liée à celle de la pergola, au lieu de deux options et d’un écheveau de conditions « si côté screen ». Les exemples chiffrés du papier doivent toujours tomber au centime ; si la restructuration change un prix, gardez la présentation du papier et signalez la question.</p>
+<h2 id="4-règles-pour-lassistant">4. Règles pour l’assistant<a class="anchor" href="#4-règles-pour-lassistant" aria-label="#">#</a></h2>
+<ol>
+<li><strong>Ne jamais inventer un nombre.</strong> Un prix, une limite, un pourcentage est recopié d’une source, sinon il ne figure pas dans le tarif.</li>
+<li><strong>Garder la source de chaque nombre.</strong> Ajouter un membre d’extension tel que <code>&quot;x-source&quot;: &quot;catalogue 2026, p. 14, table 3&quot;</code> à la table, à la valeur ou à la règle. Les lecteurs l’ignorent ; les relecteurs en ont besoin.</li>
+<li><strong>Laisser de côté ce qui n’est pas compris.</strong> Une règle à moitié comprise n’est pas écrite. Elle va dans la liste des questions ouvertes, avec l’endroit exact dans la source.</li>
+<li><strong>Ne pas recopier la mise en page d’une source.</strong> Aucune position de cellule, aucun nom de feuille, aucun code interne d’un autre système dans le tarif. Décrire le produit, pas le fichier d’où il vient.</li>
+<li><strong>Ne pas cacher une divergence.</strong> Deux sources qui donnent deux prix pour la même chose sont toutes deux signalées.</li>
+<li><strong>Préférer les formes déclarées.</strong> Une grille, un montant fixe, un tarif à la mesure, un pourcentage. Une expression seulement quand aucune forme déclarée ne convient.</li>
+<li><strong>Un fait, un endroit.</strong> Ce que plusieurs produits partagent va dans un bloc ; ce qui diffère va dans les constantes de chaque produit.</li>
+<li><strong>S’arrêter au valideur.</strong> Un tarif que le valideur refuse n’est pas livré, quelle qu’en soit la raison.</li>
+<li><strong>Écrire une hypothèse de lecture inévitable.</strong> Quand un prix n’a pas de sens sans une supposition (« /m » sans dire de quelle longueur), la supposition est écrite, marquée <code>&quot;x-assumption&quot;: &quot;…&quot;</code> sur l’objet concerné, et va dans les questions ouvertes.</li>
+<li><strong>Une mention que le format ne sait pas dire devient <code>&quot;x-note&quot;</code>.</strong> Elle est gardée à côté de ce qu’elle concerne, et n’est pas perdue.</li>
+<li><strong>Noter la source d’une constante</strong> dans un membre <code>&quot;x-sources&quot;: { &quot;&lt;nom de la constante&gt;&quot;: &quot;…&quot; }</code> du produit ou du bloc : une constante est une valeur nue et ne peut pas porter de membre elle-même.</li>
+<li><strong>Un nombre est un nombre JSON, jamais un texte.</strong> <code>71.67</code>, pas <code>&quot;71.67&quot;</code>. Un texte est un texte : tout calcul qui l’utilise donne <code>null</code> et chaque prix répond « indisponible ». Le valideur avertit.</li>
+<li><strong>Ne pas écrire une limite que la source ne donne pas.</strong> Quand la source n’en donne aucune, aucune n’est écrite, le manque est signalé, et le paquet n’est pas déclaré utilisable tant que personne n’a répondu.</li>
+<li><strong>Quand la source ne définit aucun code remise</strong>, utiliser un code par famille de produit, et le signaler comme une décision de l’assistant.</li>
+<li><strong>Une date donnée seulement au mois</strong> s’écrit au premier du mois ; la précision perdue va dans un <code>&quot;x-note&quot;</code>.</li>
+<li><strong>« Sur demande »</strong> (« nous consulter ») s’écrit avec la forme de prix <code>{ &quot;onRequest&quot;: true }</code>, jamais avec un montant inventé. Un choix que le papier ne chiffre pas mais qu’on ne vend pas sans demander est une règle d’effet <code>request</code> : « contactez le fournisseur » n’est pas une erreur, le statut devient <code>on-request</code>.</li>
+<li><strong>Un prix valable seulement à des dimensions exactes</strong> est une grille en recherche <code>&quot;lookup&quot;: &quot;exact&quot;</code> avec <code>if_null(grid(…), prix ordinaire)</code> : là où la grille n’a pas de cellule, le prix ordinaire s’applique.</li>
+<li><strong>Une limite du parent qui dépend d’un enfant</strong> s’écrit en règle du parent, qui peut lire les enfants (<code>c.width</code>, <code>sum_of(c, width)</code>). Les définitions de propriétés du parent ne lisent pas ses enfants.</li>
+<li><strong>Un accessoire partagé par plusieurs enfants</strong> (un capteur, une télécommande) est une option du parent, pas de chaque enfant.</li>
+<li><strong>Une moins-value est une ligne négative</strong> (<code>&quot;-45.00&quot;</code>), jamais un code remise.</li>
+<li><strong>Une plus-value que les remises ne touchent pas</strong> (« net », « non remisable ») porte <code>&quot;net&quot;: true</code>.</li>
+<li><strong>Plusieurs côtés semblables</strong> (les quatre côtés d’une pergola, deux stores par côté) s’écrivent une fois, avec <code>positions</code> et les agrégats <code>sum_of</code>, <code>count_of</code>, <code>any_of</code>… (partie 1 §6, §8.6).</li>
+<li><strong>Des descriptions à variantes seulement avec de vrais textes.</strong> Un texte court et un texte long dans la source deviennent <code>default</code> et <code>detailed</code> ; une formulation claire pour le client, une note d’atelier ou la formulation propre du fournisseur deviennent <code>simple</code>, <code>factory</code>, <code>supplier</code> seulement si la source les a. Un texte qui ne doit pas atteindre le client vaut <code>false</code> pour cette variante. Ne jamais écrire un texte pour remplir une variante.</li>
+<li><strong>Poids et contributions écologiques.</strong> Quand le papier donne des poids (verre en kg/m², profilés en kg/m, un poids par modèle), écrire une mesure <code>weight</code> (<code>KGM</code>). Une contribution écologique est une ligne de type <code>eco</code> avec son <code>scheme</code> (codes dans <code>profiles/vocabulary.json</code>, indicatif), une ligne par éco-organisme ; ne jamais la laisser mêlée à un prix, ne jamais écrire un éco-organisme que le papier ne nomme pas. Une catégorie de TVA imprimée sur le papier est un <code>taxCategory</code> sur la ligne.</li>
+<li><strong>Le visuel vient du profil.</strong> Pour un produit d’un profil connu, écrire <code>visual</code> avec le chemin <code>type</code> et les membres que le profil recommande, reliés aux propriétés et valeurs du tarif. Un membre que le tarif ne peut pas fournir est omis, pas deviné.</li>
+<li><strong>Les gammes forment un arbre.</strong> Familles et sous-familles deviennent des gammes imbriquées ; une gamme contient des produits ou des sous-gammes, jamais les deux.</li>
+</ol>
+<h2 id="5-doù-viennent-les-cas-de-conformité">5. D’où viennent les cas de conformité<a class="anchor" href="#5-doù-viennent-les-cas-de-conformité" aria-label="#">#</a></h2>
+<p>Un cas calculé par l’assistant à partir du tarif qu’il vient d’écrire ne prouve rien : la même erreur est des deux côtés. Les cas doivent venir d’ailleurs :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Origine</th>
+<th>Valeur comme preuve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Résultats du système existant, rejoués sur de nombreuses configurations</td>
+<td>La plus forte : des milliers de cas, chaque option exercée</td>
+</tr>
+<tr>
+<td>Devis et commandes déjà émis par le fournisseur</td>
+<td>Forte : des configurations réelles</td>
+</tr>
+<tr>
+<td>Exemples chiffrés imprimés dans le tarif papier</td>
+<td>Bonne : peu nombreux, mais choisis par le fournisseur</td>
+</tr>
+<tr>
+<td>Calculés par une personne à partir du tarif papier</td>
+<td>Bonne, lente</td>
+</tr>
+<tr>
+<td>Calculés par l’assistant</td>
+<td>Aucune</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sans exemple chiffré que l’assistant n’a pas calculé, le paquet reste « écrit, validé, non éprouvé » : <code>oqf verdict</code> répond FAILED (aucun cas), et c’est juste.</p>
+<p>Couvrir, pour chaque produit : les défauts, chaque valeur de chaque option au moins une fois, les dimensions les plus petites et les plus grandes, un pas en dessous et au-dessus de chaque limite, et chaque message.</p>
+<h2 id="6-la-boucle">6. La boucle<a class="anchor" href="#6-la-boucle" aria-label="#">#</a></h2>
+<pre><code>sources ──▶ assistant writes the package ──▶ validate ──▶ run the cases ──▶ differences
+                     ▲                                                      │
+                     └────────────── corrects, or asks a person ◀───────────┘
+</code></pre>
+<pre><code class="language-bash">node bin/oqf.js validate path/to/package
+node bin/oqf.js test path/to/package
+</code></pre>
+<p>Pour fabriquer le manifeste d’un paquet : <code>node reference/reader/scripts/make-manifest.js</code>. Pour un premier essai, passer <code>tariff.json</code> seul au valideur (un document seul n’a pas besoin de manifeste).</p>
+<p>Un écart a trois causes possibles, et l’assistant doit dire laquelle il croit et pourquoi : le tarif est faux, le cas est faux, ou les sources divergent.</p>
+<p>Le travail est terminé quand le valideur accepte le paquet, que chaque cas passe, et que le compte rendu liste ce qui a été laissé de côté.</p>
+<h2 id="7-instructions-à-donner-à-lassistant">7. Instructions à donner à l’assistant<a class="anchor" href="#7-instructions-à-donner-à-lassistant" aria-label="#">#</a></h2>
+<pre><code>Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.1.
+
+Lis d'abord, en entier : la spécification (spec/0.1/en/oqf-0.1.md), les schémas JSON
+(schemas/0.1/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
+(examples/pergola/).
+
+Sources, par ordre d'autorité :
+- prix, limites, règles : le tarif informatique, s'il y en a un ; sinon le tarif papier ;
+- noms, structure, produits dans des produits, explications : le tarif papier ;
+- résultats attendus : les exemples chiffrés fournis. Ne calcule jamais toi-même un résultat attendu.
+
+Règles :
+1. N'invente jamais un nombre. Chaque prix, limite et pourcentage porte &quot;x-source&quot; avec son origine exacte.
+2. Ce que tu ne comprends pas, tu le laisses de côté et tu le listes comme question ouverte avec son
+   emplacement dans la source.
+3. Quand deux sources divergent, signale les deux. Ne choisis pas.
+4. Aucune trace de la mise en page d'une source : ni position de cellule, ni nom de feuille, ni code
+   interne d'un autre système.
+5. Utilise un composant (un produit dans un produit) quand la chose a ses propres options ou limites,
+   est aussi vendue seule, ou peut être présente plusieurs fois. Sinon utilise une option.
+6. Préfère les grilles, les montants fixes, les tarifs à la mesure et les pourcentages aux expressions.
+7. Les définitions partagées vont dans des blocs.
+8. Une lecture que tu as dû deviner est écrite et marquée &quot;x-assumption&quot;, et va dans les questions. Une
+   mention du papier que le format ne sait pas dire est &quot;x-note&quot;. Un nombre est un nombre JSON, jamais un
+   texte. « Sur demande » s'écrit { &quot;onRequest&quot;: true }. Aucune limite que la source ne donne pas.
+9. Des descriptions à variantes seulement avec les textes de la source. Les poids en mesure &quot;weight&quot; (KGM) ; chaque
+   contribution écologique en ligne &quot;eco&quot; avec son &quot;scheme&quot;, jamais mêlée à un prix. &quot;visual&quot; tiré du profil du
+   type de produit. Les gammes imbriquées en arbre. Une chose vendue en « option » qui a ses propres options ou
+   limites est un composant (restructurer la présentation à plat du papier).
+
+Travaille dans cet ordre : inventaire, squelette, propriétés et valeurs, règles, prix, sens, cas.
+Après chaque étape, lance le valideur ; après les prix, lance les cas. Pour chaque écart, dis si tu
+crois que c'est le tarif, le cas ou les sources qui sont en cause, et pourquoi.
+
+Livre : le paquet ; un compte rendu avec ce qui a été converti, ce qui a été laissé de côté et pourquoi,
+chaque hypothèse, chaque question ouverte, et les résultats du valideur et des cas tels qu'ils
+ont été imprimés.
+</code></pre>
+<h2 id="8-limites">8. Limites<a class="anchor" href="#8-limites" aria-label="#">#</a></h2>
+<ul>
+<li><strong>Les tables lues dans un PDF peuvent être fausses</strong> (une colonne décalée, une cellule fusionnée). C’est à cela que servent les cas de conformité : une grille est fiable quand les cas qui la traversent passent.</li>
+<li><strong>Un assistant ne connaît pas les règles non écrites du métier.</strong> Il ne peut constater qu’une règle manque que lorsqu’un cas échoue.</li>
+<li><strong>Un tarif informatique peut contenir des prix factices</strong> (un montant énorme qui veut dire « sur demande ») et des branches jamais atteintes. Les chercher avant de se fier à ses prix.</li>
+<li><strong>Une formule générée se comprend en la faisant calculer sur des entrées simples, pas en la lisant.</strong></li>
+<li><strong>Droits.</strong> Convertir un document suppose d’avoir le droit de l’utiliser. Un fournisseur convertit son propre tarif ; toute autre personne a besoin de l’accord du fournisseur.</li>
+</ul>
+<h2 id="9-comparer-deux-descriptions-du-même-tarif">9. Comparer deux descriptions du même tarif<a class="anchor" href="#9-comparer-deux-descriptions-du-même-tarif" aria-label="#">#</a></h2>
+<p>Le même tarif existe souvent deux fois, sur papier et sous forme de fichier informatique, et les deux sont rarement de la même date. Pour les comparer :</p>
+<ol>
+<li><strong>Noter la date de chaque source.</strong> Un écart entre deux dates explique beaucoup de différences.</li>
+<li><strong>Relier les produits</strong> par leur désignation, puis par leur prix de base ; <strong>relier les options</strong> par leur sens, une à une. Ne pas relier par la position.</li>
+<li><strong>Calculer des deux côtés</strong> avec le lecteur, sur des dimensions choisies : les défauts, le minimum facturé pile, juste en dessous, une grande taille.</li>
+<li><strong>Pour chaque écart, donner les deux montants et leur rapport.</strong> Un rapport constant sur tout le tarif signale une hausse générale entre deux versions, pas une erreur.</li>
+<li><strong>Classer les écarts :</strong> hausse, arrondi, règle absente d’un côté, prix factice, désaccord réel.</li>
+<li><strong>Lister ce que chaque source a et que l’autre n’a pas</strong> : une limite, une option, une règle, une image, un nom.</li>
+</ol>
+<p>Deux outils font la partie mécanique. <code>agent-kit/tools/reconcile_numbers.mjs</code> rapproche un paquet et le papier par leurs nombres, sans lire le sens : les prix retrouvés, la page de chaque table, un rapport constant entre les deux. <code>oqf bench</code> rejoue un tableau de prix imprimés (une ligne par prix, avec sa page) sur le paquet, et dit quand tous les écarts ont le même rapport. Ce qu’ils ne peuvent pas trancher est enregistré comme une question pour une personne (<code>agent-kit/tools/questions.mjs</code>). Voir le <a href="https://github.com/openquoteformat/agent-kit/blob/main/README.fr.md">kit de conversion</a>.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

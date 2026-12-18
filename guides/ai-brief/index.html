@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format in one read: the brief for an AI model</title>
+<meta name="description" content="This document is given to a model that must write a tariff that is right the first time. It is short on purpose. Every JSON example in it is checked by the reference reader (node guides/tools/check-ai-brief.mjs), so you can cop…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/ai-brief/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/ai-brief/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/ai-brief/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/ai-brief/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenQuote Format in one read: the brief for an AI model"><meta property="og:description" content="This document is given to a model that must write a tariff that is right the first time. It is short on purpose. Every JSON example in it is checked by the reference reader (node guides/tools/check-ai-brief.mjs), so you can cop…"><meta property="og:url" content="https://openquoteformat.org/guides/ai-brief/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/ai-brief/","url":"https://openquoteformat.org/guides/ai-brief/","name":"OpenQuote Format in one read: the brief for an AI model","description":"This document is given to a model that must write a tariff that is right the first time. It is short on purpose. Every JSON example in it is checked by the reference reader (node guides/tools/check-ai-brief.mjs), so you can cop…","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"OpenQuote Format in one read: the brief for an AI model","item":"https://openquoteformat.org/guides/ai-brief/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/ai-brief/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-what-a-tariff-is-and-the-shape-of-a-package":"1-ce-quest-un-tarif-et-la-forme-dun-paquet","2-the-minimal-complete-skeleton":"2-le-squelette-minimal-complet","3-every-common-construction-an-example-and-the-rule-not-to-forget":"3-chaque-construction-courante--un-exemple-et-la-règle-à-ne-pas-oublier","31-ranges-range--category--products":"31-gammes--gamme--catégorie--produits","32-product-block-constants-computed-values":"32-produit-bloc-constantes-valeurs-calculées","33-number-property-dimension":"33-propriété-nombre-dimension","34-choice-property-list-and-its-values":"34-propriété-liste-choice-et-ses-valeurs","35-a-value-allowed-only-under-a-condition-allowedwhen":"35-une-valeur-permise-seulement-sous-condition-allowedwhen","36-yesno-text":"36-ouinon-texte","37-sub-option-a-property-that-exists-only-when-another-is-chosen-visiblewhen":"37-sous-option--une-propriété-qui-nexiste-que-si-une-autre-est-choisie-visiblewhen","38-groups":"38-groupes","39-a-list-taken-from-a-data-table-valuesfrom-rows":"39-une-liste-tirée-dune-table-de-données-valuesfrom-rows","310-prices-fixed-grid":"310-prix--fixe-grille","311-per-square-metre-per-metre-rate":"311-au-mètre-carré-au-mètre-rate","312-percentage-percent--of-minimum-minamount-reduction":"312-pourcentage-percent--of-minimum-minamount-réduction","313-on-request-and-the-message-when-a-price-is-missing":"313-sur-demande-et-le-message-quand-un-prix-manque","314-net-discount-code-order-stage-dealer-line":"314-net-code-de-remise-stade-commande-ligne-revendeur","315-component-a-product-inside-a-product":"315-composant--un-produit-dans-un-produit","316-rules-forbid-warn-info-request-and-combinations":"316-règles--forbid-warn-info-request-et-combinaisons","317-messages-order-code-labels-simpletechnical-media":"317-messages-code-de-commande-libellés-simpletechnique-médias","318-x-source-x-assumption-x-note":"318-x-source-x-assumption-x-note","319-conformance-cases":"319-cas-de-conformité","320-measures-eco-contribution-per-scheme-descriptions-visual":"320-mesures-contribution-écologique-par-éco-organisme-descriptions-visuel","321-performances-and-certifications":"321-performances-et-certifications","322-languages-countries-translations-markets":"322-langues-pays-traductions-marchés","323-charges-over-the-whole-quote-or-order-basketlines-and-basketrules":"323-frais-sur-tout-le-devis-ou-toute-la-commande--basketlines-et-basketrules","324-supplier-agreements-advantages-on-the-purchase-price":"324-accords-particuliers-des-fournisseurs--des-avantages-sur-le-prix-dachat","4-expressions-in-one-page":"4-les-expressions-en-une-page","5-the-20-most-frequent-errors-and-how-to-avoid-them":"5-les-20-erreurs-les-plus-fréquentes-et-comment-les-éviter","silent-traps-valid-tariffs-that-do-not-do-what-you-meant":"pièges-silencieux--des-tarifs-valides-qui-ne-font-pas-ce-quon-voulait","6-the-work-loop":"6-la-boucle-de-travail"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-what-a-tariff-is-and-the-shape-of-a-package">1. What a tariff is, and the shape of a package</a></li><li><a href="#2-the-minimal-complete-skeleton">2. The minimal complete skeleton</a></li><li><a href="#3-every-common-construction-an-example-and-the-rule-not-to-forget">3. Every common construction: an example and the rule not to forget</a></li><li><a href="#4-expressions-in-one-page">4. Expressions in one page</a></li><li><a href="#5-the-20-most-frequent-errors-and-how-to-avoid-them">5. The 20 most frequent errors, and how to avoid them</a></li><li><a href="#6-the-work-loop">6. The work loop</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-in-one-read-the-brief-for-an-ai-model">OpenQuote Format in one read: the brief for an AI model</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief.md">Source on GitHub</a></p>
+<blockquote>
+<p>Guide, not normative. The normative text is <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">the specification</a>; where this brief and the specification differ, the specification wins.</p>
+</blockquote>
+<p>This document is given to a model that must <strong>write a tariff that is right the first time</strong>. It is short on purpose. Every JSON example in it is checked by the reference reader (<code>node guides/tools/check-ai-brief.mjs</code>), so you can copy them.</p>
+<p>Five rules before anything else:</p>
+<ol>
+<li><strong>The proof decides.</strong> What you write is accepted only when <code>oqf validate</code> accepts it and the conformance cases give the expected prices (section 6).</li>
+<li><strong>Never invent a number.</strong> A price, a limit, a step comes from a source. Mark it with <code>&quot;x-source&quot;</code>. What you do not know, you leave out and report.</li>
+<li><strong>A number is a JSON number</strong> (<code>71.67</code>), never a text (<code>&quot;71.67&quot;</code>). Amounts of grid cells and of cases are decimal strings (<code>&quot;155.00&quot;</code>).</li>
+<li><strong>A name in an expression</strong> is lower-case ASCII: letters, digits, <code>_</code>. It must resolve. Nothing resolves silently to zero.</li>
+<li><strong>Copy the shapes below.</strong> Do not invent members: an unknown member is an error.</li>
+</ol>
+<h2 id="1-what-a-tariff-is-and-the-shape-of-a-package">1. What a tariff is, and the shape of a package<a class="anchor" href="#1-what-a-tariff-is-and-the-shape-of-a-package" aria-label="#">#</a></h2>
+<p>A tariff describes <strong>configurable products and their prices</strong>: what can be chosen, what is refused, what it costs. It does not describe screens. Any program that reads it computes the same price to the cent.</p>
+<ul>
+<li>A <strong>product</strong> has <strong>properties</strong> (what the user chooses or enters), <strong>rules</strong> (messages), <strong>lines</strong> (the price) and, possibly, <strong>components</strong> (other products placed inside it).</li>
+<li>A property is a <code>choice</code> (list of values), a <code>number</code> (dimension), a <code>boolean</code> (yes/no) or a <code>text</code>.</li>
+<li>A <strong>line</strong> is an amount with a <strong>discount code</strong>. The price of a product is the sum of its lines, plus the totals of its components.</li>
+<li>A <strong>table</strong> is a price grid (<code>grid</code>, one to eight axes) or a data table (<code>rows</code>).</li>
+<li>A <strong>block</strong> is a bundle of definitions shared by several products (<code>use</code>).</li>
+<li>An <strong>expression</strong> is a small formula in a string (<code>&quot;width &gt; 2000&quot;</code>). It decides visibility, allowed values, defaults, prices, rules.</li>
+<li><strong>Ranges</strong> are a browsing tree (range &gt; category &gt; products). They never change a price.</li>
+<li>Evaluation is a pure function: tariff + input (the user's choices) = result (values, messages, lines, total). Decimal arithmetic, no rounding surprises.</li>
+<li>A <strong>conformance case</strong> is an input plus the result expected by the supplier. Cases ship with the tariff and prove it.</li>
+</ul>
+<p>A tariff is a <strong>package</strong>: a directory (or a <code>.oqf</code> ZIP).</p>
+<pre><code>my-tariff/
+  manifest.json          required: version of the format, tariff id and version, SHA-256 of the other files
+  tariff.json            required: the tariff document
+  conformance/*.json     the conformance cases
+  translations/*.json    optional: translation catalogues, declared by tariff.translations (3.22)
+  media/**               optional: images and documents
+</code></pre>
+<!-- check: manifest -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;1&quot; },
+  &quot;files&quot;: [
+    { &quot;path&quot;: &quot;conformance/cases.json&quot;, &quot;sha256&quot;: &quot;0000000000000000000000000000000000000000000000000000000000000000&quot; }
+  ]
+}
+</code></pre>
+<p>Never compute the hashes yourself: <code>node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1</code> writes <code>manifest.json</code>. The <code>id</code> and <code>version</code> must be those of <code>tariff.json</code>. A published version is never modified: a correction is a new version. For a first trial, <code>oqf validate tariff.json</code> accepts a single document without manifest.</p>
+<h2 id="2-the-minimal-complete-skeleton">2. The minimal complete skeleton<a class="anchor" href="#2-the-minimal-complete-skeleton" aria-label="#">#</a></h2>
+<p>This tariff is valid. Every example of section 3 is added to it (they read <code>width</code>, <code>height</code> and the line <code>base</code>). Start from it.</p>
+<!-- check: skeleton -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;tariff&quot;: {
+    &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;1&quot;, &quot;label&quot;: &quot;Demo shutters&quot;,
+    &quot;currency&quot;: &quot;EUR&quot;, &quot;defaultLanguage&quot;: &quot;en&quot;, &quot;defaultDiscountCode&quot;: &quot;std&quot;
+  },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;demo&quot;, &quot;name&quot;: &quot;Demo Supplier&quot; },
+  &quot;discountCodes&quot;: [ { &quot;id&quot;: &quot;std&quot;, &quot;label&quot;: &quot;Standard&quot; }, { &quot;id&quot;: &quot;motor&quot;, &quot;label&quot;: &quot;Motors&quot; } ],
+  &quot;ranges&quot;: [
+    { &quot;id&quot;: &quot;shutters&quot;, &quot;label&quot;: &quot;Shutters&quot;,
+      &quot;ranges&quot;: [ { &quot;id&quot;: &quot;roller&quot;, &quot;label&quot;: &quot;Roller shutters&quot;, &quot;products&quot;: [&quot;shutter&quot;] } ] }
+  ],
+  &quot;products&quot;: {
+    &quot;shutter&quot;: {
+      &quot;label&quot;: &quot;Roller shutter&quot;,
+      &quot;properties&quot;: [
+        { &quot;id&quot;: &quot;width&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Width&quot;, &quot;unit&quot;: &quot;MMT&quot;, &quot;integer&quot;: true,
+          &quot;min&quot;: 600, &quot;max&quot;: 3000, &quot;default&quot;: 1200, &quot;required&quot;: true },
+        { &quot;id&quot;: &quot;height&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Height&quot;, &quot;unit&quot;: &quot;MMT&quot;, &quot;integer&quot;: true,
+          &quot;min&quot;: 600, &quot;max&quot;: 2500, &quot;default&quot;: 1500, &quot;required&quot;: true }
+      ],
+      &quot;lines&quot;: [
+        { &quot;id&quot;: &quot;base&quot;, &quot;kind&quot;: &quot;base&quot;, &quot;label&quot;: &quot;Roller shutter&quot;,
+          &quot;price&quot;: { &quot;grid&quot;: &quot;base_price&quot;, &quot;at&quot;: [&quot;height&quot;, &quot;width&quot;] } }
+      ]
+    }
+  },
+  &quot;tables&quot;: {
+    &quot;base_price&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [ { &quot;id&quot;: &quot;height&quot;, &quot;values&quot;: [1000, 1500, 2500] },
+                { &quot;id&quot;: &quot;width&quot;, &quot;values&quot;: [1000, 1500, 2000, 3000] } ],
+      &quot;values&quot;: [
+        [&quot;100.00&quot;, &quot;120.00&quot;, &quot;140.00&quot;, &quot;180.00&quot;],
+        [&quot;130.00&quot;, &quot;155.00&quot;, &quot;180.00&quot;, &quot;230.00&quot;],
+        [&quot;190.00&quot;, &quot;225.00&quot;, &quot;260.00&quot;, null]
+      ]
+    }
+  }
+}
+</code></pre>
+<p>Reading it: required members are <code>oqf</code>, <code>tariff</code> (<code>id</code>, <code>version</code>, <code>currency</code>, <code>defaultLanguage</code>), <code>supplier</code> (<code>id</code>, <code>name</code>) and <code>products</code>. <strong>Every line ends up with a discount code</strong>: here from <code>defaultDiscountCode</code>. The defaults (1200 x 1500) fall on the grid cell for width 1500, height 1500: 155.00.</p>
+<p>The case that proves it (the conformance file is <code>{ &quot;oqf&quot;: &quot;0.1&quot;, &quot;cases&quot;: [ ... ] }</code>):</p>
+<!-- check: case -->
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;defaults&quot;,
+  &quot;description&quot;: &quot;Nothing entered: the defaults give the 1200 x 1500 cell, which is the 1500 x 1500 cell of the grid.&quot;,
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot; },
+  &quot;expect&quot;: {
+    &quot;status&quot;: &quot;ok&quot;, &quot;unitTotal&quot;: &quot;155.00&quot;,
+    &quot;lines&quot;: [ { &quot;id&quot;: &quot;base&quot;, &quot;kind&quot;: &quot;base&quot;, &quot;amount&quot;: &quot;155.00&quot;, &quot;discountCode&quot;: &quot;std&quot; } ],
+    &quot;messages&quot;: []
+  }
+}
+</code></pre>
+<h2 id="3-every-common-construction-an-example-and-the-rule-not-to-forget">3. Every common construction: an example and the rule not to forget<a class="anchor" href="#3-every-common-construction-an-example-and-the-rule-not-to-forget" aria-label="#">#</a></h2>
+<h3 id="31-ranges-range--category--products">3.1 Ranges: range &gt; category &gt; products<a class="anchor" href="#31-ranges-range--category--products" aria-label="#">#</a></h3>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;ranges&quot;: [
+    { &quot;id&quot;: &quot;doors&quot;, &quot;label&quot;: &quot;Doors&quot;,
+      &quot;ranges&quot;: [ { &quot;id&quot;: &quot;garage&quot;, &quot;label&quot;: &quot;Garage doors&quot;, &quot;products&quot;: [&quot;garage_door&quot;] } ] }
+  ],
+  &quot;products&quot;: { &quot;garage_door&quot;: { &quot;label&quot;: &quot;Garage door&quot; } }
+}
+</code></pre>
+<p>A range is <code>{ id, label, description?, media?, display?, products?, ranges? }</code>, nested as deep as needed: there are no named levels, a &quot;category&quot; is a range inside a range. A range holds <strong>either</strong> products <strong>or</strong> ranges, never both (a range with <code>products</code> and <code>ranges</code> is invalid). <code>display</code> is a hint for the program that shows the range (<code>list</code>, <code>images</code>, <code>grid</code>); it changes no calculation. A product id in <code>products</code> must exist. Range ids are unique in the whole tree. A product may appear in no range (a product sold only inside another one).</p>
+<h3 id="32-product-block-constants-computed-values">3.2 Product, block, constants, computed values<a class="anchor" href="#32-product-block-constants-computed-values" aria-label="#">#</a></h3>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;blocks&quot;: {
+    &quot;common&quot;: {
+      &quot;computed&quot;: [ { &quot;id&quot;: &quot;area&quot;, &quot;expr&quot;: &quot;width * height / 1000000&quot;, &quot;label&quot;: &quot;Area (m2)&quot; } ],
+      &quot;rules&quot;: [
+        { &quot;id&quot;: &quot;max_area&quot;, &quot;when&quot;: &quot;area &gt; max_area&quot;, &quot;effect&quot;: &quot;forbid&quot;, &quot;on&quot;: &quot;width&quot;,
+          &quot;message&quot;: &quot;Maximum area {max_area} m2 for this model.&quot; }
+      ]
+    }
+  },
+  &quot;products&quot;: {
+    &quot;shutter&quot;: { &quot;use&quot;: [&quot;common&quot;], &quot;constants&quot;: { &quot;max_area&quot;: 6, &quot;colours&quot;: [&quot;white&quot;, &quot;grey&quot;] } }
+  }
+}
+</code></pre>
+<p>A block has the same members as a product (no <code>label</code>, <code>description</code>, <code>profile</code>, <code>orderCode</code>); it may define <code>measures</code> and <code>visual</code>. <code>use</code> lists the blocks, in order. Products of one range differ by their <code>constants</code>, so the block reads <code>max_area</code> and each product gives its value. Constants are numbers, texts, booleans, <code>null</code>, or lists of scalars; <strong>a list is usable only on the right of <code>in</code></strong>. A computed value is a named expression, with no state. Names of properties, computed values, constants and components must be unique together in a product, once its blocks are merged.</p>
+<h3 id="33-number-property-dimension">3.3 Number property (dimension)<a class="anchor" href="#33-number-property-dimension" aria-label="#">#</a></h3>
+<!-- check: property -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;drop&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Drop length&quot;, &quot;unit&quot;: &quot;MMT&quot;,
+  &quot;integer&quot;: true, &quot;min&quot;: 0, &quot;max&quot;: &quot;height&quot;, &quot;step&quot;: 50, &quot;default&quot;: 0 }
+</code></pre>
+<p><code>min</code> and <code>max</code> are numbers or expressions. <code>step</code>: the value minus <code>min</code> must be a multiple of it. <code>unit</code> is a UN/ECE code (<code>MMT</code> millimetre, <code>MTR</code> metre, <code>MTK</code> square metre, <code>C62</code> piece). Lengths are in millimetres. A value outside the bounds is kept as entered and gives the error message <code>out-of-range</code>: nothing is clamped. Give <code>required: true</code> to a dimension the price needs. A <code>default</code> of the right type (a JSON number here, never <code>&quot;1200&quot;</code>).</p>
+<h3 id="34-choice-property-list-and-its-values">3.4 Choice property (list) and its values<a class="anchor" href="#34-choice-property-list-and-its-values" aria-label="#">#</a></h3>
+<!-- check: property -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Operation&quot;, &quot;semantic&quot;: &quot;operation&quot;,
+  &quot;required&quot;: true, &quot;discountCode&quot;: &quot;motor&quot;,
+  &quot;default&quot;: [ { &quot;when&quot;: &quot;width &gt; 2000&quot;, &quot;value&quot;: &quot;radio&quot; }, &quot;strap&quot; ],
+  &quot;values&quot;: [
+    { &quot;id&quot;: &quot;strap&quot;, &quot;label&quot;: &quot;Strap&quot;, &quot;code&quot;: &quot;SA&quot;, &quot;semantic&quot;: &quot;operation.strap&quot; },
+    { &quot;id&quot;: &quot;radio&quot;, &quot;label&quot;: &quot;Radio motor&quot;, &quot;code&quot;: &quot;MR&quot;, &quot;semantic&quot;: &quot;operation.motor.radio&quot;,
+      &quot;data&quot;: { &quot;torque&quot;: 20 }, &quot;price&quot;: &quot;129.00&quot; }
+  ] }
+</code></pre>
+<p>A value has an <code>id</code> (unique in the property, any text), a <code>label</code>, an optional supplier <code>code</code>, <code>semantic</code>, <code>data</code> (keys <code>code</code> and <code>label</code> are forbidden), <code>price</code>, <code>media</code>. <strong>The value of a choice is always the id of a value, a text.</strong> <code>default</code> is one candidate or an ordered array of candidates: a scalar (a value id), <code>{ &quot;value&quot;, &quot;when&quot; }</code>, <code>{ &quot;expr&quot;, &quot;when&quot; }</code> or <code>{ &quot;first&quot;: true, &quot;when&quot; }</code> (first allowed value). The first candidate that applies wins; a candidate naming an unknown or not-allowed value just does not apply, without any error (section 5, silent traps). A price on a value gives one line when that value is selected; its line has the id of the <strong>property</strong>. Semantic codes come from <code>profiles/vocabulary.json</code>; use one only when it fits, never invent one.</p>
+<h3 id="35-a-value-allowed-only-under-a-condition-allowedwhen">3.5 A value allowed only under a condition (<code>allowedWhen</code>)<a class="anchor" href="#35-a-value-allowed-only-under-a-condition-allowedwhen" aria-label="#">#</a></h3>
+<!-- check: property -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Operation&quot;, &quot;default&quot;: { &quot;first&quot;: true }, &quot;discountCode&quot;: &quot;motor&quot;,
+  &quot;values&quot;: [
+    { &quot;id&quot;: &quot;strap&quot;, &quot;label&quot;: &quot;Strap&quot;, &quot;allowedWhen&quot;: &quot;width &lt;= 2000&quot; },
+    { &quot;id&quot;: &quot;radio&quot;, &quot;label&quot;: &quot;Radio motor&quot;, &quot;price&quot;: &quot;129.00&quot; }
+  ] }
+</code></pre>
+<p><code>allowedWhen</code> is an expression (default <code>true</code>). A value that is not allowed is not offered; if the user had chosen it, the result reports it in <code>rejected</code> and the default applies. <code>allowedWhen</code> removes a value; to refuse a pair of options without removing anything, use a combination (3.16).</p>
+<h3 id="36-yesno-text">3.6 Yes/no, text<a class="anchor" href="#36-yesno-text" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;insect_screen&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Insect screen&quot;, &quot;price&quot;: &quot;45.00&quot; },
+    { &quot;id&quot;: &quot;mark&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Customer mark&quot;, &quot;maxLength&quot;: 30 }
+  ]
+}
+</code></pre>
+<p>A boolean is <code>false</code> without input. A boolean with a <code>price</code> gives one line when it is <code>true</code>. A text has <code>maxLength</code> (default 255).</p>
+<h3 id="37-sub-option-a-property-that-exists-only-when-another-is-chosen-visiblewhen">3.7 Sub-option: a property that exists only when another is chosen (<code>visibleWhen</code>)<a class="anchor" href="#37-sub-option-a-property-that-exists-only-when-another-is-chosen-visiblewhen" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Operation&quot;, &quot;default&quot;: &quot;strap&quot;, &quot;discountCode&quot;: &quot;motor&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;strap&quot;, &quot;label&quot;: &quot;Strap&quot; }, { &quot;id&quot;: &quot;radio&quot;, &quot;label&quot;: &quot;Radio motor&quot;, &quot;price&quot;: &quot;129.00&quot; } ] },
+    { &quot;id&quot;: &quot;remote&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Remote&quot;, &quot;discountCode&quot;: &quot;motor&quot;,
+      &quot;visibleWhen&quot;: &quot;operation == 'radio'&quot;, &quot;default&quot;: &quot;one&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;one&quot;, &quot;label&quot;: &quot;1 channel&quot; }, { &quot;id&quot;: &quot;five&quot;, &quot;label&quot;: &quot;5 channels&quot;, &quot;price&quot;: &quot;39.00&quot; } ] }
+  ]
+}
+</code></pre>
+<p>A property that is not visible has the value <code>null</code>, produces no line and no message; an input for it is kept silently. <strong>Declare a property after the ones it reads</strong> (here <code>remote</code> after <code>operation</code>): the validator warns otherwise.</p>
+<h3 id="38-groups">3.8 Groups<a class="anchor" href="#38-groups" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;groups&quot;: [ { &quot;id&quot;: &quot;extras&quot;, &quot;label&quot;: &quot;Extras&quot; } ],
+  &quot;properties&quot;: [ { &quot;id&quot;: &quot;alarm&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Alarm contact&quot;, &quot;group&quot;: &quot;extras&quot;, &quot;price&quot;: &quot;30.00&quot; } ]
+}
+</code></pre>
+<p>A group is only for presentation. Declare it in <code>groups</code>, then name it in <code>group</code>.</p>
+<h3 id="39-a-list-taken-from-a-data-table-valuesfrom-rows">3.9 A list taken from a data table (<code>valuesFrom</code>, <code>rows</code>)<a class="anchor" href="#39-a-list-taken-from-a-data-table-valuesfrom-rows" aria-label="#">#</a></h3>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;tables&quot;: {
+    &quot;colors&quot;: {
+      &quot;type&quot;: &quot;rows&quot;,
+      &quot;columns&quot;: [ { &quot;id&quot;: &quot;ref&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;name&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;surcharge&quot;, &quot;type&quot;: &quot;number&quot; } ],
+      &quot;key&quot;: &quot;ref&quot;,
+      &quot;rows&quot;: [ [&quot;white&quot;, &quot;White&quot;, 0], [&quot;grey&quot;, &quot;Grey&quot;, 12], [&quot;oak&quot;, &quot;Golden oak&quot;, 20.5] ]
+    }
+  },
+  &quot;products&quot;: {
+    &quot;shutter&quot;: {
+      &quot;properties&quot;: [
+        { &quot;id&quot;: &quot;colour&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Colour&quot;, &quot;default&quot;: { &quot;first&quot;: true },
+          &quot;valuesFrom&quot;: { &quot;table&quot;: &quot;colors&quot;, &quot;id&quot;: &quot;ref&quot;, &quot;label&quot;: &quot;name&quot;, &quot;code&quot;: &quot;ref&quot;,
+                          &quot;where&quot;: &quot;row.ref != 'oak' or width &lt;= 2000&quot;, &quot;price&quot;: &quot;row.surcharge&quot; } }
+      ],
+      &quot;computed&quot;: [ { &quot;id&quot;: &quot;colour_surcharge&quot;, &quot;expr&quot;: &quot;lookup(colors, colour, surcharge)&quot; } ]
+    }
+  }
+}
+</code></pre>
+<p>A <code>rows</code> table needs <code>columns</code> (<code>id</code>, <code>type</code>: <code>text</code>, <code>number</code> or <code>boolean</code>), <code>key</code> (unique, never null) and <code>rows</code> (each row as long as <code>columns</code>, each cell of its column's type). <code>valuesFrom</code> gives one value per row, in table order; inside <code>where</code> and <code>price</code>, <code>row.&lt;column&gt;</code> reads the row. A choice has <code>values</code> <strong>or</strong> <code>valuesFrom</code>, never both, never neither. <code>lookup(table, key, column)</code> reads a cell: table and column are bare names.</p>
+<h3 id="310-prices-fixed-grid">3.10 Prices: fixed, grid<a class="anchor" href="#310-prices-fixed-grid" aria-label="#">#</a></h3>
+<p>A <strong>fixed price</strong> is a string expression (or a number) on a line, a property or a value. Use a decimal string for money: <code>&quot;129.00&quot;</code>.</p>
+<!-- check: line -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;delivery&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Delivery&quot;, &quot;price&quot;: &quot;35.00&quot; }
+</code></pre>
+<p>A <strong>grid</strong> line: <code>{ &quot;grid&quot;: table, &quot;at&quot;: [one expression per axis, in the order of the axes] }</code>. On each axis, <code>lookup</code> is <code>ceil</code> (default: the next higher axis value, the usual &quot;upper step&quot;), <code>floor</code> or <code>exact</code>. Outside the grid, or on a <code>null</code> cell, the amount is unavailable: the item gets the error message <code>price-unavailable</code> (no extrapolation). A grid whose first axis is a <strong>text</strong> axis depends on a choice as well:</p>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;tables&quot;: {
+    &quot;price_by_operation&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [ { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;text&quot;, &quot;values&quot;: [&quot;strap&quot;, &quot;radio&quot;] },
+                { &quot;id&quot;: &quot;height&quot;, &quot;values&quot;: [1000, 2500] },
+                { &quot;id&quot;: &quot;width&quot;, &quot;values&quot;: [1000, 3000] } ],
+      &quot;values&quot;: [ [ [&quot;100.00&quot;, &quot;180.00&quot;], [&quot;190.00&quot;, &quot;260.00&quot;] ],
+                  [ [&quot;210.00&quot;, &quot;290.00&quot;], [&quot;300.00&quot;, null] ] ]
+    }
+  },
+  &quot;products&quot;: {
+    &quot;shutter&quot;: {
+      &quot;properties&quot;: [
+        { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Operation&quot;, &quot;default&quot;: &quot;strap&quot;,
+          &quot;values&quot;: [ { &quot;id&quot;: &quot;strap&quot;, &quot;label&quot;: &quot;Strap&quot; }, { &quot;id&quot;: &quot;radio&quot;, &quot;label&quot;: &quot;Radio&quot; } ] }
+      ],
+      &quot;lines&quot;: [ { &quot;id&quot;: &quot;extra&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Operation set&quot;,
+                   &quot;price&quot;: { &quot;grid&quot;: &quot;price_by_operation&quot;, &quot;at&quot;: [&quot;operation&quot;, &quot;height&quot;, &quot;width&quot;] } } ]
+    }
+  }
+}
+</code></pre>
+<p>Axis values are strictly increasing JSON numbers (a text axis: distinct texts, lookup <code>exact</code>). <code>values</code> is nested one level per axis and its sizes equal the axis sizes. A cell is a decimal string, a number, or <code>null</code> (not made). A line <code>kind</code> is <code>base</code> (first), <code>fee</code> (default) or <code>eco</code> (an eco-contribution, which needs a <code>scheme</code>, see 3.20); a property line has the kind <code>option</code>.</p>
+<h3 id="311-per-square-metre-per-metre-rate">3.11 Per square metre, per metre (<code>rate</code>)<a class="anchor" href="#311-per-square-metre-per-metre-rate" aria-label="#">#</a></h3>
+<!-- check: property -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;screen_mesh&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Mesh screen&quot;,
+  &quot;price&quot;: { &quot;rate&quot;: 38.00, &quot;quantity&quot;: &quot;width * height / 1000000&quot;, &quot;unit&quot;: &quot;MTK&quot;,
+             &quot;quantityStep&quot;: 0.5, &quot;minQuantity&quot;: 1 } }
+</code></pre>
+<p>Amount = <code>rate</code> x quantity, the quantity being rounded <strong>up</strong> to a multiple of <code>quantityStep</code>, then raised to <code>minQuantity</code>. Per metre: <code>&quot;quantity&quot;: &quot;width / 1000&quot;</code>. <code>unit</code> is for display. A <code>quantityStep</code> that is 0 or less, or a <code>null</code> operand, makes the amount unavailable.</p>
+<h3 id="312-percentage-percent--of-minimum-minamount-reduction">3.12 Percentage (<code>percent</code> + <code>of</code>), minimum (<code>minAmount</code>), reduction<a class="anchor" href="#312-percentage-percent--of-minimum-minamount-reduction" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;lines&quot;: [
+    { &quot;id&quot;: &quot;paint&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Special paint&quot;, &quot;price&quot;: { &quot;percent&quot;: 8, &quot;of&quot;: &quot;base&quot;, &quot;minAmount&quot;: 20 } },
+    { &quot;id&quot;: &quot;promo&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Launch reduction&quot;, &quot;price&quot;: &quot;-10.00&quot; }
+  ]
+}
+</code></pre>
+<p><code>of</code> is <code>&quot;base&quot;</code> (all lines of kind <code>base</code>), <code>&quot;previous&quot;</code> (every line before this one), <code>&quot;lower&quot;</code> (own lines of a lower <code>level</code>) or a list of earlier line ids (<code>[&quot;base&quot;, &quot;paint&quot;]</code>). A <code>base</code> line cannot be a percentage of <code>base</code>; a listed line must come before. Each amount is rounded before it is summed or used. <code>minAmount</code> raises an amount that is lower. A reduction is a negative amount, never a discount code. The percentage of a value inside a <code>valuesFrom</code> or <code>values</code> works the same way (<code>&quot;price&quot;: { &quot;percent&quot;: 8, &quot;of&quot;: &quot;base&quot; }</code>).</p>
+<h3 id="313-on-request-and-the-message-when-a-price-is-missing">3.13 On request, and the message when a price is missing<a class="anchor" href="#313-on-request-and-the-message-when-a-price-is-missing" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;finish&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Finish&quot;, &quot;default&quot;: &quot;standard&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;standard&quot;, &quot;label&quot;: &quot;Standard&quot; },
+                  { &quot;id&quot;: &quot;special&quot;, &quot;label&quot;: &quot;Special colour&quot;, &quot;price&quot;: { &quot;onRequest&quot;: true } } ] }
+  ],
+  &quot;lines&quot;: [
+    { &quot;id&quot;: &quot;frame&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Frame&quot;,
+      &quot;price&quot;: { &quot;grid&quot;: &quot;base_price&quot;, &quot;at&quot;: [&quot;height&quot;, &quot;width&quot;], &quot;unavailable&quot;: &quot;Dimensions not available&quot; } }
+  ]
+}
+</code></pre>
+<p><code>{ &quot;onRequest&quot;: true }</code> is alone in its object: no amount, the status becomes <code>on-request</code>, the totals are <code>null</code>. Never write a made-up amount for &quot;on request&quot;. <code>unavailable</code> customises the text of the <code>price-unavailable</code> message; it goes on an object price form (<code>{ &quot;amount&quot;: e, &quot;unavailable&quot;: ... }</code> for a plain expression).</p>
+<h3 id="314-net-discount-code-order-stage-dealer-line">3.14 Net, discount code, order stage, dealer line<a class="anchor" href="#314-net-discount-code-order-stage-dealer-line" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;drain_side&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Drain side&quot;, &quot;stage&quot;: &quot;order&quot;, &quot;required&quot;: true,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;left&quot;, &quot;label&quot;: &quot;Left&quot; }, { &quot;id&quot;: &quot;right&quot;, &quot;label&quot;: &quot;Right&quot; } ] },
+    { &quot;id&quot;: &quot;pallet&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Reinforced pallet&quot;, &quot;stage&quot;: &quot;order&quot;,
+      &quot;lineVisibility&quot;: &quot;dealer&quot;, &quot;price&quot;: &quot;25.00&quot; }
+  ],
+  &quot;lines&quot;: [
+    { &quot;id&quot;: &quot;transport&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Transport&quot;, &quot;price&quot;: &quot;40.00&quot;, &quot;net&quot;: true, &quot;discountCode&quot;: &quot;std&quot; }
+  ]
+}
+</code></pre>
+<p>The discount code of a line is the first defined among: the line (or value), the property, the product, <code>tariff.defaultDiscountCode</code>; it must be one of <code>discountCodes</code>. A <strong>net</strong> line is not touched by the dealer's discounts. An <code>order</code>-stage property is only needed to manufacture, and is required only when the input says <code>&quot;stage&quot;: &quot;order&quot;</code>. Dependencies go one way: <strong>a quote-stage definition never reads an order-stage property</strong> (error otherwise); an order-stage property that produces a line must be <code>lineVisibility: &quot;dealer&quot;</code>.</p>
+<h3 id="315-component-a-product-inside-a-product">3.15 Component: a product inside a product<a class="anchor" href="#315-component-a-product-inside-a-product" aria-label="#">#</a></h3>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;products&quot;: {
+    &quot;mesh_panel&quot;: {
+      &quot;label&quot;: &quot;Mesh panel&quot;,
+      &quot;properties&quot;: [
+        { &quot;id&quot;: &quot;width&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Width&quot;, &quot;unit&quot;: &quot;MMT&quot;, &quot;min&quot;: 300, &quot;max&quot;: 3000, &quot;default&quot;: 1000, &quot;required&quot;: true },
+        { &quot;id&quot;: &quot;height&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Height&quot;, &quot;unit&quot;: &quot;MMT&quot;, &quot;min&quot;: 300, &quot;max&quot;: 2500, &quot;default&quot;: 1000, &quot;required&quot;: true }
+      ],
+      &quot;lines&quot;: [ { &quot;id&quot;: &quot;base&quot;, &quot;kind&quot;: &quot;base&quot;, &quot;label&quot;: &quot;Mesh panel&quot;,
+                   &quot;price&quot;: { &quot;rate&quot;: 40, &quot;quantity&quot;: &quot;width * height / 1000000&quot;, &quot;unit&quot;: &quot;MTK&quot; } } ]
+    },
+    &quot;shutter&quot;: {
+      &quot;properties&quot;: [ { &quot;id&quot;: &quot;with_mesh&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;With mesh panel&quot; } ],
+      &quot;components&quot;: [
+        { &quot;id&quot;: &quot;panel&quot;, &quot;label&quot;: &quot;Mesh panel&quot;, &quot;accepts&quot;: [&quot;mesh_panel&quot;], &quot;presentWhen&quot;: &quot;with_mesh&quot;,
+          &quot;bind&quot;: { &quot;width&quot;: { &quot;expr&quot;: &quot;width&quot;, &quot;locked&quot;: true },
+                    &quot;height&quot;: { &quot;expr&quot;: &quot;height - 100&quot;, &quot;locked&quot;: true } } }
+      ]
+    }
+  }
+}
+</code></pre>
+<p>Use a component when the thing has its own options or limits, or is also sold alone; a simple accessory is an option (a property with a price). <code>accepts</code> lists product ids (at least one, no cycle). Who decides the instances: <strong>without <code>presentWhen</code> the user places</strong> between <code>min</code> (default 0) and <code>max</code> (default 1) instances (<strong><code>&quot;max&quot;: null</code> means no maximum</strong>; a <code>min</code> above the <code>max</code> that is not written, as <code>&quot;min&quot;: 2</code> alone, is an error: write <code>&quot;max&quot;: null</code> or a number); <strong>with <code>presentWhen</code> the tariff decides</strong>: one instance when the expression is true, and then <code>min</code> is 0 or absent and <code>max</code> 1 or absent. <code>bind</code> gives values to properties of the child, <strong>computed in the parent</strong>: <code>locked: true</code> forbids the user to change it; without it, the value is the child's first default, which the user may override. The child reads its parent with <code>parent.&lt;name&gt;</code>. The total of an item includes its instances. <strong>One article, not two products:</strong> when the source prices separately two things that are made and delivered together as one article (a window and its built-in roller shutter, a pergola and its side screens), write ONE product with a component, <code>bind</code> for the sizes, and <code>&quot;assembly&quot;: &quot;integrated&quot;</code> (built into the parent) or <code>&quot;supplied&quot;</code> (delivered with it, fitted on site); if the source does not say which, leave <code>assembly</code> out and ask. <code>assembly</code> changes no price; programs show the instances under their parent, never as articles of their own.</p>
+<p><strong>Several identical places</strong> (the four sides): <code>&quot;positions&quot;: [&quot;left&quot;, &quot;right&quot;]</code> makes <code>panel_left</code>, <code>panel_right</code> (ids <code>&lt;id&gt;_&lt;position&gt;</code>, and the name <code>position</code> inside <code>bind</code>). <code>count(panel)</code>, <code>present(panel)</code> and the aggregates <code>sum_of(panel, width)</code>, <code>count_of</code>, <code>any_of</code>, <code>all_of</code>, <code>min_of</code>, <code>max_of</code> accept the base id; <code>panel_left.width</code> reads one place.</p>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;products&quot;: {
+    &quot;mesh_panel&quot;: {
+      &quot;label&quot;: &quot;Mesh panel&quot;,
+      &quot;properties&quot;: [ { &quot;id&quot;: &quot;width&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: &quot;Width&quot;, &quot;min&quot;: 300, &quot;max&quot;: 3000, &quot;default&quot;: 1000, &quot;required&quot;: true } ],
+      &quot;lines&quot;: [ { &quot;id&quot;: &quot;base&quot;, &quot;kind&quot;: &quot;base&quot;, &quot;label&quot;: &quot;Mesh panel&quot;, &quot;price&quot;: &quot;60.00&quot; } ]
+    },
+    &quot;shutter&quot;: {
+      &quot;components&quot;: [
+        { &quot;id&quot;: &quot;panel&quot;, &quot;label&quot;: &quot;Side panel&quot;, &quot;accepts&quot;: [&quot;mesh_panel&quot;], &quot;positions&quot;: [&quot;left&quot;, &quot;right&quot;],
+          &quot;bind&quot;: { &quot;width&quot;: { &quot;expr&quot;: &quot;if position == 'left' then 800 else 1000&quot; } } }
+      ],
+      &quot;lines&quot;: [
+        { &quot;id&quot;: &quot;panel_fitting&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;label&quot;: &quot;Panel fitting&quot;, &quot;when&quot;: &quot;count(panel) &gt; 0&quot;, &quot;price&quot;: &quot;15.00 * count(panel)&quot; }
+      ],
+      &quot;rules&quot;: [
+        { &quot;id&quot;: &quot;panels_wide&quot;, &quot;effect&quot;: &quot;warn&quot;, &quot;when&quot;: &quot;sum_of(panel, width) &gt; 1500&quot;,
+          &quot;message&quot;: &quot;The panels together are {panel_left.width} + {panel_right.width} mm wide.&quot; }
+      ]
+    }
+  }
+}
+</code></pre>
+<p><strong>The property definitions of a parent</strong> (<code>visibleWhen</code>, <code>allowedWhen</code>, <code>default</code>, <code>min</code>, <code>max</code>, <code>required</code>, a component's <code>presentWhen</code>, <code>visibleWhen</code>, <code>bind</code>) <strong>must not read the children</strong> (<code>panel_left.width</code>, aggregates); they may use <code>count</code> and <code>present</code>. <strong>Rules, lines and <code>orderCode</code> of the parent may.</strong> A limit of the parent that depends on a child is a rule.</p>
+<h3 id="316-rules-forbid-warn-info-request-and-combinations">3.16 Rules: <code>forbid</code>, <code>warn</code>, <code>info</code>, <code>request</code>, and combinations<a class="anchor" href="#316-rules-forbid-warn-info-request-and-combinations" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Operation&quot;, &quot;default&quot;: &quot;strap&quot;, &quot;discountCode&quot;: &quot;motor&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;strap&quot;, &quot;label&quot;: &quot;Strap&quot; }, { &quot;id&quot;: &quot;solar&quot;, &quot;label&quot;: &quot;Solar motor&quot;, &quot;price&quot;: &quot;349.00&quot; } ] },
+    { &quot;id&quot;: &quot;slat&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Slat&quot;, &quot;default&quot;: &quot;pvc&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;pvc&quot;, &quot;label&quot;: &quot;PVC&quot; }, { &quot;id&quot;: &quot;alu&quot;, &quot;label&quot;: &quot;Aluminium&quot; } ] }
+  ],
+  &quot;rules&quot;: [
+    { &quot;id&quot;: &quot;too_wide&quot;, &quot;effect&quot;: &quot;forbid&quot;, &quot;when&quot;: &quot;width &gt; 2800&quot;, &quot;on&quot;: &quot;width&quot;,
+      &quot;message&quot;: &quot;Width {width} mm is not made.&quot; },
+    { &quot;id&quot;: &quot;strap_heavy&quot;, &quot;effect&quot;: &quot;warn&quot;, &quot;when&quot;: &quot;operation == 'strap' and width * height &gt; 4000000&quot;, &quot;on&quot;: &quot;operation&quot;,
+      &quot;showOnQuote&quot;: true, &quot;message&quot;: &quot;Above 4 m2 a motor is advised.&quot; },
+    { &quot;id&quot;: &quot;lead_time&quot;, &quot;effect&quot;: &quot;info&quot;, &quot;when&quot;: &quot;slat == 'alu'&quot;, &quot;message&quot;: &quot;Aluminium slats: 3 weeks.&quot; },
+    { &quot;id&quot;: &quot;ask_us&quot;, &quot;effect&quot;: &quot;request&quot;, &quot;when&quot;: &quot;height &gt; 2400&quot;, &quot;on&quot;: &quot;height&quot;,
+      &quot;message&quot;: &quot;Above 2.4 m high: consult the supplier.&quot; },
+    { &quot;id&quot;: &quot;solar_pvc&quot;, &quot;effect&quot;: &quot;forbid&quot;, &quot;on&quot;: &quot;slat&quot;,
+      &quot;combination&quot;: { &quot;of&quot;: [&quot;slat&quot;, &quot;operation&quot;], &quot;forbidden&quot;: [ [&quot;pvc&quot;, &quot;solar&quot;] ] },
+      &quot;message&quot;: &quot;The solar motor is not mounted with PVC slats.&quot; }
+  ]
+}
+</code></pre>
+<p>Effects: <code>forbid</code> (error: cannot be ordered, status <code>blocked</code>), <code>warn</code>, <code>info</code>, <code>request</code> (consult the supplier, status <code>on-request</code>). A rule has <code>id</code>, <code>effect</code>, <code>message</code> and <strong>either</strong> <code>when</code> <strong>or</strong> <code>combination</code>. <code>on</code> names the property, component or line concerned. A <code>combination</code> has <code>of</code> (two or more distinct properties) and <strong>either</strong> <code>forbidden</code> <strong>or</strong> <code>allowed</code>: tuples with one scalar per property, in order, <code>null</code> meaning &quot;any value&quot;; the message appears only when every property of <code>of</code> has a value. A combination never removes a value from a list: that is <code>allowedWhen</code>.</p>
+<h3 id="317-messages-order-code-labels-simpletechnical-media">3.17 Messages, order code, labels simple/technical, media<a class="anchor" href="#317-messages-order-code-labels-simpletechnical-media" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;label&quot;: { &quot;en&quot;: { &quot;simple&quot;: &quot;Shutter for an existing window&quot;, &quot;technical&quot;: &quot;Renovation roller shutter&quot; } },
+  &quot;orderCode&quot;: &quot;SH-{width}x{height}&quot;,
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;box&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: { &quot;en&quot;: { &quot;simple&quot;: &quot;Where the shutter rolls up&quot;, &quot;technical&quot;: &quot;Box&quot; } },
+      &quot;default&quot;: &quot;small&quot;,
+      &quot;values&quot;: [
+        { &quot;id&quot;: &quot;small&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Small box&quot; }, &quot;media&quot;: [ { &quot;path&quot;: &quot;media/box-small.jpg&quot;, &quot;role&quot;: &quot;photo&quot; } ] },
+        { &quot;id&quot;: &quot;large&quot;, &quot;label&quot;: &quot;Large box&quot;, &quot;code&quot;: &quot;BX2&quot; }
+      ] }
+  ]
+}
+</code></pre>
+<p>A <strong>label</strong> is a text, or an object keyed by language tag whose values are a text or <code>{ &quot;simple&quot;, &quot;technical&quot; }</code> (technical = the trade wording, simple = the end customer's). A message may contain placeholders <code>{width}</code>, <code>{operation.code}</code>, <code>{box.label}</code>: <strong>every placeholder must resolve</strong> (an unknown name is an error), and a text without a typed argument has no escape for <code>{</code>; section 3.22 gives the ICU forms (<code>plural</code>, <code>select</code>, <code>number</code>), the languages, the countries and the catalogues. Put the languages in <code>tariff.languages</code> when there are several. <code>orderCode</code> is a message label. A <code>media</code> path is relative to the package (<code>media/x.jpg</code>, no <code>..</code>, no leading <code>/</code>); <code>role</code> is <code>photo</code>, <code>icon</code>, <code>drawing</code> or <code>document</code>. Media never change a price.</p>
+<h3 id="318-x-source-x-assumption-x-note">3.18 <code>x-source</code>, <code>x-assumption</code>, <code>x-note</code><a class="anchor" href="#318-x-source-x-assumption-x-note" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;x-sources&quot;: { &quot;max_area&quot;: &quot;price list p. 4, 'maximum 6 m2'&quot; },
+  &quot;constants&quot;: { &quot;max_area&quot;: 6 },
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;grille&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Ventilation grille&quot;, &quot;price&quot;: { &quot;rate&quot;: 12.5, &quot;quantity&quot;: &quot;width / 1000&quot;, &quot;unit&quot;: &quot;MTR&quot; },
+      &quot;x-source&quot;: &quot;price list p. 7, table 3&quot;,
+      &quot;x-assumption&quot;: &quot;the paper says 'per m' without saying which length: the width was taken&quot;,
+      &quot;x-note&quot;: &quot;the paper also says 'while stocks last', which the format cannot say&quot; }
+  ]
+}
+</code></pre>
+<p>Any object with a fixed list of members accepts members starting with <code>x-</code>: a reader ignores them, they never change a result. <code>x-source</code> says where a number comes from (file, page, table); <code>x-assumption</code> marks a reading you had to guess (and you also report it as a question); <code>x-note</code> keeps a remark the format cannot express. A constant is a bare value and cannot carry a member: use <code>x-sources</code> on the product or block. Names chosen by the author (<code>constants</code>, <code>data</code>, <code>bind</code>...) are not extension spaces.</p>
+<h3 id="319-conformance-cases">3.19 Conformance cases<a class="anchor" href="#319-conformance-cases" aria-label="#">#</a></h3>
+<!-- check: case -->
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;wide-high&quot;,
+  &quot;description&quot;: &quot;1800 x 2200: the ceiling of the grid is 2000 x 2500, so 260.00.&quot;,
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot;, &quot;values&quot;: { &quot;width&quot;: 1800, &quot;height&quot;: 2200 } },
+  &quot;expect&quot;: { &quot;status&quot;: &quot;ok&quot;, &quot;unitTotal&quot;: &quot;260.00&quot;,
+              &quot;lines&quot;: [ { &quot;id&quot;: &quot;base&quot;, &quot;amount&quot;: &quot;260.00&quot;, &quot;discountCode&quot;: &quot;std&quot; } ], &quot;messages&quot;: [] }
+}
+</code></pre>
+<p><code>input</code>: <code>product</code> (required), <code>stage</code> (<code>quote</code> or <code>order</code>), <code>quantity</code>, <code>language</code>, <code>values</code> (only what the user chose), <code>components</code> (<code>{ &quot;panel&quot;: [ { &quot;product&quot;: &quot;mesh_panel&quot;, &quot;values&quot;: { } } ] }</code>). In <code>expect</code>, whatever is absent is not checked; what is present is compared <strong>with no tolerance</strong>. <code>lines</code> are exactly the own lines, in order (amounts as decimal strings with the decimals of the rounding step: <code>&quot;260.00&quot;</code>, not <code>&quot;260&quot;</code>); <code>messages</code> are exactly these, in any order; <code>properties</code> can check <code>value</code>, <code>visible</code>, <code>origin</code>, <code>allowed</code>; <code>components</code> are compared recursively. <strong>Expected values come from a priced example of the supplier, never from your own computation or from <code>oqf eval</code></strong>: a case you computed proves nothing.</p>
+<h3 id="320-measures-eco-contribution-per-scheme-descriptions-visual">3.20 Measures, eco-contribution per scheme, descriptions, visual<a class="anchor" href="#320-measures-eco-contribution-per-scheme-descriptions-visual" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;description&quot;: { &quot;default&quot;: &quot;Renovation roller shutter.&quot;, &quot;simple&quot;: &quot;A shutter that fits on your existing window.&quot;, &quot;factory&quot;: false },
+  &quot;measures&quot;: { &quot;weight&quot;: { &quot;unit&quot;: &quot;KGM&quot;, &quot;label&quot;: &quot;Weight&quot;, &quot;value&quot;: &quot;width * height / 1000000 * 4.5 + 3&quot; } },
+  &quot;lines&quot;: [
+    { &quot;id&quot;: &quot;eco_pmcb&quot;, &quot;kind&quot;: &quot;eco&quot;, &quot;scheme&quot;: &quot;FR-REP-PMCB&quot;, &quot;taxCategory&quot;: &quot;standard&quot;, &quot;label&quot;: &quot;Eco-contribution&quot;,
+      &quot;price&quot;: { &quot;rate&quot;: &quot;0.02&quot;, &quot;quantity&quot;: &quot;measure.weight&quot;, &quot;unit&quot;: &quot;KGM&quot; } }
+  ],
+  &quot;visual&quot;: { &quot;type&quot;: &quot;roller-shutter/external&quot;, &quot;supplier&quot;: &quot;acme&quot;, &quot;width&quot;: &quot;width&quot;, &quot;height&quot;: &quot;height&quot; }
+}
+</code></pre>
+<ul>
+<li>A <strong>measure</strong> is a computed quantity that is not a price (weight, area, volume): <code>{ unit, value }</code>, the unit being a UN/ECE code (<code>KGM</code>, <code>MTK</code>); a measure id has the same unit everywhere in the tariff. The value of the item itself is written; the totals of its components are added by the format. Read it with <code>measure.weight</code> in lines, rules and messages (not in a property definition, a component member or another measure; <code>measure</code> is a reserved word).</li>
+<li>An <strong>eco-contribution</strong> is a line of kind <code>eco</code> with a <code>scheme</code> (capital letters, digits, hyphens: <code>FR-DEEE</code>). It is <strong>not in <code>unitTotal</code> or <code>total</code></strong>, it is always net (no dealer discount), it is never part of a percent base, and the result lists it per scheme in <code>eco</code>. Write one eco line per scheme and per rule; amounts come from rules, tables and measures, never from outside the tariff. The dealer conditions pass an eco line on at exactly the same amount (no discount, no coefficient).</li>
+<li>Every amount is exclusive of tax (VAT never included, eco-contributions too); <code>taxCategory</code> (<code>standard</code>, <code>reduced</code>, <code>exempt</code>) on any line is only copied into the result; the tariff states no tax rate.</li>
+<li>A <strong>description</strong> is a text, or variants <code>{ &quot;default&quot;, &quot;simple&quot;, &quot;detailed&quot;, &quot;factory&quot;, &quot;supplier&quot; }</code> (a variant is a text, <code>false</code> for &quot;none on purpose&quot;, or <code>null</code> for &quot;use <code>default</code>&quot;); an object without <code>default</code> is a text keyed by language. It is never in a result.</li>
+<li>In <code>visual</code>, <code>type</code> is a path <code>family/kind/variant</code> of lower-case tokens, a literal text (not an expression); <code>supplier</code> and <code>model</code> too. Every other member is a free parameter, and a string is an expression. The recommended members of each type (<code>window/...</code>, <code>roller-shutter/...</code>, <code>pergola/...</code>, <code>door/entrance</code>...) are in <code>profiles/&lt;profile&gt;.md</code>, section &quot;Visual descriptor&quot;: use those names, with the colours as <code>{ &quot;ral&quot;: &quot;7016&quot; }</code> or <code>{ &quot;hex&quot;: &quot;#383e42&quot; }</code>. A component has its own <code>visual</code> (it MAY carry <code>mount</code>).</li>
+</ul>
+<h3 id="321-performances-and-certifications">3.21 Performances and certifications<a class="anchor" href="#321-performances-and-certifications" aria-label="#">#</a></h3>
+<!-- check: product -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;glass&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Glazing&quot;, &quot;default&quot;: &quot;double&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;double&quot;, &quot;label&quot;: &quot;Double&quot; }, { &quot;id&quot;: &quot;triple&quot;, &quot;label&quot;: &quot;Triple&quot;, &quot;price&quot;: &quot;60.00&quot; } ] }
+  ],
+  &quot;performances&quot;: {
+    &quot;uw&quot;:       { &quot;label&quot;: &quot;Uw&quot;, &quot;unitText&quot;: &quot;W/(m²·K)&quot;, &quot;standard&quot;: &quot;EN ISO 10077-1&quot;, &quot;value&quot;: &quot;if glass == 'triple' then 0.9 else 1.4&quot; },
+    &quot;acoustic&quot;: { &quot;label&quot;: &quot;Rw+Ctr&quot;, &quot;unit&quot;: &quot;2N&quot;, &quot;value&quot;: &quot;if width &gt; 2000 then 30 else 33&quot; },
+    &quot;aev&quot;:      { &quot;label&quot;: &quot;Air, water, wind&quot;, &quot;standard&quot;: &quot;EN 12207, EN 12208, EN 12210&quot;, &quot;value&quot;: &quot;'A*4 E*7B V*A2'&quot; }
+  },
+  &quot;certifications&quot;: [
+    { &quot;id&quot;: &quot;ce&quot;, &quot;scheme&quot;: &quot;CE&quot;, &quot;label&quot;: &quot;CE marking&quot;, &quot;reference&quot;: &quot;EN 14351-1&quot; },
+    { &quot;id&quot;: &quot;nf&quot;, &quot;scheme&quot;: &quot;NF&quot;, &quot;when&quot;: &quot;width &lt;= 2000&quot; }
+  ],
+  &quot;rules&quot;: [
+    { &quot;id&quot;: &quot;uw_high&quot;, &quot;when&quot;: &quot;performance.uw &gt; 1.3&quot;, &quot;effect&quot;: &quot;warn&quot;, &quot;on&quot;: &quot;glass&quot;, &quot;message&quot;: &quot;Uw {performance.uw} is above 1.3.&quot; }
+  ]
+}
+</code></pre>
+<!-- check: case -->
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;performances-defaults&quot;,
+  &quot;description&quot;: &quot;Double glazing: Uw 1.4 (above 1.3, so the rule warns), 33 dB, the class text; CE and NF apply (the width 1200 is at most 2000). The performances change no price: the 155.00 of the skeleton.&quot;,
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot; },
+  &quot;expect&quot;: {
+    &quot;status&quot;: &quot;ok&quot;, &quot;unitTotal&quot;: &quot;155.00&quot;,
+    &quot;performances&quot;: [ { &quot;id&quot;: &quot;uw&quot;, &quot;value&quot;: 1.4, &quot;unitText&quot;: &quot;W/(m²·K)&quot; }, { &quot;id&quot;: &quot;acoustic&quot;, &quot;value&quot;: 33, &quot;unit&quot;: &quot;2N&quot; }, { &quot;id&quot;: &quot;aev&quot;, &quot;value&quot;: &quot;A*4 E*7B V*A2&quot; } ],
+    &quot;certifications&quot;: [ { &quot;id&quot;: &quot;ce&quot;, &quot;scheme&quot;: &quot;CE&quot;, &quot;reference&quot;: &quot;EN 14351-1&quot; }, { &quot;id&quot;: &quot;nf&quot;, &quot;scheme&quot;: &quot;NF&quot; } ],
+    &quot;messages&quot;: [ { &quot;code&quot;: &quot;rule&quot;, &quot;rule&quot;: &quot;uw_high&quot;, &quot;severity&quot;: &quot;warning&quot;, &quot;on&quot;: &quot;glass&quot; } ]
+  }
+}
+</code></pre>
+<ul>
+<li>A <strong>performance</strong> is a stated characteristic of the configured product (a thermal transmittance, a solar factor, an acoustic insulation in dB, a class such as <code>A*4 E*7B V*A2</code> or <code>RC2</code>, a load): <code>{ value, unit?, unitText?, standard? }</code>. It is a member of its own, <strong>never an option, a line or a free text</strong>. The <code>value</code> is an expression that gives a number, a text (written between quotes: <code>&quot;'RC2'&quot;</code>) or <code>null</code>; it may depend on a choice or on a table by size. <code>unit</code> is a UN/ECE code when one exists (<code>2N</code> for the decibel); otherwise write the unit in <code>unitText</code> (<code>W/(m²·K)</code>), and never invent a code. A performance id has the same unit everywhere in the tariff. Rules, lines, messages (<code>{performance.uw}</code>) and the order code read it with <code>performance.uw</code>; a property, a component member or a measure does not. Nothing is added up: each component instance reports its own.</li>
+<li>A <strong>certification</strong> is a mark or a certificate: <code>{ id, scheme, label?, reference?, level?, validTo?, media?, url?, when? }</code>, <code>scheme</code> in capital letters, digits and hyphens (<code>CE</code>, <code>NF</code>, <code>ACOTHERM</code>, <code>ISO-9001</code>, <code>QUALICOAT</code>). On a product or a block it applies when its <code>when</code> is true (absent: always); on the <code>supplier</code> and on a range it is static (no <code>when</code>). A logo is a <code>media</code> entry with the role <code>icon</code>.</li>
+<li><strong>Write a value or a mark only when the source states it.</strong> Never infer an Uw from the glazing, a class from the product family, or a mark from the supplier's reputation. A performance the source gives for some configurations only is a table or a <code>match</code>; the others stay <code>null</code>. Performances and certifications change no price and no total.</li>
+</ul>
+<p>A certification scheme in lower case is refused:</p>
+<!-- check: product error="capital letters" -->
+<pre><code class="language-json">{ &quot;certifications&quot;: [ { &quot;id&quot;: &quot;ce&quot;, &quot;scheme&quot;: &quot;ce&quot; } ] }
+</code></pre>
+<h3 id="322-languages-countries-translations-markets">3.22 Languages, countries, translations, markets<a class="anchor" href="#322-languages-countries-translations-markets" aria-label="#">#</a></h3>
+<p>Three kinds of code, each written one way only (Part 1 §2.7). <strong>Lower case is a language, upper case is a country, both with a hyphen is a language as used in a country.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Designates</th>
+<th>Standard</th>
+<th>Case</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>language</td>
+<td>a language</td>
+<td>ISO 639-1 (two letters)</td>
+<td>lower</td>
+<td><code>fr</code>, <code>nl</code>, <code>de</code></td>
+</tr>
+<tr>
+<td>country</td>
+<td>a country (a <strong>market</strong>)</td>
+<td>ISO 3166-1 alpha-2</td>
+<td>UPPER</td>
+<td><code>BE</code>, <code>FR</code>, <code>CH</code>, <code>GB</code></td>
+</tr>
+<tr>
+<td>locale tag</td>
+<td>a language as used in a country</td>
+<td><code>&lt;language&gt;-&lt;COUNTRY&gt;</code> (optional script <code>Hant</code>)</td>
+<td><code>fr-BE</code>, <code>zh-Hant-TW</code></td>
+<td><code>fr-BE</code>, <code>nl-BE</code>, <code>de-CH</code>, <code>fr-CA</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Refused: <code>fr_BE</code> (underscore), <code>FR-be</code> and <code>Fr</code> (wrong case), <code>BEL</code> and <code>056</code> (alpha-3, numeric), <code>EU</code> (not a country), <code>UK</code> (the United Kingdom is <code>GB</code>), <code>419</code> (a region), <code>xx</code> (not assigned). A text is keyed by a language or a locale tag, <strong>never by a country alone</strong>; a market is a country code alone (<code>BE</code>), never a language. Language and market are independent: <code>nl-BE</code> with market <code>BE</code>, or <code>fr-BE</code> with market <code>BE</code> (same rules, other words).</p>
+<p><strong>One language only: do nothing more.</strong> Set <code>tariff.defaultLanguage</code> (<code>&quot;fr&quot;</code> or <code>&quot;fr-BE&quot;</code>) and write every text as a plain string. <code>languages</code>, object keys and catalogues are not needed. A plain string is always in the default language.</p>
+<!-- check: tariff -->
+<pre><code class="language-json">{ &quot;tariff&quot;: { &quot;defaultLanguage&quot;: &quot;fr&quot; },
+  &quot;products&quot;: { &quot;shutter&quot;: { &quot;label&quot;: &quot;Volet roulant&quot;,
+    &quot;rules&quot;: [ { &quot;id&quot;: &quot;wide&quot;, &quot;effect&quot;: &quot;info&quot;, &quot;when&quot;: &quot;width &gt; 2000&quot;, &quot;message&quot;: &quot;Largeur {width} mm : prévoir un moteur.&quot; } ] } } }
+</code></pre>
+<p><strong>Several languages.</strong> List them in <code>tariff.languages</code> (the default one included), and give the other texts inline, as an object keyed by tag, or in catalogues. A lookup for <code>fr-CH</code> tries <code>fr-CH</code>, then <code>fr</code>, then the default language; every language other than the default one needs at least one text.</p>
+<!-- check: tariff -->
+<pre><code class="language-json">{ &quot;tariff&quot;: { &quot;defaultLanguage&quot;: &quot;fr&quot;, &quot;languages&quot;: [&quot;fr&quot;, &quot;fr-BE&quot;, &quot;nl-BE&quot;] },
+  &quot;products&quot;: { &quot;shutter&quot;: { &quot;label&quot;: { &quot;fr&quot;: &quot;Volet roulant&quot;, &quot;fr-BE&quot;: &quot;Volet&quot;, &quot;nl-BE&quot;: &quot;Rolluik&quot; } } } }
+</code></pre>
+<p><strong>Catalogues</strong> keep the other languages out of <code>tariff.json</code>: one file <code>translations/&lt;tag&gt;.json</code> per locale, declared in <code>tariff.translations</code>, with the keys of the document made of ids (never indices): <code>products.shutter.label</code>, <code>products.shutter.properties.box.values.small.label</code>, <code>blocks.&lt;block&gt;.…</code>, <code>products.shutter.rules.wide.message</code>, <code>.description</code>, <code>.description.simple</code>. A catalogue entry wins over the inline text of the same tag; a <code>fr-BE</code> catalogue holds only what differs from <code>fr</code>. A catalogue may exist for the default language too (long descriptions). Texts that the paper gives in another language, or for another country, go in a catalogue; never invent a translation, and mark a machine translation <code>&quot;review&quot;: &quot;machine&quot;</code>.</p>
+<!-- check: tariff -->
+<pre><code class="language-json">{ &quot;tariff&quot;: { &quot;defaultLanguage&quot;: &quot;en&quot;, &quot;languages&quot;: [&quot;en&quot;, &quot;nl-BE&quot;], &quot;translations&quot;: { &quot;nl-BE&quot;: &quot;translations/nl-BE.json&quot; } } }
+</code></pre>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.1&quot;, &quot;language&quot;: &quot;nl-BE&quot;, &quot;review&quot;: &quot;machine&quot;,
+  &quot;messages&quot;: { &quot;products.shutter.label&quot;: &quot;Rolluik&quot;, &quot;products.shutter.rules.wide.message&quot;: &quot;Breedte {width} mm&quot; } }
+</code></pre>
+<p><strong>Messages with arguments</strong> (rule messages, <code>orderCode</code>) may be ICU MessageFormat: <code>{n, plural, =0 {none} one {# shutter} other {# shutters}}</code>, <code>{c, select, red {…} other {…}}</code>, <code>{w, number}</code>. <code>other</code> is required; the plural rules are those of the language of the text (in French 0 is <code>one</code>). A text without a typed argument keeps the plain <code>{width}</code> reading.</p>
+<!-- check: rule -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;count&quot;, &quot;effect&quot;: &quot;info&quot;, &quot;when&quot;: &quot;true&quot;, &quot;message&quot;: &quot;{width, plural, one {# mm} other {# mm wide}}&quot; }
+</code></pre>
+<p><strong>Markets</strong> (countries). <code>tariff.markets</code> lists the countries where the tariff is sold; the input has a <code>market</code>; in expressions <code>market</code> is <code>'BE'</code> or <code>null</code>. An eco-contribution or an option that exists in one country only: <code>when: &quot;market == 'FR'&quot;</code>, or, with no expression, <code>markets</code> on a range, product, component, value or line: <code>{ &quot;only&quot;: [&quot;FR&quot;] }</code> or <code>{ &quot;except&quot;: [&quot;BE&quot;] }</code>, with <code>mode</code> <code>hide</code> (invisible), <code>block</code> (visible, not orderable, the default) or <code>warn</code> (orderable with a warning), and an optional <code>message</code>. A paper that says « non disponible en Belgique » is <code>&quot;markets&quot;: { &quot;except&quot;: [&quot;BE&quot;] }</code>: ask the user which mode when it is unclear.</p>
+<!-- check: tariff -->
+<pre><code class="language-json">{ &quot;tariff&quot;: { &quot;markets&quot;: [&quot;FR&quot;, &quot;BE&quot;], &quot;defaultMarket&quot;: &quot;FR&quot; },
+  &quot;products&quot;: { &quot;shutter&quot;: {
+    &quot;properties&quot;: [ { &quot;id&quot;: &quot;finish_x&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;default&quot;: &quot;plain&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;plain&quot; }, { &quot;id&quot;: &quot;marine&quot;, &quot;markets&quot;: { &quot;except&quot;: [&quot;BE&quot;], &quot;mode&quot;: &quot;hide&quot; } } ] } ],
+    &quot;lines&quot;: [ { &quot;id&quot;: &quot;eco_fr&quot;, &quot;kind&quot;: &quot;eco&quot;, &quot;scheme&quot;: &quot;FR-REP-PMCB&quot;, &quot;when&quot;: &quot;market == 'FR'&quot;, &quot;price&quot;: &quot;0.50&quot; } ] } } }
+</code></pre>
+<p>Wrong examples and their real messages:</p>
+<!-- check: tariff error="use a hyphen, not an underscore" -->
+<pre><code class="language-json">{ &quot;tariff&quot;: { &quot;defaultLanguage&quot;: &quot;fr_BE&quot; } }
+</code></pre>
+<!-- check: tariff error="not a country" -->
+<pre><code class="language-json">{ &quot;tariff&quot;: { &quot;markets&quot;: [&quot;FR&quot;, &quot;EU&quot;] } }
+</code></pre>
+<!-- check: product error="exactly one of 'only' and 'except'" -->
+<pre><code class="language-json">{ &quot;lines&quot;: [ { &quot;id&quot;: &quot;fee&quot;, &quot;kind&quot;: &quot;fee&quot;, &quot;price&quot;: &quot;1&quot;, &quot;markets&quot;: { &quot;only&quot;: [&quot;FR&quot;], &quot;except&quot;: [&quot;BE&quot;] } } ] }
+</code></pre>
+<p>The messages are <code>'fr_BE': use a hyphen, not an underscore</code>, <code>'EU': not a country …</code> and <code>'markets' has exactly one of 'only' and 'except'</code>. A message with a plural and no <code>other</code> branch:</p>
+<!-- check: rule error="needs an 'other' branch" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;bad&quot;, &quot;effect&quot;: &quot;info&quot;, &quot;when&quot;: &quot;true&quot;, &quot;message&quot;: &quot;{width, plural, one {# mm}}&quot; }
+</code></pre>
+<h3 id="323-charges-over-the-whole-quote-or-order-basketlines-and-basketrules">3.23 Charges over the whole quote or order: <code>basketLines</code> and <code>basketRules</code><a class="anchor" href="#323-charges-over-the-whole-quote-or-order-basketlines-and-basketrules" aria-label="#">#</a></h3>
+<p>A fee due <strong>once per order</strong>, a fee in tiers by the number of pieces of the order, a carriage that is free above an amount, a discount above a surface in total: no product can carry them, because they read <strong>all the items</strong>. They are <code>basketLines</code> (priced like lines, never multiplied by a quantity) and <code>basketRules</code> at the root of the tariff. They read only <code>market</code> and the aggregates over the name <code>items</code>; the second argument of an aggregate is read in the scope of each item (its properties, <code>quantity</code>, <code>measure.x</code>, plus <code>item.product</code> and <code>item.total</code>). An item whose product has no such name reads <code>null</code>, which never counts. <strong>Do not add a manual input such as <code>order_value</code> to a product for this.</strong></p>
+<!-- check: tariff -->
+<pre><code class="language-json">{
+  &quot;basketLines&quot;: [
+    { &quot;id&quot;: &quot;set_up_fee&quot;, &quot;label&quot;: &quot;Set-up (once per order)&quot;, &quot;net&quot;: true,
+      &quot;price&quot;: { &quot;grid&quot;: &quot;set_up&quot;, &quot;at&quot;: [&quot;sum_of(items, if width &gt; 2000 then quantity else 0)&quot;] } },
+    { &quot;id&quot;: &quot;carriage&quot;, &quot;label&quot;: &quot;Carriage (free from 1500.00)&quot;,
+      &quot;when&quot;: &quot;count(items) &gt; 0 and sum_of(items, item.total) &lt; 1500&quot;, &quot;price&quot;: &quot;45.00&quot; },
+    { &quot;id&quot;: &quot;spare_only&quot;, &quot;label&quot;: &quot;Spare-parts order&quot;,
+      &quot;when&quot;: &quot;count(items) &gt; 0 and all_of(items, item.product == 'spare')&quot;, &quot;price&quot;: &quot;160.00&quot; }
+  ],
+  &quot;basketRules&quot;: [
+    { &quot;id&quot;: &quot;minimum&quot;, &quot;effect&quot;: &quot;forbid&quot;, &quot;on&quot;: &quot;carriage&quot;,
+      &quot;when&quot;: &quot;count(items) &gt; 0 and sum_of(items, item.total) &lt; 50&quot;, &quot;message&quot;: &quot;The minimum order amount is 50.00.&quot; }
+  ],
+  &quot;tables&quot;: { &quot;set_up&quot;: { &quot;type&quot;: &quot;grid&quot;, &quot;axes&quot;: [ { &quot;id&quot;: &quot;pieces&quot;, &quot;values&quot;: [0, 1, 2, 3], &quot;lookup&quot;: &quot;floor&quot; } ],
+                          &quot;values&quot;: [&quot;0.00&quot;, &quot;220.00&quot;, &quot;110.00&quot;, &quot;0.00&quot;] } },
+  &quot;products&quot;: { &quot;spare&quot;: { &quot;label&quot;: &quot;Spare part&quot;, &quot;lines&quot;: [ { &quot;id&quot;: &quot;base&quot;, &quot;kind&quot;: &quot;base&quot;, &quot;price&quot;: &quot;35.00&quot; } ] } }
+}
+</code></pre>
+<p>Tiers by a number are a <code>grid</code> with a <code>floor</code> axis whose first value is 0 (the cell of &quot;none&quot;): above, 220.00 for 1 piece, 110.00 for 2, nothing from 3. Pieces are <code>sum_of(items, if e then quantity else 0)</code>, items are <code>count_of(items, e)</code>. Evaluate with <code>oqf basket &lt;tariff&gt; &lt;basket.json&gt;</code> and test with a case whose <code>input</code> is <code>{ &quot;items&quot;: [ { &quot;product&quot;: &quot;shutter&quot;, &quot;values&quot;: { } } ] }</code> and whose <code>expect</code> has <code>status</code>, <code>itemsTotal</code>, <code>total</code>, <code>lines</code>, <code>messages</code>, <code>items</code>. Amounts are list amounts, before the dealer conditions: a threshold on a net purchase amount is outside 0.1.</p>
+<!-- check: tariff error="unknown name 'width'" -->
+<pre><code class="language-json">{ &quot;basketLines&quot;: [ { &quot;id&quot;: &quot;wide&quot;, &quot;when&quot;: &quot;width &gt; 1000&quot;, &quot;price&quot;: &quot;5.00&quot; } ] }
+</code></pre>
+<p><code>basketLines[0].when: width: unknown name 'width' (a basket reads 'market' and the aggregates over 'items', section 9.9)</code>. Write <code>any_of(items, width &gt; 1000)</code>.</p>
+<h3 id="324-supplier-agreements-advantages-on-the-purchase-price">3.24 Supplier agreements: advantages on the purchase price<a class="anchor" href="#324-supplier-agreements-advantages-on-the-purchase-price" aria-label="#">#</a></h3>
+<p>A promotion on a range, a discount on one colour, a negotiated net price for one dealer, a carriage waived in one country, a code typed at a trade show: these are <strong>not</strong> tariff members and <strong>not</strong> dealer conditions. They go in a separate document, a <strong>supplier agreement</strong>, that acts on the <strong>purchase price</strong> only, in the same pass as the dealer conditions (one rounding). Never change a list price of the tariff for it. An agreement has a header (<code>agreement</code>, <code>supplier</code>, <code>tariff</code>, optional <code>for</code> and <code>activation</code>) and <code>advantages</code>; an advantage has a <code>target</code> (which lines), an <code>effect</code> (exactly one of <code>discount</code>, <code>netPrice</code>, <code>waive</code>, <code>amountOff</code>, <code>message</code>), and optionally a <code>period</code>, a <code>when</code>, a <code>combine</code> (<code>stack</code>, <code>best</code> with a <code>group</code>, <code>exclusive</code>) and a <code>visibility</code> (<code>dealer</code> by default: not shown to the customer).</p>
+<!-- check: agreement -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;agreement&quot;: { &quot;id&quot;: &quot;spring-2026&quot;, &quot;version&quot;: &quot;1&quot;, &quot;validFrom&quot;: &quot;2026-03-01&quot;, &quot;validTo&quot;: &quot;2026-05-31&quot; },
+  &quot;supplier&quot;: &quot;demo&quot;,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;advantages&quot;: [
+    { &quot;id&quot;: &quot;spring-5&quot;, &quot;label&quot;: &quot;Spring: 5 % on roller shutters&quot;,
+      &quot;target&quot;: { &quot;range&quot;: &quot;roller&quot; }, &quot;effect&quot;: { &quot;discount&quot;: [5] },
+      &quot;combine&quot;: { &quot;mode&quot;: &quot;best&quot;, &quot;group&quot;: &quot;season&quot; } },
+    { &quot;id&quot;: &quot;april-10&quot;, &quot;period&quot;: { &quot;from&quot;: &quot;2026-04-01&quot;, &quot;to&quot;: &quot;2026-04-30&quot; },
+      &quot;target&quot;: { &quot;range&quot;: &quot;roller&quot; }, &quot;effect&quot;: { &quot;discount&quot;: [10] },
+      &quot;combine&quot;: { &quot;mode&quot;: &quot;best&quot;, &quot;group&quot;: &quot;season&quot; } }
+  ]
+}
+</code></pre>
+<p>The reader is given the agreement, the date on which the order is launched at the supplier (never the clock) and the dealer conditions. Here on 10 April the two advantages are in the same <code>best</code> group: only the better one applies, the other is refused with the reason <code>best-of:season</code>. The discounts of the conditions come first, then those of the agreements, and the result is rounded once: 155.00 x 0.9 x 0.9 = 125.55.</p>
+<!-- check: agreement-run -->
+<pre><code class="language-json">{
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot; },
+  &quot;conditions&quot;: { &quot;oqf&quot;: &quot;0.1&quot;, &quot;supplier&quot;: &quot;demo&quot;, &quot;codes&quot;: { &quot;*&quot;: { &quot;discounts&quot;: [&quot;10&quot;], &quot;coefficient&quot;: &quot;2&quot; } } },
+  &quot;agreements&quot;: [&quot;spring-2026&quot;],
+  &quot;context&quot;: { &quot;date&quot;: &quot;2026-04-10&quot; },
+  &quot;expect&quot;: { &quot;lines&quot;: { &quot;base&quot;: [&quot;125.55&quot;, &quot;251.10&quot;] }, &quot;purchaseTotal&quot;: &quot;125.55&quot;, &quot;saleTotal&quot;: &quot;251.10&quot; }
+}
+</code></pre>
+<p>Do not mix effects, and name only what the tariff has:</p>
+<!-- check: agreement error="exactly one of" -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;agreement&quot;: { &quot;id&quot;: &quot;wrong&quot;, &quot;version&quot;: &quot;1&quot; },
+  &quot;supplier&quot;: &quot;demo&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;advantages&quot;: [ { &quot;id&quot;: &quot;a&quot;, &quot;target&quot;: { &quot;range&quot;: &quot;roller&quot; }, &quot;effect&quot;: { &quot;discount&quot;: [5], &quot;waive&quot;: true } } ]
+}
+</code></pre>
+<!-- check: agreement error="unknown product 'shutters'" -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;agreement&quot;: { &quot;id&quot;: &quot;wrong&quot;, &quot;version&quot;: &quot;1&quot; },
+  &quot;supplier&quot;: &quot;demo&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;advantages&quot;: [ { &quot;id&quot;: &quot;a&quot;, &quot;target&quot;: { &quot;product&quot;: &quot;shutters&quot; }, &quot;effect&quot;: { &quot;discount&quot;: [5] } } ]
+}
+</code></pre>
+<p>A code typed by the dealer is written in the agreement as a fingerprint, never in clear: <code>&quot;activation&quot;: { &quot;mode&quot;: &quot;code&quot;, &quot;codeSha256&quot;: &quot;&lt;64 hex digits&gt;&quot; }</code>, the SHA-256 of the text <code>&lt;agreement id&gt;:&lt;CODE&gt;</code> in upper case (<code>printf '%s' 'spring-2026:SPRING26' | shasum -a 256</code>). A net price (<code>&quot;netPrice&quot;</code>) is an amount or <code>{ &quot;grid&quot;: &quot;&lt;table of the agreement&gt;&quot;, &quot;at&quot;: [&quot;width&quot;, &quot;height&quot;] }</code> and is best marked <code>&quot;combine&quot;: { &quot;mode&quot;: &quot;exclusive&quot; }</code>. A net line (<code>net: true</code>) only accepts an advantage that names it (<code>target.line</code>). Check with <code>oqf agreement &lt;agreement.json&gt; &lt;tariff.json&gt;</code> and apply with <code>oqf price &lt;tariff.json&gt; &lt;input.json&gt; --conditions &lt;file&gt; --agreement &lt;file&gt; --date YYYY-MM-DD</code>.</p>
+<h2 id="4-expressions-in-one-page">4. Expressions in one page<a class="anchor" href="#4-expressions-in-one-page" aria-label="#">#</a></h2>
+<p>One small total language: no loop, no assignment, no clock. Used in every member that accepts an expression (<code>visibleWhen</code>, <code>allowedWhen</code>, <code>when</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>default</code>, <code>price</code>, <code>computed</code>, rules...). A JSON <code>true</code>, <code>false</code> or number is a literal; <strong>a string is an expression</strong>. A text literal inside an expression uses single quotes: <code>'radio'</code>.</p>
+<p><strong>Names.</strong> A name is lower-case ASCII letters, digits and <code>_</code> (<code>^[a-z][a-z0-9_]*</code>). It resolves, in this order, to a property (its current value), a computed value, a constant, or <code>quantity</code>. <code>parent.x</code> reads the parent, <code>c.x</code> the first instance of component <code>c</code>, <code>p.k</code> the <code>data</code> entry <code>k</code> of the selected value of choice <code>p</code> (<code>p.code</code>, <code>p.label</code> too), <code>row.col</code> the current row (in <code>valuesFrom</code> only). Reserved words, never usable as names: <code>true false null if then else match in and or not parent row quantity position index</code>. A name that resolves to nothing is a validation error.</p>
+<p><strong>Operators</strong>, from loosest to tightest: <code>or</code>, <code>and</code>, <code>not</code>, comparisons (<code>== != &lt; &lt;= &gt; &gt;=</code>, and <code>in</code>), <code>+ -</code>, <code>* /</code>, unary <code>-</code>. Use <code>==</code> (never <code>=</code>), <code>and</code>/<code>or</code>/<code>not</code> (never <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>). Division is rounded half-up to 12 decimals. Arithmetic on a <code>null</code> or on a text gives <code>null</code>; <code>==</code> between different types is <code>false</code>; <code>and</code>/<code>or</code> ignore a <code>null</code> when the other side decides.</p>
+<p><strong>Examples:</strong></p>
+<!-- check: expr -->
+<pre><code>width * height / 1000000
+if width &gt; 2000 then 129 else 0
+match height { 1000 =&gt; 5; 1500, 2000 =&gt; 7; else =&gt; 9 }
+width in [1000, 1500, 2000]
+width in 1000 .. 2000
+width &gt;= 1000 and not (height &gt; 2000)
+max(width, height)
+min(width, 2000) + abs(height - 1500)
+round(width * 0.0375, 0.05)
+ceil(width / 500)
+if_null(grid(base_price, height, width), 0)
+is_null(width) or width == 0
+concat('SH-', text(width), 'x', text(height))
+format(width / 1000, 2)
+number('12.5') + len('abc')
+</code></pre>
+<ul>
+<li><code>if c then a else b</code>: the <code>else</code> is <strong>mandatory</strong>; a <code>null</code> condition takes the <code>else</code>. <code>match x { 'a', 'b' =&gt; 1; else =&gt; 0 }</code>: literals only in the arms, <code>else</code> last.</li>
+<li><code>a in [x, y]</code> (list or list constant), <code>a in lo .. hi</code> (inclusive).</li>
+<li>Numbers: <code>min</code>, <code>max</code> (one or more arguments), <code>abs</code>, <code>round(x, step, mode)</code> (mode <code>'half-up'</code>, <code>'half-even'</code>, <code>'up'</code>, <code>'down'</code>), <code>floor</code>, <code>ceil</code>.</li>
+<li>Texts: <code>len</code>, <code>concat</code> (numbers converted, other types give <code>null</code>), <code>contains</code>, <code>starts_with</code>, <code>ends_with</code>, <code>substring(t, start, length)</code>, <code>upper</code>, <code>lower</code>, <code>replace</code>. Types: <code>text(x)</code>, <code>number(x)</code>, <code>format(x, decimals)</code>, <code>is_null</code>, <code>is_number</code>, <code>is_text</code>, <code>if_null(x, y)</code>.</li>
+<li>Tables (bare table name, not quoted): <code>grid(table, a, b, ...)</code> one argument per axis; <code>lookup(table, key, column)</code>; <code>has(table, key)</code>.</li>
+<li>Components: <code>count(c)</code>, <code>present(c)</code>, <code>sum_of(c, e)</code>, <code>min_of</code>, <code>max_of</code>, <code>count_of</code>, <code>any_of</code>, <code>all_of</code>; inside <code>e</code>, names resolve in each instance.</li>
+</ul>
+<p><strong>Traps.</strong> No implicit conversion: <code>'1200'</code> is a text, <code>1200 == '1200'</code> is <code>false</code>, and <code>width &gt; '1000'</code> is <code>null</code>. A choice is a text: compare it to <code>'radio'</code>, never to a number; <code>text(n)</code> turns a number into a value id. A comment does not exist. A capital letter or an accent in a name is a syntax error. A constant written <code>&quot;71.67&quot;</code> is a text and every calculation with it is <code>null</code>.</p>
+<h2 id="5-the-20-most-frequent-errors-and-how-to-avoid-them">5. The 20 most frequent errors, and how to avoid them<a class="anchor" href="#5-the-20-most-frequent-errors-and-how-to-avoid-them" aria-label="#">#</a></h2>
+<p>Messages below are the real ones of <code>oqf validate</code> (the path before each message, such as <code>products.shutter.properties[2].id:</code>, is omitted). Each wrong example is added to the skeleton.</p>
+<p><strong>1. An id that is not an identifier.</strong> Ids are <code>^[a-z][a-z0-9_]{0,63}$</code>: lower case, no space, no accent, no hyphen.</p>
+<!-- check: property error="is not an identifier" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;Colour&quot;, &quot;type&quot;: &quot;boolean&quot; }
+</code></pre>
+<p><code>property id 'Colour' is not an identifier (lower-case letter first, then lower-case letters, digits, underscore; at most 64 characters)</code>. Write <code>colour</code>. (Ids of tariffs, suppliers, ranges, discount codes and cases are <em>keys</em>: they may contain capitals, <code>.</code> and <code>-</code>, but are never used in expressions.)</p>
+<p><strong>2. A reserved word as an id.</strong></p>
+<!-- check: property error="is a reserved word" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;index&quot;, &quot;type&quot;: &quot;boolean&quot; }
+</code></pre>
+<p><code>property id 'index' is a reserved word</code>. Reserved: <code>true false null if then else match in and or not parent row quantity position index measure performance market item</code>. Write <code>item_index</code>.</p>
+<p><strong>3. A name that does not resolve (typo, wrong property).</strong></p>
+<!-- check: line error="unknown name" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: &quot;widht * 2&quot; }
+</code></pre>
+<p><code>widht: unknown name 'widht'</code>. Check every name against the ids of properties, computed values and constants of the product (blocks included).</p>
+<p><strong>4. A capital letter or an accent in a name.</strong></p>
+<!-- check: line error="unexpected character" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: &quot;Width * 2&quot; }
+</code></pre>
+<p><code>expression: unexpected character 'W' (at position 0)</code>. Names are lower-case ASCII.</p>
+<p><strong>5. <code>=</code>, <code>&amp;&amp;</code>, <code>||</code> or double quotes in an expression.</strong></p>
+<!-- check: line error="unexpected character" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;extra&quot;, &quot;when&quot;: &quot;width = 1200&quot;, &quot;price&quot;: &quot;5&quot; }
+</code></pre>
+<p><code>expression: unexpected character '=' (at position 6)</code>. Write <code>width == 1200</code>, <code>a and b</code>, <code>a or b</code>, <code>'text'</code>. A <code>&quot;</code> gives <code>unexpected character '&quot;'</code>.</p>
+<p><strong>6. <code>if</code> without <code>else</code>.</strong></p>
+<!-- check: line error="expected else" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: &quot;if width &gt; 1000 then 5&quot; }
+</code></pre>
+<p><code>expression: expected else but found end of expression (at position 22)</code>. Write <code>if width &gt; 1000 then 5 else 0</code>.</p>
+<p><strong>7. A number written as a text.</strong> It is a valid tariff, but the validator warns and every price that uses it is unavailable.</p>
+<!-- check: product warning="looks like a number" -->
+<pre><code class="language-json">{ &quot;constants&quot;: { &quot;price_per_m2&quot;: &quot;71.67&quot; } }
+</code></pre>
+<p><code>constant 'price_per_m2' is a text that looks like a number: a number is written as a JSON number (71.67, not &quot;71.67&quot;); a text gives null in arithmetic</code>. The same warning exists for a <code>data</code> entry. Treat every warning as an error to fix. (Money in grid cells and cases is a decimal string on purpose; constants and expressions use JSON numbers.)</p>
+<p><strong>8. A price on the property and on its values.</strong></p>
+<!-- check: property error="has its own price and priced values" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;finish&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;price&quot;: &quot;5.00&quot;, &quot;values&quot;: [ { &quot;id&quot;: &quot;a&quot;, &quot;price&quot;: &quot;3.00&quot; }, { &quot;id&quot;: &quot;b&quot; } ] }
+</code></pre>
+<p><code>property 'finish' has its own price and priced values (rule 7)</code>. Put the price on the values only, or on the property only.</p>
+<p><strong>9. A line that can have no discount code.</strong></p>
+<!-- check: full error="no discount code" -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;t&quot;, &quot;version&quot;: &quot;1&quot;, &quot;currency&quot;: &quot;EUR&quot;, &quot;defaultLanguage&quot;: &quot;en&quot; },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;s&quot;, &quot;name&quot;: &quot;S&quot; },
+  &quot;discountCodes&quot;: [ { &quot;id&quot;: &quot;std&quot;, &quot;label&quot;: &quot;Standard&quot; } ],
+  &quot;products&quot;: { &quot;p&quot;: { &quot;label&quot;: &quot;P&quot;, &quot;lines&quot;: [ { &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: &quot;5.00&quot; } ] } }
+}
+</code></pre>
+<p><code>this line can have no discount code (none on the line, property, product or tariff.defaultDiscountCode) (rule 8)</code>. Set <code>tariff.defaultDiscountCode</code> (missing above), or a <code>discountCode</code> on the product or the line. Note: the <code>discountCode</code> of a <strong>block</strong> does not give a code to the lines written in that block.</p>
+<p><strong>10. A discount code that does not exist.</strong></p>
+<!-- check: line error="unknown discount code" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: &quot;5.00&quot;, &quot;discountCode&quot;: &quot;nope&quot; }
+</code></pre>
+<p><code>unknown discount code 'nope'</code>. Declare it in <code>discountCodes</code>.</p>
+<p><strong>11. A grid whose shape is not the axes.</strong></p>
+<!-- check: tariff error="entries but axis" -->
+<pre><code class="language-json">{ &quot;tables&quot;: { &quot;base_price&quot;: { &quot;type&quot;: &quot;grid&quot;,
+  &quot;axes&quot;: [ { &quot;id&quot;: &quot;height&quot;, &quot;values&quot;: [1000, 1500] }, { &quot;id&quot;: &quot;width&quot;, &quot;values&quot;: [1000, 1500, 2000] } ],
+  &quot;values&quot;: [ [&quot;1.00&quot;, &quot;2.00&quot;, &quot;3.00&quot;], [&quot;4.00&quot;, &quot;5.00&quot;] ] } } }
+</code></pre>
+<p><code>tables.base_price.values[1]: 2 entries but axis 'width' has 3 value(s)</code>. One nesting level per axis; every row as long as the last axis. The axis values must also be strictly increasing (<code>axis values must be strictly increasing</code>) and JSON numbers (not <code>&quot;1000&quot;</code>).</p>
+<p><strong>12. A wrong number of expressions in <code>at</code>.</strong></p>
+<!-- check: line error="axis(es) but 'at' has" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: { &quot;grid&quot;: &quot;base_price&quot;, &quot;at&quot;: [&quot;height&quot;] } }
+</code></pre>
+<p><code>table 'base_price' has 2 axis(es) but 'at' has 1 element(s)</code>. One expression per axis, in the order of the axes. The same holds for <code>grid(table, a, b)</code>.</p>
+<p><strong>13. A text axis with a lookup other than <code>exact</code>.</strong></p>
+<!-- check: tariff error="always looked up with" -->
+<pre><code class="language-json">{ &quot;tables&quot;: { &quot;by_operation&quot;: { &quot;type&quot;: &quot;grid&quot;,
+  &quot;axes&quot;: [ { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;text&quot;, &quot;values&quot;: [&quot;strap&quot;, &quot;radio&quot;], &quot;lookup&quot;: &quot;ceil&quot; } ],
+  &quot;values&quot;: [&quot;1.00&quot;, &quot;2.00&quot;] } } }
+</code></pre>
+<p><code>a text axis is always looked up with 'exact'</code>. Drop <code>lookup</code> on a text axis.</p>
+<p><strong>14. A choice with no values.</strong></p>
+<!-- check: property error="exactly one of 'values' and 'valuesFrom'" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;finish&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Finish&quot; }
+</code></pre>
+<p><code>a choice has exactly one of 'values' and 'valuesFrom'</code>. Also duplicate value ids: <code>duplicate value id 'a'</code>.</p>
+<p><strong>15. A line with the id of a property.</strong> A property with a price produces a line <strong>with the id of the property</strong>, so a line of <code>lines</code> cannot reuse that id.</p>
+<!-- check: line error="is also the id of a property" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;width&quot;, &quot;price&quot;: &quot;1.00&quot; }
+</code></pre>
+<p><code>line id 'width' is also the id of a property of 'shutter' (line ids differ from property ids)</code>. Rename the line (<code>width_extra</code>). Duplicate property ids: <code>property 'width' duplicates property at ...</code>.</p>
+<p><strong>16. A list constant used as a value.</strong></p>
+<!-- check: product error="usable only on the right of" -->
+<pre><code class="language-json">{ &quot;constants&quot;: { &quot;colours&quot;: [&quot;white&quot;, &quot;grey&quot;] }, &quot;lines&quot;: [ { &quot;id&quot;: &quot;extra&quot;, &quot;price&quot;: &quot;colours&quot; } ] }
+</code></pre>
+<p><code>colours: a list constant is usable only on the right of 'in' (section 4.2)</code>. Write <code>colour in colours</code>.</p>
+<p><strong>17. A combination tuple of the wrong size or type.</strong></p>
+<!-- check: product error="a tuple has 2 scalars" -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [ { &quot;id&quot;: &quot;slat&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Slat&quot;, &quot;values&quot;: [ { &quot;id&quot;: &quot;pvc&quot; } ] } ],
+  &quot;rules&quot;: [ { &quot;id&quot;: &quot;r&quot;, &quot;effect&quot;: &quot;forbid&quot;, &quot;message&quot;: &quot;No.&quot;,
+               &quot;combination&quot;: { &quot;of&quot;: [&quot;slat&quot;, &quot;width&quot;], &quot;forbidden&quot;: [ [&quot;pvc&quot;] ] } } ]
+}
+</code></pre>
+<p><code>a tuple has 2 scalars, one per property of 'of' (null stands for any value)</code>. A tuple has one scalar per property, in order; <code>null</code> is &quot;any&quot;. A number property takes a number (<code>'width' is a number property: its scalar is a number or null, not &quot;1200&quot;</code>).</p>
+<p><strong>18. A quote-stage definition that reads an order-stage property.</strong></p>
+<!-- check: product error="reads order-stage property" -->
+<pre><code class="language-json">{
+  &quot;properties&quot;: [
+    { &quot;id&quot;: &quot;side&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Side&quot;, &quot;stage&quot;: &quot;order&quot;, &quot;values&quot;: [ { &quot;id&quot;: &quot;l&quot; }, { &quot;id&quot;: &quot;r&quot; } ] },
+    { &quot;id&quot;: &quot;option&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Option&quot;, &quot;visibleWhen&quot;: &quot;side == 'l'&quot; }
+  ]
+}
+</code></pre>
+<p><code>quote-stage property 'option' reads order-stage property 'side' (rule 6); a quote-stage definition does not depend on an order-stage property</code>. The price, visibility and limits must be computable at quote time. Only manufacturing details (drain side, cable exit) are order stage.</p>
+<p><strong>19. A parent that reads its child in a property definition, or a component that contains itself.</strong></p>
+<!-- check: tariff error="must not read a component value" -->
+<pre><code class="language-json">{
+  &quot;products&quot;: {
+    &quot;panel&quot;: { &quot;label&quot;: &quot;Panel&quot;, &quot;properties&quot;: [ { &quot;id&quot;: &quot;depth&quot;, &quot;type&quot;: &quot;number&quot; } ] },
+    &quot;shutter&quot;: {
+      &quot;components&quot;: [ { &quot;id&quot;: &quot;side&quot;, &quot;label&quot;: &quot;Side&quot;, &quot;accepts&quot;: [&quot;panel&quot;] } ],
+      &quot;properties&quot;: [ { &quot;id&quot;: &quot;extra&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;visibleWhen&quot;: &quot;side.depth &gt; 100&quot; } ]
+    }
+  }
+}
+</code></pre>
+<p><code>a property definition must not read a component value (side.depth); use count() or present()</code>. Put the limit in a <strong>rule</strong> of the parent. A component that accepts its own product gives <code>circular containment: shutter -&gt; shutter</code>; with <code>presentWhen</code>, <code>min</code> must be 0 (<code>with 'presentWhen', min MUST be 0 or absent</code>).</p>
+<p><strong>20. A malformed rule.</strong></p>
+<!-- check: rule error="exactly one of 'when' and 'combination'" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;r&quot;, &quot;effect&quot;: &quot;warn&quot;, &quot;when&quot;: &quot;width &gt; 1&quot;, &quot;message&quot;: &quot;Wide.&quot;,
+  &quot;combination&quot;: { &quot;of&quot;: [&quot;width&quot;, &quot;height&quot;], &quot;forbidden&quot;: [ [1, 1] ] } }
+</code></pre>
+<p><code>a rule has exactly one of 'when' and 'combination'</code>. Also: <code>message</code> is required, <code>effect</code> is <code>forbid</code>, <code>warn</code>, <code>info</code> or <code>request</code> (not <code>block</code>, not <code>error</code>), and any unknown member is refused (<code>unknown member 'title'</code>). When a printed rule has a message but you do not know the condition, leave the rule out and report it.</p>
+<h3 id="silent-traps-valid-tariffs-that-do-not-do-what-you-meant">Silent traps: valid tariffs that do not do what you meant<a class="anchor" href="#silent-traps-valid-tariffs-that-do-not-do-what-you-meant" aria-label="#">#</a></h3>
+<p>The validator cannot see these; the cases do. Each shows the surprise.</p>
+<ul>
+<li><strong>A default that does not apply.</strong> A candidate that names a value that does not exist or is not allowed, or that has the wrong type, does not apply, and nothing is said: the property stays <code>null</code>.</li>
+</ul>
+<p>The case below runs on the skeleton plus this property:</p>
+<!-- check: property -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;finish&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Finish&quot;, &quot;default&quot;: &quot;zz&quot;, &quot;values&quot;: [ { &quot;id&quot;: &quot;a&quot;, &quot;label&quot;: &quot;A&quot; } ] }
+</code></pre>
+<!-- check: case -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;silent-default&quot;,
+  &quot;description&quot;: &quot;The default 'zz' is not a value of the list: the list stays empty, without any error.&quot;,
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot; },
+  &quot;expect&quot;: { &quot;status&quot;: &quot;ok&quot;, &quot;properties&quot;: { &quot;finish&quot;: { &quot;value&quot;: null, &quot;origin&quot;: &quot;none&quot; } } } }
+</code></pre>
+<ul>
+<li><strong>A number default written as text</strong> (<code>&quot;default&quot;: &quot;12&quot;</code> on a number) does not apply either; write <code>12</code>.</li>
+<li><strong>An input of the wrong type is ignored</strong> and listed in <code>ignored</code>: a number given for a choice (<code>&quot;values&quot;: { &quot;finish&quot;: 1 }</code>) selects nothing.</li>
+<li><strong>A grid hole blocks the price.</strong> A dimension above the last axis value, or a <code>null</code> cell, gives <code>price-unavailable</code> (error, status <code>blocked</code>, total <code>null</code>), as does a value above <code>max</code> (which also gives <code>out-of-range</code>). That is the intended behaviour, not an extrapolation to fix:</li>
+</ul>
+<!-- check: case -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;no-cell&quot;,
+  &quot;description&quot;: &quot;3000 x 2500 is a null cell of the grid: the price is unavailable and the item is blocked.&quot;,
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot;, &quot;values&quot;: { &quot;width&quot;: 3000, &quot;height&quot;: 2500 } },
+  &quot;expect&quot;: { &quot;status&quot;: &quot;blocked&quot;, &quot;lines&quot;: [],
+              &quot;messages&quot;: [ { &quot;code&quot;: &quot;price-unavailable&quot;, &quot;severity&quot;: &quot;error&quot;, &quot;on&quot;: &quot;base&quot; } ] } }
+</code></pre>
+<ul>
+<li><strong>A wrong amount format in a case is a failure</strong>: <code>&quot;155&quot;</code> is not <code>&quot;155.00&quot;</code>.</li>
+</ul>
+<!-- check: case error="155.00" -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;bad-format&quot;,
+  &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot; },
+  &quot;expect&quot;: { &quot;unitTotal&quot;: &quot;155&quot; } }
+</code></pre>
+<h2 id="6-the-work-loop">6. The work loop<a class="anchor" href="#6-the-work-loop" aria-label="#">#</a></h2>
+<p>Work from the sources in this order: inventory (products, options), skeleton, properties and values, rules, prices, meaning (labels, semantic codes), cases. <strong>After each step, validate; after the prices, run the cases.</strong></p>
+<p>Set up once from the root of the repository (Node 22 or later, nothing to install; without the alias, write the full command <code>node ../tools/reader/bin/oqf.js</code>):</p>
+<pre><code class="language-bash">alias oqf='node ../tools/reader/bin/oqf.js'
+</code></pre>
+<ol>
+<li><strong>Write</strong> the package (<code>my-tariff/tariff.json</code>, <code>my-tariff/conformance/cases.json</code>), then the manifest:</li>
+</ol>
+<pre><code class="language-bash">node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1
+</code></pre>
+<ol start="2">
+<li><strong>Validate</strong> (a package also runs its cases). Ends with <code>valid (n warning(s))</code> or <code>INVALID</code>, exit code 0 or 1. Fix every error, read every warning.</li>
+</ol>
+<pre><code class="language-bash">oqf validate my-tariff
+</code></pre>
+<ol start="3">
+<li><strong>Evaluate</strong> one configuration (<code>input.json</code> is the <code>input</code> of a case): prints the whole result (values, messages, lines, totals). Use it to see what the tariff does, never to write an expected value.</li>
+</ol>
+<pre><code class="language-bash">oqf eval my-tariff input.json
+</code></pre>
+<ol start="4">
+<li><strong>Bench</strong>: a table of supplier prices, one row per price. Columns <code>product</code> and <code>expected</code> are required, every other column is a property id (<code>component.property</code> for a product in a component), an empty cell is no input; <code>expected</code> is a price (dot or comma) or <code>blocked</code> or <code>on-request</code>. It ends with <code>BENCH: PASS (n of n)</code> or <code>BENCH: FAIL (k of n)</code>. When all failures are the expected price times the same number, it says so: a general price change, not many mistakes.</li>
+</ol>
+<!-- check: bench -->
+<pre><code class="language-csv">id;product;width;height;expected;source
+defaults;shutter;;;155,00;price list p. 3
+wide-high;shutter;1800;2200;260;price list p. 3
+</code></pre>
+<pre><code class="language-bash">oqf bench my-tariff prices.csv
+</code></pre>
+<ol start="5">
+<li><strong>Verdict</strong>: valid, at least one case, no failing case. Ends with <code>VERDICT: SUCCESS (...)</code> or <code>VERDICT: FAILED - &lt;reason&gt;</code>; a tariff without any case is <code>FAILED</code> (nothing proves the prices).</li>
+</ol>
+<pre><code class="language-bash">oqf verdict my-tariff
+</code></pre>
+<p>Also available: <code>oqf test my-tariff</code> (runs the cases, shows each difference with expected and obtained), <code>oqf verdict my-tariff --json</code>. When a case fails there are three suspects: the tariff (a number copied wrongly, a rule missing), the case (a quantity or a rounding misread), or the sources (they disagree). <strong>Say which one you believe and why; never change a number only because the reader printed another.</strong> When two sources disagree, list both and do not choose.</p>
+<p>The work is finished when <code>oqf verdict</code> prints <code>VERDICT: SUCCESS</code> and you have listed what you left out (what you did not understand, every <code>x-assumption</code>, every limit the sources do not give).</p>
+<p>More: <a href="/guides/ai-assisted-authoring/">the writing guide</a> (sources, method, where cases come from), <a href="/guides/converting-existing-tariffs/">converting an existing tariff</a>, the conversion kit for an autonomous agent (the <code>agent-kit</code> repository), <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">the specification</a>.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

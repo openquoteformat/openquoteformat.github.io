@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>price_text · Function reference · OpenQuote Format</title>
+<meta name="description" content="Writes a cell of a rows table as a surcharge: &quot;+ 8 %&quot;, &quot;+ 257.00 €&quot;, &quot;- 80.00 €&quot;. Members: table, key, column, format (euro, pct, euro_lm), plus (write the sign), unit, suffix.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/functions/price_text/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/price_text/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/price_text/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/price_text/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="price_text · Function reference · OpenQuote Format"><meta property="og:description" content="Writes a cell of a rows table as a surcharge: &quot;+ 8 %&quot;, &quot;+ 257.00 €&quot;, &quot;- 80.00 €&quot;. Members: table, key, column, format (euro, pct, euro_lm), plus (write the sign), unit, suffix."><meta property="og:url" content="https://openquoteformat.org/functions/price_text/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/functions/price_text/","url":"https://openquoteformat.org/functions/price_text/","name":"price_text · Function reference · OpenQuote Format","description":"Writes a cell of a rows table as a surcharge: \"+ 8 %\", \"+ 257.00 €\", \"- 80.00 €\". Members: table, key, column, format (euro, pct, euro_lm), plus (write the sign), unit, suffix.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Function reference","item":"https://openquoteformat.org/functions/"},{"@type":"ListItem","position":3,"name":"price_text","item":"https://openquoteformat.org/functions/price_text/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/" aria-current="page">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/functions/price_text/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/" aria-current="page">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/functions/">← All functions</a></p><h1><code>price_text</code></h1><div class="chips"><span class="pill filter">filter</span><span class="pill">Tables</span><span class="pill">French alias: texte_prix</span></div>
+<p class="meta-line">Rights: none</p>
+<section id="fn-filter-price_text">
+<h2><code>price_text</code> <span class="pill filter">filter</span></h2>
+<p>Writes a cell of a <code>rows</code> table as a surcharge: &quot;+ 8 %&quot;, &quot;+ 257.00 €&quot;, &quot;- 80.00 €&quot;. Members: <code>table</code>, <code>key</code>, <code>column</code>, <code>format</code> (<code>euro</code>, <code>pct</code>, <code>euro_lm</code>), <code>plus</code> (write the sign), <code>unit</code>, <code>suffix</code>.</p>
+<h3>How to write it</h3><pre><code class="language-liquid">{{ value | price_text }}
+{{ valeur | texte_prix }}</code></pre>
+<h3>Parameters</h3><div class="tbl"><table><thead><tr><th>Parameter</th><th>French alias</th><th>Type</th><th>Required</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody><tr><td><code>spec</code></td><td><code>valeur</code></td><td><code>object</code></td><td>yes</td><td></td><td></td><td>An object <code>{ table, key, column, format, plus, unit, suffix }</code>.</td></tr></tbody></table></div>
+<p>Position of unnamed values: 0: <code>spec</code></p>
+<p><b>Writes:</b> The text. (<code>text</code>)</p>
+
+<h3>Examples</h3>
+<div class="ex" id="ex-filter-price_text-price-text-pct">
+<h4>A percentage with its sign.<small>Package: <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Template</h5><pre><code class="language-liquid">{{ spec | price_text }}</code></pre></div>
+<div class="cell"><h5>Expected output</h5><pre><code class="language-html">+ 8 %</code></pre></div></div>
+<div class="view"><h5>Rendered</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendered: price_text 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;+ 8 %&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/spec/0.2/annex-a/#fn-filter-price_text">Annex A entry</a></p>
+</section>
+<nav class="pagernav"><a href="/functions/cell/">← cell</a><a href="/functions/img/">img →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

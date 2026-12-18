@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le format en bref (brouillon de travail 0.2) · OpenQuote Format</title>
+<meta name="description" content="Résumé du texte normatif. La spécification est traduite en français : oqf-0.2.fr.md. Le texte anglais oqf-0.2.md fait foi.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/overview/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/overview/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/overview/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/overview/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le format en bref (brouillon de travail 0.2) · OpenQuote Format"><meta property="og:description" content="Résumé du texte normatif. La spécification est traduite en français : oqf-0.2.fr.md. Le texte anglais oqf-0.2.md fait foi."><meta property="og:url" content="https://openquoteformat.org/fr/guides/overview/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/overview/","url":"https://openquoteformat.org/fr/guides/overview/","name":"Le format en bref (brouillon de travail 0.2) · OpenQuote Format","description":"Résumé du texte normatif. La spécification est traduite en français : oqf-0.2.fr.md. Le texte anglais oqf-0.2.md fait foi.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Le format en bref (brouillon de travail 0.2)","item":"https://openquoteformat.org/fr/guides/overview/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/overview/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"ce-que-contient-un-tarif":"what-a-tariff-contains","options-et-produits-dans-des-produits":"options-and-products-inside-products","comment-le-prix-se-calcule":"how-the-price-is-calculated","au-delà-du-prix":"beyond-the-price","ce-qui-est-garanti":"what-is-guaranteed","ce-qui-existe-aujourdhui":"what-exists-today","imprimer-facultatif-à-partir-de-la-02":"printing-optional-from-02","ce-qui-ny-est-pas-encore":"what-is-not-there-yet"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#ce-que-contient-un-tarif">Ce que contient un tarif</a></li><li><a href="#options-et-produits-dans-des-produits">Options et produits dans des produits</a></li><li><a href="#comment-le-prix-se-calcule">Comment le prix se calcule</a></li><li><a href="#au-delà-du-prix">Au-delà du prix</a></li><li><a href="#ce-qui-est-garanti">Ce qui est garanti</a></li><li><a href="#ce-qui-existe-aujourdhui">Ce qui existe aujourd’hui</a></li><li><a href="#imprimer-facultatif-à-partir-de-la-02">Imprimer (facultatif, à partir de la 0.2)</a></li><li><a href="#ce-qui-ny-est-pas-encore">Ce qui n’y est pas encore</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="le-format-en-bref-brouillon-de-travail-02">Le format en bref (brouillon de travail 0.2)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/overview.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>Guide, non normatif. English : <a href="/guides/overview/">overview.md</a></p>
+</blockquote>
+<p>Résumé du texte normatif. La spécification est traduite en français : <a href="/fr/spec/0.2/part-1/">oqf-0.2.fr.md</a>. Le texte anglais <a href="/spec/0.2/part-1/">oqf-0.2.md</a> fait foi.</p>
+<h2 id="ce-que-contient-un-tarif">Ce que contient un tarif<a class="anchor" href="#ce-que-contient-un-tarif" aria-label="#">#</a></h2>
+<p>Un tarif est un <strong>paquet</strong> : un dossier (ou un zip <code>.oqf</code>) de fichiers JSON, avec les images à côté.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Brique</th>
+<th>Rôle</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gammes</strong></td>
+<td>L’arbre pour parcourir le catalogue. Sans effet sur le calcul.</td>
+<td>Pergolas, Stores verticaux</td>
+</tr>
+<tr>
+<td><strong>Produit</strong></td>
+<td>Ce qu’on configure et qu’on chiffre.</td>
+<td>Pergola bioclimatique PX</td>
+</tr>
+<tr>
+<td><strong>Bloc</strong></td>
+<td>Ce qui est commun à plusieurs produits, écrit une seule fois.</td>
+<td>Les options communes à tous les volets d’une gamme</td>
+</tr>
+<tr>
+<td><strong>Propriété</strong></td>
+<td>Ce que l’utilisateur choisit ou saisit : choix dans une liste, nombre, oui/non, texte.</td>
+<td>Largeur, Manœuvre, Coloris</td>
+</tr>
+<tr>
+<td><strong>Valeur</strong></td>
+<td>Un choix possible d’une liste, avec son prix éventuel.</td>
+<td>Moteur radio, + 189 €</td>
+</tr>
+<tr>
+<td><strong>Composant</strong></td>
+<td>Une place où va <strong>un autre produit</strong>.</td>
+<td>Store côté gauche d’une pergola</td>
+</tr>
+<tr>
+<td><strong>Table</strong></td>
+<td>Grille de prix à une ou plusieurs entrées (les dimensions, et des choix comme la manœuvre), ou table de données.</td>
+<td>Prix par largeur et avancée ; liste des toiles</td>
+</tr>
+<tr>
+<td><strong>Règle</strong></td>
+<td>Interdit, avertit ou informe, avec un message. Une table de combinaisons dit quelles options s’excluent.</td>
+<td>Surface maximale 28 m² ; ce moteur ne va pas dans ce coffre</td>
+</tr>
+<tr>
+<td><strong>Ligne de prix</strong></td>
+<td>Un montant, avec son <strong>code remise</strong>.</td>
+<td>Prix de base, éclairage, éco-contribution</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="options-et-produits-dans-des-produits">Options et produits dans des produits<a class="anchor" href="#options-et-produits-dans-des-produits" aria-label="#">#</a></h2>
+<ul>
+<li>Une <strong>option</strong> est une propriété dont les valeurs ont un prix. C’est le cas le plus courant : motorisation, coloris, télécommande.</li>
+<li>Un <strong>produit contenu</strong> est un vrai produit placé dans un autre : il a ses propres options, ses propres règles, ses propres prix et ses propres codes remise. Le même produit peut être vendu seul.</li>
+<li>Deux façons de le placer :
+<ul>
+<li>l’utilisateur le pose (« j’ajoute un store à gauche ») ;</li>
+<li>une option du produit parent l’apporte (« fermeture de façade : store » fait apparaître le store de façade).</li>
+</ul>
+</li>
+<li>Le parent peut <strong>imposer</strong> des valeurs à l’enfant (la largeur du store vient de l’avancée de la pergola, elle est verrouillée) ou seulement en <strong>proposer</strong> (le coloris du coffre reprend celui de la structure, mais reste modifiable).</li>
+<li>L’enfant peut lire le parent (« pas de moteur si la pergola n’a pas d’alimentation électrique »), et le parent peut compter ses enfants (« montage en usine : 60 € par store »).</li>
+</ul>
+<p>Exemple complet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/pergola">examples/pergola</a>.</p>
+<h2 id="comment-le-prix-se-calcule">Comment le prix se calcule<a class="anchor" href="#comment-le-prix-se-calcule" aria-label="#">#</a></h2>
+<ol>
+<li>Chaque ligne a un montant et un <strong>code remise</strong>. Le tarif donne des prix publics du fournisseur ; les remises et le coefficient du revendeur restent <strong>hors du tarif</strong>.</li>
+<li>Formes de prix prévues : montant fixe, prix à l’unité de mesure (au m², au mètre, avec minimum et arrondi de la quantité), pourcentage d’autres lignes, grille, ou formule.</li>
+<li>Chaque ligne est arrondie <strong>avant</strong> d’être additionnée. Les calculs se font en décimal exact, jamais en nombres binaires.</li>
+<li>Les conditions du revendeur s’appliquent <strong>ligne par ligne</strong> : achat = montant moins les remises du code, vente = achat × coefficient. Une ligne de contribution écologique fait exception : elle est répercutée au même montant (achat = vente).</li>
+</ol>
+<h2 id="au-delà-du-prix">Au-delà du prix<a class="anchor" href="#au-delà-du-prix" aria-label="#">#</a></h2>
+<p>Le même paquet porte aussi ce dont un programme a besoin autour du prix. Rien de tout cela ne change un total.</p>
+<ul>
+<li><strong>Descriptions à variantes</strong> (§2.6) : une gamme, un produit, une option ou une valeur peut avoir une <code>description</code> avec un texte <code>default</code> et, en option, des formulations <code>simple</code> (client final), <code>detailed</code> (métier), <code>factory</code> (fabrication) et <code>supplier</code> (fournisseur). <code>false</code> sur une variante veut dire « aucune, exprès ».</li>
+<li><strong>Les gammes forment un arbre</strong> (§3) : une gamme contient soit des produits, soit des sous-gammes, sur autant de niveaux que nécessaire, avec une indication <code>display</code> (<code>list</code>, <code>images</code>, <code>grid</code>).</li>
+<li><strong>Mesures</strong> (§4.4) : un poids en <code>KGM</code>, une surface, un nombre. Un produit écrit sa propre valeur ; le format ajoute celles des composants. Une ligne de prix peut s’en servir (<code>measure.weight</code>).</li>
+<li><strong>Performances et certifications</strong> (§4.5, §4.6) : des caractéristiques annoncées du produit (un coefficient thermique, un affaiblissement acoustique, une classe de vent) et ses marques (CE, NF, ISO 9001…), gardées comme membres structurés de l’article configuré pour qu’un programme puisse les montrer à part, en tableau ou en pastilles. Elles peuvent dépendre de la configuration, ne changent aucun prix et ne s’additionnent pas sur les composants.</li>
+<li><strong>Contribution écologique par éco-organisme</strong> (§9.7) : une ligne de type <code>eco</code> nomme le <code>scheme</code> auquel elle est versée. Elle est listée à part dans le membre <code>eco</code> du résultat, jamais dans <code>unitTotal</code> ni <code>total</code>, et le revendeur la répercute exactement au même montant : ni remise ni coefficient (§13).</li>
+<li><strong>Catégorie de taxe</strong> (§9.8) : un <code>taxCategory</code> (<code>standard</code>, <code>reduced</code>, <code>exempt</code>) sur une ligne, pour que le programme qui applique la TVA connaisse le taux à utiliser. Le tarif n’énonce aucun taux.</li>
+<li><strong>Descripteur visuel</strong> (§12.1) : un objet <code>visual</code> avec un chemin <code>type</code> (<code>window/casement</code>, <code>pergola/bioclimatic</code>) et les membres que le <a href="https://github.com/openquoteformat/spec/blob/main/profiles/README.fr.md">profil</a> du type de produit recommande, pour qu’un moteur de rendu puisse dessiner le produit de n’importe quel fournisseur. <code>diffVisual</code> (§12.2) donne le JSON Patch entre deux visuels, pour ne redessiner que ce qui a changé.</li>
+</ul>
+<h2 id="ce-qui-est-garanti">Ce qui est garanti<a class="anchor" href="#ce-qui-est-garanti" aria-label="#">#</a></h2>
+<ul>
+<li><strong>Même résultat partout.</strong> Le calcul est une fonction pure : le même tarif et les mêmes choix donnent le même résultat, quel que soit le logiciel et quel que soit l’ordre des clics.</li>
+<li><strong>Rien n’est choisi en silence.</strong> Le tarif donne une liste ordonnée de valeurs par défaut. Si aucune ne convient, l’option reste « non choisie », et bloque si elle est obligatoire.</li>
+<li><strong>Rien n’est corrigé en silence.</strong> Une dimension hors limites est gardée telle quelle et signalée. Un choix devenu impossible est signalé, et revient s’il redevient possible.</li>
+<li><strong>Un prix manquant bloque.</strong> Une case vide dans une grille ne vaut jamais zéro.</li>
+<li><strong>Devis et commande séparés.</strong> Les options de fabrication ne sont exigées qu’à la commande et ne changent jamais le prix montré au client. Un frais propre au revendeur (palette renforcée) est une ligne à part.</li>
+<li><strong>Des tests fournis avec le tarif.</strong> Chaque paquet peut embarquer des cas : « avec ces choix, voici le prix attendu au centime ». Un logiciel est conforme quand il les passe tous.</li>
+</ul>
+<h2 id="ce-qui-existe-aujourdhui">Ce qui existe aujourd’hui<a class="anchor" href="#ce-qui-existe-aujourdhui" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Où</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texte de la spécification</td>
+<td><code>spec/0.2/en/oqf-0.2.md</code> (français : <code>oqf-0.2.fr.md</code>)</td>
+<td>brouillon de travail 0.2</td>
+</tr>
+<tr>
+<td>Schémas JSON</td>
+<td><code>schemas/0.2/</code></td>
+<td>écrits, contrôlés sur les exemples et sur 190 documents faux</td>
+</tr>
+<tr>
+<td>Exemple volet roulant</td>
+<td><a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></td>
+<td>8 cas calculés à la main</td>
+</tr>
+<tr>
+<td>Exemple pergola avec stores</td>
+<td><a href="https://github.com/openquoteformat/spec/tree/main/examples/pergola">examples/pergola</a></td>
+<td>8 cas calculés à la main</td>
+</tr>
+<tr>
+<td>Exemple vélo, trois niveaux</td>
+<td><a href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">examples/bicycle</a></td>
+<td>4 cas calculés à la main</td>
+</tr>
+<tr>
+<td>Lecteur de référence</td>
+<td><code>reference/reader/</code></td>
+<td>valide, calcule, rejoue les cas ; tous les cas calculés à la main des exemples et de la suite de conformité passent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour essayer :</p>
+<pre><code class="language-bash">cd reference/reader &amp;&amp; node bin/oqf.js test ../../examples/pergola/tariff.json ../../examples/pergola/cases.json
+</code></pre>
+<h2 id="imprimer-facultatif-à-partir-de-la-02">Imprimer (facultatif, à partir de la 0.2)<a class="anchor" href="#imprimer-facultatif-à-partir-de-la-02" aria-label="#">#</a></h2>
+<p>Un paquet peut porter un dossier <code>print/</code> qui dit comment son tarif s’imprime : listes de prix, fiches produit, catalogues, en HTML et en PDF. Le tarif ne porte rien pour l’impression, et un prix imprimé n’est jamais copié : chaque montant est demandé à un lecteur quand le document est fait, et marqué pour qu’un contrôle puisse le redemander.</p>
+<p><img src="/spec/0.2/assets/build-chain-fr.svg" alt="" loading="lazy"></p>
+<p>Une liste de prix illustrative de l’exemple des volets roulants, en deux styles :</p>
+<p><img src="/spec/0.2/assets/render-classic-fr.png" alt="" loading="lazy"></p>
+<p>Lire la <a href="/fr/spec/0.2/part-3/">partie 3</a> (commencer par les §1, §2 et §7), puis la <a href="/fr/spec/0.2/annex-a/">référence des fonctions</a>. Un lecteur qui ignore <code>print/</code> reste conforme.</p>
+<h2 id="ce-qui-ny-est-pas-encore">Ce qui n’y est pas encore<a class="anchor" href="#ce-qui-ny-est-pas-encore" aria-label="#">#</a></h2>
+<p>Voir le §16 de la <a href="/fr/spec/0.2/part-3/">Partie 3</a> pour l’impression, et la <a href="/fr/spec/0.2/part-4-factory/">note sur la 0.3 (Factory)</a> ; pour le noyau, le §16 de la <a href="/fr/spec/0.2/part-1/">spécification</a>.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

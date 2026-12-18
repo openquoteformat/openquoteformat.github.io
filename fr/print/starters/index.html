@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modèles de départ · OpenQuote Format</title>
+<meta name="description" content="Cinq modèles de départ libres pour imprimer un tarif (classique, moderne, inventif, catalogue, liste dense), CC0, avec quatre mises en page : comment les copier et ce qu’ils donnent.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/print/starters/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/print/starters/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/print/starters/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/print/starters/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Modèles de départ · OpenQuote Format"><meta property="og:description" content="Cinq modèles de départ libres pour imprimer un tarif (classique, moderne, inventif, catalogue, liste dense), CC0, avec quatre mises en page : comment les copier et ce qu’ils donnent."><meta property="og:url" content="https://openquoteformat.org/fr/print/starters/">
+<meta property="og:image" content="https://openquoteformat.org/og-print-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/print/starters/","url":"https://openquoteformat.org/fr/print/starters/","name":"Modèles de départ · OpenQuote Format","description":"Cinq modèles de départ libres pour imprimer un tarif (classique, moderne, inventif, catalogue, liste dense), CC0, avec quatre mises en page : comment les copier et ce qu’ils donnent.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Impression","item":"https://openquoteformat.org/fr/print/"},{"@type":"ListItem","position":3,"name":"Modèles de départ","item":"https://openquoteformat.org/fr/print/starters/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/" aria-current="page">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/print/starters/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/" aria-current="page">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1>Modèles de départ</h1><p class="lead2">Cinq styles et quatre mises en page, sans marque ni montant écrit à la main : chaque prix est demandé au lecteur. Ils sont CC0 : copiez-les, modifiez-les, vendez ce que vous en faites. Ci-dessous, chacun imprimé sur l’exemple des volets roulants.</p>
+<p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Informatif : la partie 3, §14, décrit les modèles de départ ; la spécification ne les impose pas.</span></p>
+<p><a class="btn btn-sm" href="/fr/spec/0.2/part-3/#14-styles-et-thèmes">Lire la partie 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters">GitHub</a></p>
+<h2 id="how">Comment copier un modèle de départ</h2><ol><li>Copiez le dossier d’un style dans print/models/&lt;nom&gt;/ de votre paquet (par exemple print/models/classic/).</li><li>Copiez les fichiers layouts/*.liquid dans print/shared/layouts/ (seulement si vous appelez les mises en page), et les règles de layouts/layouts.css dans votre feuille de style.</li><li>Déclarez le modèle dans print/manifest.json (path, template « main.liquid », rights), puis scellez les fichiers dans le manifeste du paquet.</li><li>Faites-le vôtre : un modèle à vous avec &quot;extends&quot; : &quot;models/classic/settings.json&quot;, ses variables theme (§4.3), son logo, ses polices.</li></ol><p>Droits nécessaires à un modèle de départ : tariff.read et price.compute.</p>
+<pre><code>cp -r spec/print/0.2/starters/classic   my-package/print/models/classic
+cp    spec/print/0.2/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
+<h2 id="layouts">Les mises en page</h2><p>table-and-photo, two-columns, photo et product-page (partie 3, §6.4). Dans une page Markdown : [table-and-photo vr_alu37 photo=media/window.svg side=left].</p>
+<ul class="scards"><li class="scard" id="classic"><h2>Classique <code>classic</code></h2><p>Une liste de prix papier : empattements, filets fins, tableaux serrés.</p>
+<div class="spair"><figure><img src="/print/starters/classic-fr-p1.webp" alt="Modèle de départ Classique, couverture" loading="lazy"><figcaption>couverture</figcaption></figure><figure><img src="/print/starters/classic-fr-p2.webp" alt="Modèle de départ Classique, page intérieure" loading="lazy"><figcaption>page intérieure</figcaption></figure></div>
+<p class="facts">3 pages · <a href="/print/starters/classic-fr.pdf" download>PDF (112 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters/classic">Source sur GitHub</a></p></li>
+<li class="scard" id="modern"><h2>Moderne <code>modern</code></h2><p>Aéré : sans empattement, couleurs franches, grandes marges.</p>
+<div class="spair"><figure><img src="/print/starters/modern-fr-p1.webp" alt="Modèle de départ Moderne, couverture" loading="lazy"><figcaption>couverture</figcaption></figure><figure><img src="/print/starters/modern-fr-p2.webp" alt="Modèle de départ Moderne, page intérieure" loading="lazy"><figcaption>page intérieure</figcaption></figure></div>
+<p class="facts">4 pages · <a href="/print/starters/modern-fr.pdf" download>PDF (85 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters/modern">Source sur GitHub</a></p></li>
+<li class="scard" id="inventive"><h2>Inventif <code>inventive</code></h2><p>Un magazine : grilles visuelles, grandes images, couleurs de marque.</p>
+<div class="spair"><figure><img src="/print/starters/inventive-fr-p1.webp" alt="Modèle de départ Inventif, couverture" loading="lazy"><figcaption>couverture</figcaption></figure><figure><img src="/print/starters/inventive-fr-p2.webp" alt="Modèle de départ Inventif, page intérieure" loading="lazy"><figcaption>page intérieure</figcaption></figure></div>
+<p class="facts">4 pages · <a href="/print/starters/inventive-fr.pdf" download>PDF (95 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters/inventive">Source sur GitHub</a></p></li>
+<li class="scard" id="catalogue"><h2>Catalogue <code>catalogue</code></h2><p>Commercial : bandeaux de titre colorés, grandes images, prix sous les vignettes.</p>
+<div class="spair"><figure><img src="/print/starters/catalogue-fr-p1.webp" alt="Modèle de départ Catalogue, couverture" loading="lazy"><figcaption>couverture</figcaption></figure><figure><img src="/print/starters/catalogue-fr-p2.webp" alt="Modèle de départ Catalogue, page intérieure" loading="lazy"><figcaption>page intérieure</figcaption></figure></div>
+<p class="facts">4 pages · <a href="/print/starters/catalogue-fr.pdf" download>PDF (90 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters/catalogue">Source sur GitHub</a></p></li>
+<li class="scard" id="dense-list"><h2>Liste dense <code>dense-list</code></h2><p>Une longue liste de prix en petits caractères : sans images, tableaux serrés.</p>
+<div class="spair"><figure><img src="/print/starters/dense-list-fr-p1.webp" alt="Modèle de départ Liste dense, couverture" loading="lazy"><figcaption>couverture</figcaption></figure><figure><img src="/print/starters/dense-list-fr-p2.webp" alt="Modèle de départ Liste dense, page intérieure" loading="lazy"><figcaption>page intérieure</figcaption></figure></div>
+<p class="facts">2 pages · <a href="/print/starters/dense-list-fr.pdf" download>PDF (48 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.2/starters/dense-list">Source sur GitHub</a></p></li></ul>
+<p class="meta-line">Ces rendus emploient le gabarit générique de chaque modèle de départ sur le tarif des volets roulants, sans marque ; votre modèle ajoutera son logo, ses polices et ses mots. Licence : CC0 (domaine public). <a href="/fr/print/">Retour à Impression</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

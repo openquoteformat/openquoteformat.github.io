@@ -1,12 +1,17 @@
 // Builds the static pages from scripts/site/ (one template, the words in strings.mjs, excerpts in excerpts/):
 //   node scripts/build-pages.mjs
-// Writes index.html, 404.html (English) and fr/index.html, fr/404.html (French). The output is committed:
+// Writes index.html, 404.html (English) and fr/index.html, fr/404.html (French), the product, agreement and dealer-condition pages, and the
+// documentation pages (scripts/site/docs/: specification 0.2, print, function reference, guides). The output is committed:
 // the site stays plain static files. Run it again after editing anything in scripts/site/ or after make-gallery.mjs.
 import { DC_CASES, DC_EXAMPLE } from './condition-cases.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import S from './site/strings.mjs';
+import { buildDocs } from './site/docs/index.mjs';
+import { frenchTypography } from './site/docs/typo.mjs';
+import { readdirSync, statSync } from 'node:fs';
+import { stripHtml, HOME_PICKS } from './site/docs/print.mjs';
 
 const SITE = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const SRC = join(SITE, 'scripts', 'site');
@@ -14,6 +19,8 @@ const GH = 'https://github.com/openquoteformat/spec';
 // Anonymous audience measurement (Cloudflare Web Analytics: no cookie, no cross-site tracking). Only on the hosted
 // pages and the hosted viewer (viewer/index.html), never in the downloadable viewer (viewer/oqf-viewer.html).
 const ANALYTICS = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->`;
+// the information icon of the notices on the agreements and dealer-conditions pages (these pages have no icon sprite: the shape is drawn in place)
+const INFO_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
 const withAnalytics = html => html.includes('cloudflareinsights') ? html : html.replace('</head>', `${ANALYTICS}\n</head>`);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -168,8 +175,8 @@ function jsonld(L) {
       primaryImageOfPage: `${ORIGIN}/og${L.ogSuffix}.png`, about: { '@id': `${ORIGIN}/#spec` } },
     { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#viewer`, name: 'OpenQuote Format viewer', url: `${ORIGIN}/viewer/`, description: t('ld_viewer', L),
       applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': org['@id'] } },
-    { '@type': 'TechArticle', '@id': `${ORIGIN}/#spec`, headline: t('ld_spec', L), name: t('ld_spec', L), description: t('ld_spec_desc', L), version: '0.1',
-      url: `${GH}/blob/main/spec/0.1/en/oqf-0.1.md`, inLanguage: 'en', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
+    { '@type': 'TechArticle', '@id': `${ORIGIN}/#spec`, headline: t('ld_spec', L), name: t('ld_spec', L), description: t('ld_spec_desc', L), version: '0.2',
+      url: `${ORIGIN}/spec/0.2/`, inLanguage: 'en', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
     { '@type': 'Dataset', '@id': `${ORIGIN}/#examples`, name: t('ld_data', L), description: t('ld_data_desc', L), url: `${GH}/tree/main/examples`,
       license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true, creator: { '@id': org['@id'] }, inLanguage: ['en', 'fr', 'de'],
       keywords: ['price list', 'configurable products', 'CPQ', 'JSON', 'tarif', 'menuiserie'],
@@ -181,7 +188,7 @@ function jsonld(L) {
 // ---------- render ----------
 const template = readFileSync(join(SRC, 'page.html'), 'utf8');
 function render(L) {
-  const blocks = { HEAD_ICONS, JSONLD: jsonld(L), CAROUSEL: carousel(L), NEWS: news(L), FEATURES: features(L), EXAMPLES: examples(L) };
+  const blocks = { HEAD_ICONS, JSONLD: jsonld(L), CAROUSEL: carousel(L), NEWS: news(L), FEATURES: features(L), EXAMPLES: examples(L), PRINT_STRIP: stripHtml(L, HOME_PICKS), PR_SUB: esc(S.pr_sub[L.i].replace('{f}', DOCS.functions)) };
   return template
     .replace(/\{\{([A-Z_]+)\}\}/g, (_, k) => blocks[k] ?? (() => { throw new Error(`block ${k}`); })())
     .replace(/\{\{@([\w-]+)\}\}/g, (_, n) => excerpt(n, L))
@@ -331,7 +338,7 @@ ${HEAD_ICONS}
   <ul class="agrcards">
 ${cards}
   </ul>
-  <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>${esc(a.codes[i])}</span></p>
+  <p class="notice">${INFO_ICON}<span>${esc(a.codes[i])}</span></p>
   <h2>${esc(a.dateH[i])}</h2>
   <p>${esc(a.dateP[i])}</p>
   <p>${esc(a.views[i])}</p>
@@ -583,7 +590,9 @@ function dcMock(F, L) {
   const awning = F.tdoc.products.awning.properties;
   const lab = (pid) => awning.find((p) => p.id === pid);
   const props = Object.fromEntries(F.listed.properties.map((p) => [p.id, p]));
-  const row = (cls, ctrl, text, why) => `<div class="opt ${cls}">${ctrl}<span class="lab">${esc(text)}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}</div>`;
+  // the labels and messages come from the conformance fixture, which has no French: kept as they are, marked as English
+  const en = (x) => (L.code === 'fr' ? `<span lang="en">${esc(x)}</span>` : esc(x));
+  const row = (cls, ctrl, text, why) => `<div class="opt ${cls}">${ctrl}<span class="lab">${en(text)}</span>${why ? `<span class="why">${en(why)}</span>` : ''}</div>`;
   const choice = (pid) => {
     const def = lab(pid), p = props[pid];
     const rs = new Map((p.restrictions ?? []).filter((r) => r.value).map((r) => [r.value, r]));
@@ -593,7 +602,7 @@ function dcMock(F, L) {
       const ctrl = `<input type="radio" name="m-${pid}"${p.value === v.id ? ' checked' : ''}${ok ? '' : ' disabled'} aria-label="${esc(v.label)}">`;
       return row(!ok ? 'off' : r?.mode === 'warn' ? 'warn' : '', ctrl, v.label, r ? (r.mode === 'warn' ? `⚠ ${r.text}` : r.text) : '');
     }).filter(Boolean).join('');
-    return `<fieldset><legend>${esc(def.label)}</legend>${rows}</fieldset>`;
+    return `<fieldset><legend>${en(def.label)}</legend>${rows}</fieldset>`;
   };
   const flag = (pid) => {
     const def = lab(pid), p = props[pid];
@@ -610,7 +619,7 @@ function dcMock(F, L) {
   const d = DCS;
   return `<div class="dcmodes">
   <div class="mock" aria-label="${esc(d.mockA[L.i])}"><h3>${esc(d.mockA[L.i])}</h3>${choice('operation')}${flag('heater')}</div>
-  <div class="mock" aria-label="${esc(d.mockB[L.i])}"><h3>${esc(d.mockB[L.i])}</h3>${choice('color')}<p class="gone">${esc(d.gone[L.i])} ${esc(notShown.join(', '))}</p></div>
+  <div class="mock" aria-label="${esc(d.mockB[L.i])}"><h3>${esc(d.mockB[L.i])}</h3>${choice('color')}<p class="gone">${esc(d.gone[L.i])} ${en(notShown.join(', '))}</p></div>
 </div>`;
 }
 /** one case of the example: text, JSON excerpt, the viewer's screenshot, the reader's numbers, a link to the viewer */
@@ -678,7 +687,7 @@ ${HEAD_ICONS}
   <p class="eyebrow">Format 0.1</p>
   <h1>${esc(d.h1[i])}</h1>
   <p class="plead">${esc(d.lead[i])}</p>
-  <p class="notice"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>${esc(d.note[i])}</span></p>
+  <p class="notice">${INFO_ICON}<span>${esc(d.note[i])}</span></p>
 
   <h2 id="cases">${esc(d.hx[i])}</h2>
   <p>${esc(d.px[i])}</p>
@@ -761,6 +770,8 @@ for (const L of [LANGS.en, LANGS.fr]) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), withAnalytics(dealerConditionsPage(L)));
 }
+// documentation pages: specification 0.2, print (overview, gallery), function reference, guides (scripts/site/docs/)
+const DOCS = await buildDocs({ SITE, ROOT, ORIGIN, GH, HEAD_ICONS, withAnalytics, LANGS });
 writeFileSync(join(SITE, 'index.html'), withAnalytics(render(LANGS.en)));
 writeFileSync(join(SITE, 'fr', 'index.html'), withAnalytics(render(LANGS.fr)));
 writeFileSync(join(SITE, '404.html'), withAnalytics(notFound(LANGS.en)));
@@ -775,9 +786,12 @@ if (existsSync(copy)) writeFileSync(copy, canon(readFileSync(copy, 'utf8')));
 // web app manifest (name and icons when the site is added to a home screen)
 writeFileSync(join(SITE, 'site.webmanifest'), JSON.stringify({ name: 'OpenQuote Format', short_name: 'OQF', description: S.meta_desc[0], start_url: '/', scope: '/', display: 'browser',
   background_color: '#0c1a33', theme_color: '#0c1a33', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2) + '\n');
-// security.txt (RFC 9116): where to report a security problem; valid one year from the build
+// security.txt (RFC 9116): where to report a security problem; valid one year from the last renewal
 mkdirSync(join(SITE, '.well-known'), { recursive: true });
-const expires = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+// the date is renewed only when less than 180 days remain: a rebuild must not change the file every time
+const secPath = join(SITE, '.well-known', 'security.txt');
+const kept = existsSync(secPath) ? /^Expires: (.+)$/m.exec(readFileSync(secPath, 'utf8'))?.[1] : null;
+const expires = kept && Date.parse(kept) - Date.now() > 180 * 864e5 ? kept : new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
 writeFileSync(join(SITE, '.well-known', 'security.txt'), `Contact: https://github.com/openquoteformat/spec/security/advisories/new\nExpires: ${expires}\nPreferred-Languages: en, fr\nCanonical: ${ORIGIN}/.well-known/security.txt\n`);
 // robots.txt and sitemap.xml (with the language versions of each page)
 // AI assistants and their search crawlers are welcome: the format is meant to be read and reused. /llms.txt is their summary.
@@ -791,6 +805,7 @@ writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${ORIGIN}/</loc><lastmod>${day}</lastmod>${alt}</url>
   <url><loc>${ORIGIN}/fr/</loc><lastmod>${day}</lastmod>${alt}</url>
   ${[agrPath, dcPath].flatMap((pathOf) => [LANGS.en, LANGS.fr].map((L) => `<url><loc>${ORIGIN}${pathOf(L)}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${pathOf(M)}"/>`).join('')}</url>`)).join('\n  ')}
+  ${DOCS.pages.filter((p) => p.lang === 'en').map((p) => `<url><loc>${ORIGIN}${p.route}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${M.base}${p.route}"/>`).join('')}</url>\n  <url><loc>${ORIGIN}/fr${p.route}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${M.base}${p.route}"/>`).join('')}</url>`).join('\n  ')}
   <url><loc>${ORIGIN}/viewer/</loc><lastmod>${day}</lastmod></url>
   <url><loc>${ORIGIN}/llms.txt</loc><lastmod>${day}</lastmod></url>
 ${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => {
@@ -799,4 +814,14 @@ ${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => 
 })).join('\n')}
 </urlset>
 `);
-console.log('pages built: index.html, fr/index.html, 404.html, fr/404.html, robots.txt, sitemap.xml');
+// French typography on every French page (no-break space before : ; ! ? and inside « »)
+(function walk(d) {
+  for (const n of readdirSync(d)) {
+    const p = join(d, n);
+    if (statSync(p).isDirectory()) { if (!/^(pdf|thumb|fn-media|assets)$/.test(n)) walk(p); continue; }
+    if (!n.endsWith('.html')) continue;
+    const src = readFileSync(p, 'utf8'), out = frenchTypography(src);
+    if (out !== src) writeFileSync(p, out);
+  }
+})(join(SITE, 'fr'));
+console.log(`pages built: index.html, fr/index.html, 404.html, fr/404.html, robots.txt, sitemap.xml; docs: ${DOCS.pages.length} pages (${DOCS.functions} functions, ${DOCS.examples} examples, ${DOCS.guides} guides, ${DOCS.gallery} gallery PDFs)`);

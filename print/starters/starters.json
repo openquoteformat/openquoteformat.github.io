@@ -1,0 +1,75 @@
+{
+ "example": "roller-shutter",
+ "items": [
+  {
+   "style": "classic",
+   "lang": "en",
+   "pages": 3,
+   "pdfBytes": 113578,
+   "amounts": 49
+  },
+  {
+   "style": "classic",
+   "lang": "fr",
+   "pages": 3,
+   "pdfBytes": 114855,
+   "amounts": 49
+  },
+  {
+   "style": "modern",
+   "lang": "en",
+   "pages": 4,
+   "pdfBytes": 86918,
+   "amounts": 49
+  },
+  {
+   "style": "modern",
+   "lang": "fr",
+   "pages": 4,
+   "pdfBytes": 86533,
+   "amounts": 49
+  },
+  {
+   "style": "inventive",
+   "lang": "en",
+   "pages": 4,
+   "pdfBytes": 95785,
+   "amounts": 49
+  },
+  {
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 4,
+   "pdfBytes": 97240,
+   "amounts": 49
+  },
+  {
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 4,
+   "pdfBytes": 92500,
+   "amounts": 51
+  },
+  {
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 4,
+   "pdfBytes": 92265,
+   "amounts": 51
+  },
+  {
+   "style": "dense-list",
+   "lang": "en",
+   "pages": 2,
+   "pdfBytes": 48048,
+   "amounts": 49
+  },
+  {
+   "style": "dense-list",
+   "lang": "fr",
+   "pages": 2,
+   "pdfBytes": 48831,
+   "amounts": 49
+  }
+ ]
+}

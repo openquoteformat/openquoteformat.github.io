@@ -36,6 +36,7 @@
 <link rel="preload" as="image" href="/assets/screens/hero-pergola{{L.shotSuffix}}-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/screens/hero-pergola{{L.shotSuffix}}-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css">
 <script>/* First visit: follow the browser language, then always the visitor's own choice (EN | FR switcher). Never for bots or ?lang=. */
 (function(){try{
 if(/bot|crawl|spider|slurp|bing|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent)||/[?&]lang=/.test(location.search))return;
@@ -79,12 +80,11 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
     <a class="brand" href="{{L.base}}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
     <nav class="main" aria-label="{{nav_label}}">
       <a href="#gallery">{{nav_products}}</a>
-      <a href="#demo">{{nav_demo}}</a>
-      <a href="#examples">{{nav_examples}}</a>
-      <a href="#formats">{{nav_formats}}</a>
-      <a href="#proof">{{nav_proof}}</a>
-      <a href="#import">{{nav_import}}</a>
-      <a href="#start" class="keep">{{nav_start}}</a>
+      <a href="{{L.base}}/spec/">{{nav_spec}}</a>
+      <a href="{{L.base}}/print/">{{nav_print}}</a>
+      <a href="{{L.base}}/functions/">{{nav_functions}}</a>
+      <a href="{{L.base}}/guides/">{{nav_guides}}</a>
+      <a href="/viewer/" class="keep">{{nav_viewer}}</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="{{lang_label}}">{{L.switcher}}</span>
     </nav>
@@ -117,6 +117,23 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
         <div class="pass"><span>{{tb_cases}}</span><b>{{tb_cases_v}}</b></div>
       </div>
     </figure>
+  </div>
+</section>
+
+<section id="print-home" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="new-badge">0.2</span>{{pr_eyebrow}}</p>
+      <h2>{{pr_h2}}</h2>
+      <p class="sub">{{PR_SUB}}</p>
+    </div>
+    {{PRINT_STRIP}}
+    <div class="btns">
+      <a class="btn btn-primary" href="{{L.base}}/print/gallery/">{{pr_b1}}</a>
+      <a class="btn" href="{{L.base}}/print/">{{pr_b2}}</a>
+      <a class="btn" href="{{L.base}}/functions/">{{pr_b3}}</a>
+      <a class="btn" href="{{L.base}}/spec/0.2/">{{pr_b4}}</a>
+    </div>
   </div>
 </section>
 
@@ -269,7 +286,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
     <div class="head">
       <p class="eyebrow">{{pk_eyebrow}}</p>
       <h2>{{pk_h2}}</h2>
-      <p class="sub">{{pk_sub}} <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a>.</p>
+      <p class="sub">{{pk_sub}} <a href="{{L.base}}/spec/0.2/part-1/">OQF 0.2</a>.</p>
     </div>
     <div class="features">
 {{FEATURES}}
@@ -381,7 +398,7 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
     </div>
     <div class="two">
       <div><h3>{{promise_h}}</h3><p>{{promise_p}} <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
-        <p>{{spec_en_note}} <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a></p></div>
+        <p>{{spec_en_note}} <a href="{{L.base}}/spec/0.2/part-1/">OQF 0.2</a></p></div>
       <div><h3>{{codelic_h}}</h3><p>{{codelic_p}}</p><p>{{contact_p}} <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
     </div>
   </div>
@@ -394,6 +411,7 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
     <ul>
       <li>{{foot_spec}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
       <li>{{foot_code}}</li>
+      <li><a href="{{L.base}}/spec/0.2/">{{foot_spec02}}</a> · <a href="{{L.base}}/print/gallery/">{{nav_print}}</a> · <a href="{{L.base}}/functions/">{{nav_functions}}</a> · <a href="{{L.base}}/guides/">{{nav_guides}}</a></li>
       <li>{{foot_agr}}</li>
       <li>{{foot_dc}}</li>
       <li><a href="https://github.com/openquoteformat">GitHub</a></li>

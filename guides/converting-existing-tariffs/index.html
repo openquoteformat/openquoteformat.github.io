@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Converting an existing tariff · OpenQuote Format</title>
+<meta name="description" content="Most suppliers already have a tariff that works in some system: a spreadsheet, the data of a configurator, an ERP. This guide describes how to turn it into an OpenQuote Format package and how to prove that the result gives the …">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/converting-existing-tariffs/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/converting-existing-tariffs/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/converting-existing-tariffs/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/converting-existing-tariffs/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Converting an existing tariff · OpenQuote Format"><meta property="og:description" content="Most suppliers already have a tariff that works in some system: a spreadsheet, the data of a configurator, an ERP. This guide describes how to turn it into an OpenQuote Format package and how to prove that the result gives the …"><meta property="og:url" content="https://openquoteformat.org/guides/converting-existing-tariffs/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/converting-existing-tariffs/","url":"https://openquoteformat.org/guides/converting-existing-tariffs/","name":"Converting an existing tariff · OpenQuote Format","description":"Most suppliers already have a tariff that works in some system: a spreadsheet, the data of a configurator, an ERP. This guide describes how to turn it into an OpenQuote Format package and how to prove that the result gives the …","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"Converting an existing tariff","item":"https://openquoteformat.org/guides/converting-existing-tariffs/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/converting-existing-tariffs/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-three-ways":"1-trois-façons","2-what-to-convert-and-what-not":"2-ce-quil-faut-convertir-et-ce-quil-ne-faut-pas","3-evaluate-do-not-translate":"3-évaluer-ne-pas-traduire","4-order-of-clicks":"4-ordre-des-clics","5-proof":"5-preuve","6-report":"6-compte-rendu"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-three-ways">1. Three ways</a></li><li><a href="#2-what-to-convert-and-what-not">2. What to convert, and what not</a></li><li><a href="#3-evaluate-do-not-translate">3. Evaluate, do not translate</a></li><li><a href="#4-order-of-clicks">4. Order of clicks</a></li><li><a href="#5-proof">5. Proof</a></li><li><a href="#6-report">6. Report</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="converting-an-existing-tariff">Converting an existing tariff</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/converting-existing-tariffs.md">Source on GitHub</a></p>
+<blockquote>
+<p>Guide, not normative.</p>
+</blockquote>
+<p>Most suppliers already have a tariff that works in some system: a spreadsheet, the data of a configurator, an ERP. This guide describes how to turn it into an OpenQuote Format package and how to prove that the result gives the same prices.</p>
+<p>A converter is a tool of its own. It is not part of the specification, and each converter is the responsibility of whoever publishes it.</p>
+<h2 id="1-three-ways">1. Three ways<a class="anchor" href="#1-three-ways" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Fits</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>By hand</strong>, from the paper tariff</td>
+<td>Small tariffs, new products</td>
+<td>Cases computed by a person</td>
+</tr>
+<tr>
+<td><strong>With an AI assistant</strong>, from the paper tariff and the computer tariff</td>
+<td>Most tariffs</td>
+<td>Cases from the existing system or from issued quotes (<a href="/guides/ai-assisted-authoring/">guide</a>)</td>
+</tr>
+<tr>
+<td><strong>By program</strong>, from the data of an existing system</td>
+<td>Large tariffs with thousands of rules</td>
+<td>Thousands of configurations replayed on both sides</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three combine well: a program converts rules and prices exactly, an assistant adds the meaning the old data lacks (plain names, products inside products), and a person answers the open questions.</p>
+<h2 id="2-what-to-convert-and-what-not">2. What to convert, and what not<a class="anchor" href="#2-what-to-convert-and-what-not" aria-label="#">#</a></h2>
+<p>Convert <strong>what the product is</strong>, not how the old system stores it:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Old system</th>
+<th>OpenQuote Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A list the user picks from</td>
+<td>A <code>choice</code> property and its values</td>
+</tr>
+<tr>
+<td>A value shown only in some cases</td>
+<td><code>allowedWhen</code></td>
+</tr>
+<tr>
+<td>A list shown only in some cases</td>
+<td><code>visibleWhen</code></td>
+</tr>
+<tr>
+<td>The value preselected</td>
+<td><code>default</code> candidates, in order</td>
+</tr>
+<tr>
+<td>&quot;You must choose&quot;</td>
+<td><code>required</code></td>
+</tr>
+<tr>
+<td>A price table by two dimensions</td>
+<td>A <code>grid</code> table</td>
+</tr>
+<tr>
+<td>A surcharge</td>
+<td>A <code>price</code> on the value: fixed, rate, percentage</td>
+</tr>
+<tr>
+<td>An error text instead of a price</td>
+<td>A <code>forbid</code> rule with that text</td>
+</tr>
+<tr>
+<td>A group of lists that describes a part with its own choices</td>
+<td>A component: a product inside the product</td>
+</tr>
+<tr>
+<td>A list needed only by the factory</td>
+<td>A property with <code>stage: order</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not carry over: positions, internal codes, the order of calculation, or behaviour that depends on the order of the user's clicks.</p>
+<p>Beyond the table above, a converter fills in the parts that the old data often lacks:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>In the source</th>
+<th>In the package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A short and a long text for the same product (catalogue line and technical sheet)</td>
+<td><code>description</code> with variants: the short one as <code>default</code>, the long one as <code>detailed</code>; <code>simple</code>, <code>factory</code> or <code>supplier</code> only when the source has such a text. Never write a text the source does not give</td>
+</tr>
+<tr>
+<td>A text that must not be shown to the end customer</td>
+<td>The variant <code>false</code> on purpose (no fallback), or simply no <code>simple</code> variant</td>
+</tr>
+<tr>
+<td>Families and sub-families</td>
+<td>Nested ranges: a range holds products or sub-ranges, never both</td>
+</tr>
+<tr>
+<td>Weights (glass in kg/m², profiles in kg/m, a weight per model)</td>
+<td><code>measures</code>, id <code>weight</code>, unit <code>KGM</code>, summed over the components by the format</td>
+</tr>
+<tr>
+<td>Thermal transmittance (Uw, Ug), solar factor, acoustic insulation in dB, an air/water/wind class, a burglar resistance class, a wind or snow load</td>
+<td><code>performances</code> (id, <code>value</code>, <code>unit</code> or <code>unitText</code>, <code>standard</code>), never an option, a line or a free text. A value that depends on the glazing or on the size is a <code>match</code> or a table; one the paper does not give stays out (or <code>null</code>). Never infer a value</td>
+</tr>
+<tr>
+<td>CE marking, NF, Acotherm, ISO 9001, Qualicoat, with a logo, a level or a validity date</td>
+<td><code>certifications</code> (<code>scheme</code>, <code>reference</code>, <code>level</code>, <code>validTo</code>, <code>media</code> with the role <code>icon</code>): on the product or the block when it describes the configured item (with a <code>when</code> if it depends on a choice or a size), on the <code>supplier</code> or the range when it describes the company or the range. Never write a mark the paper does not state</td>
+</tr>
+<tr>
+<td>An eco-contribution, alone or mixed into a price</td>
+<td>One <code>eco</code> line per scheme, with its <code>scheme</code> code (the list in <code>profiles/vocabulary.json</code> is informative), priced per kilogram from the weight measure, per piece or as a flat amount. Take it out of the prices it was mixed into</td>
+</tr>
+<tr>
+<td>A VAT rate printed beside an amount</td>
+<td><code>taxCategory</code> on the line (<code>standard</code>, <code>reduced</code>, <code>exempt</code>); the rate itself stays outside the tariff</td>
+</tr>
+<tr>
+<td>The paper is in one language</td>
+<td><code>tariff.defaultLanguage</code> and plain strings: nothing else (Part 1 §2.7)</td>
+</tr>
+<tr>
+<td>Several languages on the paper, or one wording per country (<code>châssis</code> in Belgium, <code>fenêtre</code> in France)</td>
+<td>The paper's own language is the default language; the other languages and countries go in <code>translations/&lt;tag&gt;.json</code> (<code>fr-BE</code>, <code>nl-BE</code>), declared in <code>tariff.translations</code>, keyed by ids (Part 1 §2.8). Never invent a translation; a machine translation, when the user asks for one, is marked <code>&quot;review&quot;: &quot;machine&quot;</code> in its catalogue</td>
+</tr>
+<tr>
+<td>An eco-contribution, a mark or an option that exists in one country only</td>
+<td><code>when: &quot;market == 'FR'&quot;</code>, or <code>markets</code> (<code>only</code> / <code>except</code>, with a <code>mode</code>) on the line, value, product or range; « non disponible en Belgique » is <code>{ &quot;except&quot;: [&quot;BE&quot;] }</code>, <code>hide</code> or <code>block</code> as the user decides (Part 1 §3.1)</td>
+</tr>
+<tr>
+<td>Nothing about drawing, but a product type</td>
+<td><code>visual</code> taken from the <a href="https://github.com/openquoteformat/spec/blob/main/profiles/README.md">profile</a> of the type: the <code>type</code> path and the members mapped to the tariff's own choices (a colour list gives <code>{ &quot;ral&quot;: ... }</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Restructure a badly organised tariff.</strong> A paper tariff often lists as an &quot;option&quot; something that is really a product with its own options: a zip screen offered inside a pergola tariff, or an option whose choices contain other options. Do not copy that flat layout. When the thing has its own dimensions, colours, motor or limits, is also sold alone, or can appear several times, model it as a <strong>component</strong> (a sub-product of the parent) and let it follow the parent's dimensions with bindings. Keep a plain option for a simple accessory priced inside the product (a remote control, a colour surcharge). The proof is unchanged: the prices of the paper examples must still come out to the cent. See the <a href="/guides/ai-assisted-authoring/#3-option-or-product-inside-a-product">guide for AI assistants</a>.</p>
+<h2 id="3-evaluate-do-not-translate">3. Evaluate, do not translate<a class="anchor" href="#3-evaluate-do-not-translate" aria-label="#">#</a></h2>
+<p>Old tariffs often compute with general-purpose formulas: lookups, computed references, text tricks. Translating those formulas one by one gives a tariff nobody can read, and brings the old system's quirks into the new file.</p>
+<p>A better way, when the old system can be run by program: <strong>evaluate at conversion time</strong>.</p>
+<ul>
+<li>A rule that depends on nothing becomes a constant.</li>
+<li>A rule that depends on other choices is evaluated for each combination of those choices, and written as a decision table: <code>match operation { 'radio', 'wired' =&gt; true; else =&gt; false }</code>.</li>
+<li>A rule that depends on dimensions keeps only its arithmetic and its thresholds: <code>rate * width / 1000</code>, <code>grid(prices, height, width)</code>.</li>
+</ul>
+<p>The old system does the evaluating, so its exact behaviour is kept without being rewritten.</p>
+<h2 id="4-order-of-clicks">4. Order of clicks<a class="anchor" href="#4-order-of-clicks" aria-label="#">#</a></h2>
+<p>Some systems give a different result depending on the order in which the user clicked. OpenQuote Format does not: the result depends only on what was chosen. A converter must therefore pick one <strong>reference order</strong> in the old system, usually: dimensions first, then the choices in the order of the lists, and prove the conversion against that order. Configurations where the old system disagrees with itself are reported, not reproduced.</p>
+<h2 id="5-proof">5. Proof<a class="anchor" href="#5-proof" aria-label="#">#</a></h2>
+<ol>
+<li>Generate configurations: defaults, each value of each list, the limits of each dimension and one step on each side, then random combinations.</li>
+<li>Run each one in the old system and in a reader of the converted package.</li>
+<li>Compare: which properties are visible, which values are offered, which value is selected, each price line, the total, and whether the configuration is blocked.</li>
+<li>Classify every difference and find its cause. A difference is never averaged away.</li>
+<li>Keep a sample of the configurations as the conformance cases of the package.</li>
+</ol>
+<p>Old systems often compute in binary floating point; OpenQuote Format computes in decimal. A difference of one cent on an amount can come from that alone. Decide the tolerance once, write it in the conversion report, and apply it to amounts only.</p>
+<h2 id="6-report">6. Report<a class="anchor" href="#6-report" aria-label="#">#</a></h2>
+<p>A conversion is delivered with a report: what was converted, what was left out and why, the share of rules written as constants, decision tables, grids and expressions, the number of configurations replayed, and every remaining difference with its cause.</p>
+<p>What could not be converted is left out entirely and listed. A half-converted product is worse than a missing one.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

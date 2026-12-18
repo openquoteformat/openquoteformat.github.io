@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing a tariff with an AI assistant · OpenQuote Format</title>
+<meta name="description" content="An AI assistant can read a paper tariff, an existing computer tariff, or both, and write an OpenQuote Format package from them. This guide says how to do it so that the result can be trusted.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/ai-assisted-authoring/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/ai-assisted-authoring/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/ai-assisted-authoring/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/ai-assisted-authoring/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Writing a tariff with an AI assistant · OpenQuote Format"><meta property="og:description" content="An AI assistant can read a paper tariff, an existing computer tariff, or both, and write an OpenQuote Format package from them. This guide says how to do it so that the result can be trusted."><meta property="og:url" content="https://openquoteformat.org/guides/ai-assisted-authoring/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/ai-assisted-authoring/","url":"https://openquoteformat.org/guides/ai-assisted-authoring/","name":"Writing a tariff with an AI assistant · OpenQuote Format","description":"An AI assistant can read a paper tariff, an existing computer tariff, or both, and write an OpenQuote Format package from them. This guide says how to do it so that the result can be trusted.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"Writing a tariff with an AI assistant","item":"https://openquoteformat.org/guides/ai-assisted-authoring/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/ai-assisted-authoring/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-what-each-source-is-good-for":"1-à-quoi-sert-chaque-source","2-method":"2-méthode","3-option-or-product-inside-a-product":"3-option-ou-produit-dans-un-produit","4-rules-for-the-assistant":"4-règles-pour-lassistant","5-where-conformance-cases-come-from":"5-doù-viennent-les-cas-de-conformité","6-the-loop":"6-la-boucle","7-instructions-to-give-the-assistant":"7-instructions-à-donner-à-lassistant","8-limits":"8-limites","9-comparing-two-descriptions-of-the-same-tariff":"9-comparer-deux-descriptions-du-même-tarif"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-what-each-source-is-good-for">1. What each source is good for</a></li><li><a href="#2-method">2. Method</a></li><li><a href="#3-option-or-product-inside-a-product">3. Option or product inside a product</a></li><li><a href="#4-rules-for-the-assistant">4. Rules for the assistant</a></li><li><a href="#5-where-conformance-cases-come-from">5. Where conformance cases come from</a></li><li><a href="#6-the-loop">6. The loop</a></li><li><a href="#7-instructions-to-give-the-assistant">7. Instructions to give the assistant</a></li><li><a href="#8-limits">8. Limits</a></li><li><a href="#9-comparing-two-descriptions-of-the-same-tariff">9. Comparing two descriptions of the same tariff</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="writing-a-tariff-with-an-ai-assistant">Writing a tariff with an AI assistant</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-assisted-authoring.md">Source on GitHub</a></p>
+<blockquote>
+<p>Guide, not normative.</p>
+</blockquote>
+<p>An AI assistant can read a paper tariff, an existing computer tariff, or both, and write an OpenQuote Format package from them. This guide says how to do it so that the result can be trusted.</p>
+<p>To give a model everything it needs in one short read, with checked examples, use <a href="/guides/ai-brief/">the AI brief</a>.</p>
+<p>The principle is one sentence: <strong>the assistant proposes, the proof decides.</strong> Nothing the assistant writes is accepted because it looks right. It is accepted because the validator accepts it and because the conformance cases give the expected prices.</p>
+<p>To have an agent run this method on its own, from a tariff and its PDFs to a verdict, use the conversion kit (the <code>agent-kit</code> repository): a skill, a few tools, and <code>oqf verdict</code>.</p>
+<h2 id="1-what-each-source-is-good-for">1. What each source is good for<a class="anchor" href="#1-what-each-source-is-good-for" aria-label="#">#</a></h2>
+<p>Most suppliers have two descriptions of the same tariff, and neither is complete.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Trust it for</th>
+<th>Do not trust it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paper tariff</strong> (PDF, catalogue, price list)</td>
+<td>Names as people say them, how products are organised, what is a product inside another product, explanations, pictures, printed price tables, limits that are written</td>
+<td>Rules that are not written: they exist only in people's heads or in the computer tariff</td>
+</tr>
+<tr>
+<td><strong>Computer tariff</strong> (spreadsheet, data of an existing configurator, ERP export)</td>
+<td>Every rule, every limit, exact prices, dependencies between options</td>
+<td>Meaning: labels are often cryptic, products inside products are flattened into long option lists</td>
+</tr>
+<tr>
+<td><strong>Priced examples</strong> (quotes, orders, results of the existing system)</td>
+<td>Expected results: they become conformance cases</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>People</strong> (the supplier's technical office)</td>
+<td>Answers to what the documents do not say</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>When both descriptions are available:</p>
+<ul>
+<li><strong>prices, limits and rules come from the computer tariff</strong>;</li>
+<li><strong>names, structure and meaning come from the paper tariff</strong>;</li>
+<li>when they disagree, the assistant <strong>does not choose</strong>: it lists the disagreement for a person.</li>
+</ul>
+<h2 id="2-method">2. Method<a class="anchor" href="#2-method" aria-label="#">#</a></h2>
+<ol>
+<li><strong>Inventory.</strong> List the ranges, the products, and for each product what the sources contain (price tables, option lists, limits, notes). Nothing is written in the tariff yet.</li>
+<li><strong>Skeleton.</strong> Ranges, products, and <strong>products inside products</strong> (§3 below). Shared options go in a block.</li>
+<li><strong>Properties and values.</strong> One property per thing the user chooses or enters. Stable identifiers taken from the trade wording, not from positions in the source.</li>
+<li><strong>Rules.</strong> When a value is offered, defaults, required choices, limits, messages. Each rule is written from the source that states it.</li>
+<li><strong>Prices.</strong> Grids, fixed amounts, rates per measure, percentages. Every line gets a discount code.</li>
+<li><strong>Meaning.</strong> Semantic codes from the profile of the product type, and two wordings for each label: the trade wording, and a plain one for an end customer.</li>
+<li><strong>Conformance cases.</strong> Taken from priced examples that the assistant did <strong>not</strong> compute itself (§5).</li>
+<li><strong>Check.</strong> Validate, run the cases, read the differences, correct, repeat.</li>
+<li><strong>Report.</strong> What was converted, what was left out and why, every assumption, every open question.</li>
+</ol>
+<h2 id="3-option-or-product-inside-a-product">3. Option or product inside a product<a class="anchor" href="#3-option-or-product-inside-a-product" aria-label="#">#</a></h2>
+<p>Paper tariffs usually show the structure that computer tariffs have lost. A pergola page that has a section &quot;side screens&quot; with its own fabric, colour and motor choices is describing a product inside a product.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Write it as</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>An option</strong> (a property with a price)</td>
+<td>A simple accessory priced inside the product: a remote control, a colour surcharge</td>
+</tr>
+<tr>
+<td><strong>A component</strong> (a product inside the product)</td>
+<td>The thing has its own options or its own limits, or is also sold alone, or can be present several times</td>
+</tr>
+</tbody>
+</table></div>
+<p>A product placed in a component may itself contain products; there is no limit to the depth. Dimensions and colours that follow the parent are written as bindings, not typed twice.</p>
+<p><strong>Restructure, do not copy.</strong> A badly organised paper tariff sells as an &quot;option&quot; something that is really a product: a zip screen listed inside a pergola tariff with its own fabric, colour and motor, or an option whose choices contain other options. Model it as a component (a sub-product), not as the flat list of the paper. Do it when the thing has its own dimensions, options, motor or limits, is also sold alone, or can be present several times; do not do it for a simple accessory with one price. Example: &quot;Side screen: none / zip screen 3 m / zip screen 4 m&quot; with a fabric and a motor choice on the next page becomes a component <code>side_screen</code> that accepts the product <code>screen_zip</code>, its width bound to the pergola's width, instead of two options and a tangle of &quot;if side screen&quot; conditions. The paper's priced examples still have to come out to the cent; if restructuring changes a price, keep the paper's layout and report the question.</p>
+<h2 id="4-rules-for-the-assistant">4. Rules for the assistant<a class="anchor" href="#4-rules-for-the-assistant" aria-label="#">#</a></h2>
+<ol>
+<li><strong>Never invent a number.</strong> A price, a limit, a percentage is copied from a source, or it is not in the tariff.</li>
+<li><strong>Keep the source of every number.</strong> Add an extension member such as <code>&quot;x-source&quot;: &quot;catalogue 2026, p. 14, table 3&quot;</code> to the table, value or rule. Readers ignore it; reviewers need it.</li>
+<li><strong>Leave out what is not understood.</strong> A rule that is half understood is not written. It goes to the list of open questions with the exact place in the source.</li>
+<li><strong>Do not copy the layout of a source.</strong> No cell position, no sheet name, no internal code of another system in the tariff. Describe the product, not the file it came from.</li>
+<li><strong>Do not hide a disagreement.</strong> Two sources that give two prices for the same thing are both reported.</li>
+<li><strong>Prefer declared forms.</strong> A grid, a fixed amount, a rate, a percentage. An expression only when no declared form fits.</li>
+<li><strong>One fact, one place.</strong> What several products share goes in a block; what differs goes in the constants of each product.</li>
+<li><strong>Stop at the validator.</strong> A tariff that the validator refuses is not delivered, whatever the reason.</li>
+<li><strong>Write down a reading that cannot be avoided.</strong> When a price has no meaning without a guess (&quot;/m&quot; with no length given), the guess is written, marked <code>&quot;x-assumption&quot;: &quot;…&quot;</code> on the object concerned, and goes to the open questions.</li>
+<li><strong>A mention the format cannot say becomes <code>&quot;x-note&quot;</code>.</strong> It is kept next to what it is about, and is not lost.</li>
+<li><strong>Note the source of a constant</strong> in a member <code>&quot;x-sources&quot;: { &quot;&lt;name of the constant&gt;&quot;: &quot;…&quot; }</code> of the product or the block: a constant is a bare value and cannot carry a member itself.</li>
+<li><strong>A number is a JSON number, never a text.</strong> <code>71.67</code>, not <code>&quot;71.67&quot;</code>. A text is a text: every calculation that uses it gives <code>null</code> and every price answers &quot;unavailable&quot;. The validator warns about it.</li>
+<li><strong>Write no limit that the source does not give.</strong> When the source gives none, none is written, the gap is reported, and the package is not declared usable until someone answers.</li>
+<li><strong>When the source defines no discount code</strong>, use one code per product family, and report it as a decision of the assistant.</li>
+<li><strong>A date given only to the month</strong> is written as the first of the month; the lost precision goes in an <code>&quot;x-note&quot;</code>.</li>
+<li><strong>&quot;On request&quot;</strong> (&quot;sur demande&quot;, &quot;consult us&quot;) is written with the price form <code>{ &quot;onRequest&quot;: true }</code>, never with a made-up amount. A choice that the paper does not price but cannot be sold without asking is a rule with the effect <code>request</code>: &quot;contact the supplier&quot; is not an error, the status becomes <code>on-request</code>.</li>
+<li><strong>A price valid only at exact dimensions</strong> is a grid with <code>&quot;lookup&quot;: &quot;exact&quot;</code> and <code>if_null(grid(…), ordinary price)</code>: where the grid has no cell, the ordinary price applies.</li>
+<li><strong>A limit of the parent that depends on a child</strong> is written as a rule of the parent, which may read the children (<code>c.width</code>, <code>sum_of(c, width)</code>). The property definitions of a parent do not read its children.</li>
+<li><strong>An accessory shared by several children</strong> (a sensor, a remote control) is an option of the parent, not of each child.</li>
+<li><strong>A reduction is a negative line</strong> (<code>&quot;-45.00&quot;</code>), never a discount code.</li>
+<li><strong>A surcharge that discounts do not touch</strong> (&quot;net&quot;, &quot;not discountable&quot;) carries <code>&quot;net&quot;: true</code>.</li>
+<li><strong>Several similar sides</strong> (the four sides of a pergola, two screens per side) are written once, with <code>positions</code> and the aggregates <code>sum_of</code>, <code>count_of</code>, <code>any_of</code>… (Part 1 §6, §8.6).</li>
+<li><strong>Descriptions with variants only from real texts.</strong> A short and a long text in the source become <code>default</code> and <code>detailed</code>; a plain wording for the customer, a workshop note or the supplier's own wording become <code>simple</code>, <code>factory</code>, <code>supplier</code> only when the source has them. A text that must not reach the customer is <code>false</code> on that variant. Never write a text to fill a variant.</li>
+<li><strong>Weights and eco-contributions.</strong> When the paper gives weights (glass in kg/m², profiles in kg/m, a weight per model), write a <code>weight</code> measure (<code>KGM</code>). An eco-contribution is a line of kind <code>eco</code> with its <code>scheme</code> (codes in <code>profiles/vocabulary.json</code>, informative), one line per scheme; never leave it mixed into a price, never write a scheme the paper does not name. A VAT category printed on the paper is a <code>taxCategory</code> on the line.</li>
+<li><strong>Visual from the profile.</strong> For a product of a known profile, write <code>visual</code> with the <code>type</code> path and the members the profile recommends, mapped to the tariff's own properties and values. A member the tariff cannot supply is left out, not guessed.</li>
+<li><strong>Ranges are a tree.</strong> Families and sub-families become nested ranges; a range holds products or sub-ranges, never both.</li>
+</ol>
+<h2 id="5-where-conformance-cases-come-from">5. Where conformance cases come from<a class="anchor" href="#5-where-conformance-cases-come-from" aria-label="#">#</a></h2>
+<p>A case computed by the assistant from the tariff it has just written proves nothing: the same mistake is on both sides. Cases must come from somewhere else:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Origin</th>
+<th>Value as proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Results of the existing system, replayed on many configurations</td>
+<td>Strongest: thousands of cases, every option exercised</td>
+</tr>
+<tr>
+<td>Quotes and orders already issued by the supplier</td>
+<td>Strong: real configurations</td>
+</tr>
+<tr>
+<td>Worked examples printed in the paper tariff</td>
+<td>Good: few, but chosen by the supplier</td>
+</tr>
+<tr>
+<td>Computed by a person from the paper tariff</td>
+<td>Good, slow</td>
+</tr>
+<tr>
+<td>Computed by the assistant</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without a priced example that the assistant did not compute, the package stays &quot;written, validated, unproven&quot;: <code>oqf verdict</code> answers FAILED (no case), and that is right.</p>
+<p>Cover, for every product: the defaults, each value of each option at least once, the smallest and largest dimensions, one step below and above each limit, and each message.</p>
+<h2 id="6-the-loop">6. The loop<a class="anchor" href="#6-the-loop" aria-label="#">#</a></h2>
+<pre><code>sources ──▶ assistant writes the package ──▶ validate ──▶ run the cases ──▶ differences
+                     ▲                                                      │
+                     └────────────── corrects, or asks a person ◀───────────┘
+</code></pre>
+<pre><code class="language-bash">node ../tools/reader/bin/oqf.js validate path/to/package
+node ../tools/reader/bin/oqf.js test path/to/package
+</code></pre>
+<p>To make the manifest of a package: <code>node ../tools/reader/scripts/make-manifest.js</code>. For a first trial, give <code>tariff.json</code> alone to the validator (a single document needs no manifest).</p>
+<p>A difference has three possible causes, and the assistant must say which one it believes and why: the tariff is wrong, the case is wrong, or the sources disagree.</p>
+<p>The work is finished when the validator accepts the package, every case passes, and the report lists what was left out.</p>
+<h2 id="7-instructions-to-give-the-assistant">7. Instructions to give the assistant<a class="anchor" href="#7-instructions-to-give-the-assistant" aria-label="#">#</a></h2>
+<pre><code>You are converting a supplier's tariff into an OpenQuote Format 0.1 package.
+
+Read first, completely: the specification (spec/0.1/en/oqf-0.1.md), the JSON Schemas
+(schemas/0.1/), the profile of each product type involved (profiles/), and one complete example
+(examples/pergola/).
+
+Sources, in order of authority:
+- prices, limits, rules: the computer tariff, when there is one; otherwise the paper tariff;
+- names, structure, products inside products, explanations: the paper tariff;
+- expected results: the priced examples supplied. Never compute an expected result yourself.
+
+Rules:
+1. Never invent a number. Every price, limit and percentage carries &quot;x-source&quot; with its exact origin.
+2. What you do not understand, you leave out and list as an open question with its place in the source.
+3. When two sources disagree, report both. Do not choose.
+4. No trace of the layout of a source: no cell position, sheet name or internal code of another system.
+5. Use a component (a product inside a product) when the thing has its own options or limits, is also
+   sold alone, or can be present several times. Otherwise use an option.
+6. Prefer grids, fixed amounts, rates and percentages to expressions.
+7. Shared definitions go in blocks.
+8. A reading you had to guess is written and marked &quot;x-assumption&quot;, and goes in the questions. A mention of
+   the paper that the format cannot say is &quot;x-note&quot;. A number is a JSON number, never a text. &quot;On request&quot;
+   is { &quot;onRequest&quot;: true }. No limit that the source does not give.
+9. Descriptions with variants only from texts the source has. Weights as a &quot;weight&quot; measure (KGM); each
+   eco-contribution as an &quot;eco&quot; line with its &quot;scheme&quot;, never mixed into a price. &quot;visual&quot; from the profile of
+   the product type. Ranges nested as a tree. A thing sold as an &quot;option&quot; that has its own options or limits
+   is a component (restructure the paper's flat layout).
+
+Work in this order: inventory, skeleton, properties and values, rules, prices, meaning, cases.
+After each step run the validator; after prices run the cases. For each difference, state whether you
+believe the tariff, the case or the sources are at fault, and why.
+
+Deliver: the package; a report with what was converted, what was left out and why, every assumption,
+every open question, and the validator and case results as printed.
+</code></pre>
+<h2 id="8-limits">8. Limits<a class="anchor" href="#8-limits" aria-label="#">#</a></h2>
+<ul>
+<li><strong>Tables read from a PDF can be wrong</strong> (a shifted column, a merged cell). This is what the conformance cases are for: a grid is trusted when cases that cross it pass.</li>
+<li><strong>An assistant does not know the trade's unwritten rules.</strong> It can only find that a rule is missing when a case fails.</li>
+<li><strong>A computer tariff can hold fake prices</strong> (a huge amount that means &quot;on request&quot;) and branches that are never reached. Look for them before trusting its prices.</li>
+<li><strong>A generated formula is understood by making it compute on simple inputs, not by reading it.</strong></li>
+<li><strong>Rights.</strong> Converting a document requires the right to use it. A supplier converts its own tariff; anyone else needs the supplier's agreement.</li>
+</ul>
+<h2 id="9-comparing-two-descriptions-of-the-same-tariff">9. Comparing two descriptions of the same tariff<a class="anchor" href="#9-comparing-two-descriptions-of-the-same-tariff" aria-label="#">#</a></h2>
+<p>The same tariff often exists twice, on paper and as a computer file, and the two are rarely of the same date. To compare them:</p>
+<ol>
+<li><strong>Write down the date of each source.</strong> A gap between two dates explains many differences.</li>
+<li><strong>Link the products</strong> by their name, then by their base price; <strong>link the options</strong> by their meaning, one by one. Do not link by position.</li>
+<li><strong>Compute on both sides</strong> with the reader, on dimensions you choose: the defaults, the minimum charged exactly, just below it, a large size.</li>
+<li><strong>For each difference give the two amounts and their ratio.</strong> A ratio that is the same over the whole tariff points to a general increase between two versions, not to a mistake.</li>
+<li><strong>Sort the differences:</strong> increase, rounding, a rule that one side lacks, a fake price, a real disagreement.</li>
+<li><strong>List what each source has that the other does not</strong>: a limit, an option, a rule, a picture, a name.</li>
+</ol>
+<p>Two tools do the mechanical part. <code>agent-kit/tools/reconcile_numbers.mjs</code> brings a package and the paper together by their numbers, with no reading of meaning: the prices found, the page of each table, a constant ratio between the two. <code>oqf bench</code> replays a table of printed prices (one row per price, with its page) against the package, and says when every gap has the same ratio. What they cannot decide is recorded as a question for a person (<code>agent-kit/tools/questions.mjs</code>). See the conversion kit (the <code>agent-kit</code> repository).</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Implementing a print renderer · OpenQuote Format</title>
+<meta name="description" content="For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an optional module (Part 0 §4.5): a reader that ignores print/ stays conformant.…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/implementing-a-print-renderer/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/implementing-a-print-renderer/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/implementing-a-print-renderer/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/implementing-a-print-renderer/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Implementing a print renderer · OpenQuote Format"><meta property="og:description" content="For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an optional module (Part 0 §4.5): a reader that ignores print/ stays conformant.…"><meta property="og:url" content="https://openquoteformat.org/guides/implementing-a-print-renderer/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/implementing-a-print-renderer/","url":"https://openquoteformat.org/guides/implementing-a-print-renderer/","name":"Implementing a print renderer · OpenQuote Format","description":"For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an optional module (Part 0 §4.5): a reader that ignores print/ stays conformant.…","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"Implementing a print renderer","item":"https://openquoteformat.org/guides/implementing-a-print-renderer/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/implementing-a-print-renderer/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-the-six-pieces":"1-les-six-pièces","2-the-rule-that-matters-the-renderer-never-computes-a-price":"2-la-règle-qui-compte--le-moteur-ne-calcule-jamais-un-prix","3-build-the-functions-from-the-catalogue":"3-construire-les-fonctions-à-partir-du-catalogue","4-the-conformance-suite":"4-la-suite-de-conformité","5-the-pdf-step":"5-létape-pdf","6-the-check":"6-le-contrôle","7-a-route-that-works":"7-un-chemin-qui-marche"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-the-six-pieces">1. The six pieces</a></li><li><a href="#2-the-rule-that-matters-the-renderer-never-computes-a-price">2. The rule that matters: the renderer never computes a price</a></li><li><a href="#3-build-the-functions-from-the-catalogue">3. Build the functions from the catalogue</a></li><li><a href="#4-the-conformance-suite">4. The conformance suite</a></li><li><a href="#5-the-pdf-step">5. The PDF step</a></li><li><a href="#6-the-check">6. The check</a></li><li><a href="#7-a-route-that-works">7. A route that works</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="implementing-a-print-renderer">Implementing a print renderer</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.md">Source on GitHub</a></p>
+<blockquote>
+<p>Guide, not normative. The rules are in <a href="/spec/0.2/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/spec/0.2/annex-a/">function reference</a>.</p>
+</blockquote>
+<p>For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an <strong>optional module</strong> (Part 0 §4.5): a reader that ignores <code>print/</code> stays conformant. This guide is a route through what a <strong>print renderer</strong> must do (Part 0 §4.2: it implements Part 3 and Annex A, asks every amount of a reader of level 1, marks every amount, and offers the check).</p>
+<p>You already need a reader of level 1 (<a href="/guides/implementing-a-reader/">implementing a reader</a>). The reference implementation is the folder <code>print/</code> of the <a href="https://github.com/openquoteformat/tools">tools repository</a>: a small JavaScript program.</p>
+<h2 id="1-the-six-pieces">1. The six pieces<a class="anchor" href="#1-the-six-pieces" aria-label="#">#</a></h2>
+<pre><code>package ──▶ load print/ ──▶ templates ──▶ HTML (every amount marked) ──▶ engine ──▶ PDF
+                │               │ price tags ask ▲                                   │
+                │               ▼                │                                    ▼
+                │            your reader ────────┘                                 check
+                └──▶ hashes, rights, rules P1–P9 (validate)
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Specification</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The package loader</td>
+<td>Part 3 §2, §3</td>
+<td>reads <code>print/manifest.json</code>, chooses a model, checks the hash of every file of <code>print/</code> against the package manifest</td>
+</tr>
+<tr>
+<td>The template engine</td>
+<td>Part 3 §5</td>
+<td><strong>Liquid</strong> with layouts and blocks (LiquidJS in the reference implementation; any engine that gives the same output on the examples of Annex A)</td>
+</tr>
+<tr>
+<td>The catalogue of functions</td>
+<td>Annex A, <code>print/0.2/functions.json</code></td>
+<td>the tags and filters you must provide, with their French aliases</td>
+</tr>
+<tr>
+<td>The Markdown pipeline</td>
+<td>Part 3 §6</td>
+<td>pages with front matter, the short syntax <code>[grid …]</code>, <code>{price …}</code>, <code>:::</code> blocks</td>
+</tr>
+<tr>
+<td>The PDF step</td>
+<td>Part 3 §8, §10</td>
+<td>paper and margins from the CSS, wait for <code>window.oqfReady</code>, an engine that prints the print media</td>
+</tr>
+<tr>
+<td>The check</td>
+<td>Part 3 §13</td>
+<td>replays every amount and looks for it in the PDF</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-the-rule-that-matters-the-renderer-never-computes-a-price">2. The rule that matters: the renderer never computes a price<a class="anchor" href="#2-the-rule-that-matters-the-renderer-never-computes-a-price" aria-label="#">#</a></h2>
+<p>Every amount comes from your reader, and every amount is written as an element that can be asked again (Part 3 §7.2):</p>
+<pre><code class="language-html">&lt;span class=&quot;oqf-price&quot; data-oqf=&quot;price&quot; data-product=&quot;vr_alu37&quot;
+      data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;388.00&quot;&gt;388.00 €&lt;/span&gt;
+</code></pre>
+<p>So a tag such as <code>{% price product: &quot;vr_alu37&quot;, width: 1200, height: 1500, operation: &quot;radio&quot; %}</code> does three things: it builds an input, it calls your <code>evaluate</code> (Part 1 §11), and it writes the line's amount with <code>data-amount</code>, <code>data-product</code>, <code>data-input</code> and <code>data-line</code>. Grids, <code>from</code>, <code>minimum</code>, <code>surcharge</code>, <code>example</code> and the option tags are the same idea with other marks (<code>data-x</code>, <code>data-y</code>, <code>data-versus</code>, <code>data-component</code>). The only arithmetic allowed is choosing the smallest of amounts the reader has already given.</p>
+<h2 id="3-build-the-functions-from-the-catalogue">3. Build the functions from the catalogue<a class="anchor" href="#3-build-the-functions-from-the-catalogue" aria-label="#">#</a></h2>
+<p><code>functions.json</code> is the single source: names (English), French aliases, parameters, rights, short-syntax order, and <strong>examples with their expected output in both languages</strong>. Use it three ways:</p>
+<ol>
+<li><strong>Generate your alias tables</strong> from it: <code>produit</code> is <code>product</code>, <code>grille</code> is <code>grid</code>, <code>largeur</code> is <code>width</code>. Both forms must give the same output.</li>
+<li><strong>Generate your documentation</strong> from it, as this site does for the <a href="/functions/">function reference</a>.</li>
+<li><strong>Use its examples as tests.</strong> Each example names a package of <code>examples/</code>, a template and the expected output. Render the template with the language of the example and compare the DOM (attribute order and white space between tags are not significant, Annex A.1). When all examples pass in English and French, your functions agree with the reference.</li>
+</ol>
+<p>Start with the cheapest functions (<code>product</code>, <code>label</code>, <code>euros</code>, <code>mm</code>, <code>percent</code>), then <code>price</code>, <code>from</code>, <code>grid</code>, then the options, then the rest. An error must be visible in the document and counted in the report, and never replaced by a made-up amount (Part 3 §5.6).</p>
+<h2 id="4-the-conformance-suite">4. The conformance suite<a class="anchor" href="#4-the-conformance-suite" aria-label="#">#</a></h2>
+<p><code>conformance/0.2/print/</code> holds complete packages (Part 3 §15):</p>
+<ul>
+<li><code>valid/…</code>: a validator must accept them (no violation of P1 to P9), and a renderer must build and check them.</li>
+<li><code>invalid/rule-P*-…</code>: one package per rule, each refused for the single reason in its folder name: a hand-written amount (P1), a file of <code>print/</code> missing from the manifest (P3), a library whose hash differs (P5), a target that does not match the tariff (P7), a function called without its right (P8), an amount printed outside a mark (P9).</li>
+</ul>
+<p>A validator reports each violation with its rule number. P8 needs a static look at the templates: list the functions each model calls and compare with the rights it declares (the catalogue gives the rights of each function).</p>
+<h2 id="5-the-pdf-step">5. The PDF step<a class="anchor" href="#5-the-pdf-step" aria-label="#">#</a></h2>
+<p>Any engine that implements CSS Paged Media will do. It must read the size and margins from the CSS, print backgrounds, use the <strong>print</strong> media, and <strong>wait</strong> until <code>window.oqfReady === true</code> (Part 3 §10.1). Do not let it shrink the content to fit another paper. The reference implementation drives headless Chrome over the DevTools protocol (<code>Page.printToPDF</code> with <code>preferCSSPageSize</code>), and has been tested with Gotenberg and Paged.js; the <a href="/print/#engines">engines table</a> lists what each does and does not do. Two points matter:</p>
+<ul>
+<li>A <strong>table of contents with page numbers</strong> cannot use <code>target-counter()</code> in Chrome: make two passes. Print once, read the page of each link target from the PDF destinations, write the numbers in the HTML, print again.</li>
+<li>A <strong>grid wider than the paper</strong> is cut without a warning by every engine. This is why the check counts the amounts in the PDF.</li>
+</ul>
+<h2 id="6-the-check">6. The check<a class="anchor" href="#6-the-check" aria-label="#">#</a></h2>
+<p>The check proves that the document says what the tariff says (Part 3 §13). It does eight things; the first two are the heart:</p>
+<ol>
+<li><strong>Replay</strong>: for every element with <code>data-amount</code>, call your reader again from <code>data-product</code> and <code>data-input</code>, and compare to the cent. Zero difference.</li>
+<li><strong>Text of the PDF</strong>: extract the text (<code>pdftotext</code>) and find each printed amount, as many times as it is printed.</li>
+<li>No amount outside a mark; 4. links; 5. pages and sizes; 6. no raw identifiers; 7. hashes of <code>print/</code> and no network address; 8. no visible error.</li>
+</ol>
+<p>Write the report as JSON (Part 3 §13.2) and signal failure with a non-zero exit code. A document that fails the check must not be presented as a result of the module.</p>
+<h2 id="7-a-route-that-works">7. A route that works<a class="anchor" href="#7-a-route-that-works" aria-label="#">#</a></h2>
+<ol>
+<li>Load a package; read <code>print/manifest.json</code>; verify hashes. Pass the <code>valid/</code> and <code>invalid/</code> packages as a validator.</li>
+<li>Plug in your template engine and the layouts and blocks of §5.2. Render <code>price</code>, <code>from</code>, <code>grid</code> for one example; look at the HTML.</li>
+<li>Add functions until every example of <code>functions.json</code> passes in both languages.</li>
+<li>Add the Markdown pipeline and the short syntax; render the example catalogues.</li>
+<li>Add the PDF step and the check. Run it over the <a href="/print/gallery/">gallery</a> examples: they are the examples of <code>spec/examples/</code>, with 0 mismatch expected.</li>
+</ol>
+<p>Related guides: <a href="/guides/print-your-tariff/">print your tariff</a>, <a href="/guides/write-a-print-model/">write a print model</a>.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

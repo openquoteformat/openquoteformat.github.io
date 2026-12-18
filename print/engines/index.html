@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF engine capabilities · OpenQuote Format</title>
+<meta name="description" content="What each PDF engine (Chrome, Gotenberg, Paged.js) can do with an OpenQuote Format print document, capability by capability, as tested by the reference implementation.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/print/engines/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/print/engines/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/print/engines/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/print/engines/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="PDF engine capabilities · OpenQuote Format"><meta property="og:description" content="What each PDF engine (Chrome, Gotenberg, Paged.js) can do with an OpenQuote Format print document, capability by capability, as tested by the reference implementation."><meta property="og:url" content="https://openquoteformat.org/print/engines/">
+<meta property="og:image" content="https://openquoteformat.org/og-print.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/print/engines/","url":"https://openquoteformat.org/print/engines/","name":"PDF engine capabilities · OpenQuote Format","description":"What each PDF engine (Chrome, Gotenberg, Paged.js) can do with an OpenQuote Format print document, capability by capability, as tested by the reference implementation.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Print","item":"https://openquoteformat.org/print/"},{"@type":"ListItem","position":3,"name":"PDF engine capabilities","item":"https://openquoteformat.org/print/engines/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/" aria-current="page">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/print/engines/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/" aria-current="page">Print</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1>PDF engine capabilities</h1><p class="lead2">The specification does not name a PDF engine: any program that turns HTML and CSS Paged Media into PDF will do (Part 3 §8.6). This table is the result of the tests of the reference implementation. It is generated from the README of the print tool, so it is always the current one.</p><p>One document that uses every capability is printed by each engine, and one test per capability checks the PDF (<code>test/engines.test.js</code>). An engine that is not installed is skipped cleanly (Gotenberg: set <code>GOTENBERG_URL</code>; the tests never start or stop it).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Chrome</th>
+<th>Gotenberg</th>
+<th>Paged.js, then Chrome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mixed paper formats and named pages</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>no</strong>: every page takes the first size. Gap filled by a series of documents merged (<code>pages.json</code>, tested for every engine)</td>
+</tr>
+<tr>
+<td>Table of contents with page numbers</td>
+<td>yes (two passes)</td>
+<td>yes (two passes)</td>
+<td>yes, in <strong>one pass</strong> (<code>target-counter</code>)</td>
+</tr>
+<tr>
+<td>Running headers and footers (margin boxes)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>&quot;page n / N&quot;</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Long tables, header row repeated</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>no</strong> (known limit of Paged.js 0.4.3)</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Internal links</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>QR code (vector)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PDF form fields and calculations</td>
+<td>yes (post-processing with pdf-lib, the same for every engine)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Fonts (embedded, accents and symbols extracted)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Series of documents merged</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two gaps of Paged.js are kept as <code>todo</code> tests: they run, and tell when Paged.js fixes them. On the price list of the <code>showcase</code> example (546 amounts), the three engines found every amount in the PDF text; Paged.js cut the same document into 8 pages instead of 7 (its own pagination). <strong>Paged.js is worth using only to get a table of contents in one pass or when <code>target-counter</code> is needed; Chrome stays the default.</strong></p>
+
+<h2 id="out">Not in 0.2</h2><p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>The entry page print/index.html and its parameters in the fragment of the address (model, scope, range, product, selection, paper, lang, market, tax) are not part of 0.2. A reference implementation may offer such a page as an informative convenience; 0.2 does not define it (Part 3 §16).</span></p>
+<p class="meta-line">Source: README of the print tool: <a href="https://github.com/openquoteformat/tools/blob/main/print/README.md">tools/print/README.md</a> · <a href="/print/">Back to Print</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

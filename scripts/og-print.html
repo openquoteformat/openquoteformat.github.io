@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>og print</title>
+<!-- Social image of the print pages (1200 x 630). Shot by scripts/make-og-print.mjs; the query holds the language (?lang=fr) and the figures (f = functions, p = PDF files), computed there. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;background:#f2f4f7;color:#0f1b2a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;position:relative;
+ background-image:linear-gradient(rgba(31,79,191,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(31,79,191,.08) 1px,transparent 1px);background-size:32px 32px}
+.frame{position:absolute;inset:28px;border:3px solid #0f1b2a}
+.left{position:absolute;left:76px;top:84px;width:470px}
+.brand{font:600 22px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#1f4fbf}
+h1{font-size:64px;line-height:1.04;letter-spacing:-.03em;margin:26px 0 0;font-weight:760}
+h1 em{font-style:normal;color:#1f4fbf}
+p{font-size:25px;line-height:1.4;color:#51607a;margin:24px 0 0}
+.pages{position:absolute;right:64px;top:80px;display:flex;gap:16px;align-items:flex-start}
+.pages img{width:158px;height:auto;border:3px solid #0f1b2a;background:#fff;box-shadow:8px 8px 0 #cfd9ee}
+.pages img:nth-child(2){margin-top:44px}.pages img:nth-child(3){margin-top:12px}
+.tb{position:absolute;left:31px;right:31px;bottom:31px;height:70px;border-top:3px solid #0f1b2a;display:flex;align-items:center;padding:0 45px;font:600 20px ui-monospace,Menlo,monospace;background:#fff;gap:40px;color:#51607a}
+.tb b{color:#13734f}
+</style>
+<div class="frame"></div>
+<div class="left"><div class="brand">OpenQuote Format · 0.2</div>
+<h1 id="h">Print the price list. <em>Every price checked.</em></h1>
+<p id="p">An optional print module: layouts, PDF, and a check that replays every amount.</p></div>
+<div class="pages"><img src="../print/gallery/thumb/window-product-sheet-en.webp" alt=""><img src="../print/gallery/thumb/entrance-door-catalogue-en.webp" alt=""><img src="../print/gallery/thumb/roller-shutter-price-list-en.webp" alt=""></div>
+<div class="tb"><span id="t">functions</span><span id="t2">PDF</span><b id="t3">every amount replayed</b></div>
+<script>
+const q=new URLSearchParams(location.search),fr=q.get("lang")==="fr",f=q.get("f"),p=q.get("p"),$=i=>document.getElementById(i);
+$("t").textContent=f+(fr?" fonctions":" functions");$("t2").textContent=p+" PDF";
+if(fr){$("h").innerHTML="Imprimez le tarif. <em>Chaque prix vérifié.</em>";$("p").textContent="Un module d’impression facultatif : mises en page, PDF, et un contrôle qui rejoue chaque montant.";$("t3").textContent="chaque montant rejoué";document.querySelectorAll(".pages img").forEach(i=>i.src=i.src.replace("-en.webp","-fr.webp"))}
+</script>

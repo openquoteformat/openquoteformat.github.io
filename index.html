@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:title" content="OpenQuote Format: publish the price list once, every software prices it the same">
-<meta property="og:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.1 working draft.">
+<meta property="og:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.2 working draft, with an optional print module.">
 <meta property="og:url" content="https://openquoteformat.org/">
 <meta property="og:image" content="https://openquoteformat.org/og.png">
 <meta property="og:image:type" content="image/png">
@@ -25,17 +25,18 @@
 <meta property="og:image:alt" content="OpenQuote Format: a pergola with its dimensions and a title block reading 93 of 93 conformance cases pass">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenQuote Format: publish the price list once, every software prices it the same">
-<meta name="twitter:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.1 working draft.">
+<meta name="twitter:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.2 working draft, with an optional print module.">
 <meta name="twitter:image" content="https://openquoteformat.org/og.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
 <link rel="me" href="https://mastodon.social/@openquoteformat">
 <link rel="me" href="https://bsky.app/profile/openquoteformat.org">
 <link rel="me" href="https://x.com/openquoteformat">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/","logo":"https://openquoteformat.org/favicon.svg","sameAs":["https://github.com/openquoteformat","https://mastodon.social/@openquoteformat","https://bsky.app/profile/openquoteformat.org","https://x.com/openquoteformat"]},{"@type":"WebSite","@id":"https://openquoteformat.org/#site","name":"OpenQuote Format","alternateName":"OQF","url":"https://openquoteformat.org/","description":"Open format for configurable product price lists","inLanguage":["en","fr"],"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"WebPage","@id":"https://openquoteformat.org/","url":"https://openquoteformat.org/","name":"OpenQuote Format (OQF): an open format for configurable product price lists","description":"Open JSON format for configurable product price lists: options, rules, eco-contributions. Every software prices it the same, to the cent. Free viewer.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"},"primaryImageOfPage":"https://openquoteformat.org/og.png","about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"SoftwareApplication","@id":"https://openquoteformat.org/#viewer","name":"OpenQuote Format viewer","url":"https://openquoteformat.org/viewer/","description":"Open an OpenQuote Format price list in the browser, configure a product, see the price lines, the rules and a 3D preview. Free, works offline in one file.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"TechArticle","@id":"https://openquoteformat.org/#spec","headline":"OpenQuote Format 0.1 specification","name":"OpenQuote Format 0.1 specification","description":"The normative text of OpenQuote Format: products, properties, price grids and formulas, options, rules, components, eco-contributions, translations and conformance test cases.","version":"0.1","url":"https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@id":"https://openquoteformat.org/#org"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"Dataset","@id":"https://openquoteformat.org/#examples","name":"OpenQuote Format example price lists","description":"Fictitious configurable product price lists in OpenQuote Format (JSON), each with its test cases: windows, doors, roller and swing shutters, awnings, pergolas, gates, garage doors, blinds, kitchen and bathroom furniture, office benches, fitted wardrobes, bicycles and a car with trims and option packs. Suppliers and prices are fictitious.","url":"https://github.com/openquoteformat/spec/tree/main/examples","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://openquoteformat.org/#org"},"inLanguage":["en","fr","de"],"keywords":["price list","configurable products","CPQ","JSON","tarif","menuiserie"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://github.com/openquoteformat/spec/tree/main/examples"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/","logo":"https://openquoteformat.org/favicon.svg","sameAs":["https://github.com/openquoteformat","https://mastodon.social/@openquoteformat","https://bsky.app/profile/openquoteformat.org","https://x.com/openquoteformat"]},{"@type":"WebSite","@id":"https://openquoteformat.org/#site","name":"OpenQuote Format","alternateName":"OQF","url":"https://openquoteformat.org/","description":"Open format for configurable product price lists","inLanguage":["en","fr"],"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"WebPage","@id":"https://openquoteformat.org/","url":"https://openquoteformat.org/","name":"OpenQuote Format (OQF): an open format for configurable product price lists","description":"Open JSON format for configurable product price lists: options, rules, eco-contributions. Every software prices it the same, to the cent. Free viewer.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"},"primaryImageOfPage":"https://openquoteformat.org/og.png","about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"SoftwareApplication","@id":"https://openquoteformat.org/#viewer","name":"OpenQuote Format viewer","url":"https://openquoteformat.org/viewer/","description":"Open an OpenQuote Format price list in the browser, configure a product, see the price lines, the rules and a 3D preview. Free, works offline in one file.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"TechArticle","@id":"https://openquoteformat.org/#spec","headline":"OpenQuote Format 0.2 specification","name":"OpenQuote Format 0.2 specification","description":"The normative text of OpenQuote Format: products, properties, price grids and formulas, options, rules, components, eco-contributions, translations and conformance test cases.","version":"0.2","url":"https://openquoteformat.org/spec/0.2/","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@id":"https://openquoteformat.org/#org"},"publisher":{"@id":"https://openquoteformat.org/#org"}},{"@type":"Dataset","@id":"https://openquoteformat.org/#examples","name":"OpenQuote Format example price lists","description":"Fictitious configurable product price lists in OpenQuote Format (JSON), each with its test cases: windows, doors, roller and swing shutters, awnings, pergolas, gates, garage doors, blinds, kitchen and bathroom furniture, office benches, fitted wardrobes, bicycles and a car with trims and option packs. Suppliers and prices are fictitious.","url":"https://github.com/openquoteformat/spec/tree/main/examples","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@id":"https://openquoteformat.org/#org"},"inLanguage":["en","fr","de"],"keywords":["price list","configurable products","CPQ","JSON","tarif","menuiserie"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://github.com/openquoteformat/spec/tree/main/examples"}]}]}</script>
 <link rel="preload" as="image" href="/assets/screens/hero-pergola-light.webp" type="image/webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/screens/hero-pergola-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css">
 <script>/* First visit: follow the browser language, then always the visitor's own choice (EN | FR switcher). Never for bots or ?lang=. */
 (function(){try{
 if(/bot|crawl|spider|slurp|bing|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent)||/[?&]lang=/.test(location.search))return;
@@ -80,12 +81,11 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
     <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
     <nav class="main" aria-label="Main">
       <a href="#gallery">Products</a>
-      <a href="#demo">Live demo</a>
-      <a href="#examples">Examples</a>
-      <a href="#formats">Formats</a>
-      <a href="#proof">Proof</a>
-      <a href="#import">Import</a>
-      <a href="#start" class="keep">Use it</a>
+      <a href="/spec/">Spec</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/" class="keep">Viewer</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
     </nav>
@@ -96,7 +96,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="badge"><i aria-hidden="true"></i>OQF · 0.1 working draft</p>
+      <p class="badge"><i aria-hidden="true"></i>OQF · 0.2 working draft · with the print module</p>
       <h1>Publish the price list once. <em>Every</em> software computes the same price.</h1>
       <p class="lead">OpenQuote Format (OQF) is an open JSON format for configurable products: sizes, options, rules, eco-contributions, translations. The test cases travel with the price list, so any program can prove it gets the price to the cent.</p>
       <div class="btns">
@@ -118,6 +118,23 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
         <div class="pass"><span>Conformance cases</span><b>93 of 93 pass</b></div>
       </div>
     </figure>
+  </div>
+</section>
+
+<section id="print-home" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span class="new-badge">0.2</span>New: the print module</p>
+      <h2>Print the price list, the product sheet, the catalogue</h2>
+      <p class="sub">Version 0.2 adds an optional print module: classic, modern, inventive, catalogue or dense layouts, in English and French, as PDF. Every printed price is asked of the reader, then replayed by a check. 39 functions, each documented with its rendered examples.</p>
+    </div>
+    <div class="gstrip"><a href="/print/gallery/#entrance-door-price-list-en"><img src="/print/gallery/thumb/entrance-door-price-list-en.webp" width="496" height="702" loading="lazy" decoding="async" alt="First page of the PDF: Entrance door, Price list"><span>Entrance door</span><small>Classic · A4 portrait</small></a><a href="/print/gallery/#window-price-list-en"><img src="/print/gallery/thumb/window-price-list-en.webp" width="496" height="702" loading="lazy" decoding="async" alt="First page of the PDF: Window, Price list"><span>Window</span><small>Modern · A4 portrait</small></a><a href="/print/gallery/#pergola-price-list-en"><img src="/print/gallery/thumb/pergola-price-list-en.webp" width="702" height="496" loading="lazy" decoding="async" alt="First page of the PDF: Pergola with screens, Price list"><span>Pergola with screens</span><small>Inventive · A3 landscape</small></a><a href="/print/gallery/#office-bench-price-list-en"><img src="/print/gallery/thumb/office-bench-price-list-en.webp" width="496" height="702" loading="lazy" decoding="async" alt="First page of the PDF: Office bench, Price list"><span>Office bench</span><small>Dense list · A4 portrait</small></a></div>
+    <div class="btns">
+      <a class="btn btn-primary" href="/print/gallery/">Print gallery</a>
+      <a class="btn" href="/print/">How printing works</a>
+      <a class="btn" href="/functions/">Function reference</a>
+      <a class="btn" href="/spec/0.2/">Specification 0.2</a>
+    </div>
   </div>
 </section>
 
@@ -569,7 +586,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
     <div class="head">
       <p class="eyebrow">What a package holds</p>
       <h2>Everything a program needs to quote a configurable product</h2>
-      <p class="sub">Tags give the section of the specification: <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a>.</p>
+      <p class="sub">Tags give the section of the specification: <a href="/spec/0.2/part-1/">OQF 0.2</a>.</p>
     </div>
     <div class="features">
       <div class="feat"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span class="ref">§7, §9</span><h3>Price grids and formulas</h3><p>Dimensions, per m², percentages, minimums, rounding, on request, net lines.</p></div>
@@ -689,7 +706,7 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
     </div>
     <div class="two">
       <div><h3>Implementation promise</h3><p>Anyone may implement the specification (readers, writers, converters, validators; closed or open source) free of charge, and the maintainer will not assert any rights against conforming implementations. The name and the conformance label remain controlled: use them to say “reads OpenQuote Format 0.1”, not to imply endorsement. See <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
-        <p>The specification is written in English, the only normative version. Read it here: <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">oqf-0.1.md</a></p></div>
+        <p>The specification is written in English, the only normative version. Read it here: <a href="/spec/0.2/part-1/">OQF 0.2</a></p></div>
       <div><h3>Licences for the code</h3><p>The tools, the agent kit and the 3D engine are dual-licensed: AGPL-3.0-only, or a commercial licence for organisations that want to use the code in closed-source products or services. Personal use and small open-source projects stay free under the AGPL.</p><p>Questions, feedback, commercial licence: <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
     </div>
   </div>
@@ -698,10 +715,11 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--ink)">OpenQuote Format</b><br>0.1 working draft. The format may still change before 1.0.</div>
+    <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2, with an optional print module. The format may still change before 1.0.</div>
     <ul>
       <li>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
       <li>Tools, agent kit, 3D engine: AGPL-3.0 or commercial</li>
+      <li><a href="/spec/0.2/">Specification 0.2</a> · <a href="/print/gallery/">Print</a> · <a href="/functions/">Functions</a> · <a href="/guides/">Guides</a></li>
       <li><a href="/agreements/">Supplier agreements</a></li>
       <li><a href="/dealer-conditions/">Dealer conditions</a></li>
       <li><a href="https://github.com/openquoteformat">GitHub</a></li>

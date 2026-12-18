@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Écrire un lecteur · OpenQuote Format</title>
+<meta name="description" content="Pour un éditeur de logiciel qui veut qu’un outil de devis, un configurateur ou un site marchand lise OpenQuote Format. La spécification est la règle ; ce guide est un chemin pour la parcourir.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/implementing-a-reader/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/implementing-a-reader/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/implementing-a-reader/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/implementing-a-reader/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Écrire un lecteur · OpenQuote Format"><meta property="og:description" content="Pour un éditeur de logiciel qui veut qu’un outil de devis, un configurateur ou un site marchand lise OpenQuote Format. La spécification est la règle ; ce guide est un chemin pour la parcourir."><meta property="og:url" content="https://openquoteformat.org/fr/guides/implementing-a-reader/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/implementing-a-reader/","url":"https://openquoteformat.org/fr/guides/implementing-a-reader/","name":"Écrire un lecteur · OpenQuote Format","description":"Pour un éditeur de logiciel qui veut qu'un outil de devis, un configurateur ou un site marchand lise OpenQuote Format. La spécification est la règle ; ce guide est un chemin pour la parcourir.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Écrire un lecteur","item":"https://openquoteformat.org/fr/guides/implementing-a-reader/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/implementing-a-reader/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-ce-que-fait-un-lecteur":"1-what-a-reader-does","2-les-six-pièces":"2-the-six-pieces","3-ordre-de-travail":"3-order-of-work","4-pièges":"4-traps","5-ce-qui-entoure-le-prix":"5-the-parts-around-the-price","6-dire-quon-est-conforme":"6-saying-that-you-conform"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-ce-que-fait-un-lecteur">1. Ce que fait un lecteur</a></li><li><a href="#2-les-six-pièces">2. Les six pièces</a></li><li><a href="#3-ordre-de-travail">3. Ordre de travail</a></li><li><a href="#4-pièges">4. Pièges</a></li><li><a href="#5-ce-qui-entoure-le-prix">5. Ce qui entoure le prix</a></li><li><a href="#6-dire-quon-est-conforme">6. Dire qu’on est conforme</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="écrire-un-lecteur">Écrire un lecteur</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-reader.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>Guide, non normatif. English : <a href="/guides/implementing-a-reader/">implementing-a-reader.md</a></p>
+</blockquote>
+<p>Pour un éditeur de logiciel qui veut qu’un outil de devis, un configurateur ou un site marchand lise OpenQuote Format. La spécification est la règle ; ce guide est un chemin pour la parcourir.</p>
+<h2 id="1-ce-que-fait-un-lecteur">1. Ce que fait un lecteur<a class="anchor" href="#1-ce-que-fait-un-lecteur" aria-label="#">#</a></h2>
+<pre><code>tariff ──▶ load ──▶ validate ──▶ ┐
+                                 ├──▶ evaluate ──▶ result ──▶ your screens, your documents
+user's choices (input) ─────────▶ ┘                      └──▶ order (Part 2)
+</code></pre>
+<p>Un lecteur ne garde jamais un état calculé. Il garde ce que l’utilisateur a explicitement choisi, et il recalcule après chaque changement. Le calcul est une fonction pure (partie 1 §11) : c’est ce qui met deux lecteurs d’accord.</p>
+<p>Tout ce qui touche à l’affichage vous appartient : listes ou vignettes, ordre des questions, images, 3D.</p>
+<h2 id="2-les-six-pièces">2. Les six pièces<a class="anchor" href="#2-les-six-pièces" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pièce</th>
+<th>Spécification</th>
+<th>Taille dans le lecteur de référence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombres décimaux</td>
+<td>partie 1 §2.2</td>
+<td>petite ; prenez une bibliothèque décimale si votre langage en a une bonne</td>
+</tr>
+<tr>
+<td>Analyse et calcul des expressions</td>
+<td>partie 1 §8</td>
+<td>la grammaire tient sur une page ; une vingtaine de fonctions</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>partie 1 §7</td>
+<td>recherche dans une grille selon trois modes, lignes à clé</td>
+</tr>
+<tr>
+<td>Définition effective</td>
+<td>partie 1 §4.1, §5.2</td>
+<td>fusion des blocs, valeurs tirées d’une table</td>
+</tr>
+<tr>
+<td>Calcul</td>
+<td>partie 1 §11, §6, §9, §10, §12</td>
+<td>le cœur : passes, composants, messages, lignes</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>partie 1 §15</td>
+<td>la partie la plus longue ; vous pouvez commencer avec le valideur de référence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le lecteur de référence (<code>reference/reader/</code>) fait environ 4 000 lignes de JavaScript, sans dépendance. Lisez-le quand le texte vous laisse un doute, et signalez ce doute : c’est le texte qu’il faut rendre clair, pas le code qu’il faut recopier.</p>
+<h2 id="3-ordre-de-travail">3. Ordre de travail<a class="anchor" href="#3-ordre-de-travail" aria-label="#">#</a></h2>
+<ol>
+<li><strong>Nombres et expressions.</strong> Testez-les seuls : chaque ligne des tableaux de la partie 1 §8.3 et §8.6 est un test.</li>
+<li><strong>Un produit sans composant.</strong> <code>examples/roller-shutter</code> : défauts, valeurs proposées, lignes. Passez ses 8 cas.</li>
+<li><strong>Messages et étapes.</strong> Propriétés obligatoires, bornes, règles, étape de commande.</li>
+<li><strong>Composants.</strong> <code>examples/pergola</code>, puis <code>examples/bicycle</code> pour trois niveaux.</li>
+<li><strong>La suite de conformité.</strong> <code>conformance/0.1/</code> : accepter et calculer les tarifs valides, refuser les invalides.</li>
+<li><strong>Commandes</strong> (niveau 2). Écrivez une commande pour une configuration, contrôlez-la avec le lecteur de référence : <code>oqf order</code>.</li>
+</ol>
+<h2 id="4-pièges">4. Pièges<a class="anchor" href="#4-pièges" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Piège</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombres binaires à virgule flottante</td>
+<td>Jamais, nulle part dans un calcul. <code>0.1 + 0.2</code> doit donner <code>0.3</code></td>
+</tr>
+<tr>
+<td>Arrondir le total</td>
+<td>Arrondir chaque ligne d’abord, additionner ensuite (partie 1 §9.3)</td>
+</tr>
+<tr>
+<td>Ramener une dimension aux bornes</td>
+<td>Une valeur hors limites est gardée et signalée, jamais corrigée (partie 1 §11.3)</td>
+</tr>
+<tr>
+<td>Choisir « la première valeur »</td>
+<td>Seulement quand le tarif dit <code>{ &quot;first&quot;: true }</code> (partie 1 §5.5)</td>
+</tr>
+<tr>
+<td>Oublier un choix devenu impossible</td>
+<td>Gardez la saisie de l’utilisateur ; elle s’applique de nouveau quand elle redevient possible</td>
+</tr>
+<tr>
+<td>Prendre <code>null</code> pour zéro ou pour faux dans un calcul</td>
+<td><code>null</code> reste <code>null</code> ; seules les conditions le lisent comme « pas vrai » (partie 1 §8.3)</td>
+</tr>
+<tr>
+<td>Calculer une propriété une seule fois</td>
+<td>Les passes se répètent jusqu’à ce que plus rien ne change (partie 1 §11.2)</td>
+</tr>
+<tr>
+<td>Un prix manquant affiché à 0</td>
+<td>Il bloque, avec <code>price-unavailable</code> (partie 1 §9.3)</td>
+</tr>
+<tr>
+<td>Montrer les lignes du revendeur au client final</td>
+<td>Gardez à part <code>visibility: dealer</code> (partie 1 §9.5)</td>
+</tr>
+<tr>
+<td>Ajouter une ligne eco au total, ou lui appliquer le coefficient du revendeur</td>
+<td>Elle est hors des totaux et répercutée au même montant (partie 1 §9.7, §13)</td>
+</tr>
+<tr>
+<td>Donner un repli à une variante qui vaut <code>false</code></td>
+<td><code>false</code> veut dire « aucune description », exprès (partie 1 §2.6)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-ce-qui-entoure-le-prix">5. Ce qui entoure le prix<a class="anchor" href="#5-ce-qui-entoure-le-prix" aria-label="#">#</a></h2>
+<p>Quand le calcul des prix marche, ajoutez ce que les programmes demandent. Chaque point a une règle courte et testable ; le lecteur de référence (<code>describe.js</code>, <code>visual-diff.js</code>, <code>evaluate.js</code>, <code>conditions.js</code>) en montre une réalisation.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Ce que fait votre lecteur</th>
+<th>À tester avec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Descriptions</strong> (§2.6)</td>
+<td>Offrir <code>describe(item, variante, langue)</code>. Un texte répond pour toutes les variantes ; dans un ensemble de variantes, un texte est la réponse, <code>false</code> veut dire « aucune description » sans repli, une variante absente ou <code>null</code> se replie sur <code>default</code> ; un texte indexé par langue suit l’ordre des libellés du §2.3. Une description n’est jamais recopiée dans le résultat.</td>
+<td>les tests unitaires du lecteur de référence</td>
+</tr>
+<tr>
+<td><strong>Locales et repli</strong> (§2.3, §2.7)</td>
+<td>N’accepter que les balises du §2.7 (<code>fr</code>, <code>fr-BE</code>, <code>zh-Hant-TW</code> : langue en minuscules de l’ISO 639-1, pays en majuscules de l’ISO 3166-1, trait d’union) et refuser <code>fr_BE</code>, <code>FR-be</code>, <code>BEL</code>, <code>EU</code>, <code>UK</code>, <code>419</code>. Chercher un texte par la demande, ses troncatures (<code>fr-Latn-BE</code>, <code>fr-Latn</code>, <code>fr</code>), la langue par défaut et ses troncatures, la première de <code>languages</code> qui a un texte, la plus petite balise ; comparer les balises sans tenir compte de la casse.</td>
+<td><code>conformance/0.1/valid/translation-catalogues</code></td>
+</tr>
+<tr>
+<td><strong>Catalogues de traduction</strong> (§2.8)</td>
+<td>Charger exactement les fichiers que <code>tariff.translations</code> déclare (un absent est une erreur, un non déclaré un avertissement) ; vérifier la grammaire des clés (des identifiants, jamais d’indices) ; à chaque étape de la recherche une entrée de catalogue l’emporte sur le texte en ligne de la même balise ; les couches tardives l’emportent sur les précédentes ; <code>p.label</code> et les expressions ne lisent jamais un catalogue ; un catalogue ne change aucun montant, aucune règle, aucune empreinte. Offrir les listes d’extraction et de manques par locale.</td>
+<td><code>conformance/0.1/valid/translation-catalogues</code>, les invalides <code>rule-11-translation-*</code></td>
+</tr>
+<tr>
+<td><strong>Messages à arguments</strong> (§2.9)</td>
+<td>Lire un texte sans argument typé par la règle simple <code>{chemin}</code>, un texte qui en a un comme de l’ICU (<code>plural</code>, <code>selectordinal</code>, <code>select</code>, <code>number</code>), avec les règles de pluriel et les formats de nombre de la locale sous laquelle le texte a été trouvé (ta bibliothèque ICU, <code>Intl.PluralRules</code>) ; une branche <code>other</code> est obligatoire. Les résultats gardent des montants et des dates bruts : le formatage est l’affaire du programme.</td>
+<td><code>conformance/0.1/valid/message-formatting</code></td>
+</tr>
+<tr>
+<td><strong>Marchés</strong> (§2.7, §3.1)</td>
+<td>Lire <code>market</code> dans l’entrée, à défaut <code>defaultMarket</code>, à défaut <code>null</code> ; <code>market</code> est un nom réservé ; appliquer les restrictions <code>markets</code> avec leur <code>mode</code> (<code>hide</code>, <code>block</code>, <code>warn</code>), les ignorer toutes quand le marché est <code>null</code>, ne jamais assouplir le mode d’un parent.</td>
+<td><code>conformance/0.1/valid/market-restrictions</code></td>
+</tr>
+<tr>
+<td><strong>Arbre des gammes</strong> (§3)</td>
+<td>Une gamme contient des produits ou des sous-gammes, jamais les deux ; <code>display</code> n’est qu’une indication. Ne construisez pas un menu figé à deux niveaux.</td>
+<td><code>conformance/0.1/valid/ranges-descriptions-visual</code></td>
+</tr>
+<tr>
+<td><strong>Mesures</strong> (§4.4)</td>
+<td>Les évaluer après les composants et avant les lignes. La valeur d’un article est sa valeur propre plus les totaux des exemplaires de ses composants ; un <code>null</code> rend la valeur et le total <code>null</code>, jusqu’aux parents. Les nombres sont exacts, non arrondis.</td>
+<td><code>conformance/0.1/valid/measures</code></td>
+</tr>
+<tr>
+<td><strong>Performances et certifications</strong> (§4.5, §4.6)</td>
+<td>Évaluer les performances juste après les mesures : un nombre, un texte ou <code>null</code> (un booléen vaut <code>null</code>), rien d’additionné, un exemplaire rapporte les siennes. <code>performance.&lt;id&gt;</code> est lisible par les règles, les lignes, les marqueurs, <code>orderCode</code> et <code>visual</code>, pas par les définitions de propriétés, les membres de composants, les mesures ni les autres performances. Une certification s’applique quand son <code>when</code> est absent ou vrai ; celles du fournisseur et des gammes sont statiques et ne sont dans aucun résultat. Ne jamais lire l’horloge pour <code>validTo</code>.</td>
+<td><code>conformance/0.1/valid/performances-certifications</code></td>
+</tr>
+<tr>
+<td><strong>Contribution écologique</strong> (§9.7)</td>
+<td>Garder les lignes eco hors de <code>unitTotal</code>, <code>total</code> et de toute base de pourcentage. Ajouter une entrée par éco-organisme dans <code>eco</code>, avec <code>unitAmount</code> (lignes propres plus exemplaires) et <code>total</code> (<code>unitAmount</code> × <code>quantity</code>).</td>
+<td><code>conformance/0.1/valid/eco-schemes</code></td>
+</tr>
+<tr>
+<td><strong>Conditions du revendeur</strong> (§13)</td>
+<td>Une ligne eco reçoit <code>purchase = sale = montant</code> : ni remise ni coefficient. Garder les lignes eco hors des totaux d’achat et de vente.</td>
+<td><code>oqf</code> avec un fichier de conditions</td>
+</tr>
+<tr>
+<td><strong>Couches de conditions</strong> (§13.4)</td>
+<td>Plusieurs documents : les trier fournisseur, programme, revendeur (tri stable), multiplier toutes leurs remises sur le montant non arrondi, puis les accords, puis arrondir une fois ; le coefficient est le dernier donné pour le code. Les refuser toutes si l’une est hors de sa période ou d’un autre fournisseur. Une liste donne <code>layers</code> sur les lignes et <code>purchaseByLayer</code> sur les articles ; un document seul ne donne ni l’un ni l’autre.</td>
+<td><code>conformance/0.1/valid/conditions-layers</code>, <code>conformance/0.1/invalid-conditions</code></td>
+</tr>
+<tr>
+<td><strong>Restrictions</strong> (§13.3)</td>
+<td>Elles agissent pendant le calcul, non sur les prix : une valeur <code>hide</code> ou <code>block</code> n’est pas permise, donc aucun défaut ne la choisit ; une saisie qui force une option ou une valeur restreinte est refusée avec le message <code>restricted</code> (erreur), jamais chiffrée et jamais écartée en silence. Le mode le plus strict l’emporte. Une restriction avec une période demande la date du programme.</td>
+<td><code>conformance/0.1/valid/dealer-restrictions</code>, <code>conformance/0.1/invalid-conditions</code></td>
+</tr>
+<tr>
+<td><strong>Accords particuliers</strong> (§13.1)</td>
+<td>Arrondissez <strong>une seule fois</strong> : les remises des conditions, puis les étapes des accords, sur le montant non arrondi. La date, les codes, le revendeur et les groupes viennent du programme, jamais de l’horloge. Une ligne nette ne reçoit aucune remise ; exclusif d’abord, puis le meilleur d’un groupe, puis le premier prix net ou la première gratuité. Gardez la trace (<code>benefits</code>, <code>agreements</code>).</td>
+<td><code>examples/supplier-agreements/scenarios.json</code></td>
+</tr>
+<tr>
+<td><strong>Catégorie de taxe</strong> (§9.8)</td>
+<td>Recopier <code>taxCategory</code> de la ligne, de la propriété ou de la valeur (la valeur l’emporte) vers la ligne du résultat. Ne calculer aucune taxe.</td>
+<td>les tests unitaires</td>
+</tr>
+<tr>
+<td><strong>Visuel</strong> (§12.1)</td>
+<td>Évaluer chaque chaîne de <code>visual</code> comme une expression, parcourir objets et tableaux, garder <code>type</code>, <code>supplier</code> et <code>model</code> comme textes littéraux, fusionner les blocs membre par membre (le membre suivant remplace le précédent en entier). Donner à chaque exemplaire de composant le <code>visual</code> de son propre produit.</td>
+<td><code>conformance/0.1/valid/ranges-descriptions-visual</code></td>
+</tr>
+<tr>
+<td><strong>Changements du visuel</strong> (§12.2)</td>
+<td><code>diffVisual(résultatPrécédent, résultatSuivant)</code> renvoie un JSON Patch (<code>add</code>, <code>remove</code>, <code>replace</code>) sur <code>{ visual, components }</code>, avec des chemins comme <code>/components/&lt;id&gt;/&lt;index&gt;/visual/...</code>. Un patch vide veut dire rien à redessiner.</td>
+<td>les tests unitaires</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un moteur de rendu choisit son dessin d’après le chemin <code>type</code>, par le plus long préfixe qu’il connaît, et lit les membres que le <a href="https://github.com/openquoteformat/spec/blob/main/profiles/README.fr.md">profil</a> de ce type recommande.</p>
+<h2 id="6-dire-quon-est-conforme">6. Dire qu’on est conforme<a class="anchor" href="#6-dire-quon-est-conforme" aria-label="#">#</a></h2>
+<p>Passez les exemples et la suite de conformité, gardez la sortie, et donnez le niveau (partie 0 §4) : niveau 1 pour le chiffrage, niveau 2 avec les commandes. Quand votre lecteur et le lecteur de référence ne sont pas d’accord sur un tarif, l’un des deux a tort ou le texte n’est pas clair : signalez-le avec le tarif et l’entrée.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imprimer votre tarif · OpenQuote Format</title>
+<meta name="description" content="Pour un fournisseur, un revendeur ou un éditeur de logiciel qui a un tarif OpenQuote Format et veut une liste de prix, une fiche produit ou un catalogue en PDF, en une ou plusieurs langues, avec des prix qui ne peuvent pas s’éc…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/print-your-tariff/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/print-your-tariff/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/print-your-tariff/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/print-your-tariff/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Imprimer votre tarif · OpenQuote Format"><meta property="og:description" content="Pour un fournisseur, un revendeur ou un éditeur de logiciel qui a un tarif OpenQuote Format et veut une liste de prix, une fiche produit ou un catalogue en PDF, en une ou plusieurs langues, avec des prix qui ne peuvent pas s’éc…"><meta property="og:url" content="https://openquoteformat.org/fr/guides/print-your-tariff/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/print-your-tariff/","url":"https://openquoteformat.org/fr/guides/print-your-tariff/","name":"Imprimer votre tarif · OpenQuote Format","description":"Pour un fournisseur, un revendeur ou un éditeur de logiciel qui a un tarif OpenQuote Format et veut une liste de prix, une fiche produit ou un catalogue en PDF, en une ou plusieurs langues, avec des prix qui ne peuvent pas s'éc…","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Imprimer votre tarif","item":"https://openquoteformat.org/fr/guides/print-your-tariff/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/print-your-tariff/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-ce-que-vous-obtenez":"1-what-you-get","2-ce-quil-faut":"2-what-you-need","3-imprimer-un-exemple-en-trois-commandes":"3-print-an-example-in-three-commands","4-lire-le-verdict":"4-read-the-verdict","5-tout-imprimer-dun-coup":"5-print-everything-the-package-offers","6-imprimer-votre-propre-tarif":"6-print-your-own-tariff"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-ce-que-vous-obtenez">1. Ce que vous obtenez</a></li><li><a href="#2-ce-quil-faut">2. Ce qu’il faut</a></li><li><a href="#3-imprimer-un-exemple-en-trois-commandes">3. Imprimer un exemple en trois commandes</a></li><li><a href="#4-lire-le-verdict">4. Lire le verdict</a></li><li><a href="#5-tout-imprimer-dun-coup">5. Tout imprimer d’un coup</a></li><li><a href="#6-imprimer-votre-propre-tarif">6. Imprimer votre propre tarif</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="imprimer-votre-tarif">Imprimer votre tarif</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/print-your-tariff.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/spec/0.2/part-3/">partie 3, Impression</a> et dans la <a href="/fr/spec/0.2/annex-a/">référence des fonctions</a>.</p>
+</blockquote>
+<p>Pour un fournisseur, un revendeur ou un éditeur de logiciel qui a un tarif OpenQuote Format et veut une <strong>liste de prix, une fiche produit ou un catalogue en PDF</strong>, en une ou plusieurs langues, avec des prix qui ne peuvent pas s’écarter du tarif.</p>
+<h2 id="1-ce-que-vous-obtenez">1. Ce que vous obtenez<a class="anchor" href="#1-ce-que-vous-obtenez" aria-label="#">#</a></h2>
+<p>Un paquet qui porte un dossier <code>print/</code> (partie 3 §2) peut être imprimé. Le dossier contient des <strong>modèles d’impression</strong> : gabarits, pages Markdown, styles, polices, images. Un modèle ne contient jamais un prix. Il contient des balises comme <code>{% grid %}</code> ou <code>{% price %}</code> qui <strong>interrogent le lecteur</strong> pour obtenir le montant au moment où le document est fabriqué, et qui marquent chaque montant écrit. À la fin, un <strong>contrôle</strong> rejoue chaque montant imprimé auprès du lecteur et le cherche dans le texte du PDF.</p>
+<pre><code>tarif + modèle print/ ──▶ build ──▶ HTML ──▶ pdf ──▶ PDF ──▶ check ──▶ « tous les montants concordent »
+        (le lecteur répond à chaque prix)       (un moteur)      (rejeu + texte du PDF)
+</code></pre>
+<p>Si le fournisseur change le tarif et réimprime, les chiffres suivent. Si un modèle contient un montant tapé à la main, le contrôle le dit (règle P9).</p>
+<h2 id="2-ce-quil-faut">2. Ce qu’il faut<a class="anchor" href="#2-ce-quil-faut" aria-label="#">#</a></h2>
+<ul>
+<li>Node 22 ou plus, et les deux dépôts côte à côte : <code>spec</code> (les exemples) et <code>tools</code> (le lecteur et l’outil d’impression).</li>
+<li><code>cd tools/print &amp;&amp; npm install</code> (une fois). Dépendances de l’outil : LiquidJS, markdown-it, pdf-lib, une bibliothèque de QR code.</li>
+<li>Google Chrome ou Chromium pour le PDF (définissez <code>OQF_CHROME</code> s’il n’est pas trouvé), et <code>pdftotext</code> et <code>pdfinfo</code> (poppler) pour le contrôle.</li>
+</ul>
+<p>Gotenberg (un serveur de conversion au-dessus de Chromium) et Paged.js (inclus dans l’outil) sont des moteurs facultatifs ; Chrome est le moteur par défaut.</p>
+<h2 id="3-imprimer-un-exemple-en-trois-commandes">3. Imprimer un exemple en trois commandes<a class="anchor" href="#3-imprimer-un-exemple-en-trois-commandes" aria-label="#">#</a></h2>
+<p>Les exemples de <code>spec/examples/</code> qui portent un dossier <code>print/</code> (une liste de prix classique, une fiche produit moderne, un catalogue, en français et en anglais) sont le moyen le plus rapide de voir la chaîne fonctionner. Lancez ces commandes depuis <code>tools/reader</code> :</p>
+<pre><code>node bin/oqf.js print build ../../spec/examples/roller-shutter price-list --language fr --out /tmp/volets
+node bin/oqf.js print pdf   /tmp/volets --out /tmp/volets/price-list.pdf
+node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/volets --pdf /tmp/volets/price-list.pdf
+</code></pre>
+<ol>
+<li><strong><code>build</code></strong> lit le paquet et le modèle, demande chaque montant au lecteur, et écrit <code>main.html</code>, les images et <code>report.json</code> dans <code>--out</code>.</li>
+<li><strong><code>pdf</code></strong> transforme le HTML en PDF. Le papier et les marges viennent du CSS du modèle (<code>@page</code>).</li>
+<li><strong><code>check</code></strong> rejoue chaque montant et le compare au centime, cherche chaque montant dans le texte du PDF, et se termine par <code>check: OK</code>, ou par le code de sortie 3 et la liste des écarts.</li>
+</ol>
+<p>Autres modèles du même paquet : <code>product-sheet</code>, <code>catalogue</code>. Autre langue : <code>--language en</code>. Autre papier : <code>--paper A3-landscape</code>, pour un modèle dont le manifeste déclare ce papier dans <code>formats</code> (règle P6 ; l’exemple pergola déclare l’A3 paysage, le volet roulant non).</p>
+<p>Ouvrez <code>main.html</code> dans un navigateur pour voir la version écran ; <code>oqf print preview &lt;paquet&gt;</code> sert un aperçu en direct des pages Markdown pendant que vous les écrivez.</p>
+<h2 id="4-lire-le-verdict">4. Lire le verdict<a class="anchor" href="#4-lire-le-verdict" aria-label="#">#</a></h2>
+<p><code>report.json</code> et la sortie de <code>check</code> suivent la partie 3 §13.2. Le contrôle réussit quand ces listes sont vides : <code>replay.mismatches</code> (un montant que le lecteur ne donne plus), <code>pdf.missing</code> (un montant absent du PDF, par exemple une grille coupée par le moteur), <code>unmarked</code> (un nombre suivi d’un symbole monétaire hors d’une marque), <code>links.broken</code>, <code>hashes.bad</code> (un fichier de <code>print/</code> qui n’est pas celui du manifeste du paquet) et <code>errors</code> (une erreur visible dans la page).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Le contrôle dit</th>
+<th>En général</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mismatches</code></td>
+<td>le tarif a changé depuis la fabrication du HTML : refaire le build</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>un tableau est plus large que le papier : paysage, page A3 nommée, ou style <code>dense</code> (partie 3 §8.5)</td>
+</tr>
+<tr>
+<td><code>unmarked</code></td>
+<td>un montant a été tapé dans un gabarit : utiliser <code>{% price %}</code> ou le déclarer avec <code>{% manual %}</code> (partie 3 §7.4)</td>
+</tr>
+<tr>
+<td><code>hashes.bad</code></td>
+<td>un fichier de <code>print/</code> a changé : inscrire son nouveau <code>sha256</code> dans le manifeste du paquet (règle P3)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-tout-imprimer-dun-coup">5. Tout imprimer d’un coup<a class="anchor" href="#5-tout-imprimer-dun-coup" aria-label="#">#</a></h2>
+<p><code>oqf print validate &lt;paquet&gt;</code> vérifie les règles P1 à P9 de la partie 3 §15 sur le dossier <code>print/</code>. Pour fabriquer tous les modèles de tous les exemples dans les deux langues, avec le contrôle, utilisez le script de l’outil d’impression :</p>
+<pre><code>node ../print/bin/render-examples.mjs /tmp/galerie --engines chrome --languages en,fr
+</code></pre>
+<p>Le résultat est la <a href="/fr/print/gallery/">galerie</a> de ce site : un PDF par exemple, par modèle et par langue.</p>
+<h2 id="6-imprimer-votre-propre-tarif">6. Imprimer votre propre tarif<a class="anchor" href="#6-imprimer-votre-propre-tarif" aria-label="#">#</a></h2>
+<ol>
+<li>Copiez le dossier <code>print/</code> de l’exemple le plus proche dans votre paquet, avec le modèle que vous préférez. Choisissez un style dans la <a href="/fr/print/gallery/">galerie</a>.</li>
+<li>Dans <code>print/manifest.json</code>, mettez dans <code>target.tariff</code> l’identifiant de votre tarif et dans <code>target.versions</code> les versions qu’il accepte (règle P7).</li>
+<li>Remplacez les produits nommés dans les gabarits (<code>vr_alu37</code>, …) par les vôtres : la <a href="/fr/functions/">référence des fonctions</a> dit ce que prend chaque balise.</li>
+<li>Mettez votre logo et vos polices dans <code>print/images/</code> et <code>print/fonts/</code> ; ce sont des fichiers du paquet, jamais des adresses (règle P2).</li>
+<li>Listez chaque fichier de <code>print/</code> avec son <code>sha256</code> dans <code>files</code> du manifeste du paquet, et ajoutez <code>&quot;modules&quot;: [&quot;print&quot;]</code> (partie 1 §1.1).</li>
+<li>Lancez <code>oqf print validate</code>, puis build, pdf et check comme ci-dessus.</li>
+</ol>
+<p>Ensuite : <a href="/fr/guides/write-a-print-model/">écrire un modèle d’impression</a>, ou <a href="/fr/guides/implementing-a-print-renderer/">écrire un moteur de rendu</a> si vous faites du logiciel.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

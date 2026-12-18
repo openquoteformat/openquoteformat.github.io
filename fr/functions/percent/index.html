@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>percent · Référence des fonctions · OpenQuote Format</title>
+<meta name="description" content="Un pourcentage, avec seulement les décimales utiles.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/functions/percent/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/percent/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/percent/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/percent/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="percent · Référence des fonctions · OpenQuote Format"><meta property="og:description" content="Un pourcentage, avec seulement les décimales utiles."><meta property="og:url" content="https://openquoteformat.org/fr/functions/percent/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/functions/percent/","url":"https://openquoteformat.org/fr/functions/percent/","name":"percent · Référence des fonctions · OpenQuote Format","description":"Un pourcentage, avec seulement les décimales utiles.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Référence des fonctions","item":"https://openquoteformat.org/fr/functions/"},{"@type":"ListItem","position":3,"name":"percent","item":"https://openquoteformat.org/fr/functions/percent/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/" aria-current="page">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/functions/percent/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/" aria-current="page">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/functions/">← Toutes les fonctions</a></p><h1><code>percent</code></h1><div class="chips"><span class="pill filter">filtre</span><span class="pill">Formats de nombre et d’unité</span><span class="pill">Alias français : pourcent</span></div>
+<p class="meta-line">Droits : aucun</p>
+<section id="fn-filter-percent">
+<h2><code>percent</code> <span class="pill filter">filtre</span></h2>
+<p>Un pourcentage, avec seulement les décimales utiles.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{{ value | percent }}
+{{ valeur | pourcent }}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>valeur</code></td><td><code>number</code></td><td>oui</td><td></td><td></td><td>Le nombre à formater (texte décimal du lecteur, ou nombre).</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>value</code></p>
+<p><b>Écrit :</b> Le texte mis en forme. (<code>texte</code>)</p>
+
+<h3>Exemples</h3>
+<div class="ex" id="ex-filter-percent-percent">
+<h4>Un pourcentage.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{{ 12.5 | percent }}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">12,5 %</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : percent 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;12,5 %&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/spec/0.2/annex-a/#fn-filter-percent">Entrée de l’annexe A</a></p>
+</section>
+<nav class="pagernav"><a href="/fr/functions/m/">← m</a><a href="/fr/functions/number/">number →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

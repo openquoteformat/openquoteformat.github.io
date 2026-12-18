@@ -1,0 +1,2246 @@
+{
+ "engine": "chrome",
+ "generated": "2026-12-18",
+ "items": [
+  {
+   "example": "roller-shutter",
+   "brand": "Aldermere",
+   "product": [
+    "Roller shutter",
+    "Volet roulant"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/roller-shutter/price-list-en.pdf",
+   "pdfBytes": 62697,
+   "thumb": "/print/gallery/thumb/roller-shutter-price-list-en.webp",
+   "amounts": 67,
+   "check": {
+    "replayed": 67,
+    "expected": 67,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "roller-shutter",
+   "brand": "Aldermere",
+   "product": [
+    "Roller shutter",
+    "Volet roulant"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/roller-shutter/price-list-fr.pdf",
+   "pdfBytes": 60974,
+   "thumb": "/print/gallery/thumb/roller-shutter-price-list-fr.webp",
+   "amounts": 67,
+   "check": {
+    "replayed": 67,
+    "expected": 67,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "roller-shutter",
+   "brand": "Aldermere",
+   "product": [
+    "Roller shutter",
+    "Volet roulant"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/roller-shutter/product-sheet-en.pdf",
+   "pdfBytes": 59095,
+   "thumb": "/print/gallery/thumb/roller-shutter-product-sheet-en.webp",
+   "amounts": 67,
+   "check": {
+    "replayed": 67,
+    "expected": 67,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "roller-shutter",
+   "brand": "Aldermere",
+   "product": [
+    "Roller shutter",
+    "Volet roulant"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/roller-shutter/product-sheet-fr.pdf",
+   "pdfBytes": 59289,
+   "thumb": "/print/gallery/thumb/roller-shutter-product-sheet-fr.webp",
+   "amounts": 67,
+   "check": {
+    "replayed": 67,
+    "expected": 67,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "roller-shutter",
+   "brand": "Aldermere",
+   "product": [
+    "Roller shutter",
+    "Volet roulant"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 6,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/roller-shutter/catalogue-en.pdf",
+   "pdfBytes": 102450,
+   "thumb": "/print/gallery/thumb/roller-shutter-catalogue-en.webp",
+   "amounts": 66,
+   "check": {
+    "replayed": 66,
+    "expected": 66,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "roller-shutter",
+   "brand": "Aldermere",
+   "product": [
+    "Roller shutter",
+    "Volet roulant"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/roller-shutter/catalogue-fr.pdf",
+   "pdfBytes": 102804,
+   "thumb": "/print/gallery/thumb/roller-shutter-catalogue-fr.webp",
+   "amounts": 66,
+   "check": {
+    "replayed": 66,
+    "expected": 66,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Window",
+    "Fenêtre"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "modern",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/window/price-list-en.pdf",
+   "pdfBytes": 56892,
+   "thumb": "/print/gallery/thumb/window-price-list-en.webp",
+   "amounts": 63,
+   "check": {
+    "replayed": 63,
+    "expected": 63,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Window",
+    "Fenêtre"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/window/price-list-fr.pdf",
+   "pdfBytes": 58339,
+   "thumb": "/print/gallery/thumb/window-price-list-fr.webp",
+   "amounts": 63,
+   "check": {
+    "replayed": 63,
+    "expected": 64,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Window",
+    "Fenêtre"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "pdf": "/print/gallery/pdf/window/product-sheet-en.pdf",
+   "pdfBytes": 55585,
+   "thumb": "/print/gallery/thumb/window-product-sheet-en.webp",
+   "amounts": 44,
+   "check": {
+    "replayed": 44,
+    "expected": 44,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Window",
+    "Fenêtre"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "pdf": "/print/gallery/pdf/window/product-sheet-fr.pdf",
+   "pdfBytes": 56695,
+   "thumb": "/print/gallery/thumb/window-product-sheet-fr.webp",
+   "amounts": 44,
+   "check": {
+    "replayed": 44,
+    "expected": 44,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Window",
+    "Fenêtre"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/window/catalogue-en.pdf",
+   "pdfBytes": 137343,
+   "thumb": "/print/gallery/thumb/window-catalogue-en.webp",
+   "amounts": 66,
+   "check": {
+    "replayed": 66,
+    "expected": 66,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Window",
+    "Fenêtre"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/window/catalogue-fr.pdf",
+   "pdfBytes": 138683,
+   "thumb": "/print/gallery/thumb/window-catalogue-fr.webp",
+   "amounts": 66,
+   "check": {
+    "replayed": 66,
+    "expected": 67,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "en",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/entrance-door/price-list-en.pdf",
+   "pdfBytes": 44468,
+   "thumb": "/print/gallery/thumb/entrance-door-price-list-en.webp",
+   "amounts": 22,
+   "check": {
+    "replayed": 22,
+    "expected": 22,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "fr",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/entrance-door/price-list-fr.pdf",
+   "pdfBytes": 44704,
+   "thumb": "/print/gallery/thumb/entrance-door-price-list-fr.webp",
+   "amounts": 22,
+   "check": {
+    "replayed": 22,
+    "expected": 34,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/entrance-door/product-sheet-en.pdf",
+   "pdfBytes": 31773,
+   "thumb": "/print/gallery/thumb/entrance-door-product-sheet-en.webp",
+   "amounts": 21,
+   "check": {
+    "replayed": 21,
+    "expected": 21,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/entrance-door/product-sheet-fr.pdf",
+   "pdfBytes": 32163,
+   "thumb": "/print/gallery/thumb/entrance-door-product-sheet-fr.webp",
+   "amounts": 21,
+   "check": {
+    "replayed": 21,
+    "expected": 33,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/entrance-door/catalogue-en.pdf",
+   "pdfBytes": 75405,
+   "thumb": "/print/gallery/thumb/entrance-door-catalogue-en.webp",
+   "amounts": 22,
+   "check": {
+    "replayed": 22,
+    "expected": 22,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/entrance-door/catalogue-fr.pdf",
+   "pdfBytes": 76959,
+   "thumb": "/print/gallery/thumb/entrance-door-catalogue-fr.webp",
+   "amounts": 22,
+   "check": {
+    "replayed": 22,
+    "expected": 35,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "pergola",
+   "brand": "Solanna",
+   "product": [
+    "Pergola with screens",
+    "Pergola avec stores"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 6,
+   "paper": {
+    "name": "A3",
+    "orientation": "landscape",
+    "size": "420x297"
+   },
+   "pdf": "/print/gallery/pdf/pergola/price-list-en.pdf",
+   "pdfBytes": 67122,
+   "thumb": "/print/gallery/thumb/pergola-price-list-en.webp",
+   "amounts": 45,
+   "check": {
+    "replayed": 45,
+    "expected": 45,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "pergola",
+   "brand": "Solanna",
+   "product": [
+    "Pergola with screens",
+    "Pergola avec stores"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 6,
+   "paper": {
+    "name": "A3",
+    "orientation": "landscape",
+    "size": "420x297"
+   },
+   "pdf": "/print/gallery/pdf/pergola/price-list-fr.pdf",
+   "pdfBytes": 67306,
+   "thumb": "/print/gallery/thumb/pergola-price-list-fr.webp",
+   "amounts": 45,
+   "check": {
+    "replayed": 45,
+    "expected": 81,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "pergola",
+   "brand": "Solanna",
+   "product": [
+    "Pergola with screens",
+    "Pergola avec stores"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/pergola/product-sheet-en.pdf",
+   "pdfBytes": 52138,
+   "thumb": "/print/gallery/thumb/pergola-product-sheet-en.webp",
+   "amounts": 44,
+   "check": {
+    "replayed": 44,
+    "expected": 44,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "pergola",
+   "brand": "Solanna",
+   "product": [
+    "Pergola with screens",
+    "Pergola avec stores"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/pergola/product-sheet-fr.pdf",
+   "pdfBytes": 52032,
+   "thumb": "/print/gallery/thumb/pergola-product-sheet-fr.webp",
+   "amounts": 44,
+   "check": {
+    "replayed": 44,
+    "expected": 80,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "pergola",
+   "brand": "Solanna",
+   "product": [
+    "Pergola with screens",
+    "Pergola avec stores"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "modern",
+   "lang": "en",
+   "pages": 6,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/pergola/catalogue-en.pdf",
+   "pdfBytes": 114080,
+   "thumb": "/print/gallery/thumb/pergola-catalogue-en.webp",
+   "amounts": 46,
+   "check": {
+    "replayed": 46,
+    "expected": 46,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "pergola",
+   "brand": "Solanna",
+   "product": [
+    "Pergola with screens",
+    "Pergola avec stores"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 6,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/pergola/catalogue-fr.pdf",
+   "pdfBytes": 113283,
+   "thumb": "/print/gallery/thumb/pergola-catalogue-fr.webp",
+   "amounts": 46,
+   "check": {
+    "replayed": 46,
+    "expected": 83,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bicycle",
+   "brand": "Pedalwick",
+   "product": [
+    "City bicycle",
+    "Vélo de ville"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "modern",
+   "lang": "en",
+   "pages": 8,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bicycle/price-list-en.pdf",
+   "pdfBytes": 51517,
+   "thumb": "/print/gallery/thumb/bicycle-price-list-en.webp",
+   "amounts": 30,
+   "check": {
+    "replayed": 30,
+    "expected": 30,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bicycle",
+   "brand": "Pedalwick",
+   "product": [
+    "City bicycle",
+    "Vélo de ville"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 8,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bicycle/price-list-fr.pdf",
+   "pdfBytes": 51184,
+   "thumb": "/print/gallery/thumb/bicycle-price-list-fr.webp",
+   "amounts": 30,
+   "check": {
+    "replayed": 30,
+    "expected": 30,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bicycle",
+   "brand": "Pedalwick",
+   "product": [
+    "City bicycle",
+    "Vélo de ville"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "pdf": "/print/gallery/pdf/bicycle/product-sheet-en.pdf",
+   "pdfBytes": 64521,
+   "thumb": "/print/gallery/thumb/bicycle-product-sheet-en.webp",
+   "amounts": 17,
+   "check": {
+    "replayed": 17,
+    "expected": 17,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bicycle",
+   "brand": "Pedalwick",
+   "product": [
+    "City bicycle",
+    "Vélo de ville"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "pdf": "/print/gallery/pdf/bicycle/product-sheet-fr.pdf",
+   "pdfBytes": 64444,
+   "thumb": "/print/gallery/thumb/bicycle-product-sheet-fr.webp",
+   "amounts": 17,
+   "check": {
+    "replayed": 17,
+    "expected": 17,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bicycle",
+   "brand": "Pedalwick",
+   "product": [
+    "City bicycle",
+    "Vélo de ville"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bicycle/catalogue-en.pdf",
+   "pdfBytes": 171301,
+   "thumb": "/print/gallery/thumb/bicycle-catalogue-en.webp",
+   "amounts": 26,
+   "check": {
+    "replayed": 26,
+    "expected": 26,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bicycle",
+   "brand": "Pedalwick",
+   "product": [
+    "City bicycle",
+    "Vélo de ville"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bicycle/catalogue-fr.pdf",
+   "pdfBytes": 169024,
+   "thumb": "/print/gallery/thumb/bicycle-catalogue-fr.webp",
+   "amounts": 26,
+   "check": {
+    "replayed": 26,
+    "expected": 26,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "car",
+   "brand": "Vantor",
+   "product": [
+    "Car trims and packs",
+    "Voiture : finitions et packs"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 6,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/car/price-list-en.pdf",
+   "pdfBytes": 90042,
+   "thumb": "/print/gallery/thumb/car-price-list-en.webp",
+   "amounts": 10,
+   "check": {
+    "replayed": 10,
+    "expected": 10,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "car",
+   "brand": "Vantor",
+   "product": [
+    "Car trims and packs",
+    "Voiture : finitions et packs"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 6,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/car/price-list-fr.pdf",
+   "pdfBytes": 90317,
+   "thumb": "/print/gallery/thumb/car-price-list-fr.webp",
+   "amounts": 10,
+   "check": {
+    "replayed": 10,
+    "expected": 14,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "car",
+   "brand": "Vantor",
+   "product": [
+    "Car trims and packs",
+    "Voiture : finitions et packs"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "pdf": "/print/gallery/pdf/car/product-sheet-en.pdf",
+   "pdfBytes": 38927,
+   "thumb": "/print/gallery/thumb/car-product-sheet-en.webp",
+   "amounts": 9,
+   "check": {
+    "replayed": 9,
+    "expected": 9,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "car",
+   "brand": "Vantor",
+   "product": [
+    "Car trims and packs",
+    "Voiture : finitions et packs"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "pdf": "/print/gallery/pdf/car/product-sheet-fr.pdf",
+   "pdfBytes": 39762,
+   "thumb": "/print/gallery/thumb/car-product-sheet-fr.webp",
+   "amounts": 9,
+   "check": {
+    "replayed": 9,
+    "expected": 13,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "car",
+   "brand": "Vantor",
+   "product": [
+    "Car trims and packs",
+    "Voiture : finitions et packs"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "modern",
+   "lang": "en",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/car/catalogue-en.pdf",
+   "pdfBytes": 93486,
+   "thumb": "/print/gallery/thumb/car-catalogue-en.webp",
+   "amounts": 6,
+   "check": {
+    "replayed": 6,
+    "expected": 6,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "car",
+   "brand": "Vantor",
+   "product": [
+    "Car trims and packs",
+    "Voiture : finitions et packs"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/car/catalogue-fr.pdf",
+   "pdfBytes": 93981,
+   "thumb": "/print/gallery/thumb/car-catalogue-fr.webp",
+   "amounts": 6,
+   "check": {
+    "replayed": 6,
+    "expected": 10,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "kitchen-cabinet",
+   "brand": "Brannock",
+   "product": [
+    "Kitchen cabinet",
+    "Meuble de cuisine"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "en",
+   "pages": 9,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/kitchen-cabinet/price-list-en.pdf",
+   "pdfBytes": 183704,
+   "thumb": "/print/gallery/thumb/kitchen-cabinet-price-list-en.webp",
+   "amounts": 39,
+   "check": {
+    "replayed": 39,
+    "expected": 39,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "kitchen-cabinet",
+   "brand": "Brannock",
+   "product": [
+    "Kitchen cabinet",
+    "Meuble de cuisine"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "fr",
+   "pages": 9,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/kitchen-cabinet/price-list-fr.pdf",
+   "pdfBytes": 179720,
+   "thumb": "/print/gallery/thumb/kitchen-cabinet-price-list-fr.webp",
+   "amounts": 39,
+   "check": {
+    "replayed": 39,
+    "expected": 39,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "kitchen-cabinet",
+   "brand": "Brannock",
+   "product": [
+    "Kitchen cabinet",
+    "Meuble de cuisine"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/kitchen-cabinet/product-sheet-en.pdf",
+   "pdfBytes": 53439,
+   "thumb": "/print/gallery/thumb/kitchen-cabinet-product-sheet-en.webp",
+   "amounts": 19,
+   "check": {
+    "replayed": 19,
+    "expected": 19,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "kitchen-cabinet",
+   "brand": "Brannock",
+   "product": [
+    "Kitchen cabinet",
+    "Meuble de cuisine"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/kitchen-cabinet/product-sheet-fr.pdf",
+   "pdfBytes": 53792,
+   "thumb": "/print/gallery/thumb/kitchen-cabinet-product-sheet-fr.webp",
+   "amounts": 19,
+   "check": {
+    "replayed": 19,
+    "expected": 19,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "kitchen-cabinet",
+   "brand": "Brannock",
+   "product": [
+    "Kitchen cabinet",
+    "Meuble de cuisine"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/kitchen-cabinet/catalogue-en.pdf",
+   "pdfBytes": 120297,
+   "thumb": "/print/gallery/thumb/kitchen-cabinet-catalogue-en.webp",
+   "amounts": 32,
+   "check": {
+    "replayed": 32,
+    "expected": 32,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "kitchen-cabinet",
+   "brand": "Brannock",
+   "product": [
+    "Kitchen cabinet",
+    "Meuble de cuisine"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/kitchen-cabinet/catalogue-fr.pdf",
+   "pdfBytes": 122602,
+   "thumb": "/print/gallery/thumb/kitchen-cabinet-catalogue-fr.webp",
+   "amounts": 32,
+   "check": {
+    "replayed": 32,
+    "expected": 32,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bathroom-vanity",
+   "brand": "Marelle",
+   "product": [
+    "Bathroom vanity",
+    "Meuble de salle de bain"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "modern",
+   "lang": "en",
+   "pages": 8,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bathroom-vanity/price-list-en.pdf",
+   "pdfBytes": 91228,
+   "thumb": "/print/gallery/thumb/bathroom-vanity-price-list-en.webp",
+   "amounts": 33,
+   "check": {
+    "replayed": 33,
+    "expected": 33,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bathroom-vanity",
+   "brand": "Marelle",
+   "product": [
+    "Bathroom vanity",
+    "Meuble de salle de bain"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 8,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bathroom-vanity/price-list-fr.pdf",
+   "pdfBytes": 91693,
+   "thumb": "/print/gallery/thumb/bathroom-vanity-price-list-fr.webp",
+   "amounts": 33,
+   "check": {
+    "replayed": 33,
+    "expected": 33,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bathroom-vanity",
+   "brand": "Marelle",
+   "product": [
+    "Bathroom vanity",
+    "Meuble de salle de bain"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "classic",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bathroom-vanity/product-sheet-en.pdf",
+   "pdfBytes": 80061,
+   "thumb": "/print/gallery/thumb/bathroom-vanity-product-sheet-en.webp",
+   "amounts": 20,
+   "check": {
+    "replayed": 20,
+    "expected": 20,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bathroom-vanity",
+   "brand": "Marelle",
+   "product": [
+    "Bathroom vanity",
+    "Meuble de salle de bain"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "classic",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bathroom-vanity/product-sheet-fr.pdf",
+   "pdfBytes": 77472,
+   "thumb": "/print/gallery/thumb/bathroom-vanity-product-sheet-fr.webp",
+   "amounts": 20,
+   "check": {
+    "replayed": 20,
+    "expected": 20,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bathroom-vanity",
+   "brand": "Marelle",
+   "product": [
+    "Bathroom vanity",
+    "Meuble de salle de bain"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bathroom-vanity/catalogue-en.pdf",
+   "pdfBytes": 283178,
+   "thumb": "/print/gallery/thumb/bathroom-vanity-catalogue-en.webp",
+   "amounts": 28,
+   "check": {
+    "replayed": 28,
+    "expected": 28,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "bathroom-vanity",
+   "brand": "Marelle",
+   "product": [
+    "Bathroom vanity",
+    "Meuble de salle de bain"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/bathroom-vanity/catalogue-fr.pdf",
+   "pdfBytes": 267256,
+   "thumb": "/print/gallery/thumb/bathroom-vanity-catalogue-fr.webp",
+   "amounts": 28,
+   "check": {
+    "replayed": 28,
+    "expected": 28,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "office-bench",
+   "brand": "Quillon",
+   "product": [
+    "Office bench",
+    "Bench de bureau"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "dense-list",
+   "style": "dense-list",
+   "lang": "en",
+   "pages": 3,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/office-bench/price-list-en.pdf",
+   "pdfBytes": 54679,
+   "thumb": "/print/gallery/thumb/office-bench-price-list-en.webp",
+   "amounts": 31,
+   "check": {
+    "replayed": 31,
+    "expected": 31,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "office-bench",
+   "brand": "Quillon",
+   "product": [
+    "Office bench",
+    "Bench de bureau"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "dense-list",
+   "style": "dense-list",
+   "lang": "fr",
+   "pages": 3,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/office-bench/price-list-fr.pdf",
+   "pdfBytes": 54429,
+   "thumb": "/print/gallery/thumb/office-bench-price-list-fr.webp",
+   "amounts": 31,
+   "check": {
+    "replayed": 31,
+    "expected": 34,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "office-bench",
+   "brand": "Quillon",
+   "product": [
+    "Office bench",
+    "Bench de bureau"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/office-bench/product-sheet-en.pdf",
+   "pdfBytes": 66902,
+   "thumb": "/print/gallery/thumb/office-bench-product-sheet-en.webp",
+   "amounts": 18,
+   "check": {
+    "replayed": 18,
+    "expected": 18,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "office-bench",
+   "brand": "Quillon",
+   "product": [
+    "Office bench",
+    "Bench de bureau"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/office-bench/product-sheet-fr.pdf",
+   "pdfBytes": 66970,
+   "thumb": "/print/gallery/thumb/office-bench-product-sheet-fr.webp",
+   "amounts": 18,
+   "check": {
+    "replayed": 18,
+    "expected": 21,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "office-bench",
+   "brand": "Quillon",
+   "product": [
+    "Office bench",
+    "Bench de bureau"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/office-bench/catalogue-en.pdf",
+   "pdfBytes": 198720,
+   "thumb": "/print/gallery/thumb/office-bench-catalogue-en.webp",
+   "amounts": 29,
+   "check": {
+    "replayed": 29,
+    "expected": 29,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "office-bench",
+   "brand": "Quillon",
+   "product": [
+    "Office bench",
+    "Bench de bureau"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "catalogue",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/office-bench/catalogue-fr.pdf",
+   "pdfBytes": 199754,
+   "thumb": "/print/gallery/thumb/office-bench-catalogue-fr.webp",
+   "amounts": 29,
+   "check": {
+    "replayed": 29,
+    "expected": 33,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "fitted-wardrobe",
+   "brand": "Tessaly",
+   "product": [
+    "Fitted wardrobe",
+    "Dressing sur mesure"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "en",
+   "pages": 9,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/fitted-wardrobe/price-list-en.pdf",
+   "pdfBytes": 158067,
+   "thumb": "/print/gallery/thumb/fitted-wardrobe-price-list-en.webp",
+   "amounts": 28,
+   "check": {
+    "replayed": 28,
+    "expected": 28,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "fitted-wardrobe",
+   "brand": "Tessaly",
+   "product": [
+    "Fitted wardrobe",
+    "Dressing sur mesure"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "price-list",
+   "style": "classic",
+   "lang": "fr",
+   "pages": 9,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/fitted-wardrobe/price-list-fr.pdf",
+   "pdfBytes": 154657,
+   "thumb": "/print/gallery/thumb/fitted-wardrobe-price-list-fr.webp",
+   "amounts": 28,
+   "check": {
+    "replayed": 28,
+    "expected": 30,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "fitted-wardrobe",
+   "brand": "Tessaly",
+   "product": [
+    "Fitted wardrobe",
+    "Dressing sur mesure"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "en",
+   "pages": 3,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/fitted-wardrobe/product-sheet-en.pdf",
+   "pdfBytes": 221225,
+   "thumb": "/print/gallery/thumb/fitted-wardrobe-product-sheet-en.webp",
+   "amounts": 19,
+   "check": {
+    "replayed": 19,
+    "expected": 19,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "fitted-wardrobe",
+   "brand": "Tessaly",
+   "product": [
+    "Fitted wardrobe",
+    "Dressing sur mesure"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "inventive",
+   "lang": "fr",
+   "pages": 3,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/fitted-wardrobe/product-sheet-fr.pdf",
+   "pdfBytes": 211470,
+   "thumb": "/print/gallery/thumb/fitted-wardrobe-product-sheet-fr.webp",
+   "amounts": 19,
+   "check": {
+    "replayed": 19,
+    "expected": 21,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "fitted-wardrobe",
+   "brand": "Tessaly",
+   "product": [
+    "Fitted wardrobe",
+    "Dressing sur mesure"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "modern",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/fitted-wardrobe/catalogue-en.pdf",
+   "pdfBytes": 692448,
+   "thumb": "/print/gallery/thumb/fitted-wardrobe-catalogue-en.webp",
+   "amounts": 26,
+   "check": {
+    "replayed": 26,
+    "expected": 26,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "fitted-wardrobe",
+   "brand": "Tessaly",
+   "product": [
+    "Fitted wardrobe",
+    "Dressing sur mesure"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/fitted-wardrobe/catalogue-fr.pdf",
+   "pdfBytes": 631152,
+   "thumb": "/print/gallery/thumb/fitted-wardrobe-catalogue-fr.webp",
+   "amounts": 26,
+   "check": {
+    "replayed": 26,
+    "expected": 29,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "function-tour",
+   "label": [
+    "Function tour",
+    "Visite des fonctions"
+   ],
+   "pattern": "x-function-tour",
+   "style": "tour",
+   "lang": "en",
+   "pages": 3,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/function-tour-en.pdf",
+   "pdfBytes": 63201,
+   "thumb": "/print/gallery/thumb/showcase-function-tour-en.webp",
+   "amounts": 40,
+   "check": {
+    "replayed": 40,
+    "expected": 40,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "order-form",
+   "label": [
+    "Order form",
+    "Bon de commande"
+   ],
+   "pattern": "x-order-form",
+   "style": "form",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/order-form-en.pdf",
+   "pdfBytes": 34796,
+   "thumb": "/print/gallery/thumb/showcase-order-form-en.webp",
+   "amounts": 4,
+   "check": {
+    "replayed": 4,
+    "expected": 4,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "function-tour",
+   "label": [
+    "Function tour",
+    "Visite des fonctions"
+   ],
+   "pattern": "x-function-tour",
+   "style": "tour",
+   "lang": "fr",
+   "pages": 3,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/function-tour-fr.pdf",
+   "pdfBytes": 64138,
+   "thumb": "/print/gallery/thumb/showcase-function-tour-fr.webp",
+   "amounts": 40,
+   "check": {
+    "replayed": 40,
+    "expected": 40,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "order-form",
+   "label": [
+    "Order form",
+    "Bon de commande"
+   ],
+   "pattern": "x-order-form",
+   "style": "form",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/order-form-fr.pdf",
+   "pdfBytes": 34356,
+   "thumb": "/print/gallery/thumb/showcase-order-form-fr.webp",
+   "amounts": 4,
+   "check": {
+    "replayed": 4,
+    "expected": 5,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "dense-list",
+   "style": "dense-list",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/price-list-en.pdf",
+   "pdfBytes": 84977,
+   "thumb": "/print/gallery/thumb/showcase-price-list-en.webp",
+   "amounts": 546,
+   "check": {
+    "replayed": 546,
+    "expected": 546,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "price-list",
+   "label": [
+    "Price list",
+    "Liste de prix"
+   ],
+   "pattern": "dense-list",
+   "style": "dense-list",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/price-list-fr.pdf",
+   "pdfBytes": 86257,
+   "thumb": "/print/gallery/thumb/showcase-price-list-fr.webp",
+   "amounts": 546,
+   "check": {
+    "replayed": 546,
+    "expected": 776,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "en",
+   "pages": 4,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/product-sheet-en.pdf",
+   "pdfBytes": 97451,
+   "thumb": "/print/gallery/thumb/showcase-product-sheet-en.webp",
+   "amounts": 109,
+   "check": {
+    "replayed": 109,
+    "expected": 109,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "product-sheet",
+   "label": [
+    "Product sheet",
+    "Fiche produit"
+   ],
+   "pattern": "product-sheet",
+   "style": "modern",
+   "lang": "fr",
+   "pages": 4,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/product-sheet-fr.pdf",
+   "pdfBytes": 98158,
+   "thumb": "/print/gallery/thumb/showcase-product-sheet-fr.webp",
+   "amounts": 109,
+   "check": {
+    "replayed": 109,
+    "expected": 127,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "classic",
+   "lang": "en",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/catalogue-en.pdf",
+   "pdfBytes": 116201,
+   "thumb": "/print/gallery/thumb/showcase-catalogue-en.webp",
+   "amounts": 99,
+   "check": {
+    "replayed": 99,
+    "expected": 99,
+    "mismatches": 0,
+    "missing": 0
+   }
+  },
+  {
+   "example": "showcase",
+   "brand": "Corvane",
+   "product": [
+    "Showcase (every product family)",
+    "Vitrine (toutes les familles de produits)"
+   ],
+   "model": "catalogue",
+   "label": [
+    "Catalogue",
+    "Catalogue"
+   ],
+   "pattern": "catalogue",
+   "style": "classic",
+   "lang": "fr",
+   "pages": 7,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "pdf": "/print/gallery/pdf/showcase/catalogue-fr.pdf",
+   "pdfBytes": 115334,
+   "thumb": "/print/gallery/thumb/showcase-catalogue-fr.webp",
+   "amounts": 99,
+   "check": {
+    "replayed": 99,
+    "expected": 119,
+    "mismatches": 0,
+    "missing": 0
+   }
+  }
+ ]
+}

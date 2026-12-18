@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>swatch · Référence des fonctions · OpenQuote Format</title>
+<meta name="description" content="Des pastilles de couleur pour les valeurs d’une propriété à choix, chacune avec sa plus-value quand les dimensions sont données. La couleur d’une valeur vient de swatches du thème (identifiant de v…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/functions/swatch/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/swatch/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/swatch/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/swatch/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="swatch · Référence des fonctions · OpenQuote Format"><meta property="og:description" content="Des pastilles de couleur pour les valeurs d’une propriété à choix, chacune avec sa plus-value quand les dimensions sont données. La couleur d’une valeur vient de swatches du thème (identifiant de v…"><meta property="og:url" content="https://openquoteformat.org/fr/functions/swatch/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/functions/swatch/","url":"https://openquoteformat.org/fr/functions/swatch/","name":"swatch · Référence des fonctions · OpenQuote Format","description":"Des pastilles de couleur pour les valeurs d'une propriété à choix, chacune avec sa plus-value quand les dimensions sont données. La couleur d'une valeur vient de swatches du thème (identifiant de v…","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Référence des fonctions","item":"https://openquoteformat.org/fr/functions/"},{"@type":"ListItem","position":3,"name":"swatch","item":"https://openquoteformat.org/fr/functions/swatch/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/" aria-current="page">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/functions/swatch/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/" aria-current="page">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/functions/">← Toutes les fonctions</a></p><h1><code>swatch</code></h1><div class="chips"><span class="pill tag">balise</span><span class="pill">Options</span><span class="pill">Alias français : nuancier</span></div>
+<p class="meta-line">Droits : <code>tariff.read</code>, <code>price.compute</code></p>
+<section id="fn-tag-swatch">
+<h2><code>swatch</code> <span class="pill tag">balise</span></h2>
+<p>Des pastilles de couleur pour les valeurs d’une propriété à choix, chacune avec sa plus-value quand les dimensions sont données. La couleur d’une valeur vient de <code>swatches</code> du thème (identifiant de valeur vers couleur), ou du <code>color</code> ou <code>hex</code> de la valeur dans le tarif ; une pastille neutre sinon.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{% swatch property: …, product: …, width: … %}
+{% nuancier propriete: …, produit: …, largeur: … %}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>property</code></td><td><code>propriete</code></td><td><code>property</code></td><td>oui</td><td></td><td>source <code>properties</code> (dépend de <code>product</code>)</td><td>Une propriété du produit (identifiant ou libellé).</td></tr><tr><td><code>product</code></td><td><code>produit</code></td><td><code>product</code></td><td>oui</td><td></td><td>source <code>products</code></td><td>Un produit du tarif : son identifiant, son code article ou son libellé (« vr_alu37 », « VR37 »).</td></tr><tr><td><code>width</code></td><td><code>largeur</code></td><td><code>integer-mm</code></td><td></td><td></td><td>source <code>dimensions</code> (dépend de <code>product</code>)</td><td>Largeur en millimètres. Une dimension entre deux valeurs du tableau prend la valeur supérieure quand le tableau le dit.</td></tr><tr><td><code>height</code></td><td><code>hauteur</code></td><td><code>integer-mm</code></td><td></td><td></td><td>source <code>dimensions</code> (dépend de <code>product</code>)</td><td>Hauteur en millimètres.</td></tr><tr><td><code>columns</code></td><td><code>colonnes</code></td><td><code>integer</code></td><td></td><td><code>4</code></td><td></td><td>Nombre de colonnes de texte.</td></tr><tr><td><code>limit</code></td><td><code>limite</code></td><td><code>integer</code></td><td></td><td></td><td></td><td>Nombre maximal de lignes.</td></tr><tr><td><code>class</code></td><td><code>classe</code></td><td><code>css-class</code></td><td></td><td></td><td>source <code>css-classes</code></td><td>Classe(s) CSS ajoutée(s) à l’élément, pour le style du modèle (« house big »).</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>property</code></p>
+<p><b>Écrit :</b> Un <code>ul</code> de cases. (<code>en ligne</code>) Classes CSS : <code>oqf-swatch</code>, <code>oqf-swatch__cell</code>, <code>oqf-swatch__dot</code>, <code>oqf-swatch__label</code>.</p>
+<p><b>Syntaxe courte.</b> Dans les pages Markdown, écrite comme un bloc ; les valeurs sans nom se lisent dans cet ordre : <code>property</code>.</p>
+<h3>Exemples</h3>
+<div class="ex" id="ex-tag-swatch-swatch-colours">
+<h4>Les coloris du tablier, avec leur plus-value pour 1200 × 1500.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{% swatch "slat_color", product: "vr_alu37", width: 1200, height: 1500, columns: 3 %}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">&lt;ul class="oqf-swatch" data-oqf="swatch" data-product="vr_alu37" data-property="slat_color" style="--oqf-columns:3"&gt;&lt;li class="oqf-swatch__cell" data-value="white"&gt;&lt;i class="oqf-swatch__dot" style="background:#f1f0ea"&gt;&lt;/i&gt;&lt;span class="oqf-swatch__label"&gt;Blanc&lt;/span&gt; &lt;span class="oqf-option__included"&gt;Inclus&lt;/span&gt;&lt;/li&gt;&lt;li class="oqf-swatch__cell" data-value="grey"&gt;&lt;i class="oqf-swatch__dot" style="background:#8b8c8d"&gt;&lt;/i&gt;&lt;span class="oqf-swatch__label"&gt;Gris anthracite&lt;/span&gt; &lt;span class="oqf-option__price oqf-price" data-product="vr_alu37" data-input='{"width":1200,"height":1500,"slat_color":"grey"}' data-amount="15.92" data-line="slat_color"&gt;+ 15,92 €&lt;/span&gt;&lt;/li&gt;&lt;li class="oqf-swatch__cell" data-value="oak"&gt;&lt;i class="oqf-swatch__dot" style="background:#8b5a2b"&gt;&lt;/i&gt;&lt;span class="oqf-swatch__label"&gt;Chêne doré&lt;/span&gt; &lt;span class="oqf-option__price oqf-price" data-product="vr_alu37" data-input='{"width":1200,"height":1500,"slat_color":"oak"}' data-amount="24.88" data-line="slat_color"&gt;+ 24,88 €&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : swatch 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;ul class=&quot;oqf-swatch&quot; data-oqf=&quot;swatch&quot; data-product=&quot;vr_alu37&quot; data-property=&quot;slat_color&quot; style=&quot;--oqf-columns:3&quot;&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;white&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#f1f0ea&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Blanc&lt;/span&gt; &lt;span class=&quot;oqf-option__included&quot;&gt;Inclus&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;grey&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#8b8c8d&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Gris anthracite&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;grey&quot;}' data-amount=&quot;15.92&quot; data-line=&quot;slat_color&quot;&gt;+ 15,92 €&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;oak&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#8b5a2b&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Chêne doré&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;oak&quot;}' data-amount=&quot;24.88&quot; data-line=&quot;slat_color&quot;&gt;+ 24,88 €&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/spec/0.2/annex-a/#fn-tag-swatch">Entrée de l’annexe A</a></p>
+</section>
+<nav class="pagernav"><a href="/fr/functions/manual/">← manual</a><a href="/fr/functions/qrcode/">qrcode →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

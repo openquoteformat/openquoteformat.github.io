@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write a print model · OpenQuote Format</title>
+<meta name="description" content="A print model is one way of printing a tariff: a price list, a product sheet, a catalogue. This guide builds one from nothing, with the fictitious roller-shutter example (spec/examples/roller-shutter).">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/write-a-print-model/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/write-a-print-model/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/write-a-print-model/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/write-a-print-model/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Write a print model · OpenQuote Format"><meta property="og:description" content="A print model is one way of printing a tariff: a price list, a product sheet, a catalogue. This guide builds one from nothing, with the fictitious roller-shutter example (spec/examples/roller-shutter)."><meta property="og:url" content="https://openquoteformat.org/guides/write-a-print-model/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/write-a-print-model/","url":"https://openquoteformat.org/guides/write-a-print-model/","name":"Write a print model · OpenQuote Format","description":"A print model is one way of printing a tariff: a price list, a product sheet, a catalogue. This guide builds one from nothing, with the fictitious roller-shutter example (spec/examples/roller-shutter).","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"Write a print model","item":"https://openquoteformat.org/guides/write-a-print-model/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/spec/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/write-a-print-model/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-where-a-model-lives":"1-où-vit-un-modèle","2-declare-the-model":"2-déclarer-le-modèle","3-write-the-template":"3-écrire-le-gabarit","style":"le-style","4-languages":"4-les-langues","5-a-model-written-in-markdown":"5-un-modèle-écrit-en-markdown","6-tables-from-data":"6-des-tableaux-venus-de-data","7-check-what-you-wrote":"7-vérifier-ce-que-vous-avez-écrit"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/spec/">Specification</a><a href="/print/">Print</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-where-a-model-lives">1. Where a model lives</a></li><li><a href="#2-declare-the-model">2. Declare the model</a></li><li><a href="#3-write-the-template">3. Write the template</a></li><li><a href="#4-languages">4. Languages</a></li><li><a href="#5-a-model-written-in-markdown">5. A model written in Markdown</a></li><li><a href="#6-tables-from-data">6. Tables from data/</a></li><li><a href="#7-check-what-you-wrote">7. Check what you wrote</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="write-a-print-model">Write a print model</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/write-a-print-model.md">Source on GitHub</a></p>
+<blockquote>
+<p>Guide, not normative. The rules are in <a href="/spec/0.2/part-3/">Part 3, Print</a>; every tag and filter is in the <a href="/spec/0.2/annex-a/">function reference</a>.</p>
+</blockquote>
+<p>A <strong>print model</strong> is one way of printing a tariff: a price list, a product sheet, a catalogue. This guide builds one from nothing, with the fictitious roller-shutter example (<code>spec/examples/roller-shutter</code>).</p>
+<h2 id="1-where-a-model-lives">1. Where a model lives<a class="anchor" href="#1-where-a-model-lives" aria-label="#">#</a></h2>
+<pre><code>print/
+  manifest.json                      the models, the paper, the rights
+  models/price-list/
+    settings.json                    style, paper, footer, what to show
+    main.liquid                      the template (or pages/*.md for a Markdown model)
+    style.css                        the look of this model
+  shared/layouts/flow.liquid         an outer layout shared by models
+  shared/theme.css                   colours and fonts shared by models
+  locales/fr/…                       French variants of any file above
+  data/spec.json                     tables to print with matrix, cell, price_text
+  images/  fonts/  libs/             files of the package, never addresses
+</code></pre>
+<p>Everything in <code>print/</code> is a file of the package: it is listed with its <code>sha256</code> in <code>files</code> of the package manifest, and a change of one byte is a new version of the package (Part 3 §2.2).</p>
+<h2 id="2-declare-the-model">2. Declare the model<a class="anchor" href="#2-declare-the-model" aria-label="#">#</a></h2>
+<p>In <code>print/manifest.json</code>, a model is one entry of <code>models</code>:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;price-list&quot;,
+  &quot;label&quot;: { &quot;en&quot;: &quot;Price list (classic)&quot;, &quot;fr&quot;: &quot;Liste de prix (classique)&quot; },
+  &quot;pattern&quot;: &quot;price-list&quot;,
+  &quot;scopes&quot;: [&quot;tariff&quot;],
+  &quot;default&quot;: true,
+  &quot;path&quot;: &quot;models/price-list/&quot;,
+  &quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot; },
+  &quot;template&quot;: &quot;main.liquid&quot;,
+  &quot;rights&quot;: [&quot;price.compute&quot;, &quot;tariff.read&quot;]
+}
+</code></pre>
+<ul>
+<li><code>pattern</code> says what the model is for: <code>price-list</code> (the whole tariff), <code>product-sheet</code> (one product), <code>catalogue</code> (pages), <code>dense-list</code>. It is a label for people and tools; the models of the gallery use it.</li>
+<li><code>scopes</code> says what the model prints: the <code>tariff</code>, a <code>product</code>, a range.</li>
+<li><code>template</code> is a Liquid file; a Markdown model uses <code>pages</code> instead (§5).</li>
+<li><code>rights</code> lists what the template may call (<code>tariff.read</code>, <code>price.compute</code>, <code>forms.fill</code>, …). A template that calls a function whose right is not declared is refused (rule P8).</li>
+</ul>
+<h2 id="3-write-the-template">3. Write the template<a class="anchor" href="#3-write-the-template" aria-label="#">#</a></h2>
+<p>The template is <a href="https://liquidjs.com/">LiquidJS</a> (the language of Shopify and Jekyll, close to Twig). It extends a layout and fills its <code>body</code> block:</p>
+<pre><code class="language-liquid">{% layout &quot;layouts/flow&quot; %}
+{% block body %}
+  &lt;h1&gt;{{ tariff.label }}&lt;/h1&gt;
+
+  &lt;h2&gt;{{ &quot;vr_alu37&quot; | product }}&lt;/h2&gt;
+  &lt;p&gt;{% from product: &quot;vr_alu37&quot; %}&lt;/p&gt;
+
+  {% grid product: &quot;vr_alu37&quot;, widths: &quot;800-1600&quot;, heights: &quot;1000-1500&quot;, highlight: &quot;1200x1500&quot; %}
+  {% options product: &quot;vr_alu37&quot;, property: &quot;operation&quot;, width: 1200, height: 1500 %}
+  {% example product: &quot;vr_alu37&quot;, width: 2300, height: 2100, operation: &quot;radio&quot; %}
+{% endblock %}
+</code></pre>
+<ul>
+<li>A <strong>filter</strong> (<code>{{ &quot;vr_alu37&quot; | product }}</code>) finds or formats a value. A <strong>tag</strong> (<code>{% grid … %}</code>) writes a block of HTML. Both are listed, with their parameters and a worked example, in the <a href="/functions/">function reference</a>.</li>
+<li>Every amount comes from the reader. You cannot, and must not, type one: rule P1 refuses a template that holds a hand-written amount, and the check finds amounts outside a mark (P9).</li>
+<li>Names are English. The French aliases (<code>{% grille produit: &quot;vr_alu37&quot; %}</code>) give the same output; use either, even in the same file.</li>
+<li>What a template receives (<code>tariff</code>, <code>lang</code>, <code>paper</code>, <code>settings</code>, <code>data</code>, …) is in Part 3 §5.5.</li>
+</ul>
+<h3 id="style">Style<a class="anchor" href="#style" aria-label="#">#</a></h3>
+<p><code>settings.json</code> gives the model its look. The classes <code>oqf-*</code> are the contract between the tags and the CSS (Part 3 §4.3); a model adds its own classes and style sheet:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;price-list&quot;,
+  &quot;css&quot;: [&quot;style.css&quot;],
+  &quot;paper&quot;: &quot;A4-portrait&quot;,
+  &quot;theme&quot;: { &quot;--oqf-accent-color&quot;: &quot;#1f4d3a&quot; },
+  &quot;show&quot;: { &quot;cover&quot;: true, &quot;contents&quot;: true },
+  &quot;footer&quot;: { &quot;left&quot;: &quot;Aldermere&quot;, &quot;right&quot;: &quot;{pagination}&quot; }
+}
+</code></pre>
+<p>The same tags with another style sheet give a <strong>classic</strong> list (serif, rules, tables), a <strong>modern</strong> sheet (sans-serif, generous space, strong colours), an <strong>inventive</strong> magazine page (big photographs, asymmetric grids), a <strong>catalogue</strong> or a <strong>dense list</strong> (small type, many columns). The <a href="/print/gallery/">gallery</a> shows each of them.</p>
+<h2 id="4-languages">4. Languages<a class="anchor" href="#4-languages" aria-label="#">#</a></h2>
+<p>Print the same model in several languages in two steps:</p>
+<ol>
+<li>The tags follow the language of the build: labels, number formats (<code>1 234,50 €</code> in French, <code>1,234.50 €</code> in English) and sentences generated from price forms.</li>
+<li>The text you write follows <code>lang</code>, either inline (<code>{% if lang == &quot;fr&quot; %}Tarif{% else %}Price list{% endif %}</code>) or by a <strong>variant file</strong>: <code>print/locales/fr/models/price-list/main.liquid</code> replaces the base file when you build with <code>--language fr</code>. <code>fr-BE</code> is tried before <code>fr</code>, then the default language (Part 3 §6.6). A model that has no variant prints the base text.</li>
+</ol>
+<p><code>defaultLocale</code> and <code>locales</code> in the manifest say which languages the model offers.</p>
+<h2 id="5-a-model-written-in-markdown">5. A model written in Markdown<a class="anchor" href="#5-a-model-written-in-markdown" aria-label="#">#</a></h2>
+<p>A <strong>page model</strong> is a folder of Markdown pages, one sheet each, in order of their file names. An author who is not a developer can write one. The tags have a short form (Part 3 §6.3):</p>
+<pre><code class="language-markdown">---
+title: Roller shutters
+paper: A4 portrait
+---
+# Alu 37 roller shutter
+
+[grid vr_alu37 widths=800-1600 dividers=auto]
+
+Starting at {price vr_alu37.base min}. With the radio operation: {price vr_alu37.operation.radio w1200 h1500}.
+
+[options vr_alu37 operation columns=2]
+
+::: note Good to know
+Prices are in euros, excluding tax.
+:::
+</code></pre>
+<p>In the manifest this model has <code>&quot;pages&quot;: [&quot;pages/01.md&quot;]</code> (an array of the page files) instead of <code>&quot;template&quot;</code>, and its pages can have their own paper in the front matter (<code>paper: A3 landscape</code>): the printer merges them into one PDF.</p>
+<h2 id="6-tables-from-data">6. Tables from <code>data/</code><a class="anchor" href="#6-tables-from-data" aria-label="#">#</a></h2>
+<p>A table that is not a price grid, such as a colour supplement, is a file of <code>print/data/</code>, offered to templates as <code>data.&lt;file&gt;</code>:</p>
+<pre><code class="language-json">{ &quot;matrix&quot;: { &quot;groups&quot;: [{ &quot;product&quot;: &quot;win_basic&quot;, &quot;table&quot;: &quot;win_basic_price&quot;, &quot;rows&quot;: &quot;900-1500&quot;, &quot;columns&quot;: &quot;800-1500&quot; }] } }
+</code></pre>
+<pre><code class="language-liquid">{{ data.spec.matrix | matrix }}
+</code></pre>
+<p><code>matrix</code> prints a table made of price grids, with a selection of rows and columns; <code>cell</code> and <code>price_text</code> print one value of a table, as a number or as <code>+8 %</code>. Each amount stays marked and is replayed by the check.</p>
+<h2 id="7-check-what-you-wrote">7. Check what you wrote<a class="anchor" href="#7-check-what-you-wrote" aria-label="#">#</a></h2>
+<pre><code>node tools/reader/bin/oqf.js print validate spec/examples/roller-shutter          # rules P1 to P9
+node tools/reader/bin/oqf.js print build    spec/examples/roller-shutter price-list --out /tmp/out
+node tools/reader/bin/oqf.js print pdf      /tmp/out --out /tmp/out/price-list.pdf
+node tools/reader/bin/oqf.js print check    spec/examples/roller-shutter /tmp/out --pdf /tmp/out/price-list.pdf
+</code></pre>
+<p><code>validate</code> reads your files; <code>check</code> reads the result. A model is finished when both are silent. The next steps: <a href="/guides/print-your-tariff/">print your tariff</a>, and <a href="/guides/implementing-a-print-renderer/">implement a print renderer</a> if you want your own software to do it.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

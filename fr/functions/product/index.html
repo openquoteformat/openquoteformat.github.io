@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product · Référence des fonctions · OpenQuote Format</title>
+<meta name="description" content="Trouve un produit du tarif par son identifiant, son code article ou son libellé. Écrit seul, il s’affiche comme son libellé. Il donne un objet : id, code, label, technical_label, dimensions, ranges…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/functions/product/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/product/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/product/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/product/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="product · Référence des fonctions · OpenQuote Format"><meta property="og:description" content="Trouve un produit du tarif par son identifiant, son code article ou son libellé. Écrit seul, il s’affiche comme son libellé. Il donne un objet : id, code, label, technical_label, dimensions, ranges…"><meta property="og:url" content="https://openquoteformat.org/fr/functions/product/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/functions/product/","url":"https://openquoteformat.org/fr/functions/product/","name":"product · Référence des fonctions · OpenQuote Format","description":"Trouve un produit du tarif par son identifiant, son code article ou son libellé. Écrit seul, il s'affiche comme son libellé. Il donne un objet : id, code, label, technical_label, dimensions, ranges…","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Référence des fonctions","item":"https://openquoteformat.org/fr/functions/"},{"@type":"ListItem","position":3,"name":"product","item":"https://openquoteformat.org/fr/functions/product/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/spec/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/functions/" aria-current="page">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/functions/product/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/spec/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/functions/" aria-current="page">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/functions/">← Toutes les fonctions</a></p><h1><code>product</code></h1><div class="chips"><span class="pill filter">filtre</span><span class="pill">Retrouver des éléments du tarif</span><span class="pill">Alias français : produit</span></div>
+<p class="meta-line">Droits : <code>tariff.read</code></p>
+<section id="fn-filter-product">
+<h2><code>product</code> <span class="pill filter">filtre</span></h2>
+<p>Trouve un produit du tarif par son identifiant, son code article ou son libellé. Écrit seul, il s’affiche comme son libellé. Il donne un objet : <code>id</code>, <code>code</code>, <code>label</code>, <code>technical_label</code>, <code>dimensions</code>, <code>ranges</code>, <code>properties</code>.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{{ value | product }}
+{{ valeur | produit }}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>valeur</code></td><td><code>product</code></td><td>oui</td><td></td><td>source <code>products</code></td><td>Ce qu’on cherche (texte).</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>value</code></p>
+<p><b>Écrit :</b> L’objet produit ; écrit, son libellé (niveau <code>simple</code>). (<code>objet</code>)</p>
+
+<h3>Exemples</h3>
+<div class="ex" id="ex-filter-product-product-label">
+<h4>Le libellé d’un produit.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{{ "vr_alu37" | product }}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">Volet roulant pour une fenêtre existante, lames de 37 mm</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : product 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;Volet roulant pour une fenêtre existante, lames de 37 mm&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<div class="ex" id="ex-filter-product-product-fields">
+<h4>Champs de l’objet, trouvé par son code article.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{% assign p = "VR37" | product %}{{ p.id }}</code></pre></div>
+<div class="cell"><h5>Sortie attendue</h5><pre><code class="language-html">vr_alu37</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : product 2" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;vr_alu37&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/spec/0.2/annex-a/#fn-filter-product">Entrée de l’annexe A</a></p>
+</section>
+<nav class="pagernav"><span></span><a href="/fr/functions/article/">article →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>
