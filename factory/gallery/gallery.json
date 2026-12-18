@@ -1,0 +1,330 @@
+{
+ "engine": "chrome",
+ "generated": "2026-12-18",
+ "items": [
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "window-new",
+   "label": [
+    "Windows, new-build order form",
+    "Fenêtres, bon de commande neuf"
+   ],
+   "layout": "table",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "fields": 306,
+   "entries": 3,
+   "todo": 8,
+   "pdf": "/factory/gallery/pdf/window/window-new-en.pdf",
+   "pdfBytes": 651429,
+   "thumb": "/factory/gallery/thumb/window-window-new-en.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "window-reno",
+   "label": [
+    "Windows, renovation order form",
+    "Fenêtres, bon de commande rénovation"
+   ],
+   "layout": "table",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "fields": 258,
+   "entries": 2,
+   "todo": 5,
+   "pdf": "/factory/gallery/pdf/window/window-reno-en.pdf",
+   "pdfBytes": 670170,
+   "thumb": "/factory/gallery/thumb/window-window-reno-en.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "shutter-list",
+   "label": [
+    "Roller shutters, order form",
+    "Volets roulants, bon de commande"
+   ],
+   "layout": "table",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "fields": 162,
+   "entries": 3,
+   "todo": 3,
+   "pdf": "/factory/gallery/pdf/window/shutter-list-en.pdf",
+   "pdfBytes": 540241,
+   "thumb": "/factory/gallery/thumb/window-shutter-list-en.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "shutter-fit",
+   "label": [
+    "Shutter fitting sheet",
+    "Fiche de pose de volet"
+   ],
+   "layout": "sheet",
+   "lang": "en",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "fields": 16,
+   "entries": 1,
+   "todo": 1,
+   "pdf": "/factory/gallery/pdf/window/shutter-fit-en.pdf",
+   "pdfBytes": 81204,
+   "thumb": "/factory/gallery/thumb/window-shutter-fit-en.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "window-new",
+   "label": [
+    "Windows, new-build order form",
+    "Fenêtres, bon de commande neuf"
+   ],
+   "layout": "table",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "fields": 306,
+   "entries": 3,
+   "todo": 8,
+   "pdf": "/factory/gallery/pdf/window/window-new-fr.pdf",
+   "pdfBytes": 652923,
+   "thumb": "/factory/gallery/thumb/window-window-new-fr.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "window-reno",
+   "label": [
+    "Windows, renovation order form",
+    "Fenêtres, bon de commande rénovation"
+   ],
+   "layout": "table",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "fields": 258,
+   "entries": 2,
+   "todo": 5,
+   "pdf": "/factory/gallery/pdf/window/window-reno-fr.pdf",
+   "pdfBytes": 671818,
+   "thumb": "/factory/gallery/thumb/window-window-reno-fr.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "shutter-list",
+   "label": [
+    "Roller shutters, order form",
+    "Volets roulants, bon de commande"
+   ],
+   "layout": "table",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "landscape",
+    "size": "297x210"
+   },
+   "fields": 162,
+   "entries": 3,
+   "todo": 3,
+   "pdf": "/factory/gallery/pdf/window/shutter-list-fr.pdf",
+   "pdfBytes": 542781,
+   "thumb": "/factory/gallery/thumb/window-shutter-list-fr.webp"
+  },
+  {
+   "example": "window",
+   "brand": "Lumenfield",
+   "product": [
+    "Windows and roller shutters",
+    "Fenêtres et volets roulants"
+   ],
+   "form": "shutter-fit",
+   "label": [
+    "Shutter fitting sheet",
+    "Fiche de pose de volet"
+   ],
+   "layout": "sheet",
+   "lang": "fr",
+   "pages": 1,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "fields": 16,
+   "entries": 1,
+   "todo": 1,
+   "pdf": "/factory/gallery/pdf/window/shutter-fit-fr.pdf",
+   "pdfBytes": 82696,
+   "thumb": "/factory/gallery/thumb/window-shutter-fit-fr.webp"
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "form": "door-sheet",
+   "label": [
+    "Entrance door sheet",
+    "Fiche porte d’entrée"
+   ],
+   "layout": "sheet",
+   "lang": "en",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "fields": 140,
+   "entries": 5,
+   "todo": 11,
+   "pdf": "/factory/gallery/pdf/entrance-door/door-sheet-en.pdf",
+   "pdfBytes": 555888,
+   "thumb": "/factory/gallery/thumb/entrance-door-door-sheet-en.webp"
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "form": "door-glazing",
+   "label": [
+    "Glazing annex",
+    "Annexe vitrage"
+   ],
+   "layout": "sheet",
+   "lang": "en",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "fields": 26,
+   "entries": 2,
+   "todo": 4,
+   "pdf": "/factory/gallery/pdf/entrance-door/door-glazing-en.pdf",
+   "pdfBytes": 87963,
+   "thumb": "/factory/gallery/thumb/entrance-door-door-glazing-en.webp"
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "form": "door-sheet",
+   "label": [
+    "Entrance door sheet",
+    "Fiche porte d’entrée"
+   ],
+   "layout": "sheet",
+   "lang": "fr",
+   "pages": 5,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "fields": 140,
+   "entries": 5,
+   "todo": 11,
+   "pdf": "/factory/gallery/pdf/entrance-door/door-sheet-fr.pdf",
+   "pdfBytes": 555892,
+   "thumb": "/factory/gallery/thumb/entrance-door-door-sheet-fr.webp"
+  },
+  {
+   "example": "entrance-door",
+   "brand": "Harrowdene",
+   "product": [
+    "Entrance door",
+    "Porte d’entrée"
+   ],
+   "form": "door-glazing",
+   "label": [
+    "Glazing annex",
+    "Annexe vitrage"
+   ],
+   "layout": "sheet",
+   "lang": "fr",
+   "pages": 2,
+   "paper": {
+    "name": "A4",
+    "orientation": "portrait",
+    "size": "210x297"
+   },
+   "fields": 26,
+   "entries": 2,
+   "todo": 4,
+   "pdf": "/factory/gallery/pdf/entrance-door/door-glazing-fr.pdf",
+   "pdfBytes": 88819,
+   "thumb": "/factory/gallery/thumb/entrance-door-door-glazing-fr.webp"
+  }
+ ]
+}

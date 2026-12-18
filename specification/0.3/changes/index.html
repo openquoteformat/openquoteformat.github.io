@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.3 — Changes from 0.2</title>
+<meta name="description" content="What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, the new program classes, the schemas and the conformance packages; and what stays the same.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/specification/0.3/changes/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.3/changes/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.3/changes/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.3/changes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenQuote Format 0.3 — Changes from 0.2"><meta property="og:description" content="What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, the new program classes, the schemas and the conformance packages; and what stays the same."><meta property="og:url" content="https://openquoteformat.org/specification/0.3/changes/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.3/changes/","url":"https://openquoteformat.org/specification/0.3/changes/","name":"OpenQuote Format 0.3 — Changes from 0.2","description":"What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, the new program classes, the schemas and the conformance packages; and what stays the same.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Changes from 0.2 (working draft)","item":"https://openquoteformat.org/specification/0.3/changes/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.3 — Changes from 0.2 (working draft)","inLanguage":"en","version":"0.3","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/" aria-current="page">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.3/changes/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-summary":"1-résumé","2-added":"2-ajouté","3-changed":"3-changé","4-reserved":"4-réservé","5-unchanged":"5-inchangé","6-for-implementers":"6-pour-les-développeurs"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/" aria-current="page">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF WORKING DRAFT 0.3</b>
+    <span>The English text is normative; the French text is its mirror.</span>
+    <a href="/specification/0.3/changes/">Changes from 0.2</a>
+    <a href="/specification/0.2/">Previous draft: 0.2</a></div></div>
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1 id="openquote-format-03--changes-from-02-working-draft">OpenQuote Format 0.3 — Changes from 0.2 (working draft)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.3/en/changes-0.2-0.3.md">Source on GitHub</a></p>
+<p>Status: <strong>working draft 0.3</strong>. This file is informative; Part 0 §6 is the normative list. Its French mirror is <a href="/fr/specification/0.3/changes/">changes-0.2-0.3.fr.md</a>.</p>
+<p>Contents: 1 Summary · 2 Added · 3 Changed · 4 Reserved · 5 Unchanged · 6 For implementers</p>
+<hr>
+<h2 id="1-summary">1. Summary<a class="anchor" href="#1-summary" aria-label="#">#</a></h2>
+<p>0.3 is 0.2 plus one optional module, <strong>Part 4 (Factory)</strong>: the supplier order forms that a workshop needs beside the dealer's order, filled from an order and a package. A program that implements 0.2 and ignores <code>factory/</code> implements 0.3. No tariff, no result and no price changes.</p>
+<h2 id="2-added">2. Added<a class="anchor" href="#2-added" aria-label="#">#</a></h2>
+<ul>
+<li><strong>Part 4 (Factory)</strong>: the module <code>factory</code>, the folder <code>factory/</code> of a package, the filling plan (the document that says what each form must show for an order), and rules F1 to F14.</li>
+<li><strong>Two classes of program</strong> (Part 0 §4.2): the <strong>factory planner</strong> (order to plan, plan check; needs no PDF library, MAY run in a browser) and the <strong>factory renderer</strong> (plan to HTML and to PDF forms with real fields, complete check).</li>
+<li><strong>Two classes of document</strong> (Part 0 §4.1): the <strong>factory module</strong> (the folder <code>factory/</code>) and the <strong>factory plan</strong>.</li>
+<li>The terms of Part 0 §3 for the module, the order form, the plan, the planner and the renderer.</li>
+<li>The schemas of the factory module in <code>schemas/0.3/</code> and its conformance packages in <code>conformance/0.3/</code>, and the template functions of the factory category in Annex A.</li>
+</ul>
+<h2 id="3-changed">3. Changed<a class="anchor" href="#3-changed" aria-label="#">#</a></h2>
+<ul>
+<li>Part 0 §1 (parts), §4.5 (optional modules) and Part 1 §1.1 (package): <code>factory</code> is a module like <code>print</code>; a package that carries <code>factory/</code> MUST list <code>factory</code>, and a package that lists <code>factory</code> MUST have <code>factory/manifest.json</code>.</li>
+<li>The note <code>0.3-factory.md</code> that 0.2 carried to announce Part 4 is <strong>replaced</strong> by Part 4 and is not part of 0.3.</li>
+<li>Paths and version strings: the text is in <code>spec/0.3/</code>, Part 1 is <code>oqf-0.3.md</code>, the schemas are in <code>schemas/0.3/</code>, and the schemas accept <code>&quot;oqf&quot;: &quot;0.1&quot;</code>, <code>&quot;0.2&quot;</code> and <code>&quot;0.3&quot;</code>. The version of a package manifest and the version of its tariff stay independent.</li>
+</ul>
+<h2 id="4-reserved">4. Reserved<a class="anchor" href="#4-reserved" aria-label="#">#</a></h2>
+<ul>
+<li>Names that Part 4 keeps without defining them in 0.3, for example <code>group</code>, <code>send</code>, <code>writers</code> and the script role <code>item</code>. A package MUST NOT use them for anything else.</li>
+</ul>
+<h2 id="5-unchanged">5. Unchanged<a class="anchor" href="#5-unchanged" aria-label="#">#</a></h2>
+<p>The tariff document, the expressions, the evaluation, the result, the dealer conditions, the supplier agreements, the conformance cases, the order and the acknowledgement (Parts 1 and 2), and the print module (Part 3). A module never changes the result of an evaluation (Part 0 §4.5, rule 1), and a form carries no price.</p>
+<h2 id="6-for-implementers">6. For implementers<a class="anchor" href="#6-for-implementers" aria-label="#">#</a></h2>
+<ul>
+<li>A reader of level 1 or 2 that ignores <code>factory/</code> stays conforming.</li>
+<li>A print renderer of 0.2 reads a package of 0.3 as it read one of 0.2; it ignores <code>factory/</code>.</li>
+<li>Text that mentions the number of the version (the member <code>oqf</code> of the examples, the paths) was moved from 0.2 to 0.3 without any other change in Parts 1, 2 and 3.</li>
+</ul>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remplir les bons de commande fournisseur · OpenQuote Format</title>
+<meta name="description" content="Ce guide s’adresse à un fournisseur, un revendeur ou un éditeur de logiciel qui doit donner à un atelier ses propres bons de commande (un tableau de fenêtres, une fiche de porte, une fiche de pose) remplis à partir d’une comman…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/order-forms/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/order-forms/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/order-forms/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/order-forms/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Remplir les bons de commande fournisseur · OpenQuote Format"><meta property="og:description" content="Ce guide s’adresse à un fournisseur, un revendeur ou un éditeur de logiciel qui doit donner à un atelier ses propres bons de commande (un tableau de fenêtres, une fiche de porte, une fiche de pose) remplis à partir d’une comman…"><meta property="og:url" content="https://openquoteformat.org/fr/guides/order-forms/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/order-forms/","url":"https://openquoteformat.org/fr/guides/order-forms/","name":"Remplir les bons de commande fournisseur · OpenQuote Format","description":"Ce guide s'adresse à un fournisseur, un revendeur ou un éditeur de logiciel qui doit donner à un atelier ses propres bons de commande (un tableau de fenêtres, une fiche de porte, une fiche de pose) remplis à partir d'une comman…","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Remplir les bons de commande fournisseur","item":"https://openquoteformat.org/fr/guides/order-forms/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/order-forms/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-ce-que-vous-obtenez":"1-what-you-get","2-ce-quil-faut":"2-what-you-need","3-fabriquer-les-bons-dun-exemple-en-trois-commandes":"3-make-the-forms-of-an-example-in-three-commands","4-lire-le-plan-et-le-verdict":"4-read-the-plan-and-the-verdict","5-écrire-un-bon":"5-write-a-form","51-le-manifeste--quelles-unités-un-bon-sert":"51-the-manifest-which-units-a-form-serves","52-le-mapping--les-zones":"52-the-mapping-the-slots","53-une-table-de-codes":"53-a-table-of-codes","54-le-dessin":"54-the-design","55-un-gabarit-pour-un-bon-très-dessiné":"55-a-template-for-a-very-drawn-form","56-un-script-quand-une-table-ne-peut-pas-le-dire":"56-a-script-when-a-table-cannot-say-it","6-les-noms-des-champs-du-pdf":"6-the-names-of-the-pdf-fields","7-limites-des-exemples-et-de-ce-brouillon":"7-limits-of-the-examples-and-of-this-draft"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-ce-que-vous-obtenez">1. Ce que vous obtenez</a></li><li><a href="#2-ce-quil-faut">2. Ce qu’il faut</a></li><li><a href="#3-fabriquer-les-bons-dun-exemple-en-trois-commandes">3. Fabriquer les bons d’un exemple en trois commandes</a></li><li><a href="#4-lire-le-plan-et-le-verdict">4. Lire le plan et le verdict</a></li><li><a href="#5-écrire-un-bon">5. Écrire un bon</a></li><li><a href="#6-les-noms-des-champs-du-pdf">6. Les noms des champs du PDF</a></li><li><a href="#7-limites-des-exemples-et-de-ce-brouillon">7. Limites des exemples et de ce brouillon</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="remplir-les-bons-de-commande-fournisseur">Remplir les bons de commande fournisseur</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/order-forms.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.3/part-4-factory/">partie 4, Usine</a> ; les fonctions de gabarit sont dans la <a href="/fr/specification/0.3/annex-a/">référence des fonctions</a>. La partie 4 est un brouillon de travail de la 0.3.</p>
+</blockquote>
+<p>Ce guide s’adresse à un fournisseur, un revendeur ou un éditeur de logiciel qui doit donner à un atelier <strong>ses propres bons de commande</strong> (un tableau de fenêtres, une fiche de porte, une fiche de pose) remplis à partir d’une commande qui dit déjà tout. Le revendeur garde les bons qu’il connaît. Le programme écrit dans les cases.</p>
+<h2 id="1-ce-que-vous-obtenez">1. Ce que vous obtenez<a class="anchor" href="#1-ce-que-vous-obtenez" aria-label="#">#</a></h2>
+<p>Un paquet qui porte un dossier <code>factory/</code> (partie 4 §2) peut générer des bons. Le dossier contient les bons, les tables de codes et, si besoin, de petits scripts. Rien n’y est un prix. Rien n’est envoyé nulle part.</p>
+<pre><code>commande + paquet + demande ──▶ plan ──▶ HTML ──▶ PDF avec champs ──▶ contrôle
+        (une fonction pure)    (ce que contient       (un moteur)      (le PDF dit ce que
+                                chaque case, et                          dit le plan)
+                                d'où il vient)
+</code></pre>
+<p>Le <strong>plan</strong> est un document JSON. Il dit quels bons sont nécessaires, quelles lignes a chaque bon, ce que contient chaque case et d’où vient chaque valeur. Le PDF est dessiné à partir du plan. Le plan est joint au PDF sous le nom <code>oqf-plan.json</code>.</p>
+<p>L’idée à retenir : <strong>un bon aide le revendeur, il ne décide pas.</strong> Ce que dit la commande est écrit dans la case. Ce que le plan ne sait pas dire reste vide, est surligné en jaune et figure dans la liste des cellules à compléter. Le revendeur corrige à la main. Chaque champ est modifiable.</p>
+<h2 id="2-ce-quil-faut">2. Ce qu’il faut<a class="anchor" href="#2-ce-quil-faut" aria-label="#">#</a></h2>
+<ul>
+<li>Node 22 ou plus, et les dépôts côte à côte : <code>spec</code> (les exemples) et <code>tools</code> (le lecteur et l’outil usine).</li>
+<li><code>cd tools/factory &amp;&amp; npm install</code> (une fois), et <code>cd tools/print &amp;&amp; npm install</code>. Le PDF est généré par la chaîne de l’outil d’impression.</li>
+<li>Google Chrome ou Chromium pour le PDF (définir <code>OQF_CHROME</code> s’il n’est pas trouvé). Poppler (<code>pdftotext</code>) sert au contrôle s’il est installé.</li>
+</ul>
+<p>Gotenberg est un moteur facultatif. Ce guide n’en a pas besoin.</p>
+<h2 id="3-fabriquer-les-bons-dun-exemple-en-trois-commandes">3. Fabriquer les bons d’un exemple en trois commandes<a class="anchor" href="#3-fabriquer-les-bons-dun-exemple-en-trois-commandes" aria-label="#">#</a></h2>
+<p>Les exemples <code>spec/examples/window</code> et <code>spec/examples/entrance-door</code> portent un dossier <code>factory/</code> et une commande prête dans <code>factory/examples/</code>. Depuis <code>tools/reader</code> :</p>
+<pre><code>node bin/oqf.js factory plan  ../../spec/examples/entrance-door ../../spec/examples/entrance-door/factory/examples/order-doors.json --out /tmp/doors-plan.json
+node bin/oqf.js factory pdf   ../../spec/examples/entrance-door ../../spec/examples/entrance-door/factory/examples/order-doors.json --out /tmp/doors
+node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examples/entrance-door/factory/examples/order-doors.json --pdf /tmp/doors/all.pdf
+</code></pre>
+<ol>
+<li><strong><code>plan</code></strong> lit la commande et le paquet et écrit le plan. Les cellules à compléter et les unités qu’aucun bon ne sert sont écrites sur la sortie d’erreur : ce sont des signaux pour une personne.</li>
+<li><strong><code>pdf</code></strong> écrit <code>all.html</code>, <code>all.pdf</code> et <code>plan.json</code> dans <code>--out</code>. Ajoutez <code>--documents per-form</code> pour un PDF par bon, <code>--locale fr</code> pour le français, <code>--no-plan</code> pour ne pas joindre le plan au PDF.</li>
+<li><strong><code>check</code></strong> rejoue le plan à partir de la commande et du paquet, lit les pages et les champs du PDF, et se termine par <code>check: OK</code>, ou par le code de sortie 3 et la liste des écarts.</li>
+</ol>
+<p><code>oqf factory validate &lt;paquet&gt;</code> contrôle le paquet seul contre les règles F1 à F14 de la partie 4 §12. Les bons des exemples sont dans la <a href="/fr/factory/">galerie de l’usine</a> de ce site.</p>
+<h2 id="4-lire-le-plan-et-le-verdict">4. Lire le plan et le verdict<a class="anchor" href="#4-lire-le-plan-et-le-verdict" aria-label="#">#</a></h2>
+<p>Le plan est décrit dans la partie 4 §6. Trois membres en disent l’essentiel.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Ce qu’il dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forms[].sheets[].entries[].cells</code></td>
+<td>une cellule par case : un <code>state</code> (<code>filled</code>, <code>empty</code> ou <code>todo</code>), une <code>value</code> et une <code>origin</code></td>
+</tr>
+<tr>
+<td><code>todo[]</code></td>
+<td>la liste à plat des cellules à compléter, chacune avec une raison (<code>table-miss</code>, <code>source-todo</code>, …) et une aide</td>
+</tr>
+<tr>
+<td><code>unserved[]</code></td>
+<td>les unités qu’aucun bon ne sert. Elles ne sont jamais perdues et ne bloquent jamais</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chaque cellule <code>filled</code> a une <strong>origine</strong> : la commande (<code>order</code>, <code>item</code>), une valeur choisie (<code>choice</code>), une ligne de table (<code>table</code>), un calcul (<code>calc</code>), un total (<code>total</code>), un texte fixe (<code>const</code>) ou un script (<code>script</code>). Demandez « d’où vient ce <code>D1</code> ? » et le plan répond.</p>
+<p>Le contrôle réussit quand rien, dans le plan, les origines, les quantités, les pages, les champs du PDF, les empreintes et les erreurs visibles, ne diffère de ce qu’il doit être (partie 4 §11.3). Une cellule à compléter n’est <strong>pas</strong> un échec : c’est une alerte pour une personne.</p>
+<h2 id="5-écrire-un-bon">5. Écrire un bon<a class="anchor" href="#5-écrire-un-bon" aria-label="#">#</a></h2>
+<p>Partez de l’exemple le plus proche. Un bon, ce sont quatre choses : une entrée du manifeste, un mapping, une table éventuelle, et un dessin (ou un gabarit).</p>
+<pre><code>factory/
+  manifest.json
+  tables/glass_code.json
+  forms/window-reno/  mapping.json  design.json
+  scripts/dispatch.js
+</code></pre>
+<p>Listez chaque fichier dans <code>files</code> du manifeste du paquet avec son <code>sha256</code>, et ajoutez <code>&quot;modules&quot;: [&quot;factory&quot;]</code> (partie 4 §2.2). Modifier un bon, c’est publier une nouvelle version du paquet.</p>
+<h3 id="51-le-manifeste--quelles-unités-un-bon-sert">5.1 Le manifeste : quelles unités un bon sert<a class="anchor" href="#51-le-manifeste--quelles-unités-un-bon-sert" aria-label="#">#</a></h3>
+<p>Un bon <strong>sert</strong> des produits ou des gammes. C’est la commande qui choisit le bon, pas l’utilisateur.</p>
+<pre><code class="language-json">{ &quot;id&quot;: &quot;window-reno&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Windows, renovation order form&quot; }, &quot;layout&quot;: &quot;table&quot;,
+  &quot;serves&quot;: { &quot;products&quot;: [&quot;pvc_2&quot;] },
+  &quot;path&quot;: &quot;forms/window-reno/&quot;, &quot;design&quot;: &quot;design.json&quot;, &quot;mapping&quot;: &quot;mapping.json&quot;,
+  &quot;entries&quot;: { &quot;mode&quot;: &quot;merge-identical&quot;, &quot;perPage&quot;: 12, &quot;blank&quot;: &quot;fill&quot; },
+  &quot;rights&quot;: [&quot;forms.fill&quot;] }
+</code></pre>
+<ul>
+<li><code>layout: table</code> est un tableau de lignes. <code>perPage</code> dit combien de lignes a une page, et <code>blank: fill</code> complète la dernière page avec des lignes vides à remplir à la main. 13 lignes distinctes avec <code>perPage: 12</code> donnent deux pages.</li>
+<li><code>layout: sheet</code> est une fiche par entrée.</li>
+<li><code>merge-identical</code> fusionne en une ligne les unités qui s’écrivent pareil sur le bon, en additionnant les quantités. Une cellule à compléter n’est jamais égale à une cellule remplie : ces unités restent séparées.</li>
+<li>Le membre <code>merge</code> d’une zone dit comment ses valeurs se combinent quand des unités fusionnent : <code>identity</code> (le défaut : les valeurs doivent être égales, sinon les unités restent séparées), <code>join</code> (les valeurs sont jointes par une virgule, pour le repère), <code>sum</code> (les quantités s’additionnent), <code>first</code> (la première valeur est gardée) et <code>ignore</code> (la zone n’est pas comparée, la première valeur est gardée). Voir la partie 4 §3.4 et §4.1.</li>
+<li>Une <strong>annexe</strong> porte <code>follows</code> au lieu de <code>serves</code> : c’est un bon pour les unités d’un autre bon pour lesquelles <code>when</code> est vrai. Voir <code>door-glazing</code> dans l’exemple <code>entrance-door</code>.</li>
+</ul>
+<h3 id="52-le-mapping--les-zones">5.2 Le mapping : les zones<a class="anchor" href="#52-le-mapping--les-zones" aria-label="#">#</a></h3>
+<p><code>mapping.json</code> nomme chaque case du bon, une <strong>zone</strong> (<em>slot</em>), et dit d’où vient sa valeur.</p>
+<pre><code class="language-json">{ &quot;form&quot;: &quot;door-glazing&quot;,
+  &quot;slots&quot;: {
+    &quot;ref&quot;: { &quot;scope&quot;: &quot;order&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;order&quot;: &quot;order.reference&quot; } },
+    &quot;mark&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;item&quot;: &quot;mark&quot; } },
+    &quot;model_code&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;table&quot;: &quot;model_code&quot;, &quot;key&quot;: &quot;model&quot;, &quot;column&quot;: &quot;code&quot; }, &quot;onMiss&quot;: &quot;todo&quot; },
+    &quot;glass_w&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;expr&quot;: &quot;width - 400&quot; } },
+    &quot;t_frosted&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;check&quot;, &quot;from&quot;: { &quot;check&quot;: &quot;privacy == 'frosted'&quot; } },
+    &quot;glass_thick&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;todo&quot;: &quot;Glass thickness to specify&quot; } }
+  } }
+</code></pre>
+<p><code>scope</code> vaut <code>order</code> (un en-tête, le même sur chaque page), <code>entry</code> (une cellule par ligne ou par fiche) ou <code>total</code>. Les sources sont <code>order</code>, <code>item</code>, <code>value</code>, <code>table</code>, <code>expr</code>, <code>check</code>, <code>const</code>, <code>todo</code>, <code>sum</code> et <code>count</code> (partie 4 §4.2). Une source <code>todo</code> est un champ à compléter à la main : déclarez-la dans le mapping, et elle figure dans le plan et dans la liste.</p>
+<h3 id="53-une-table-de-codes">5.3 Une table de codes<a class="anchor" href="#53-une-table-de-codes" aria-label="#">#</a></h3>
+<p>Un atelier a ses propres codes. Une table transforme l’identifiant d’une valeur du tarif en code de l’atelier.</p>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;rows&quot;, &quot;id&quot;: &quot;glass_code&quot;,
+  &quot;columns&quot;: [ { &quot;id&quot;: &quot;glazing&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;finish&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;code&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;label&quot;, &quot;type&quot;: &quot;text&quot; } ],
+  &quot;key&quot;: [&quot;glazing&quot;, &quot;finish&quot;],
+  &quot;rows&quot;: [ [&quot;double&quot;, &quot;clear&quot;, &quot;D1&quot;, &quot;Double glazing 4/16/4&quot;], [&quot;triple&quot;, &quot;*&quot;, &quot;T1&quot;, &quot;Triple glazing&quot;] ] }
+</code></pre>
+<p>La clé est faite d'<strong>identifiants</strong>, jamais de libellés. Une cellule de clé <code>*</code> veut dire n’importe quelle valeur ; la première ligne qui convient l’emporte. Quand une valeur n’a pas de ligne, la cellule est <code>todo</code> (<code>onMiss</code>). <code>oqf factory validate</code> liste les valeurs sans ligne (<code>uncovered</code>) et refuse une ligne dont la valeur n’existe plus (<code>stale</code>, règle F6).</p>
+<h3 id="54-le-dessin">5.4 Le dessin<a class="anchor" href="#54-le-dessin" aria-label="#">#</a></h3>
+<p><code>design.json</code> décrit le bon en millimètres : un titre, des lignes de blocs, les colonnes d’un tableau, une légende de codes, une note. Il convient à la plupart des bons, et une personne qui n’écrit pas de code peut l’écrire.</p>
+<pre><code class="language-json">{ &quot;design&quot;: &quot;0.3&quot;, &quot;form&quot;: &quot;window-reno&quot;,
+  &quot;title&quot;: { &quot;en&quot;: &quot;Order form, renovation windows&quot; },
+  &quot;paper&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;landscape&quot;, &quot;margin&quot;: &quot;10mm&quot; },
+  &quot;header&quot;: [ [ { &quot;slot&quot;: &quot;customer&quot;, &quot;caption&quot;: &quot;Customer&quot;, &quot;w&quot;: 90, &quot;h&quot;: 9 }, { &quot;slot&quot;: &quot;ref&quot;, &quot;caption&quot;: &quot;Reference&quot;, &quot;w&quot;: 60, &quot;h&quot;: 9 } ] ],
+  &quot;columns&quot;: [ { &quot;slot&quot;: &quot;mark&quot;, &quot;n&quot;: 1, &quot;title&quot;: &quot;Mark&quot;, &quot;w&quot;: 50 }, { &quot;slot&quot;: &quot;qty&quot;, &quot;n&quot;: 2, &quot;title&quot;: &quot;Quantity&quot;, &quot;w&quot;: 12, &quot;vertical&quot;: true } ],
+  &quot;legend&quot;: [ { &quot;codes&quot;: &quot;glass_code&quot;, &quot;title&quot;: &quot;Glazing codes&quot;, &quot;columns&quot;: 2 } ],
+  &quot;notes&quot;: { &quot;en&quot;: &quot;Fixed conditions text, plain text.&quot; } }
+</code></pre>
+<p>Les largeurs et les hauteurs s’additionnent dans le papier : un dessin qui déborde est refusé (<code>design-overflow</code>), pas réduit. Le nombre de lignes est dans le manifeste (<code>perPage</code>), jamais dans le dessin. Il n’y a pas de Markdown dans un bon : un texte fixe est du texte brut.</p>
+<h3 id="55-un-gabarit-pour-un-bon-très-dessiné">5.5 Un gabarit, pour un bon très dessiné<a class="anchor" href="#55-un-gabarit-pour-un-bon-très-dessiné" aria-label="#">#</a></h3>
+<p>Un bon dessiné au millimètre est un gabarit, <code>main.liquid</code>, dans le langage du module d’impression. Il lit le plan et écrit les cases avec cinq fonctions. Les noms anglais sont officiels ; des alias français existent.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Alias français</th>
+<th>Écrit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slot</code></td>
+<td><code>zone</code></td>
+<td>un champ de texte</td>
+</tr>
+<tr>
+<td><code>tick</code></td>
+<td><code>coche</code></td>
+<td>une case à cocher, cochée quand le plan dit <code>true</code></td>
+</tr>
+<tr>
+<td><code>pick</code></td>
+<td><code>choix</code></td>
+<td>une case d’un groupe de choix</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td><code>lignes</code></td>
+<td>les lignes d’un tableau, lignes vides comprises</td>
+</tr>
+<tr>
+<td><code>codes</code></td>
+<td><code>codes</code></td>
+<td>la légende des codes</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-liquid">{% pick slot: &quot;hinge&quot;, value: &quot;left&quot;,  label: &quot;Left&quot;,  image: &quot;images/hand-left.svg&quot; %}
+{% pick slot: &quot;hinge&quot;, value: &quot;right&quot;, label: &quot;Right&quot;, image: &quot;images/hand-right.svg&quot; %}
+{% tick slot: &quot;t_frosted&quot;, label: &quot;Frosted glass&quot; %}
+{% slot &quot;glass_thick&quot;, w: 20 %}
+</code></pre>
+<p>Un gabarit ne calcule rien et ne teste rien sur la commande : il dessine le plan. Un gabarit qui appelle une fonction de prix est refusé (règle F10).</p>
+<h3 id="56-un-script-quand-une-table-ne-peut-pas-le-dire">5.6 Un script, quand une table ne peut pas le dire<a class="anchor" href="#56-un-script-quand-une-table-ne-peut-pas-le-dire" aria-label="#">#</a></h3>
+<p>Une table ou une expression dit l’essentiel de ce qu’il faut à un bon. Le script sert pour le reste : une valeur qui dépend <strong>d’autres unités</strong> de la commande, ou de plusieurs propriétés d’une façon qu’une table ne dit pas, ou un bon que seule une règle sur plusieurs unités peut ajouter. Un script renvoie des <strong>opérations</strong> (<code>add-form</code>, <code>drop-form</code>, <code>set</code>, <code>todo</code>), jamais un plan.</p>
+<pre><code class="language-js">export default function dispatch(input) {
+  const ops = [];
+  for (const u of input.units) {
+    if (u.product === &quot;rs_box&quot; &amp;&amp; u.values.box_shape !== &quot;round&quot;) {
+      ops.push({ op: &quot;add-form&quot;, form: &quot;shutter-fit&quot;, units: [u.path], why: &quot;the box is not round&quot; });
+    }
+  }
+  return { ops };
+}
+</code></pre>
+<p>Un script n’a ni horloge, ni nombre aléatoire, ni réseau, ni fichier. La même entrée donne la même sortie. Un script qui échoue laisse le plan déclaré tel quel et fait échouer le contrôle. Une opération hors des droits du script est rejetée et listée.</p>
+<h2 id="6-les-noms-des-champs-du-pdf">6. Les noms des champs du PDF<a class="anchor" href="#6-les-noms-des-champs-du-pdf" aria-label="#">#</a></h2>
+<p>Chaque cellule a un champ dont le nom est dérivé, stable et unique dans tout le PDF :</p>
+<pre><code>&lt;form&gt;__s&lt;n&gt;__r&lt;m&gt;__&lt;slot&gt;     une cellule d'une ligne (n la page du bon, m la ligne dans la page, à partir de 1)
+&lt;form&gt;__s&lt;n&gt;__c__&lt;slot&gt;        une cellule de l'en-tête
+&lt;form&gt;__s&lt;n&gt;__t__&lt;slot&gt;        une cellule des totaux
+</code></pre>
+<p>Un groupe de choix est un groupe de boutons radio qui partagent le nom de la zone. Les noms restent uniques quand on fusionne les PDF de plusieurs bons. Un programme qui relit les valeurs, ou qui remplit les mêmes champs depuis un autre système, peut s’y fier.</p>
+<h2 id="7-limites-des-exemples-et-de-ce-brouillon">7. Limites des exemples et de ce brouillon<a class="anchor" href="#7-limites-des-exemples-et-de-ce-brouillon" aria-label="#">#</a></h2>
+<p>Dites simplement, pour que personne ne soit surpris :</p>
+<ul>
+<li><strong>Les libellés de codes sont en anglais seulement.</strong> Dans les tables des exemples, le libellé d’un code (<code>Double glazing 4/16/4</code>) n’a qu’une langue. Un bon français généré à partir d’un dessin montre les titres et les légendes de cases en français, et les libellés anglais de la légende. La fiche porte d’entrée de l’exemple est un gabarit écrit en anglais seulement, donc sa version française se lit pareil.</li>
+<li><strong><code>uses.print</code> est facultatif.</strong> Un paquet n’a pas besoin d’un dossier <code>print/</code> pour générer des bons. Les exemples n’emploient pas <code>uses.print</code>. Ne l’utilisez que pour partager une police ou un thème que <code>print/</code> contient déjà (partie 4 §2.4).</li>
+<li><strong>Un bon que seul un répartiteur ajoute demande <code>when: &quot;false&quot;</code>.</strong> Aujourd’hui un bon doit avoir un <code>serves</code> (partie 4 §3.3). Pour garder un bon hors de la sélection normale, afin que seul le répartiteur l’ajoute, écrivez <code>&quot;when&quot;: &quot;false&quot;</code>. La fiche de pose <code>shutter-fit</code> de l’exemple des fenêtres le fait.</li>
+<li><strong>Une unité, une entrée.</strong> Couper une unité en plusieurs lignes (une porte à deux vantaux sur deux lignes) n’est pas proposé. Rien n’est envoyé, et un PDF retouché par une personne n’est pas relu (partie 4 §13).</li>
+</ul>
+<p>Ensuite : <a href="/fr/guides/print-your-tariff/">imprimer votre tarif</a> pour les listes de prix et les catalogues, ou <a href="/fr/guides/implementing-a-print-renderer/">écrire un moteur de rendu d’impression</a> si vous faites du logiciel.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

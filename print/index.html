@@ -21,13 +21,14 @@
   <nav class="main" aria-label="Main">
       <a href="/specification/">Specification</a>
       <a href="/print/" aria-current="page">Print</a>
+      <a href="/factory/">Factory</a>
       <a href="/functions/">Functions</a>
       <a href="/guides/">Guides</a>
       <a href="/viewer/">Viewer</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/print/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
   </nav>
-</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/" aria-current="page">Print</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/" aria-current="page">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 
 <main class="wrap docs wide" id="main">
 
@@ -107,7 +108,7 @@
 </tr>
 <tr>
 <td>PDF form fields and calculations</td>
-<td>yes (post-processing with pdf-lib, the same for every engine)</td>
+<td>yes (post-processing with @cantoo/pdf-lib, the same for every engine; boxes, radios and lists can be pre-set (<code>checked</code>, <code>selected</code>), any field read-only, <code>fontSize</code>: one line 10 pt by default, several lines automatic up to 9 pt, a character the font cannot draw is an error)</td>
 <td>yes</td>
 <td>yes</td>
 </tr>

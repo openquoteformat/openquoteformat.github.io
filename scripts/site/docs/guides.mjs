@@ -9,11 +9,11 @@ const T = {
   h1: ['Guides', 'Guides'],
   desc: ['Guides for OpenQuote Format: the format in brief, writing and converting tariffs, implementing a reader, printing a tariff, writing a print model, implementing a print renderer.', 'Guides pour OpenQuote Format : le format en bref, écrire et convertir des tarifs, écrire un lecteur, imprimer un tarif, écrire un modèle d’impression, écrire un moteur de rendu.'],
   lead: ['Not normative: routes through the specification for people who build with it.', 'Non normatifs : des chemins à travers la spécification pour celles et ceux qui construisent avec.'],
-  g_print: ['Print (optional module, 0.2)', 'Impression (module facultatif, 0.2)'], g_core: ['The format and the readers', 'Le format et les lecteurs'],
+  g_print: ['Print (optional module, 0.2)', 'Impression (module facultatif, 0.2)'], g_factory: ['Factory (optional module, 0.3 working draft)', 'Usine (module facultatif, brouillon 0.3)'], g_core: ['The format and the readers', 'Le format et les lecteurs'],
   new: ['new in 0.2', 'nouveau en 0.2'], on_gh: ['Source on GitHub', 'Source sur GitHub'], all: ['All guides', 'Tous les guides'],
 };
 const t = (k, L) => T[k][L.i];
-const SETS = [['g_print', ['print-your-tariff', 'write-a-print-model', 'implementing-a-print-renderer']], ['g_core', ['overview', 'implementing-a-reader', 'converting-existing-tariffs', 'ai-assisted-authoring', 'ai-brief']]];
+const SETS = [['g_print', ['print-your-tariff', 'write-a-print-model', 'implementing-a-print-renderer']], ['g_factory', ['order-forms']], ['g_core', ['overview', 'implementing-a-reader', 'converting-existing-tariffs', 'ai-assisted-authoring', 'ai-brief']]];
 const lead = (html) => { const m = /<p>([\s\S]*?)<\/p>/.exec(html.replace(/<h1[\s\S]*?<\/h1>/, '').replace(/<blockquote>[\s\S]*?<\/blockquote>/g, '').replace(/<pre>[\s\S]*?<\/pre>/g, '')); const x = (m?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'); return x.length > 230 ? x.slice(0, 227) + '…' : x; };
 
 export function buildGuides() {

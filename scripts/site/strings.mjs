@@ -31,7 +31,7 @@ export default {
   og_title: ['OpenQuote Format: publish the price list once, every software prices it the same', 'OpenQuote Format : publiez le tarif une fois, tous les logiciels le calculent pareil'],
   og_desc: ['An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.2 working draft, with an optional print module.', 'Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur, aperçu 3D et module d’impression inclus. Version de travail 0.2.'],
   og_alt: ['OpenQuote Format: a pergola with its dimensions and a title block reading 93 of 93 conformance cases pass', 'OpenQuote Format : une pergola cotée et un cartouche indiquant 93 cas de conformité sur 93 réussis'],
-  nav_spec: ['Spec', 'Spéc.'], nav_print: ['Print', 'Impression'], nav_functions: ['Functions', 'Fonctions'], nav_guides: ['Guides', 'Guides'], nav_viewer: ['Viewer', 'Visualiseur'],
+  nav_spec: ['Spec', 'Spéc.'], nav_print: ['Print', 'Impression'], nav_factory: ['Factory', 'Usine'], nav_functions: ['Functions', 'Fonctions'], nav_guides: ['Guides', 'Guides'], nav_viewer: ['Viewer', 'Visualiseur'],
   foot_spec02: ['Specification 0.2', 'Spécification 0.2'],
   pr_eyebrow: ['New: the print module', 'Nouveau : le module d’impression'],
   pr_h2: ['Print the price list, the product sheet, the catalogue', 'Imprimez la liste de prix, la fiche produit, le catalogue'],

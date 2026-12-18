@@ -824,4 +824,4 @@ ${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => 
     if (out !== src) writeFileSync(p, out);
   }
 })(join(SITE, 'fr'));
-console.log(`pages built: index.html, fr/index.html, 404.html, fr/404.html, robots.txt, sitemap.xml; docs: ${DOCS.pages.length} pages (${DOCS.functions} functions, ${DOCS.examples} examples, ${DOCS.guides} guides, ${DOCS.gallery} gallery PDFs)`);
+console.log(`pages built: index.html, fr/index.html, 404.html, fr/404.html, robots.txt, sitemap.xml; docs: ${DOCS.pages.length} pages (${DOCS.functions} functions, ${DOCS.examples} examples, ${DOCS.guides} guides, ${DOCS.gallery} gallery PDFs, ${DOCS.factory} factory PDFs)`);

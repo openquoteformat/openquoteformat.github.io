@@ -10,7 +10,7 @@ export const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&l
 
 // ---------- words ----------
 export const W = {
-  nav_spec: ['Specification', 'Spécification'], nav_print: ['Print', 'Impression'], nav_functions: ['Functions', 'Fonctions'],
+  nav_spec: ['Specification', 'Spécification'], nav_print: ['Print', 'Impression'], nav_factory: ['Factory', 'Usine'], nav_functions: ['Functions', 'Fonctions'],
   nav_guides: ['Guides', 'Guides'], nav_viewer: ['Viewer', 'Visualiseur'], nav_label: ['Main', 'Principale'], lang_label: ['Language', 'Langue'],
   skip: ['Skip to content', 'Aller au contenu'],
   crumb_home: ['Home', 'Accueil'],
@@ -29,7 +29,7 @@ export const W = {
 };
 export const w = (k, L) => { const v = W[k]; if (!v) throw new Error(`missing docs word ${k}`); return v[L.i]; };
 
-const NAV = [['spec', '/specification/'], ['print', '/print/'], ['functions', '/functions/'], ['guides', '/guides/'], ['viewer', '/viewer/']];
+const NAV = [['spec', '/specification/'], ['print', '/print/'], ['factory', '/factory/'], ['functions', '/functions/'], ['guides', '/guides/'], ['viewer', '/viewer/']];
 
 /** The two routes of a page: its English route, written once; the French one is /fr + route. */
 export const urlOf = (L, route) => `${L.base}${route}`;

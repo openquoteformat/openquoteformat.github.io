@@ -42,6 +42,13 @@ Key facts:
 - [Function reference](https://openquoteformat.org/functions/): the 39 template functions, each with parameters and rendered examples
 - [Guides](https://openquoteformat.org/guides/): print your tariff, write a print model, implement a print renderer
 
+## Factory module (0.3 working draft)
+
+- [Factory overview and gallery](https://openquoteformat.org/factory/): supplier order forms filled from an order, as PDF forms with real fields; twelve example forms in English and French
+- [Specification 0.3](https://openquoteformat.org/specification/0.3/): 0.2 plus the optional Part 4, Factory; one page per part
+- [Part 4, Factory](https://openquoteformat.org/specification/0.3/part-4-factory/): the folder factory/, slots, correspondence tables, the plan, scripts, rendering, the check, rules F1 to F14
+- [Guide: fill the supplier order forms](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/order-forms.md): write a form (design, mapping, tables, scripts) and run `oqf factory plan | pdf | check | validate`
+
 ## Tools
 
 - [Online viewer](https://openquoteformat.org/viewer/): open a price list, configure a product, see the price lines and a 3D preview, in the browser

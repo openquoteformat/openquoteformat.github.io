@@ -5,6 +5,8 @@ import { statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ctx, init, esc } from './common.mjs';
 import { buildSpec, PDF } from './spec.mjs';
+import { buildSpec03 } from './spec03.mjs';
+import { buildFactory } from './factory.mjs';
 import { buildFunctions } from './functions.mjs';
 import { buildPrint, loadGallery } from './print.mjs';
 import { buildPrintExtra } from './print-extra.mjs';
@@ -33,9 +35,11 @@ export async function buildDocs(base) {
     ];
   };
   const sp = buildSpec();    problems.push(...sp.problems);
+  const s3 = buildSpec03();  problems.push(...s3.problems);
   const gu = buildGuides();  problems.push(...gu.problems);
   const pr = buildPrint();   problems.push(...pr.problems);
   problems.push(...buildPrintExtra().problems);   // starters and engines pages
+  const fa = buildFactory(); problems.push(...fa.problems);   // the factory page and its gallery
   if (problems.length) { console.error(problems.map((p) => '  - ' + p).join('\n')); throw new Error(`${problems.length} problem(s) in the documentation pages`); }
-  return { pages: ctx.pages, functions: fn.count, examples: fn.nExamples, guides: gu.guides, gallery: pr.count };
+  return { pages: ctx.pages, functions: fn.count, examples: fn.nExamples, guides: gu.guides, gallery: pr.count, factory: fa.count };
 }

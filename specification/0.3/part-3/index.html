@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.3 — Part 3: Print</title>
+<meta name="description" content="The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/specification/0.3/part-3/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.3/part-3/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.3/part-3/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.3/part-3/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenQuote Format 0.3 — Part 3: Print"><meta property="og:description" content="The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount."><meta property="og:url" content="https://openquoteformat.org/specification/0.3/part-3/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.3/part-3/","url":"https://openquoteformat.org/specification/0.3/part-3/","name":"OpenQuote Format 0.3 — Part 3: Print","description":"The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Part 3: Print (working draft)","item":"https://openquoteformat.org/specification/0.3/part-3/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.3 — Part 3: Print (working draft)","inLanguage":"en","version":"0.3","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/" aria-current="page">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.3/part-3/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-scope-and-principles":"1-portée-et-principes","11-what-this-part-defines":"11-ce-que-définit-cette-partie","12-principles":"12-principes","13-terms-of-this-part":"13-termes-de-cette-partie","14-a-complete-small-example":"14-un-petit-exemple-complet","2-the-print-folder":"2-le-dossier-print","21-layout":"21-arborescence","22-files-and-hashes":"22-fichiers-et-empreintes","23-paths-resources-and-the-network":"23-chemins-ressources-et-réseau","24-without-print":"24-sans-print","3-the-print-manifest":"3-le-manifeste-dimpression","31-members":"31-membres","32-models":"32-modèles","33-paper":"33-papier","34-rights":"34-droits","4-model-settings-and-style":"4-réglages-de-modèle-et-style","41-settingsjson":"41-settingsjson","42-inheritance":"42-héritage","43-the-css-contract":"43-le-contrat-css","44-colours-of-values":"44-couleurs-des-valeurs","5-templates":"5-gabarits","51-the-language":"51-le-langage","52-layouts-and-blocks":"52-mises-en-page-et-blocs","53-blocks-and-components-with-parameters":"53-blocs-et-composants-à-paramètres","54-where-templates-are-looked-for":"54-où-lon-cherche-les-gabarits","55-what-a-template-receives":"55-ce-que-reçoit-un-gabarit","56-errors":"56-erreurs","6-markdown-pages":"6-pages-markdown","61-a-page-and-its-front-matter":"61-une-page-et-son-en-tête","62-the-pipeline":"62-la-chaîne-de-traitement","63-short-syntax":"63-syntaxe-courte","64-page-layouts-in-one-line":"64-mises-en-page-de-page-en-une-ligne","65-flow-mode-and-page-mode":"65-mode-au-fil-de-leau-et-mode-à-pages","66-variants-by-language":"66-variantes-par-langue","7-price-tags-and-amounts":"7-balises-de-prix-et-montants","71-the-rule":"71-la-règle","72-the-marking-contract":"72-le-contrat-de-marquage","73-the-tags":"73-les-balises","74-declared-amounts":"74-montants-déclarés","75-filters-that-give-amounts":"75-filtres-qui-donnent-des-montants","76-sentences-generated-from-price-forms":"76-phrases-générées-à-partir-des-formes-de-prix","77-numbers-currency-and-units":"77-nombres-monnaie-et-unités","8-pages-paper-and-page-breaks":"8-pages-papier-et-sauts-de-page","81-paper-tokens":"81-jetons-de-papier","82-which-format-applies":"82-quel-format-sapplique","83-named-pages":"83-pages-nommées","84-page-breaks":"84-sauts-de-page","85-numbers-contents-and-wide-grids":"85-numéros-sommaire-et-grandes-grilles","86-pdf-engines":"86-moteurs-de-pdf","9-media-and-images":"9-médias-et-images","91-where-images-come-from":"91-doù-viennent-les-images","92-the-media-index":"92-lindex-des-médias","93-looking-for-an-image":"93-chercher-une-image","10-the-end-of-the-rendering":"10-la-fin-du-rendu","101-windowoqfready":"101-windowoqfready","102-static-and-client-rendering":"102-rendu-statique-et-rendu-client","11-advanced-functions":"11-fonctions-avancées","111-qr-codes":"111-qr-codes","112-links":"112-liens","113-pdf-form-fields-and-calculations":"113-champs-de-formulaire-pdf-et-calculs","114-pdfa":"114-pdfa","115-free-html":"115-html-libre","12-libraries-in-the-package":"12-bibliothèques-dans-le-paquet","13-the-check":"13-le-contrôle","131-what-is-checked":"131-ce-qui-est-contrôlé","132-the-report":"132-le-rapport","133-verdict":"133-verdict","14-styles-and-themes":"14-styles-et-thèmes","15-rules-of-the-print-module":"15-règles-du-module-dimpression","16-not-in-03":"16-hors-de-la-03"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/" aria-current="page">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF WORKING DRAFT 0.3</b>
+    <span>The English text is normative; the French text is its mirror.</span>
+    <a href="/specification/0.3/changes/">Changes from 0.2</a>
+    <a href="/specification/0.2/">Previous draft: 0.2</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts" aria-label="Parts"><a href="/specification/0.3/part-0/">Part 0 · Foundations</a><a href="/specification/0.3/part-1/">Part 1 · Core</a><a href="/specification/0.3/part-2/">Part 2 · Order</a><a href="/specification/0.3/part-3/" aria-current="page">Part 3 · Print (optional module)</a><a href="/specification/0.3/part-4-factory/">Part 4 · Factory (optional module)</a><a href="/specification/0.3/annex-a/">Annex A · Function reference</a></nav><ul><li><a href="#1-scope-and-principles" data-lvl="2">1. Scope and principles</a></li><li><a href="#11-what-this-part-defines" data-lvl="3" class="sub">1.1 What this part defines</a></li><li><a href="#12-principles" data-lvl="3" class="sub">1.2 Principles</a></li><li><a href="#13-terms-of-this-part" data-lvl="3" class="sub">1.3 Terms of this part</a></li><li><a href="#14-a-complete-small-example" data-lvl="3" class="sub">1.4 A complete small example</a></li><li><a href="#2-the-print-folder" data-lvl="2">2. The print/ folder</a></li><li><a href="#21-layout" data-lvl="3" class="sub">2.1 Layout</a></li><li><a href="#22-files-and-hashes" data-lvl="3" class="sub">2.2 Files and hashes</a></li><li><a href="#23-paths-resources-and-the-network" data-lvl="3" class="sub">2.3 Paths, resources and the network</a></li><li><a href="#24-without-print" data-lvl="3" class="sub">2.4 Without print/</a></li><li><a href="#3-the-print-manifest" data-lvl="2">3. The print manifest</a></li><li><a href="#31-members" data-lvl="3" class="sub">3.1 Members</a></li><li><a href="#32-models" data-lvl="3" class="sub">3.2 Models</a></li><li><a href="#33-paper" data-lvl="3" class="sub">3.3 Paper</a></li><li><a href="#34-rights" data-lvl="3" class="sub">3.4 Rights</a></li><li><a href="#4-model-settings-and-style" data-lvl="2">4. Model settings and style</a></li><li><a href="#41-settingsjson" data-lvl="3" class="sub">4.1 settings.json</a></li><li><a href="#42-inheritance" data-lvl="3" class="sub">4.2 Inheritance</a></li><li><a href="#43-the-css-contract" data-lvl="3" class="sub">4.3 The CSS contract</a></li><li><a href="#44-colours-of-values" data-lvl="3" class="sub">4.4 Colours of values</a></li><li><a href="#5-templates" data-lvl="2">5. Templates</a></li><li><a href="#51-the-language" data-lvl="3" class="sub">5.1 The language</a></li><li><a href="#52-layouts-and-blocks" data-lvl="3" class="sub">5.2 Layouts and blocks</a></li><li><a href="#53-blocks-and-components-with-parameters" data-lvl="3" class="sub">5.3 Blocks and components with parameters</a></li><li><a href="#54-where-templates-are-looked-for" data-lvl="3" class="sub">5.4 Where templates are looked for</a></li><li><a href="#55-what-a-template-receives" data-lvl="3" class="sub">5.5 What a template receives</a></li><li><a href="#56-errors" data-lvl="3" class="sub">5.6 Errors</a></li><li><a href="#6-markdown-pages" data-lvl="2">6. Markdown pages</a></li><li><a href="#61-a-page-and-its-front-matter" data-lvl="3" class="sub">6.1 A page and its front matter</a></li><li><a href="#62-the-pipeline" data-lvl="3" class="sub">6.2 The pipeline</a></li><li><a href="#63-short-syntax" data-lvl="3" class="sub">6.3 Short syntax</a></li><li><a href="#64-page-layouts-in-one-line" data-lvl="3" class="sub">6.4 Page layouts in one line</a></li><li><a href="#65-flow-mode-and-page-mode" data-lvl="3" class="sub">6.5 Flow mode and page mode</a></li><li><a href="#66-variants-by-language" data-lvl="3" class="sub">6.6 Variants by language</a></li><li><a href="#7-price-tags-and-amounts" data-lvl="2">7. Price tags and amounts</a></li><li><a href="#71-the-rule" data-lvl="3" class="sub">7.1 The rule</a></li><li><a href="#72-the-marking-contract" data-lvl="3" class="sub">7.2 The marking contract</a></li><li><a href="#73-the-tags" data-lvl="3" class="sub">7.3 The tags</a></li><li><a href="#74-declared-amounts" data-lvl="3" class="sub">7.4 Declared amounts</a></li><li><a href="#75-filters-that-give-amounts" data-lvl="3" class="sub">7.5 Filters that give amounts</a></li><li><a href="#76-sentences-generated-from-price-forms" data-lvl="3" class="sub">7.6 Sentences generated from price forms</a></li><li><a href="#77-numbers-currency-and-units" data-lvl="3" class="sub">7.7 Numbers, currency and units</a></li><li><a href="#8-pages-paper-and-page-breaks" data-lvl="2">8. Pages, paper and page breaks</a></li><li><a href="#81-paper-tokens" data-lvl="3" class="sub">8.1 Paper tokens</a></li><li><a href="#82-which-format-applies" data-lvl="3" class="sub">8.2 Which format applies</a></li><li><a href="#83-named-pages" data-lvl="3" class="sub">8.3 Named pages</a></li><li><a href="#84-page-breaks" data-lvl="3" class="sub">8.4 Page breaks</a></li><li><a href="#85-numbers-contents-and-wide-grids" data-lvl="3" class="sub">8.5 Numbers, contents and wide grids</a></li><li><a href="#86-pdf-engines" data-lvl="3" class="sub">8.6 PDF engines</a></li><li><a href="#9-media-and-images" data-lvl="2">9. Media and images</a></li><li><a href="#91-where-images-come-from" data-lvl="3" class="sub">9.1 Where images come from</a></li><li><a href="#92-the-media-index" data-lvl="3" class="sub">9.2 The media index</a></li><li><a href="#93-looking-for-an-image" data-lvl="3" class="sub">9.3 Looking for an image</a></li><li><a href="#10-the-end-of-the-rendering" data-lvl="2">10. The end of the rendering</a></li><li><a href="#101-windowoqfready" data-lvl="3" class="sub">10.1 window.oqfReady</a></li><li><a href="#102-static-and-client-rendering" data-lvl="3" class="sub">10.2 Static and client rendering</a></li><li><a href="#11-advanced-functions" data-lvl="2">11. Advanced functions</a></li><li><a href="#111-qr-codes" data-lvl="3" class="sub">11.1 QR codes</a></li><li><a href="#112-links" data-lvl="3" class="sub">11.2 Links</a></li><li><a href="#113-pdf-form-fields-and-calculations" data-lvl="3" class="sub">11.3 PDF form fields and calculations</a></li><li><a href="#114-pdfa" data-lvl="3" class="sub">11.4 PDF/A</a></li><li><a href="#115-free-html" data-lvl="3" class="sub">11.5 Free HTML</a></li><li><a href="#12-libraries-in-the-package" data-lvl="2">12. Libraries in the package</a></li><li><a href="#13-the-check" data-lvl="2">13. The check</a></li><li><a href="#131-what-is-checked" data-lvl="3" class="sub">13.1 What is checked</a></li><li><a href="#132-the-report" data-lvl="3" class="sub">13.2 The report</a></li><li><a href="#133-verdict" data-lvl="3" class="sub">13.3 Verdict</a></li><li><a href="#14-styles-and-themes" data-lvl="2">14. Styles and themes</a></li><li><a href="#15-rules-of-the-print-module" data-lvl="2">15. Rules of the print module</a></li><li><a href="#16-not-in-03" data-lvl="2">16. Not in 0.3</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-03--part-3-print-working-draft">OpenQuote Format 0.3 — Part 3: Print (working draft)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.3/en/part-3-print.md">Source on GitHub</a></p>
+<p>Status: <strong>working draft 0.3</strong>. This file is normative, in English. Its French mirror is <a href="/fr/specification/0.3/part-3/">part-3-print.fr.md</a>; where they differ, this file wins.</p>
+<p>Part 3 is an <strong>optional module</strong>. It says how a package is printed: how a price list, a product sheet or a catalogue is made from a tariff and from the folder <code>print/</code> of its package, as HTML for the screen and as PDF. A reader of Part 1 does not need it, ignores it, and stays conformant (Part 0 §4.5). The key words MUST, MUST NOT, SHOULD, MAY are to be read as in RFC 2119.</p>
+<p>The module rests on one idea: <strong>the tariff carries nothing for printing, and printing never copies a price</strong>. Everything that decides the look of a document lives in <code>print/</code>, which points at the elements of the tariff; every amount that is printed is asked from a reader of Part 1 at the time of printing, and is marked so that it can be asked again afterwards.</p>
+<p>Contents: 1 Scope and principles · 2 The <code>print/</code> folder · 3 The print manifest · 4 Model settings and style · 5 Templates · 6 Markdown pages · 7 Price tags and amounts · 8 Pages, paper and page breaks · 9 Media and images · 10 The end of the rendering · 11 Advanced functions · 12 Libraries in the package · 13 The check · 14 Styles and themes · 15 Rules of the print module · 16 Not in 0.3 · Annex A Function reference</p>
+<hr>
+<h2 id="1-scope-and-principles">1. Scope and principles<a class="anchor" href="#1-scope-and-principles" aria-label="#">#</a></h2>
+<h3 id="11-what-this-part-defines">1.1 What this part defines<a class="anchor" href="#11-what-this-part-defines" aria-label="#">#</a></h3>
+<ul>
+<li>the folder <code>print/</code> of a package and its files (§2);</li>
+<li>its manifest <code>print/manifest.json</code> and the settings of each model (§3, §4);</li>
+<li>the template language, the Markdown pages and their short syntax (§5, §6);</li>
+<li>the tags and filters that ask the reader for amounts, and how every amount is marked (§7);</li>
+<li>the paper, the named pages and the page breaks (§8);</li>
+<li>images, the end of the rendering, QR codes, links, PDF form fields (§9 to §11);</li>
+<li>libraries carried by the package (§12);</li>
+<li>the check that proves a document says what the tariff says (§13).</li>
+</ul>
+<p>The names, the parameters and the HTML written by each template function are in Annex A, which is generated from the catalogue <code>print/0.3/functions.json</code> and is normative.</p>
+<p>It does not define the PDF engine: a renderer MAY use any program that turns HTML and CSS Paged Media into PDF (§8.6).</p>
+<h3 id="12-principles">1.2 Principles<a class="anchor" href="#12-principles" aria-label="#">#</a></h3>
+<ol>
+<li><strong>Separation.</strong> A tariff document MUST NOT carry the print module under its own names: a member <code>print</code>, or a member whose name begins with <code>x-print</code>, at the root of the tariff is refused (rule P4). <code>print/</code> points at the elements of the tariff by their ids and paths (<code>products.vr_alu37</code>, <code>tables.alu37_base</code>), never the other way round.</li>
+<li><strong>The reader ignores <code>print/</code>.</strong> A package with no <code>print/</code>, or with a <code>print/</code> that a reader does not know, is priced exactly the same way. A module MUST NOT change the result of an evaluation (Part 0 §4.5).</li>
+<li><strong>Everything is printable by default.</strong> Without <code>print/</code>, a renderer MAY print the whole tariff in the order of the tariff, with its own default layout (§2.4). <code>print/</code> is there to choose, to arrange, to explain and to dress.</li>
+<li><strong>One HTML source.</strong> The same HTML serves the screen, the PDF and the paper. The specification fixes the HTML, the CSS and the data attributes that a document carries, never the engine that makes the PDF.</li>
+<li><strong>A printed price is computed, never copied.</strong> Every amount comes from the tariff, through a tag that asks a reader of Part 1, and carries <code>data-amount</code> (§7.2). A number written by hand is allowed only if it is declared (§7.4).</li>
+<li><strong>Nothing from the network.</strong> A document loads nothing from outside the package (§2.3, §12). A hyperlink may point outside; a resource may not.</li>
+<li><strong>The levels of a model.</strong> Level 1, the settings (colours, fonts, logo, margins); level 2, the choice and the assembly of pages; level 3, free CSS under the contract of §4.3; level 4, templates and scripts. Levels 1 and 2 are JSON and Markdown that a form or an assistant can edit; levels 3 and 4 are for people who write code.</li>
+</ol>
+<h3 id="13-terms-of-this-part">1.3 Terms of this part<a class="anchor" href="#13-terms-of-this-part" aria-label="#">#</a></h3>
+<p><strong>print module</strong> — the folder <code>print/</code> of a package and the program that makes documents from it. <strong>print renderer</strong> — a program that implements this part. <strong>model</strong> — one way to print a package (a price list, a product sheet, a catalogue); a folder of <code>print/</code> with settings and templates. <strong>template</strong> — a text in the template language (§5) that produces HTML. <strong>tag</strong> and <strong>filter</strong> — the two kinds of template function (§5.1). <strong>page</strong> — a unit of the document that starts on a new sheet (<code>oqf-page</code>, §8.4); a <strong>Markdown page</strong> is a file of §6. <strong>named page</strong> — a page with a paper format of its own (§8.3). <strong>amount mark</strong> — the attribute <code>data-amount</code> and the attributes that let it be asked again (§7.2). <strong>check</strong> — §13.</p>
+<h3 id="14-a-complete-small-example">1.4 A complete small example<a class="anchor" href="#14-a-complete-small-example" aria-label="#">#</a></h3>
+<p>A package that prints the roller-shutter tariff of the examples, with one model:</p>
+<pre><code>demo_shutters/
+  manifest.json            lists every file below, print/ included, with its hash
+  tariff.json
+  print/
+    manifest.json
+    models/price-list/
+      settings.json
+      main.liquid
+    shared/layouts/flow.liquid
+</code></pre>
+<p><code>print/models/price-list/main.liquid</code>:</p>
+<pre><code class="language-liquid">{% layout &quot;layouts/flow&quot; %}
+{% block body %}
+  &lt;h1&gt;{{ tariff.label }}&lt;/h1&gt;
+  &lt;p&gt;Shutters {% from product: &quot;vr_alu37&quot; %}&lt;/p&gt;
+  {% grid product: &quot;vr_alu37&quot;, widths: &quot;800-1600&quot;, heights: &quot;1000-1500&quot; %}
+{% endblock %}
+</code></pre>
+<p>The renderer asks the reader for every amount and writes, for the first one:</p>
+<pre><code class="language-html">&lt;span class=&quot;oqf-from&quot; data-oqf=&quot;from&quot;&gt;from &lt;span class=&quot;oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:800,&quot;height&quot;:1000}' data-amount=&quot;150.00&quot;&gt;150.00 €&lt;/span&gt;&lt;/span&gt;
+</code></pre>
+<p>If the supplier changes the grid of <code>tariff.json</code> and prints again without touching <code>print/</code>, the numbers follow the tariff. If the check (§13) replays the document against the new tariff, the document and the reader still agree.</p>
+<p><img src="/specification/0.3/assets/build-chain.svg" alt="" loading="lazy"></p>
+<hr>
+<h2 id="2-the-print-folder">2. The <code>print/</code> folder<a class="anchor" href="#2-the-print-folder" aria-label="#">#</a></h2>
+<h3 id="21-layout">2.1 Layout<a class="anchor" href="#21-layout" aria-label="#">#</a></h3>
+<pre><code>print/
+  manifest.json             required: the print manifest (§3)
+  libs/                     libraries of the package, each declared in `libs` (§12)
+  models/&lt;id&gt;/              one folder per model
+    settings.json           the settings of the model (§4)
+    main.liquid             the template of a flow model (§6.5), or
+    pages/*.md              the Markdown pages of a page model (§6)
+    style.css               optional style of the model (§4.3)
+    preview.png             optional preview
+  shared/                   what several models share
+    layouts/*.liquid        document layouts and page layouts (§5.2, §6.4)
+    blocks/*.liquid         blocks (§5.3)
+    components/*.liquid     components (§5.3)
+    theme.css               optional style shared by the models
+  data/*.json               data files read by the templates as `data.&lt;name&gt;` (§5.5), hashed like every file
+  images/                   images reserved for printing (§9)
+  fonts/                    fonts, when the document does not use the fonts of the system
+  media.json                the media index (§9.2), optional
+  locales/&lt;tag&gt;/            variants by language of pages and texts, same paths as above (§6.6)
+</code></pre>
+<p>A renderer MUST find a model by its <code>path</code> in the manifest, never by walking the folders. The names of the sub-folders under <code>models/</code> and <code>shared/</code> are conventions, except <code>libs/</code> and <code>manifest.json</code>: a manifest MAY name any path under <code>print/</code>.</p>
+<h3 id="22-files-and-hashes">2.2 Files and hashes<a class="anchor" href="#22-files-and-hashes" aria-label="#">#</a></h3>
+<p>The files of <code>print/</code> are files of the package like the others: each is listed in <code>files</code> of the package manifest <code>manifest.json</code> (Part 1 §1.1) with its SHA-256, and a reader MUST reject the package if one hash does not match. A file of <code>print/</code> missing from that list makes the package invalid (rule P3).</p>
+<p>The version of the package manifest and the version of the tariff are independent: a package manifest of 0.3 (with <code>modules</code>) MAY accompany a tariff whose <code>oqf</code> is <code>&quot;0.1&quot;</code>, and a reader of 0.3 reads that tariff. <code>print</code> in the print manifest is the version of Part 3 only.</p>
+<p>Consequence, wanted: <strong>a change in a template, a style or an image of <code>print/</code> is a new version of the package</strong>, because its hash changes and so does its manifest. The tariff does not change: the new package keeps <code>tariff.version</code> if <code>tariff.json</code> is byte for byte the same, and a program that publishes packages SHOULD give such a change a new package version in its own channel (a version of the print module, the member <code>version</code> of §3.1).</p>
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.3&quot;,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;modules&quot;: [&quot;print&quot;],
+  &quot;files&quot;: [
+    { &quot;path&quot;: &quot;tariff.json&quot;, &quot;sha256&quot;: &quot;9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08&quot; },
+    { &quot;path&quot;: &quot;print/manifest.json&quot;, &quot;sha256&quot;: &quot;60303ae22b998861bce3b28f33eec1be758a213c86c93c076dbe9f558c11c752&quot; },
+    { &quot;path&quot;: &quot;print/models/price-list/settings.json&quot;, &quot;sha256&quot;: &quot;fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13&quot; },
+    { &quot;path&quot;: &quot;print/models/price-list/main.liquid&quot;, &quot;sha256&quot;: &quot;a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&quot; }
+  ]
+}
+</code></pre>
+<p>The manifest of the package lists <code>print</code> in <code>modules</code> (Part 1 §1.1).</p>
+<p><img src="/specification/0.3/assets/package-tree.svg" alt="" loading="lazy"></p>
+<h3 id="23-paths-resources-and-the-network">2.3 Paths, resources and the network<a class="anchor" href="#23-paths-resources-and-the-network" aria-label="#">#</a></h3>
+<p>Every path of <code>print/manifest.json</code>, of the settings and of the templates is relative to <code>print/</code>, MUST NOT start with <code>/</code> and MUST NOT contain <code>..</code> (as Part 1 §1.1 says for the package). A document built from <code>print/</code> MUST NOT load a resource from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative (<code>//</code>) address in <code>src</code>, in <code>&lt;link rel=&quot;stylesheet&quot;&gt;</code>, in <code>url()</code> or <code>@import</code> of a style, in a font, in a script, and no <code>fetch</code> or <code>XMLHttpRequest</code> of such an address (rule P2). <code>data:</code> addresses of images and fonts are allowed. A hyperlink (<code>&lt;a href=&quot;https://example.org&quot;&gt;</code>) is not a resource and MAY point outside; it is not followed by the renderer.</p>
+<h3 id="24-without-print">2.4 Without <code>print/</code><a class="anchor" href="#24-without-print" aria-label="#">#</a></h3>
+<p>A package with no <code>print/</code> can still be printed: a renderer MAY offer its own price list of the whole tariff, one product per page, in the order of the tariff, with the tags of §7. Such a document has no model and no manifest; it is subject to the check (§13) like any other.</p>
+<hr>
+<h2 id="3-the-print-manifest">3. The print manifest<a class="anchor" href="#3-the-print-manifest" aria-label="#">#</a></h2>
+<p><code>print/manifest.json</code> describes the module: who it is for, which models it holds, which papers they use, which rights and libraries they need. It is the only file that a program reads to know what <code>print/</code> offers. It is validated by <code>schemas/0.3/print-manifest.schema.json</code>.</p>
+<h3 id="31-members">3.1 Members<a class="anchor" href="#31-members" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print</code></td>
+<td>yes</td>
+<td>the version of this part: <code>&quot;0.3&quot;</code></td>
+</tr>
+<tr>
+<td><code>id</code>, <code>name</code>, <code>version</code></td>
+<td>yes</td>
+<td>identity of the module; <code>name</code> is a text by language (Part 1 §2.3); <code>version</code> is its own and independent of <code>tariff.version</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>a text by language</td>
+</tr>
+<tr>
+<td><code>defaultLocale</code>, <code>locales</code></td>
+<td><code>defaultLocale</code> yes</td>
+<td>the languages of the texts of the module (language tags, Part 1 §2.7); a text missing in a language falls back to <code>defaultLocale</code></td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>yes</td>
+<td><code>{ &quot;tariff&quot;: id, &quot;versions&quot;?: range, &quot;sha256&quot;?: hash }</code>: the tariff the module prints. <code>tariff</code> MUST be the <code>tariff.id</code> of the package (rule P7); <code>versions</code> is a range such as <code>&gt;=2026.1 &lt;2027</code> (absent = all); <code>sha256</code> is the hash of <code>tariff.json</code>, to tie the module to one exact version</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>no</td>
+<td>the default paper of the module (§3.3)</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>yes</td>
+<td>the models (§3.2), at least one, an <strong>explicit</strong> list: a program does not walk the folders</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>no</td>
+<td>the rights the module needs, from the closed list of §3.4</td>
+</tr>
+<tr>
+<td><code>libs</code></td>
+<td>no</td>
+<td>the libraries of the package (§12)</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td>no</td>
+<td>the path of the media index (§9.2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any other member MUST be named <code>x-...</code> and is ignored (Part 0 §4.4).</p>
+<pre><code class="language-json">{
+  &quot;print&quot;: &quot;0.3&quot;,
+  &quot;id&quot;: &quot;demo-shutters-print&quot;,
+  &quot;name&quot;: { &quot;en&quot;: &quot;Demo shutters: price list and product sheet&quot;, &quot;fr&quot;: &quot;Démo volets : liste de prix et fiche produit&quot; },
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;defaultLocale&quot;: &quot;en&quot;,
+  &quot;locales&quot;: [&quot;en&quot;, &quot;fr&quot;],
+  &quot;target&quot;: { &quot;tariff&quot;: &quot;demo_shutters&quot;, &quot;versions&quot;: &quot;&gt;=2026.1 &lt;2027&quot; },
+  &quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot;, &quot;margin&quot;: &quot;15mm&quot;, &quot;formats&quot;: [&quot;A4&quot;, &quot;A3-landscape&quot;] },
+  &quot;models&quot;: [
+    { &quot;id&quot;: &quot;price-list&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Price list&quot;, &quot;fr&quot;: &quot;Liste de prix&quot; },
+      &quot;pattern&quot;: &quot;price-list&quot;, &quot;scopes&quot;: [&quot;tariff&quot;, &quot;range&quot;], &quot;default&quot;: true,
+      &quot;path&quot;: &quot;models/price-list/&quot;, &quot;template&quot;: &quot;main.liquid&quot;,
+      &quot;page&quot;: { &quot;named&quot;: { &quot;grid&quot;: &quot;A3-landscape&quot; } } },
+    { &quot;id&quot;: &quot;product-sheet&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Product sheet&quot;, &quot;fr&quot;: &quot;Fiche produit&quot; },
+      &quot;pattern&quot;: &quot;product-sheet&quot;, &quot;scopes&quot;: [&quot;product&quot;],
+      &quot;path&quot;: &quot;models/product-sheet/&quot;, &quot;pages&quot;: [&quot;pages/sheet.md&quot;],
+      &quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot; } }
+  ],
+  &quot;rights&quot;: [&quot;tariff.read&quot;, &quot;price.compute&quot;],
+  &quot;libs&quot;: [
+    { &quot;id&quot;: &quot;liquidjs&quot;, &quot;role&quot;: &quot;template-engine&quot;, &quot;version&quot;: &quot;10.31.0&quot;, &quot;license&quot;: &quot;MIT&quot;,
+      &quot;path&quot;: &quot;libs/liquid.browser.min.js&quot;,
+      &quot;sha256&quot;: &quot;9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08&quot; }
+  ]
+}
+</code></pre>
+<h3 id="32-models">3.2 Models<a class="anchor" href="#32-models" aria-label="#">#</a></h3>
+<p>A model is an entry of <code>models</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>an identifier (Part 1 §2.1 form, with <code>-</code> allowed), unique in the manifest</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>yes</td>
+<td>a text by language</td>
+</tr>
+<tr>
+<td><code>pattern</code></td>
+<td>no</td>
+<td>the kind of document: <code>price-list</code>, <code>product-sheet</code>, <code>catalogue</code>, <code>options-list</code>, <code>dense-list</code>, <code>presentation</code>, or an <code>x-</code> name. Informative: it helps a program to offer the model; it changes nothing in the rendering</td>
+</tr>
+<tr>
+<td><code>scopes</code></td>
+<td>no</td>
+<td>what the model can print: <code>tariff</code> (all the products), <code>range</code>, <code>product</code>, <code>options</code> (the options alone), <code>selection</code> (a configured item). The renderer passes the chosen scope to the templates (§5.5)</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>no</td>
+<td><code>true</code> for the model offered first; at most one model has it</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>yes</td>
+<td>the folder of the model, ending with <code>/</code></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>no</td>
+<td>the settings file, relative to <code>path</code>; <code>settings.json</code> by default (§4)</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>one of the two</td>
+<td>a flow model: the main template, relative to <code>path</code> (§6.5)</td>
+</tr>
+<tr>
+<td><code>pages</code></td>
+<td>one of the two</td>
+<td>a page model: the Markdown pages, in order, relative to <code>path</code> (§6.5)</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>no</td>
+<td>the paper of the model (§3.3)</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>no</td>
+<td>the rights of this model, a subset of the <code>rights</code> of the module (§3.4)</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>no</td>
+<td>an image, relative to <code>path</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A model has either <code>template</code> or <code>pages</code>, never both.</p>
+<h3 id="33-paper">3.3 Paper<a class="anchor" href="#33-paper" aria-label="#">#</a></h3>
+<p><code>page</code> is an object, in the manifest (for every model) and in a model (which overrides the manifest member by member):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code>, <code>orientation</code></td>
+<td>the default paper: <code>size</code> is one of <code>A0</code> to <code>A6</code>, <code>B4</code>, <code>B5</code>, <code>Letter</code>, <code>Legal</code>, <code>Tabloid</code>; <code>orientation</code> is <code>portrait</code> or <code>landscape</code>. Absent: <code>A4</code> portrait</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>the margin of the pages, a CSS length (<code>15mm</code> by default)</td>
+</tr>
+<tr>
+<td><code>formats</code></td>
+<td>the papers offered to the user, as <strong>paper tokens</strong> (§8.1); the default paper MUST be in the list, and a <code>paper</code> parameter outside the list is refused (rule P6)</td>
+</tr>
+<tr>
+<td><code>named</code></td>
+<td>the named pages (§8.3): <code>{ &quot;&lt;name&gt;&quot;: &quot;&lt;paper token&gt;&quot; }</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">&quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot;, &quot;margin&quot;: &quot;15mm&quot;,
+          &quot;formats&quot;: [&quot;A4&quot;, &quot;A3-landscape&quot;, &quot;Letter&quot;],
+          &quot;named&quot;: { &quot;grid&quot;: &quot;A3-landscape&quot; } }
+</code></pre>
+<h3 id="34-rights">3.4 Rights<a class="anchor" href="#34-rights" aria-label="#">#</a></h3>
+<p><code>rights</code> is a <strong>closed</strong> list. The module declares the <strong>union</strong> of the rights of its models; a model has only the rights it declares in its own <code>rights</code> (a model with no <code>rights</code> member has none), and each must be among those of the module. A renderer MUST refuse a template that calls a function whose rights are not all declared by its model (rule P8); Annex A gives the rights of each function. There is <strong>no network right</strong>: a print module cannot load anything from outside the package.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Right</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tariff.read</code></td>
+<td>reading the tariff: products, labels, tables, option paths</td>
+</tr>
+<tr>
+<td><code>price.compute</code></td>
+<td>asking the reader for an amount (the tags and filters that compute a price)</td>
+</tr>
+<tr>
+<td><code>forms.fill</code></td>
+<td>writing form fields in the PDF (§11.3)</td>
+</tr>
+<tr>
+<td><code>pdf.script</code></td>
+<td>writing calculations as scripts in the PDF (§11.3); it is not available in PDF/A (§11.4)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">&quot;rights&quot;: [&quot;tariff.read&quot;, &quot;price.compute&quot;, &quot;forms.fill&quot;]
+</code></pre>
+<hr>
+<h2 id="4-model-settings-and-style">4. Model settings and style<a class="anchor" href="#4-model-settings-and-style" aria-label="#">#</a></h2>
+<h3 id="41-settingsjson">4.1 <code>settings.json</code><a class="anchor" href="#41-settingsjson" aria-label="#">#</a></h3>
+<p>The settings of a model are JSON, validated by <code>schemas/0.3/print-settings.schema.json</code>. They are level 1 and 2 of §1.2: a form can edit them.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>name</code></td>
+<td>identity and name of the settings (informative)</td>
+</tr>
+<tr>
+<td><code>extends</code></td>
+<td>the settings that this file inherits (§4.2): a path relative to <code>print/</code> (so it holds no <code>..</code>, §2.3)</td>
+</tr>
+<tr>
+<td><code>css</code></td>
+<td>style sheets of the model, relative to the folder of the file, added after the shared ones</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td>a map of CSS variables <code>--oqf-*</code> to values (§4.3)</td>
+</tr>
+<tr>
+<td><code>swatches</code></td>
+<td>a map from the id of a value to a CSS colour, for the tag <code>swatch</code></td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td>a map of names to booleans: what the model shows (<code>cover</code>, <code>contents</code>, <code>notes</code>, …). A name that is absent is shown. The names are those the templates of the model read in <code>show</code></td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>a free map of layout choices read by the templates (<code>&quot;thumbnails&quot;: &quot;cards&quot;</code>, <code>&quot;thumbnails&quot;: &quot;table&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>paper</code></td>
+<td>the default paper of the model as a paper token (§8.1); the member <code>page</code> of the manifest wins over it</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td><code>{ &quot;left&quot;, &quot;center&quot;, &quot;right&quot; }</code>: the three texts of the foot of the page; <code>{pagination}</code> stands for &quot;page / pages&quot; and is allowed in all three texts; in a page model (§6.5) one page is one sheet, and the count is that of the whole model</td>
+</tr>
+<tr>
+<td><code>logo</code></td>
+<td>an image of the package (§9)</td>
+</tr>
+<tr>
+<td><code>images</code></td>
+<td>rules that choose an image for a product or a value (§9.3)</td>
+</tr>
+<tr>
+<td><code>defaultInput</code></td>
+<td>values for the dimensions and choices that a table needs when a tag does not give them: <code>{ &quot;&lt;product or *&gt;&quot;: { &quot;&lt;property&gt;&quot;: value } }</code>; they are written in <code>data-input</code> and so are replayed</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>{ &quot;thousands&quot;, &quot;euroSpace&quot; }</code>: the separator of thousands and the space before the euro symbol, overriding §7.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any other member MUST be named <code>x-...</code>.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;classic&quot;,
+  &quot;name&quot;: &quot;Classic price list&quot;,
+  &quot;css&quot;: [&quot;style.css&quot;],
+  &quot;theme&quot;: {
+    &quot;--oqf-font&quot;: &quot;Georgia, serif&quot;,
+    &quot;--oqf-size&quot;: &quot;9.5pt&quot;,
+    &quot;--oqf-accent-color&quot;: &quot;#7a1f1f&quot;,
+    &quot;--oqf-grid-head-bg&quot;: &quot;#efe9df&quot;
+  },
+  &quot;swatches&quot;: { &quot;white&quot;: &quot;#f1f0ea&quot;, &quot;grey&quot;: &quot;#8b8c8d&quot;, &quot;oak&quot;: &quot;#8b5a2b&quot; },
+  &quot;show&quot;: { &quot;cover&quot;: true, &quot;contents&quot;: true, &quot;notes&quot;: true },
+  &quot;paper&quot;: &quot;A4-portrait&quot;,
+  &quot;footer&quot;: { &quot;left&quot;: &quot;Prices excl. VAT, in euros&quot;, &quot;right&quot;: &quot;{pagination}&quot; },
+  &quot;defaultInput&quot;: { &quot;vr_alu37&quot;: { &quot;width&quot;: 1200, &quot;height&quot;: 1500 } }
+}
+</code></pre>
+<h3 id="42-inheritance">4.2 Inheritance<a class="anchor" href="#42-inheritance" aria-label="#">#</a></h3>
+<p><code>extends</code> names another settings file. The settings of the parent are read first; the child overrides them: objects are merged key by key, any other value (an array, a text, a number) is replaced as a whole. <code>css</code> lists add up, the parent's sheets first. The chain MUST NOT loop (rule P6). A model is a folder: <code>extends</code> MAY name a settings file of another model (a starter style) so that a supplier changes only what differs.</p>
+<pre><code class="language-json">{ &quot;extends&quot;: &quot;models/classic/settings.json&quot;,
+  &quot;theme&quot;: { &quot;--oqf-accent-color&quot;: &quot;#0b5aa2&quot; },
+  &quot;logo&quot;: &quot;images/logo.svg&quot; }
+</code></pre>
+<h3 id="43-the-css-contract">4.3 The CSS contract<a class="anchor" href="#43-the-css-contract" aria-label="#">#</a></h3>
+<p>A document links three kinds of style, in this order: the style that the renderer supplies for the contract classes (below), then the shared sheets of the model (<code>shared/theme.css</code>, the sheets of <code>css</code> of the parents), then the sheets of the model. The renderer writes the <code>theme</code> variables in <code>:root</code>.</p>
+<p><strong>Classes.</strong> Every tag of Annex A writes the classes it lists there. The classes below are <strong>stable across versions of the module</strong>: a sheet written by a supplier does not break when the renderer changes.</p>
+<p>The list below is the whole contract: it is generated from the reference implementation, and a test fails when the engine writes an <code>oqf-*</code> class that is not in it. A class that does not start with <code>oqf-</code> is the author's own. The classes of the built-in models (<code>oqf-cover*</code>, <code>oqf-toc</code>, <code>oqf-pgref</code>, <code>oqf-pgtotal</code>, <code>oqf-product*</code>, <code>oqf-common</code>) are written by the models that a renderer supplies, not by the tags.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Element</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oqf-page</code></td>
+<td>a page: it starts on a new sheet (§8.4); written by the models and the Markdown pages</td>
+</tr>
+<tr>
+<td><code>oqf-keep</code></td>
+<td>a block that is not cut by a page break (§8.4)</td>
+</tr>
+<tr>
+<td><code>oqf-only-screen</code></td>
+<td>an element hidden in print</td>
+</tr>
+<tr>
+<td><code>oqf-only-print</code></td>
+<td>an element hidden on screen</td>
+</tr>
+<tr>
+<td><code>oqf-price</code></td>
+<td>any marked amount (§7.2)</td>
+</tr>
+<tr>
+<td><code>oqf-price--on-request</code></td>
+<td>a price on request</td>
+</tr>
+<tr>
+<td><code>oqf-from</code></td>
+<td>tag <code>from</code></td>
+</tr>
+<tr>
+<td><code>oqf-manual</code></td>
+<td>a declared amount (tag <code>manual</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-grid</code></td>
+<td>table of tag <code>grid</code> (and of filter <code>matrix</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-grid--matrix</code></td>
+<td>table of filter <code>matrix</code></td>
+</tr>
+<tr>
+<td><code>oqf-grid--large</code></td>
+<td>a wide table (size step 1)</td>
+</tr>
+<tr>
+<td><code>oqf-grid--xl</code></td>
+<td>a wide table (size step 2)</td>
+</tr>
+<tr>
+<td><code>oqf-grid--xxl</code></td>
+<td>a wide table (size step 3)</td>
+</tr>
+<tr>
+<td><code>oqf-grid--dense</code></td>
+<td>a dense grid (smaller type)</td>
+</tr>
+<tr>
+<td><code>oqf-grid__legend</code></td>
+<td>legend under a grid</td>
+</tr>
+<tr>
+<td><code>oqf-grid-figure</code></td>
+<td>the figure that holds a grid</td>
+</tr>
+<tr>
+<td><code>oqf-grid-figure--dense</code></td>
+<td>figure: dense grid</td>
+</tr>
+<tr>
+<td><code>oqf-grid-figure--zebra</code></td>
+<td>figure: striped rows</td>
+</tr>
+<tr>
+<td><code>oqf-grid-figure--duo</code></td>
+<td>figure: two grids side by side</td>
+</tr>
+<tr>
+<td><code>oqf-grid-figure__legend</code></td>
+<td>legend under a figure</td>
+</tr>
+<tr>
+<td><code>oqf-grid__corner</code></td>
+<td>corner cell of a grid</td>
+</tr>
+<tr>
+<td><code>oqf-grid__head</code></td>
+<td>column head</td>
+</tr>
+<tr>
+<td><code>oqf-grid__row</code></td>
+<td>row head</td>
+</tr>
+<tr>
+<td><code>oqf-grid__group</code></td>
+<td>group head of a matrix</td>
+</tr>
+<tr>
+<td><code>oqf-grid__cell</code></td>
+<td>price cell</td>
+</tr>
+<tr>
+<td><code>oqf-grid__cell--empty</code></td>
+<td>empty cell</td>
+</tr>
+<tr>
+<td><code>oqf-grid__cell--hl</code></td>
+<td>highlighted cell</td>
+</tr>
+<tr>
+<td><code>oqf-grid__sep-r</code></td>
+<td>thick rule on the right of a cell</td>
+</tr>
+<tr>
+<td><code>oqf-grid__sep-b</code></td>
+<td>thick rule under a cell</td>
+</tr>
+<tr>
+<td><code>oqf-grid__tint-c</code></td>
+<td>tinted column</td>
+</tr>
+<tr>
+<td><code>oqf-grid__tint-r</code></td>
+<td>tinted row</td>
+</tr>
+<tr>
+<td><code>oqf-grid__zone-&lt;x&gt;</code></td>
+<td>colour zone <code>a</code>, <code>b</code> or <code>c</code></td>
+</tr>
+<tr>
+<td><code>oqf-fr-t</code></td>
+<td>frame: top rule</td>
+</tr>
+<tr>
+<td><code>oqf-fr-b</code></td>
+<td>frame: bottom rule</td>
+</tr>
+<tr>
+<td><code>oqf-fr-l</code></td>
+<td>frame: left rule</td>
+</tr>
+<tr>
+<td><code>oqf-fr-r</code></td>
+<td>frame: right rule</td>
+</tr>
+<tr>
+<td><code>oqf-legend-cells</code></td>
+<td>legend of the cells (tag <code>legend</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-legend-cells__item</code></td>
+<td>an item of the legend</td>
+</tr>
+<tr>
+<td><code>oqf-legend-cells__sample</code></td>
+<td>its sample square</td>
+</tr>
+<tr>
+<td><code>oqf-options</code></td>
+<td>options (tag <code>options</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-options-group</code></td>
+<td>a group of options</td>
+</tr>
+<tr>
+<td><code>oqf-options__note</code></td>
+<td>note under options</td>
+</tr>
+<tr>
+<td><code>oqf-option</code></td>
+<td>one option</td>
+</tr>
+<tr>
+<td><code>oqf-option__label</code></td>
+<td>its label</td>
+</tr>
+<tr>
+<td><code>oqf-option__price</code></td>
+<td>its price</td>
+</tr>
+<tr>
+<td><code>oqf-option__included</code></td>
+<td>text &quot;included&quot;</td>
+</tr>
+<tr>
+<td><code>oqf-option__form</code></td>
+<td>sentence generated from the price form (§7.6)</td>
+</tr>
+<tr>
+<td><code>oqf-example</code></td>
+<td>worked example (tag <code>example</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-example__title</code></td>
+<td>its title</td>
+</tr>
+<tr>
+<td><code>oqf-example__lines</code></td>
+<td>its table of lines</td>
+</tr>
+<tr>
+<td><code>oqf-example__component</code></td>
+<td>a line of a component</td>
+</tr>
+<tr>
+<td><code>oqf-example__total</code></td>
+<td>its total line</td>
+</tr>
+<tr>
+<td><code>oqf-example__eco</code></td>
+<td>its eco-tax line</td>
+</tr>
+<tr>
+<td><code>oqf-explain</code></td>
+<td>explanation (tag <code>explain</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-image</code></td>
+<td>image</td>
+</tr>
+<tr>
+<td><code>oqf-image--missing</code></td>
+<td>image missing (§9.3)</td>
+</tr>
+<tr>
+<td><code>oqf-swatch</code></td>
+<td>colour swatches (tag <code>swatch</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-swatch__cell</code></td>
+<td>one cell</td>
+</tr>
+<tr>
+<td><code>oqf-swatch__dot</code></td>
+<td>its colour dot</td>
+</tr>
+<tr>
+<td><code>oqf-swatch__dot--neutral</code></td>
+<td>the neutral dot</td>
+</tr>
+<tr>
+<td><code>oqf-swatch__label</code></td>
+<td>its label</td>
+</tr>
+<tr>
+<td><code>oqf-banner</code></td>
+<td>banner</td>
+</tr>
+<tr>
+<td><code>oqf-banner--&lt;x&gt;</code></td>
+<td>banner colour</td>
+</tr>
+<tr>
+<td><code>oqf-dot</code></td>
+<td>dot</td>
+</tr>
+<tr>
+<td><code>oqf-dot--&lt;x&gt;</code></td>
+<td>dot colour</td>
+</tr>
+<tr>
+<td><code>oqf-new</code></td>
+<td>mark &quot;new&quot;</td>
+</tr>
+<tr>
+<td><code>oqf-noteref</code></td>
+<td>note reference</td>
+</tr>
+<tr>
+<td><code>oqf-star</code></td>
+<td>star</td>
+</tr>
+<tr>
+<td><code>oqf-arrow</code></td>
+<td>arrow</td>
+</tr>
+<tr>
+<td><code>oqf-qr</code></td>
+<td>QR code (tag <code>qrcode</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-callout</code></td>
+<td>a <code>:::</code> block</td>
+</tr>
+<tr>
+<td><code>oqf-callout--&lt;x&gt;</code></td>
+<td>its name</td>
+</tr>
+<tr>
+<td><code>oqf-callout__title</code></td>
+<td>its title</td>
+</tr>
+<tr>
+<td><code>oqf-columns-md</code></td>
+<td>columns of <code>::: columns</code></td>
+</tr>
+<tr>
+<td><code>oqf-error</code></td>
+<td>a visible error (§5.6)</td>
+</tr>
+<tr>
+<td><code>oqf-error--inline</code></td>
+<td>an error inside a line of text</td>
+</tr>
+<tr>
+<td><code>oqf-field</code></td>
+<td>form field (tag <code>field</code>)</td>
+</tr>
+<tr>
+<td><code>oqf-anchor</code></td>
+<td>the anchor that becomes the field in the PDF (§11.3)</td>
+</tr>
+<tr>
+<td><code>oqf-cover</code></td>
+<td>cover of the built-in models</td>
+</tr>
+<tr>
+<td><code>oqf-cover__logo</code></td>
+<td>its logo</td>
+</tr>
+<tr>
+<td><code>oqf-cover__title</code></td>
+<td>its title</td>
+</tr>
+<tr>
+<td><code>oqf-cover__sub</code></td>
+<td>its subtitle</td>
+</tr>
+<tr>
+<td><code>oqf-toc</code></td>
+<td>table of contents</td>
+</tr>
+<tr>
+<td><code>oqf-pgref</code></td>
+<td>page number written by the second pass</td>
+</tr>
+<tr>
+<td><code>oqf-pgtotal</code></td>
+<td>page total written by the second pass</td>
+</tr>
+<tr>
+<td><code>oqf-product</code></td>
+<td>a product section of the built-in models</td>
+</tr>
+<tr>
+<td><code>oqf-product__title</code></td>
+<td>its title</td>
+</tr>
+<tr>
+<td><code>oqf-product__range</code></td>
+<td>its range</td>
+</tr>
+<tr>
+<td><code>oqf-common</code></td>
+<td>common options of the built-in models</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Variables.</strong> The renderer supplies a default for each theme variable below, with no weight (<code>:where(:root)</code>): any <code>:root</code> rule, the theme first, wins. The variables are stable. A model MAY define others, named <code>--&lt;its own prefix&gt;-*</code>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Use</th>
+<th>French alias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--oqf-font</code>, <code>--oqf-size</code>, <code>--oqf-small-size</code>, <code>--oqf-grid-size</code>, <code>--oqf-title-size</code>, <code>--oqf-footer-size</code>, <code>--oqf-line-height</code></td>
+<td>fonts and sizes</td>
+<td><code>--oqf-police</code>, <code>--oqf-taille</code>, <code>--oqf-taille-petit</code>, <code>--oqf-taille-grille</code>, <code>--oqf-taille-titre</code>, <code>--oqf-taille-pied</code>, <code>--oqf-interligne</code></td>
+</tr>
+<tr>
+<td><code>--oqf-text-color</code>, <code>--oqf-accent-color</code>, <code>--oqf-title-color</code>, <code>--oqf-footer-color</code></td>
+<td>colours</td>
+<td><code>--oqf-couleur-texte</code>, <code>--oqf-couleur-accent</code>, <code>--oqf-couleur-titre</code>, <code>--oqf-couleur-pied</code></td>
+</tr>
+<tr>
+<td><code>--oqf-title-weight</code>, <code>--oqf-title-rule</code></td>
+<td>titles</td>
+<td><code>--oqf-titre-poids</code>, <code>--oqf-filet-titre</code></td>
+</tr>
+<tr>
+<td><code>--oqf-margin-top</code>, <code>--oqf-margin-right</code>, <code>--oqf-margin-bottom</code>, <code>--oqf-margin-left</code>, <code>--oqf-footer-left</code>, <code>--oqf-footer-right</code>, <code>--oqf-footer-bottom</code>, <code>--oqf-gap</code></td>
+<td>page and spacing</td>
+<td><code>--oqf-marge-haut</code>, <code>--oqf-marge-droite</code>, <code>--oqf-marge-bas</code>, <code>--oqf-marge-gauche</code>, <code>--oqf-pied-gauche</code>, <code>--oqf-pied-droite</code>, <code>--oqf-pied-bas</code>, <code>--oqf-gap</code></td>
+</tr>
+<tr>
+<td><code>--oqf-grid-rule</code>, <code>--oqf-grid-head-bg</code>, <code>--oqf-grid-empty</code>, <code>--oqf-zone-a</code>, <code>--oqf-zone-b</code>, <code>--oqf-zone-c</code></td>
+<td>tables and colour zones</td>
+<td><code>--oqf-grille-filet</code>, <code>--oqf-grille-fond-entete</code>, <code>--oqf-grille-vide</code>, <code>--oqf-zone-a</code>, <code>--oqf-zone-b</code>, <code>--oqf-zone-c</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A renderer accepts the French aliases as names of the same variables.</p>
+<p>Two variables are written inline by the engine, on an element, and are not theme variables: <code>--oqf-tint</code> (the tint of a column or a row of a grid) and <code>--oqf-columns</code> (the number of columns of a swatch list).</p>
+<pre><code class="language-css">/* style.css of a model: only the contract classes and variables */
+.oqf-grid th { text-transform: uppercase; letter-spacing: .04em; }
+.oqf-price { font-variant-numeric: tabular-nums; }
+.oqf-callout--note { border-left: 3pt solid var(--oqf-accent-color); padding-left: 6pt; }
+</code></pre>
+<h3 id="44-colours-of-values">4.4 Colours of values<a class="anchor" href="#44-colours-of-values" aria-label="#">#</a></h3>
+<p><code>swatches</code> (§4.1) gives the colour of a value by its id (<code>&quot;grey&quot;: &quot;#8b8c8d&quot;</code>). A value that has none there takes the <code>color</code> or the <code>hex</code> member of the value in the tariff when it has one; otherwise the tag <code>swatch</code> writes a neutral dot, and that dot is not counted as a missing image.</p>
+<hr>
+<h2 id="5-templates">5. Templates<a class="anchor" href="#5-templates" aria-label="#">#</a></h2>
+<h3 id="51-the-language">5.1 The language<a class="anchor" href="#51-the-language" aria-label="#">#</a></h3>
+<p>A template is written in <strong>LiquidJS</strong> (the JavaScript implementation of the Liquid language, version 10), restricted as follows so that a template can be run anywhere, even on a document that someone else wrote:</p>
+<ul>
+<li><strong>allowed</strong>: output <code>{{ ... }}</code>; the tags <code>assign</code>, <code>capture</code>, <code>if</code>, <code>elsif</code>, <code>else</code>, <code>unless</code>, <code>case</code>, <code>when</code>, <code>for</code>, <code>break</code>, <code>continue</code>, <code>comment</code>, <code>raw</code>, <code>cycle</code>, <code>layout</code>, <code>block</code>, <code>render</code>, and the tags of Annex A; the standard filters of Liquid; the filters of Annex A.</li>
+<li><strong>not allowed</strong>: <code>include</code> (it shares the variables of its caller; use <code>render</code>), <code>increment</code>, <code>decrement</code>, <code>echo</code> and <code>liquid</code>, each replaced by a visible error <code>tag-not-allowed</code>, <code>{% layout none %}</code> outside the layout mechanism, any tag that reads a file by a computed name, and any way to run script from a template.</li>
+<li><strong>limits</strong>: a renderer MUST bound the time of a template (at least 30 seconds is recommended as the limit), the memory, the number of loop turns and the depth of <code>render</code> (the reference implementation stops at 24 levels; a renderer MUST allow at least 16), and MUST stop a template that goes beyond with an error (§5.6).</li>
+</ul>
+<p>A tag has parameters written <code>name: value</code>, separated by commas; a value is a Liquid expression. A parameter written without a name is read as the first parameter in the order of Annex A (<code>{% option &quot;vr_alu37.operation.radio&quot; %}</code>). A tag or a filter has a French alias (Annex A); a model MAY use either name, and a renderer MUST accept both. Parameter names have French aliases too (<code>largeur</code> for <code>width</code>).</p>
+<pre><code class="language-liquid">{% assign p = &quot;vr_alu37&quot; | product %}
+&lt;h2&gt;{{ p.label }}&lt;/h2&gt;
+{% if &quot;vr_alu37.operation.radio&quot; | exists %}
+  &lt;p&gt;{% option &quot;vr_alu37.operation.radio&quot;, width: 1200, height: 1500 %}&lt;/p&gt;
+{% endif %}
+</code></pre>
+<h3 id="52-layouts-and-blocks">5.2 Layouts and blocks<a class="anchor" href="#52-layouts-and-blocks" aria-label="#">#</a></h3>
+<p><code>layout</code> and <code>block</code> work as <code>extends</code> and <code>block</code> do in Twig. A <strong>layout</strong> is a template with blocks; a child template says <code>{% layout &quot;name&quot; %}</code> and fills the blocks.</p>
+<p><code>shared/layouts/flow.liquid</code>:</p>
+<pre><code class="language-liquid">&lt;!doctype html&gt;
+&lt;html lang=&quot;{{ lang }}&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;{{ tariff.label }}&lt;/title&gt;&lt;/head&gt;
+&lt;body class=&quot;oqf-flow&quot;&gt;
+{% block body %}{% endblock %}
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><code>models/price-list/main.liquid</code>:</p>
+<pre><code class="language-liquid">{% layout &quot;layouts/flow&quot; %}
+{% block body %}
+  &lt;section class=&quot;oqf-page&quot;&gt;&lt;h1&gt;{{ tariff.label }}&lt;/h1&gt;&lt;/section&gt;
+{% endblock %}
+</code></pre>
+<p>A layout MAY itself use <code>layout</code> (a chain), and MAY give default content in a <code>block</code>.</p>
+<p><img src="/specification/0.3/assets/layout-block-render.svg" alt="" loading="lazy"></p>
+<h3 id="53-blocks-and-components-with-parameters">5.3 Blocks and components with parameters<a class="anchor" href="#53-blocks-and-components-with-parameters" aria-label="#">#</a></h3>
+<p><code>render</code> includes another template and passes it <strong>values</strong>; the included template sees only those values and the global variables of §5.5. This is the <code>include ... with</code> of Twig.</p>
+<p><code>shared/components/product-card.liquid</code>:</p>
+<pre><code class="language-liquid">{% comment %} parameters: product, caption {% endcomment %}
+&lt;div class=&quot;product-card oqf-keep&quot;&gt;
+  &lt;h3&gt;{{ product | label }}&lt;/h3&gt;
+  &lt;p&gt;{% from product: product %}&lt;/p&gt;
+  {% if caption %}&lt;p class=&quot;caption&quot;&gt;{{ caption }}&lt;/p&gt;{% endif %}
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-liquid">{% render &quot;components/product-card&quot;, product: &quot;vr_alu37&quot;, caption: &quot;Our best seller&quot; %}
+</code></pre>
+<h3 id="54-where-templates-are-looked-for">5.4 Where templates are looked for<a class="anchor" href="#54-where-templates-are-looked-for" aria-label="#">#</a></h3>
+<p>A name given to <code>layout</code> or to <code>render</code> is looked up, in this order, in: the folder of the model and the folders of the models it extends (§4.2); <code>shared/</code>; and nowhere else. A template of the package is always found in the package: a renderer MUST NOT supply a template of its own under a name that the package may use (a package prints the same on every renderer). The extension <code>.liquid</code> is added when the name has none. A name with <code>..</code>, an absolute path or a scheme is refused.</p>
+<h3 id="55-what-a-template-receives">5.5 What a template receives<a class="anchor" href="#55-what-a-template-receives" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tariff</code></td>
+<td>the tariff, as an object <strong>with no price</strong>: <code>id</code>, <code>version</code>, <code>label</code>, <code>supplier</code>, <code>ranges</code> (each <code>id</code>, <code>label</code>, <code>products</code>), <code>products</code> (each <code>id</code>, <code>code</code>, <code>label</code>, <code>technical_label</code>, <code>price_kind</code> among <code>grid</code>, <code>branches</code>, <code>formula</code>, <code>has_grid</code>, <code>tables</code>, <code>width</code> and <code>height</code> as <code>{ min, max }</code>, <code>options</code>, <code>own_options</code>, <code>color</code>, <code>base</code>, <code>range</code>), <code>common</code> (properties whose values and prices are the same in at least three products: <code>id</code>, <code>label</code>, <code>product</code>, <code>count</code>)</td>
+</tr>
+<tr>
+<td><code>lang</code>, <code>market</code>, <code>tax</code></td>
+<td>the language of the document, the market, <code>excl</code> or <code>incl</code> (VAT shown)</td>
+</tr>
+<tr>
+<td><code>paper</code></td>
+<td>the paper token of the document (§8.1), and its parts <code>paper.size</code>, <code>paper.orientation</code>, <code>paper.css</code></td>
+</tr>
+<tr>
+<td><code>model</code>, <code>scope</code>, <code>range</code>, <code>product</code>, <code>market</code>, <code>tax</code></td>
+<td>the model, the scope and what is chosen (<code>market</code>, <code>tax</code>: the market and <code>excl</code> or <code>incl</code>); <code>selection</code> for the scope <code>selection</code>. A command-line renderer takes them from options such as <code>--scope</code>, <code>--product</code>, <code>--range</code>, <code>--market</code>, <code>--tax</code> and <code>--selection</code> (informative)</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>the merged settings of the model (§4)</td>
+</tr>
+<tr>
+<td><code>theme</code>, <code>show</code>, <code>footer</code>, <code>logo</code>, <code>format</code></td>
+<td>the members of the settings of the same name</td>
+</tr>
+<tr>
+<td><code>page</code>, <code>meta</code></td>
+<td>in a Markdown page, its front matter (§6.1)</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>the files <code>print/data/*.json</code> and <code>&lt;model&gt;/data/*.json</code>, by file name without extension (<code>data.spec</code> for <code>spec.json</code>); a file of the model wins over the file of <code>print/</code> of the same name, and the language fallback of §6.6 applies. They are what is given to <code>matrix</code>, <code>cell</code> and <code>price_text</code> (<code>{{ data.spec | matrix }}</code>). They are never prices of the tariff: the amounts that <code>cell</code> and <code>price_text</code> write are declared (§7.5)</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>the report that is being filled (§13.2): a template MAY read <code>report.errors</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The object <code>tariff</code> carries no amount: a template gets amounts only from the tags and filters of §7.</p>
+<h3 id="56-errors">5.6 Errors<a class="anchor" href="#56-errors" aria-label="#">#</a></h3>
+<p>An error (an unknown product, a dimension that the table does not contain, a path that does not exist, a missing right, a limit exceeded) MUST be <strong>visible</strong> in the document (the codes are <code>&lt;kind&gt;-&lt;problem&gt;</code>, for instance <code>product-unknown</code> and <code>article-unknown</code>), as an element <code>&lt;span class=&quot;oqf-error&quot; role=&quot;alert&quot; data-oqf-error=&quot;CODE&quot;&gt;…&lt;/span&gt;</code> (or a block), and <strong>counted</strong> in the report (§13.2). A renderer MAY stop the output at the first error; it MUST never write a made-up amount in its place.</p>
+<pre><code class="language-html">&lt;span class=&quot;oqf-error&quot; role=&quot;alert&quot; data-oqf-error=&quot;product-unknown&quot;&gt;&lt;strong&gt;OQF error&lt;/strong&gt; unknown product &quot;vr_alu99&quot; (did you mean &quot;vr_alu37&quot;?)&lt;/span&gt;
+</code></pre>
+<hr>
+<h2 id="6-markdown-pages">6. Markdown pages<a class="anchor" href="#6-markdown-pages" aria-label="#">#</a></h2>
+<h3 id="61-a-page-and-its-front-matter">6.1 A page and its front matter<a class="anchor" href="#61-a-page-and-its-front-matter" aria-label="#">#</a></h3>
+<p>A Markdown page is a text file with a <strong>front matter</strong>: lines <code>key: value</code> between two lines <code>---</code>, then Markdown (CommonMark). The keys known by the renderer are:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout</code></td>
+<td>a page layout (§6.4) that wraps the page</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>the title of the page</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>the name of a named page (§8.3), or a paper token (§8.1): the format of this page</td>
+</tr>
+<tr>
+<td><code>paper</code></td>
+<td>the paper of this document (§8.2)</td>
+</tr>
+<tr>
+<td><code>id</code>, <code>class</code></td>
+<td>the id and the class of the page element</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any other key is passed to the template as <code>page.&lt;key&gt;</code>.</p>
+<pre><code class="language-markdown">---
+layout: table-and-photo
+title: Alu 37 roller shutter
+page: grid
+---
+# Alu 37 roller shutter
+
+From {price vr_alu37.base min}.
+
+[grid vr_alu37 widths=800-1600 heights=1000-1500]
+
+::: note Good to know
+The price is read in the grid by height and width.
+:::
+</code></pre>
+<h3 id="62-the-pipeline">6.2 The pipeline<a class="anchor" href="#62-the-pipeline" aria-label="#">#</a></h3>
+<p>A renderer makes a Markdown page into HTML in this order, so that nothing in the text can become an amount that the reader did not give:</p>
+<ol>
+<li>the front matter is read;</li>
+<li>the short syntax (§6.3) is translated into template tags;</li>
+<li>the result is run as a template (§5), with the variables of §5.5 and <code>page</code>; the HTML written by the tags is <strong>kept aside</strong> under tokens;</li>
+<li>the text is run through the Markdown engine, with raw HTML allowed;</li>
+<li>the tokens are put back.</li>
+</ol>
+<p>An error in the short syntax or in a tag gives a visible error element (§5.6), never a wrong number.</p>
+<h3 id="63-short-syntax">6.3 Short syntax<a class="anchor" href="#63-short-syntax" aria-label="#">#</a></h3>
+<p>The short syntax is a shorter writing of the tags and of a few blocks, for authors who are not developers. It is translated to tags (§6.2, step 2); a model can mix both.</p>
+<p><strong>Blocks <code>[name values]</code>.</strong> A name between square brackets that is a tag of Annex A (or its French alias) is a call to that tag. Values are <code>key=value</code> (a value with spaces is in quotes) or without a name; the unnamed values are read in the order of the column &quot;short&quot; of Annex A (for <code>grid</code> and <code>options</code>: the product, then one choice). A <code>-</code> in a key is read as <code>_</code>.</p>
+<pre><code class="language-markdown">[grid vr_alu37 widths=800-1600 dividers=auto]
+[options vr_alu37 operation columns=2]
+[example vr_alu37 width=2300 height=2100 operation=radio]
+[swatch slat_color product=vr_alu37]
+[image media/window.svg width=40 caption=&quot;A window&quot;]
+[banner &quot;NOTE&quot; color=turquoise]
+[legend] [new] [arrow] [dot pink] [noteref 1] [star 2]
+</code></pre>
+<p>The name of a block that is not a tag but a <strong>page layout</strong> (§6.4) is a call to <code>render</code> of that layout; <code>[grid ...]</code> gets, on its own, defaults suited to Markdown: <code>dividers: &quot;auto&quot;</code> and <code>zebra: true</code>. A name that is close to a known name (one letter wrong) is a visible error, not text; any other text between brackets stays text. A link <code>[text](url)</code> is a link.</p>
+<p><strong>Prices <code>{price …}</code>.</strong> A price in a sentence:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Translated to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{price vr_alu37.base}</code></td>
+<td><code>{% price product: &quot;vr_alu37&quot; %}</code></td>
+</tr>
+<tr>
+<td><code>{price vr_alu37.base w1200 h1500}</code></td>
+<td><code>{% price product: &quot;vr_alu37&quot;, width: 1200, height: 1500 %}</code></td>
+</tr>
+<tr>
+<td><code>{price vr_alu37.base min}</code></td>
+<td><code>{% from product: &quot;vr_alu37&quot;, text: &quot;&quot; %}</code>: the smallest base price, with no text before it</td>
+</tr>
+<tr>
+<td><code>{price vr_alu37.base grey}</code></td>
+<td>the product with the value <code>grey</code> of the property that has it</td>
+</tr>
+<tr>
+<td><code>{price vr_alu37.operation.radio w1200 h1500}</code></td>
+<td><code>{% option &quot;vr_alu37.operation.radio&quot;, display: &quot;price&quot;, width: 1200, height: 1500 %}</code></td>
+</tr>
+<tr>
+<td><code>{price vr_alu37.operation.radio w1200 h1500 | + whole}</code></td>
+<td>the same, with the settings after <code>|</code>: <code>+</code> writes the sign, <code>unit</code> the unit, <code>whole</code> no cents, <code>bare</code> the number without the symbol</td>
+</tr>
+<tr>
+<td><code>{price vr_alu37.operation.radio w1200 h1500 | + whole bare unit}</code></td>
+<td>the settings combine: here a sign, no cents (rounded half up to the unit) and the number without the symbol; <code>bare</code> wins over <code>unit</code> when both are given</td>
+</tr>
+</tbody>
+</table></div>
+<p>A short name for a path MAY be declared in <code>variables.json</code> of the folder of the model (<code>{ &quot;radio&quot;: &quot;vr_alu37.operation.radio&quot; }</code>), then used as <code>{price radio}</code>.</p>
+<p><strong>Blocks <code>:::</code>.</strong> A line <code>::: name Title</code>, text, a line <code>:::</code> is a coloured block: <code>&lt;div class=&quot;oqf-callout oqf-callout--name&quot;&gt;&lt;p class=&quot;oqf-callout__title&quot;&gt;Title&lt;/p&gt;…&lt;/div&gt;</code>. Common names: <code>note</code>, <code>warning</code>, <code>tip</code>; the model styles them. <code>::: columns</code> cuts the text in columns at every line <code>|||</code> and writes <code>&lt;div class=&quot;oqf-columns-md&quot;&gt;&lt;div&gt;…&lt;/div&gt;&lt;div&gt;…&lt;/div&gt;&lt;/div&gt;</code>. <code>==text==</code> is highlighted (<code>&lt;mark&gt;</code>).</p>
+<pre><code class="language-markdown">::: warning Not available
+Not available with the solar motor.
+:::
+
+::: columns
+First column.
+|||
+Second column.
+:::
+</code></pre>
+<h3 id="64-page-layouts-in-one-line">6.4 Page layouts in one line<a class="anchor" href="#64-page-layouts-in-one-line" aria-label="#">#</a></h3>
+<p>A <strong>page layout</strong> is a template of <code>shared/layouts/</code> (or of the model) that arranges parts of a page: a table next to a photo, two columns. It is called in a page by its name as a short block, or by <code>{% render &quot;layouts/table-and-photo&quot;, product: &quot;vr_alu37&quot;, photo: &quot;media/window.svg&quot; %}</code>. The template declares in a comment the order of its unnamed values:</p>
+<pre><code class="language-liquid">{% comment %} order: product, choice
+  parameters: product, choice, photo, side (left|right, default right), photo_width (default 55mm) {% endcomment %}
+</code></pre>
+<p>and the page writes <code>[table-and-photo vr_alu37 photo=media/window.svg side=left]</code>. A front matter key <code>layout: table-and-photo</code> wraps the whole page instead. The starter layouts (<code>table-and-photo</code>, <code>two-columns</code>, <code>photo</code>, <code>product-page</code>) are published with the starter models (§14).</p>
+<h3 id="65-flow-mode-and-page-mode">6.5 Flow mode and page mode<a class="anchor" href="#65-flow-mode-and-page-mode" aria-label="#">#</a></h3>
+<p>A model with <code>template</code> is a <strong>flow model</strong>: its main template writes one HTML document, which flows over as many sheets as it needs; <code>oqf-page</code> elements force a new sheet. A model with <code>pages</code> is a <strong>page model</strong>: every Markdown page is rendered to its own HTML, with its own paper (§8.2); the renderer joins them into one document. A page that has a paper that differs from the previous one starts a new series; a renderer that makes a PDF MAY convert each series apart and merge the PDFs (§8.3).</p>
+<h3 id="66-variants-by-language">6.6 Variants by language<a class="anchor" href="#66-variants-by-language" aria-label="#">#</a></h3>
+<p><code>print/locales/&lt;tag&gt;/</code> (a language tag of Part 1 §2.7) MAY hold the same paths as <code>print/</code>: Markdown pages, texts, other files of the model. To read a path for the language <code>L</code> of the document, a renderer takes, in this order: the file <code>print/locales/L/&lt;path&gt;</code>; then the same file for each language of the fallback chain of <code>L</code> (Part 1 §2.3: <code>fr-BE</code>, then <code>fr</code>, then the default language <code>defaultLocale</code>); then the base file <code>print/&lt;path&gt;</code>. The first that exists is used. Every file of <code>locales/</code> is a file of the package, hashed like the others (§2.2).</p>
+<pre><code>print/models/sheet/pages/sheet.md             base (any language)
+print/locales/fr/models/sheet/pages/sheet.md  French variant
+print/locales/fr-BE/models/sheet/pages/sheet.md  Belgian French variant
+</code></pre>
+<p>A document in <code>fr-BE</code> reads the third file; in <code>fr-CA</code> the second (<code>fr-CA</code>, then <code>fr</code>); in <code>de</code> the first, if <code>de</code> and the default language have no variant. The pages keep the same short syntax and tags; only the text changes, and every amount is still asked from the reader.</p>
+<hr>
+<h2 id="7-price-tags-and-amounts">7. Price tags and amounts<a class="anchor" href="#7-price-tags-and-amounts" aria-label="#">#</a></h2>
+<h3 id="71-the-rule">7.1 The rule<a class="anchor" href="#71-the-rule" aria-label="#">#</a></h3>
+<p>A <strong>price tag</strong> is a tag or a filter of Annex A that writes an amount of the tariff. <code>price</code>, <code>from</code>, <code>option</code>, <code>options</code>, <code>swatch</code>, <code>grid</code>, <code>matrix</code>, <code>example</code>, <code>amount</code>, <code>minimum</code> and <code>surcharge</code> <strong>ask a reader of Part 1</strong> (an evaluation of the tariff, Part 1 §11) and write what the reader answers. A renderer MUST obtain every such amount from a reader and MUST NOT compute an amount itself, with one exception: the choice of the smallest of amounts the reader has already given (&quot;from&quot;, <code>minimum</code>). <code>cell</code> and <code>price_text</code> do not ask the reader: they read a data file (§5.5), and the amounts they write are declared (§7.5). <code>explain</code> writes sentences from the price form of the tariff and asks for no amount (§7.6).</p>
+<p>A tag that writes an amount marks it (§7.2). A document MUST NOT contain an amount that neither a tag marked nor a <code>manual</code> declared (rule P9).</p>
+<h3 id="72-the-marking-contract">7.2 The marking contract<a class="anchor" href="#72-the-marking-contract" aria-label="#">#</a></h3>
+<p>Every amount written by a tag is an element with the class <code>oqf-price</code> and these attributes:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data-amount</code></td>
+<td>the exact amount, a decimal string as the reader writes it (<code>&quot;199.00&quot;</code>), never formatted</td>
+</tr>
+<tr>
+<td><code>data-product</code></td>
+<td>the id of the product that was evaluated</td>
+</tr>
+<tr>
+<td><code>data-input</code></td>
+<td>a JSON object: the values given to the evaluation (the dimensions and the choices that the tag gave, not the defaults of the tariff). In a grid cell, the table carries the fixed choices (<code>data-input</code>) and the cell carries <code>data-x</code> and <code>data-y</code>; in a matrix cell, <code>data-input</code> holds all the values</td>
+</tr>
+<tr>
+<td><code>data-line</code></td>
+<td>the id of the price line whose amount this is (<code>base</code>, <code>operation</code>, …); absent means the unit total (Part 1 §12). <code>from</code>, <code>minimum</code> and the cells of <code>grid</code> mark the <strong>unit total</strong> and carry no <code>data-line</code>; the cells of <code>matrix</code> carry <code>data-line=&quot;base&quot;</code></td>
+</tr>
+<tr>
+<td><code>data-versus</code></td>
+<td>on a surcharge that is the difference of two unit totals: the comparison input; the check evaluates both and subtracts</td>
+</tr>
+<tr>
+<td><code>data-component</code></td>
+<td>on the line of a component: the id of the component; the check replays the unit total of that instance</td>
+</tr>
+<tr>
+<td><code>data-oqf</code></td>
+<td>the name of the tag that wrote it</td>
+</tr>
+<tr>
+<td><code>data-x</code></td>
+<td>grid cell: value on the first axis</td>
+</tr>
+<tr>
+<td><code>data-y</code></td>
+<td>grid cell: value on the second axis</td>
+</tr>
+<tr>
+<td><code>data-row</code></td>
+<td>grid cell: value of the row axis</td>
+</tr>
+<tr>
+<td><code>data-column</code></td>
+<td>grid cell: value of the column axis</td>
+</tr>
+<tr>
+<td><code>data-axes</code></td>
+<td>the axes of a table or of a cell, by comma</td>
+</tr>
+<tr>
+<td><code>data-axis-x</code></td>
+<td>the property of axis x</td>
+</tr>
+<tr>
+<td><code>data-axis-y</code></td>
+<td>the property of axis y</td>
+</tr>
+<tr>
+<td><code>data-axis-row</code></td>
+<td>the property of the rows</td>
+</tr>
+<tr>
+<td><code>data-axis-column</code></td>
+<td>the property of the columns</td>
+</tr>
+<tr>
+<td><code>data-via</code></td>
+<td>how the amount was produced (<code>filter</code>)</td>
+</tr>
+<tr>
+<td><code>data-oqf-function</code></td>
+<td>on an error: the function that failed</td>
+</tr>
+<tr>
+<td><code>data-oqf-error</code></td>
+<td>on an error: its code (§5.6)</td>
+</tr>
+<tr>
+<td><code>data-property</code></td>
+<td>the property of a swatch</td>
+</tr>
+<tr>
+<td><code>data-value</code></td>
+<td>the value of a swatch cell</td>
+</tr>
+<tr>
+<td><code>data-oqf-field</code></td>
+<td>a form field (§11.3)</td>
+</tr>
+<tr>
+<td><code>data-oqf-calc</code></td>
+<td>its calculation</td>
+</tr>
+<tr>
+<td><code>data-oqf-toc</code></td>
+<td>the table of contents to complete</td>
+</tr>
+<tr>
+<td><code>data-oqf-token</code></td>
+<td>internal: a placeholder that never reaches the output</td>
+</tr>
+<tr>
+<td><code>data-page</code></td>
+<td>a named page (§8.3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>An amount that is not a price, such as a dimension, carries no mark. A price on request carries <code>oqf-price--on-request</code>, no <code>data-amount</code>, and the text of the message <code>price-on-request</code>.</p>
+<pre><code class="language-html">&lt;span class=&quot;oqf-price&quot; data-oqf=&quot;price&quot; data-product=&quot;vr_alu37&quot;
+      data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;388.00&quot;&gt;388.00 €&lt;/span&gt;
+</code></pre>
+<p>A renderer MUST write enough to <strong>ask again</strong>: the check (§13.1) evaluates <code>data-product</code> with <code>data-input</code> and compares the amount of the line <code>data-line</code> (or the unit total) with <code>data-amount</code>, to the cent. With <code>data-versus</code> it evaluates the two inputs and compares the difference; with <code>data-component</code> it replays the unit total of the component instance.</p>
+<h3 id="73-the-tags">7.3 The tags<a class="anchor" href="#73-the-tags" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>price</code></td>
+<td>the price of a product for dimensions and choices</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>&quot;from&quot; and the smallest base price of a product</td>
+</tr>
+<tr>
+<td><code>option</code></td>
+<td>an option: its label and its surcharge</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>the table of the values of a property, with their surcharges</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>the base price grid of a product, or a slice of it</td>
+</tr>
+<tr>
+<td><code>matrix</code> (filter)</td>
+<td>a table made from one or several grids, with a selection of rows and columns</td>
+</tr>
+<tr>
+<td><code>example</code></td>
+<td>a worked example: lines and total, evaluated by the reader</td>
+</tr>
+<tr>
+<td><code>explain</code></td>
+<td>the sentences that explain a price (§7.6)</td>
+</tr>
+<tr>
+<td><code>swatch</code></td>
+<td>colour dots for the values of a choice, with surcharges</td>
+</tr>
+</tbody>
+</table></div>
+<p>The parameters of each tag, and the HTML it writes, are in Annex A. A grid cell that the tariff does not give (<code>null</code>, a combination that cannot be made) is written empty with the class <code>oqf-grid__cell--empty</code> and no <code>data-amount</code>; it is not an error.</p>
+<pre><code class="language-liquid">{% price product: &quot;vr_alu37&quot;, width: 1200, height: 1500, options: &quot;operation=radio&quot; %}
+{% grid product: &quot;vr_alu37&quot;, widths: &quot;800-1600&quot;, heights: &quot;1000-1500&quot;, highlight: &quot;1200x1500&quot; %}
+{% options product: &quot;vr_alu37&quot;, property: &quot;operation&quot;, width: 1200, height: 1500 %}
+</code></pre>
+<p>When the price of a product depends on a mandatory choice that has no default, <code>from</code> and <code>minimum</code> do not guess: the renderer lists the values of that choice (to a bounded depth; the reference implementation goes down 4 levels), asks the reader for each, and keeps the smallest unit total. The element it writes carries the input of the retained choice in <code>data-input</code> (for example <code>{&quot;width&quot;:800,&quot;height&quot;:1000,&quot;trim&quot;:&quot;essential&quot;}</code>), so that the check can replay it.</p>
+<h3 id="74-declared-amounts">7.4 Declared amounts<a class="anchor" href="#74-declared-amounts" aria-label="#">#</a></h3>
+<p>A number that the tariff does not compute (a fee printed in a note, a price that the supplier gives on the cover) MAY be written by hand <strong>only</strong> with the tag <code>manual</code>: <code>{% manual &quot;160 € excl. VAT&quot; %}</code> writes <code>&lt;span class=&quot;oqf-manual&quot; data-oqf=&quot;manual&quot;&gt;…&lt;/span&gt;</code>. The check does not replay it and lists it in its report (§13.2). Any other hand-written amount is a violation of rule P1 (in the sources) and of rule P9 (in the output).</p>
+<h3 id="75-filters-that-give-amounts">7.5 Filters that give amounts<a class="anchor" href="#75-filters-that-give-amounts" aria-label="#">#</a></h3>
+<p>A filter that produces an amount of the reader (<code>amount</code>, <code>surcharge</code>, <code>minimum</code>) returns the <strong>decimal value</strong> (<code>&quot;199.00&quot;</code>), usable in a comparison or a sum. To be printed, it goes through a format filter (<code>euros</code>, <code>number</code>, <code>per_m2</code>, <code>per_lm</code>, <code>mm</code>, <code>m</code>, <code>percent</code>), which writes a <strong>marked element</strong> (§7.2) exactly as a tag does: <code>{{ &quot;vr_alu37&quot; | amount: width: 1200, height: 1500 | euros }}</code> gives <code>&lt;span class=&quot;oqf-price&quot; data-oqf=&quot;filter&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500}' data-amount=&quot;199.00&quot; data-via=&quot;filter&quot;&gt;199.00 €&lt;/span&gt;</code>. A raw decimal value printed without a format filter is not marked and so not replayed: a template SHOULD NOT print it; a number typed by hand and then formatted (<code>{{ 160 | euros }}</code>) is an unmarked amount (rule P9). <code>matrix</code> marks every cell it prints. <code>cell</code> and <code>price_text</code> read tables of the package without asking the reader (no product, no input): <code>cell</code> prints a raw table value, and <code>price_text</code> wraps an amount in currency in a declared element <code>&lt;span class=&quot;oqf-manual&quot;&gt;</code>, which the check lists but cannot replay. So every amount of the reader that is printed stays replayable, and every other amount is declared.</p>
+<p>The only text that rule P9 does not look at is what the reader itself generates to explain a price: the elements of class <code>oqf-explain</code> (§7.6) and <code>oqf-option__form</code> (the sentence about the price form of an option). Amounts inside them are those of the tariff, written by the reader, and are not replayed. A renderer MUST count in <code>filters.amounts</code> of its report (§13.2) the amounts that were written by filters.</p>
+<h3 id="76-sentences-generated-from-price-forms">7.6 Sentences generated from price forms<a class="anchor" href="#76-sentences-generated-from-price-forms" aria-label="#">#</a></h3>
+<p>The tags <code>explain</code> and the filter of the same name write a sentence from the <strong>price form</strong> of the tariff (Part 1 §9.2); they do not invent. When the form cannot be said in a sentence, they refer to an example. Amounts in a sentence are written with §7.7. The sentences, in English and in French:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Price form</th>
+<th>Sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a grid, <code>lookup: &quot;ceil&quot;</code></td>
+<td>The price is read in a table by <em>axis 1</em> and <em>axis 2</em>. A dimension between two values of the table takes the higher one.</td>
+</tr>
+<tr>
+<td>a grid, <code>lookup: &quot;floor&quot;</code></td>
+<td>… takes the lower one.</td>
+</tr>
+<tr>
+<td>a grid, exact lookup</td>
+<td>… A dimension must be one of the values of the table.</td>
+</tr>
+<tr>
+<td><code>rate</code> with <code>quantityStep</code>, <code>minQuantity</code></td>
+<td><em>R</em> € per <em>unit</em>, quantity rounded up to the next <em>step</em> <em>unit</em>, minimum charged <em>min</em> <em>unit</em>.</td>
+</tr>
+<tr>
+<td><code>percent</code> of <code>base</code></td>
+<td><em>P</em> % of the base price.</td>
+</tr>
+<tr>
+<td><code>percent</code> of other lines</td>
+<td><em>P</em> % of the amount of &quot;<em>label of the line</em>&quot;.</td>
+</tr>
+<tr>
+<td><code>minAmount</code></td>
+<td>Minimum charged: <em>M</em>.</td>
+</tr>
+<tr>
+<td><code>amount</code> constant</td>
+<td>Fixed amount: <em>A</em>.</td>
+</tr>
+<tr>
+<td><code>onRequest</code></td>
+<td>On request.</td>
+</tr>
+<tr>
+<td>an expression</td>
+<td>Calculated by a formula: see the example.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Forme de prix</th>
+<th>Phrase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>une grille, <code>lookup: &quot;ceil&quot;</code></td>
+<td>Le prix se lit dans un tableau selon <em>axe 1</em> et <em>axe 2</em>. Une dimension comprise entre deux valeurs du tableau prend la valeur supérieure.</td>
+</tr>
+<tr>
+<td>une grille, <code>lookup: &quot;floor&quot;</code></td>
+<td>… prend la valeur inférieure.</td>
+</tr>
+<tr>
+<td>une grille, recherche exacte</td>
+<td>… Une dimension doit être une des valeurs du tableau.</td>
+</tr>
+<tr>
+<td><code>rate</code> avec <code>quantityStep</code>, <code>minQuantity</code></td>
+<td><em>R</em> € le <em>unité</em>, quantité arrondie au <em>pas</em> <em>unité</em> supérieur, minimum facturé <em>min</em> <em>unité</em>.</td>
+</tr>
+<tr>
+<td><code>percent</code> de <code>base</code></td>
+<td><em>P</em> % du prix de base.</td>
+</tr>
+<tr>
+<td><code>percent</code> d'autres lignes</td>
+<td><em>P</em> % du montant de « <em>libellé de la ligne</em> ».</td>
+</tr>
+<tr>
+<td><code>minAmount</code></td>
+<td>Minimum facturé : <em>M</em>.</td>
+</tr>
+<tr>
+<td><code>amount</code> constant</td>
+<td>Montant fixe : <em>A</em>.</td>
+</tr>
+<tr>
+<td><code>onRequest</code></td>
+<td>Sur demande.</td>
+</tr>
+<tr>
+<td>une expression</td>
+<td>Calculé par une formule : voir l'exemple.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The axes are named by the label of the property of the same id as the axis (<code>Height</code>, <code>Width</code>); a unit code (Part 1 §2.5) is written as its sign (<code>MTK</code> as <code>m²</code>, <code>MTR</code> as <code>m</code>).</p>
+<p>The <strong>availability</strong> of an option (Part 1 §5 and §10) is written as a sentence only for simple cases (<code>allowedWhen: width &lt;= 3250</code> as &quot;Up to 3.25 m wide&quot;). When the condition is too complex for a sentence, a renderer MUST NOT invent one: it lists the values with the reader (it evaluates the availability of each value of the properties involved) and prints a <strong>matrix</strong> of availability.</p>
+<h3 id="77-numbers-currency-and-units">7.7 Numbers, currency and units<a class="anchor" href="#77-numbers-currency-and-units" aria-label="#">#</a></h3>
+<p>The format filters of Annex A write numbers with the separators of the language of the document (<code>lang</code>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Thousands</th>
+<th>Decimal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fr</code> and its variants</td>
+<td>a narrow no-break space (U+202F)</td>
+<td><code>,</code></td>
+</tr>
+<tr>
+<td>every other language</td>
+<td><code>,</code></td>
+<td><code>.</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The symbol of the currency follows the number after a no-break space (U+00A0): <code>1,027.76 €</code> in English, <code>1 027,76 €</code> in French. <code>euros</code>, <code>per_m2</code>, <code>per_lm</code>, <code>mm</code>, <code>m</code>, <code>percent</code> write the units <code>€</code>, <code>€/m²</code>, <code>€/lm</code> (<code>€/ml</code> in French), <code>mm</code>, <code>m</code>, <code>%</code>. <code>settings.format</code> overrides the thousands separator and the space before the symbol. A tariff whose currency is not EUR is not printable in 0.3 (§16).</p>
+<hr>
+<h2 id="8-pages-paper-and-page-breaks">8. Pages, paper and page breaks<a class="anchor" href="#8-pages-paper-and-page-breaks" aria-label="#">#</a></h2>
+<h3 id="81-paper-tokens">8.1 Paper tokens<a class="anchor" href="#81-paper-tokens" aria-label="#">#</a></h3>
+<p>A <strong>paper token</strong> is a size, then optionally <code>-landscape</code> or <code>-portrait</code>, without a space: <code>A4</code>, <code>A3-landscape</code>, <code>Letter-portrait</code>. The sizes are <code>A0</code> to <code>A6</code>, <code>B4</code>, <code>B5</code>, <code>Letter</code>, <code>Legal</code> and <code>Tabloid</code>, in millimetres:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>mm</th>
+<th>Size</th>
+<th>mm</th>
+<th>Size</th>
+<th>mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0</td>
+<td>841 × 1189</td>
+<td>A4</td>
+<td>210 × 297</td>
+<td>B5</td>
+<td>176 × 250</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>594 × 841</td>
+<td>A5</td>
+<td>148 × 210</td>
+<td>Letter</td>
+<td>216 × 279</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>420 × 594</td>
+<td>A6</td>
+<td>105 × 148</td>
+<td>Legal</td>
+<td>216 × 356</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>297 × 420</td>
+<td>B4</td>
+<td>250 × 353</td>
+<td>Tabloid</td>
+<td>279 × 432</td>
+</tr>
+</tbody>
+</table></div>
+<p>No orientation means portrait. A renderer MAY also accept the spaced forms <code>A4 portrait</code> and <code>A3 landscape</code> on a command line.</p>
+<h3 id="82-which-format-applies">8.2 Which format applies<a class="anchor" href="#82-which-format-applies" aria-label="#">#</a></h3>
+<p>For a page, the first of these that exists decides, from the most specific to the least:</p>
+<ol>
+<li>the format of the <strong>named page</strong> the page belongs to (§8.3): nothing overrides it;</li>
+<li>the <code>paper</code> parameter chosen by the user, which replaces the formats below it;</li>
+<li>the <code>paper</code> of the front matter of the document (§6.1);</li>
+<li>the paper of the model (<code>page.size</code> and <code>page.orientation</code>), then of the manifest;</li>
+<li><code>A4</code> portrait.</li>
+</ol>
+<p>The document writes its paper in CSS, always: <code>@page { size: A3 landscape; margin: … }</code>. <strong>The format is chosen in the CSS of the document, never in the parameters of the PDF engine</strong> (§8.6): without <code>@page size</code>, engines print on Letter.</p>
+<pre><code class="language-css">@page { size: A4 portrait; margin: 15mm; }
+@page grid { size: A3 landscape; margin: 12mm; }
+.oqf-page[data-page=&quot;grid&quot;] { page: grid; }
+</code></pre>
+<h3 id="83-named-pages">8.3 Named pages<a class="anchor" href="#83-named-pages" aria-label="#">#</a></h3>
+<p><code>page.named</code> gives names to formats: <code>&quot;named&quot;: { &quot;grid&quot;: &quot;A3-landscape&quot; }</code>. A page element that carries <code>data-page=&quot;grid&quot;</code> (or whose front matter has <code>page: grid</code>) is printed on that format, whatever the user's <code>paper</code>: a folding A3 grid in an A4 document. A renderer writes one <code>@page</code> rule per name and one <code>page:</code> rule per name.</p>
+<p><img src="/specification/0.3/assets/named-pages.svg" alt="" loading="lazy"></p>
+<p>An engine that does not mix formats in one run (a page cut off, a table pushed to the next page) is not a limit of this specification: the renderer MAY convert <strong>series of pages of the same format</strong> and merge the PDFs, in which case it writes the page numbers itself (§8.5).</p>
+<h3 id="84-page-breaks">8.4 Page breaks<a class="anchor" href="#84-page-breaks" aria-label="#">#</a></h3>
+<p>The renderer supplies, and a model MUST NOT remove, these rules:</p>
+<pre><code class="language-css">.oqf-page            { break-after: page; }
+.oqf-page:last-child { break-after: auto; }          /* no blank page at the end */
+.oqf-grid thead      { display: table-header-group; } /* the header repeats on every page */
+.oqf-grid tr         { break-inside: avoid; }         /* a row is never cut */
+h2, h3               { break-after: avoid; }          /* a title is never alone at the bottom */
+.oqf-keep            { break-inside: avoid; }
+p                    { orphans: 3; widows: 3; }
+</code></pre>
+<p><code>break-before</code> and <code>break-after</code> with <code>recto</code> or <code>verso</code> behave as <code>page</code>: no blank page is inserted; a renderer that wants recto pages adds them itself. A block taller than a page is cut anyway. The column of row headers of a table is not repeated.</p>
+<h3 id="85-numbers-contents-and-wide-grids">8.5 Numbers, contents and wide grids<a class="anchor" href="#85-numbers-contents-and-wide-grids" aria-label="#">#</a></h3>
+<ul>
+<li><strong>&quot;Page X / Y&quot;</strong>: CSS margin boxes (<code>@page { @bottom-right { content: &quot;Page &quot; counter(page) &quot; / &quot; counter(pages) } }</code>); <code>@page :first { @bottom-right { content: none } }</code> removes it from the cover. The footer of the settings uses it (<code>{pagination}</code>).</li>
+<li><strong>A contents with page numbers</strong> cannot rely on <code>target-counter()</code>. A renderer makes <strong>two passes</strong>: a first PDF; the page of each target that the contents links to is read from it (the destinations of the PDF); the second pass writes these numbers in the HTML. The links of the contents stay active.</li>
+<li><strong>A grid too wide</strong> for the paper is cut without a warning by the engines. A renderer MUST NOT leave it: it counts the amounts in the PDF (§13.1) and fails the check if some are missing. Four treatments are possible: reducing the type (<code>dense</code>, readable to about 0.7 of the size); landscape; a named A3 landscape page (§8.3); two tables with the row header repeated.</li>
+</ul>
+<h3 id="86-pdf-engines">8.6 PDF engines<a class="anchor" href="#86-pdf-engines" aria-label="#">#</a></h3>
+<p>A renderer makes the PDF with an engine that implements CSS Paged Media: a headless Chromium, directly or through a conversion server, or any other. The engine MUST read the size and the margins from the CSS (<code>preferCSSPageSize</code>, or an engine that does it by nature), wait for the end of the rendering (§10.1), print the backgrounds, and print the <strong>print</strong> media (<code>emulatedMediaType=print</code>). It MUST NOT reduce the content silently to fit another paper. The result is the same HTML on every engine that follows these rules; the specification does not name one.</p>
+<p><strong>Capabilities of three tested engines (informative).</strong> A reference implementation prints one document that uses every capability with each engine, and checks the PDF capability by capability. The free engines tested are a headless Chrome or Chromium (the default), Gotenberg (a conversion server over Chromium) and Paged.js (a library that paginates in the page, then printed through Chrome).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Chrome</th>
+<th>Gotenberg</th>
+<th>Paged.js, then Chrome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mixed paper formats and named pages</td>
+<td>yes</td>
+<td>yes</td>
+<td>no: every page takes the first size; filled by a series of documents merged</td>
+</tr>
+<tr>
+<td>Table of contents with page numbers</td>
+<td>yes (two passes)</td>
+<td>yes (two passes)</td>
+<td>yes, in one pass (<code>target-counter</code>)</td>
+</tr>
+<tr>
+<td>Running headers and footers (margin boxes)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>&quot;page n / N&quot;</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Long tables, header row repeated</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Internal links</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>QR code (vector)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PDF form fields and calculations</td>
+<td>yes (post-processing, the same for every engine)</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Fonts (embedded, accents and symbols extracted)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Series of documents merged</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the price list of the showcase example (546 amounts, run in English and in French), Chrome and Gotenberg gave 7 pages and Paged.js gave 8; the three engines gave every amount in the text of the PDF (546 of 546). Paged.js is worth using only to get a table of contents in one pass.</p>
+<hr>
+<h2 id="9-media-and-images">9. Media and images<a class="anchor" href="#9-media-and-images" aria-label="#">#</a></h2>
+<h3 id="91-where-images-come-from">9.1 Where images come from<a class="anchor" href="#91-where-images-come-from" aria-label="#">#</a></h3>
+<p>An image is a <strong>file of the package</strong>: a medium of the tariff (<code>media/…</code>, Part 1 §2.4), or a file under <code>print/images/</code>. The renderer copies each image that the document uses next to the output, and writes a relative address (<code>images/window.svg</code>). A file that is not in the package is not an image of the document.</p>
+<h3 id="92-the-media-index">9.2 The media index<a class="anchor" href="#92-the-media-index" aria-label="#">#</a></h3>
+<p><code>print/media.json</code>, or the file that the manifest names by <code>media</code> (optional), lets a model ask for an image by what it shows, not by its name:</p>
+<pre><code class="language-json">{ &quot;images&quot;: [
+  { &quot;id&quot;: &quot;window-front&quot;, &quot;file&quot;: &quot;media/window.svg&quot;, &quot;category&quot;: &quot;product-photo&quot;,
+    &quot;range&quot;: &quot;windows&quot;, &quot;product&quot;: &quot;vr_alu37&quot;, &quot;words&quot;: [&quot;window&quot;, &quot;front&quot;], &quot;code&quot;: &quot;VR37&quot; },
+  { &quot;id&quot;: &quot;round-box&quot;, &quot;file&quot;: &quot;media/round-box.svg&quot;, &quot;category&quot;: &quot;pictogram&quot;, &quot;words&quot;: [&quot;box&quot;] }
+] }
+</code></pre>
+<p><code>file</code> is a path of the package. <code>category</code> is free (<code>product-photo</code>, <code>pictogram</code>, <code>dimension-drawing</code>, <code>colour-chart</code>, …). The index is validated by <code>schemas/0.3/print-settings.schema.json#/$defs/mediaIndex</code>.</p>
+<h3 id="93-looking-for-an-image">9.3 Looking for an image<a class="anchor" href="#93-looking-for-an-image" aria-label="#">#</a></h3>
+<p><code>img</code> and <code>image</code> (Annex A) look for an image in this order: a path of the package; a file of <code>print/images/</code>; an entry of the index by <code>product</code>, by <code>code</code>, by <code>range</code> and <code>category</code>, then by <code>words</code> (the entry that shares most words). The <code>images</code> setting (§4.1) gives <strong>explicit rules</strong> and wins over the search:</p>
+<pre><code class="language-json">&quot;images&quot;: { &quot;rules&quot;: [
+  { &quot;product&quot;: &quot;vr_alu37&quot;, &quot;file&quot;: &quot;media/window.svg&quot; },
+  { &quot;value&quot;: &quot;vr_alu37.operation.radio&quot;, &quot;file&quot;: &quot;media/round-box.svg&quot; }
+] }
+</code></pre>
+<p>A rule aims at a <code>product</code> or at a <code>value</code>; its <code>file</code> is looked for in <code>print/images/</code>, then as a path of the package. A rule that resolves nothing is listed in <code>report.images.rules_unresolved</code> (§13.2) and raises the visible error <code>image-rule-unresolved</code> (§5.6).</p>
+<p>Nothing is guessed from a page of another document. When nothing matches, the renderer writes a <strong>visible</strong> picture &quot;image missing&quot; (<code>oqf-image--missing</code>) and counts it in the report (§13.2): it never leaves a hole and never takes an unrelated image.</p>
+<hr>
+<h2 id="10-the-end-of-the-rendering">10. The end of the rendering<a class="anchor" href="#10-the-end-of-the-rendering" aria-label="#">#</a></h2>
+<h3 id="101-windowoqfready">10.1 <code>window.oqfReady</code><a class="anchor" href="#101-windowoqfready" aria-label="#">#</a></h3>
+<p>A page that builds its pages by script MUST set <code>window.oqfReady = true</code> when <strong>all the pages are built and the images are loaded</strong>. An engine waits for this value (<code>window.oqfReady === true</code>) before it prints. A page built statically sets it at once.</p>
+<pre><code class="language-html">&lt;script&gt;
+  Promise.all(images.map((i) =&gt; i.decode().catch(() =&gt; {}))).then(() =&gt; { window.oqfReady = true; });
+&lt;/script&gt;
+</code></pre>
+<h3 id="102-static-and-client-rendering">10.2 Static and client rendering<a class="anchor" href="#102-static-and-client-rendering" aria-label="#">#</a></h3>
+<p>The templates MAY run in the page (<strong>client</strong> rendering) or before, in the renderer, which then writes a finished HTML file (<strong>static</strong> rendering). Both MUST give the same HTML. A static rendering is the way for an engine without script, for archiving, and for a file that is opened later.</p>
+<hr>
+<h2 id="11-advanced-functions">11. Advanced functions<a class="anchor" href="#11-advanced-functions" aria-label="#">#</a></h2>
+<h3 id="111-qr-codes">11.1 QR codes<a class="anchor" href="#111-qr-codes" aria-label="#">#</a></h3>
+<p><code>qrcode</code> (tag and filter) writes a <strong>vector</strong> QR code inline (an <code>svg</code>), of a side given in millimetres and an error correction level <code>L</code>, <code>M</code>, <code>Q</code> or <code>H</code>. It needs a QR library in the package (<code>libs</code>, role <code>qrcode</code>, §12); it never calls a service. The content is UTF-8; a card of contact (a vCard) is a valid content.</p>
+<pre><code class="language-liquid">{% qrcode &quot;https://example.org/configure/vr_alu37&quot;, size: 20, ecc: &quot;Q&quot;, label: &quot;Open the configurator&quot; %}
+</code></pre>
+<h3 id="112-links">11.2 Links<a class="anchor" href="#112-links" aria-label="#">#</a></h3>
+<p>Links are active in the HTML and in the PDF: internal (<code>#id</code>: contents, references to an annex, &quot;see page&quot;) and external (a configurator, a product page online). An external link is a hyperlink (§2.3), not a resource. The check lists the links and fails when an internal one points to an id that does not exist (§13.1).</p>
+<pre><code class="language-html">&lt;a href=&quot;#p-vr_alu37&quot;&gt;Alu 37 roller shutter&lt;/a&gt; · &lt;a href=&quot;https://example.org/configure&quot;&gt;Configure online&lt;/a&gt;
+</code></pre>
+<h3 id="113-pdf-form-fields-and-calculations">11.3 PDF form fields and calculations<a class="anchor" href="#113-pdf-form-fields-and-calculations" aria-label="#">#</a></h3>
+<p>The tag <code>field</code> (Annex A) writes an <code>input</code> on the screen and an <strong>anchor</strong> in the document: a link whose address is <code>oqf-field:&lt;name&gt;</code>. After the PDF is made, a post-processing step reads the position of each anchor in the PDF, removes it and puts in its place a real field of the PDF form (text, area, list, check box, radio group) with the name, the initial value and the options of the tag. Nothing is sent anywhere: the form is filled and saved in the PDF.</p>
+<p>A field MAY carry a <strong>calculation</strong> <code>calc</code>: an expression over the names of other fields (<code>+ - * /</code>, <code>round2</code>, <code>min</code>, <code>max</code>), for instance a quantity field times another field. The result is written in the French or English format of the document. A <code>calc</code> holds no number that stands for a price: a price is the initial value of a field written by a marked tag, and a number typed in <code>calc</code> as a price is a hand-written amount (§7.4).</p>
+<p>Use needs the rights <strong><code>forms.fill</code></strong> (any field) and <strong><code>pdf.script</code></strong> (any <code>calc</code>): a module that declares neither cannot call <code>field</code>, or can call it only without <code>calc</code> (§3.4, rule P8).</p>
+<pre><code class="language-liquid">{% field name: &quot;qty1&quot;, type: &quot;number&quot;, w: 20 %}
+{% field name: &quot;qty2&quot;, type: &quot;number&quot;, w: 20 %}
+{% field name: &quot;total_qty&quot;, type: &quot;number&quot;, w: 20, readonly: true, calc: &quot;qty1 + qty2&quot; %}
+{% field name: &quot;boxes&quot;, type: &quot;number&quot;, w: 20, readonly: true, calc: &quot;round2(qty1 * qty2)&quot; %}
+</code></pre>
+<h3 id="114-pdfa">11.4 PDF/A<a class="anchor" href="#114-pdfa" aria-label="#">#</a></h3>
+<p>A PDF/A document (the archive profile, ISO 19005) cannot carry script. A renderer that offers a PDF/A mode MUST refuse a <code>calc</code> and any JavaScript in the document, with an error (the reference implementation does so with the option <code>--pdfa</code>), and MUST NOT claim that its output is a complete PDF/A file unless it is. PDF/A and the right <code>pdf.script</code> are mutually exclusive for a given output.</p>
+<h3 id="115-free-html">11.5 Free HTML<a class="anchor" href="#115-free-html" aria-label="#">#</a></h3>
+<p>A model MAY write HTML in its templates and in its Markdown pages, and CSS in its sheets. It is bounded by §2.3 (no remote resource), by §7 (no hand-written amount), and by the contract classes of §4.3 when it styles the output of a tag.</p>
+<hr>
+<h2 id="12-libraries-in-the-package">12. Libraries in the package<a class="anchor" href="#12-libraries-in-the-package" aria-label="#">#</a></h2>
+<p>A template engine, a Markdown engine, a QR library, a PDF form library: each is a <strong>file of the package</strong> (under <code>print/libs/</code>), declared in <code>libs</code> of the print manifest, and <strong>never a URL</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>an identifier, unique in <code>libs</code></td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>template-engine</code>, <code>markdown</code>, <code>qrcode</code>, <code>pdf-forms</code>, or <code>other</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>the version of the library</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>an SPDX identifier</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>the file, relative to <code>print/</code>, MUST NOT be a URL (rule P2)</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>the hash of the file, which MUST equal the one in the package manifest (rule P5)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">&quot;libs&quot;: [
+  { &quot;id&quot;: &quot;liquidjs&quot;, &quot;role&quot;: &quot;template-engine&quot;, &quot;version&quot;: &quot;10.31.0&quot;, &quot;license&quot;: &quot;MIT&quot;,
+    &quot;path&quot;: &quot;libs/liquid.browser.min.js&quot;,
+    &quot;sha256&quot;: &quot;9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08&quot; },
+  { &quot;id&quot;: &quot;qrcode-generator&quot;, &quot;role&quot;: &quot;qrcode&quot;, &quot;version&quot;: &quot;1.4.4&quot;, &quot;license&quot;: &quot;MIT&quot;,
+    &quot;path&quot;: &quot;libs/qrcode.min.js&quot;,
+    &quot;sha256&quot;: &quot;60303ae22b998861bce3b28f33eec1be758a213c86c93c076dbe9f558c11c752&quot; }
+]
+</code></pre>
+<p>A renderer that runs templates itself MAY use its own engine instead of the library of the package, if the output is the same; a renderer that runs the templates in the page uses the libraries of the package. A library whose hash does not match is refused, and so is a script that is not in <code>libs</code>.</p>
+<hr>
+<h2 id="13-the-check">13. The check<a class="anchor" href="#13-the-check" aria-label="#">#</a></h2>
+<p>The check proves that a document says what the tariff says. A print renderer MUST offer it, and a document that fails it MUST NOT be presented as a result of this module.</p>
+<h3 id="131-what-is-checked">13.1 What is checked<a class="anchor" href="#131-what-is-checked" aria-label="#">#</a></h3>
+<ol>
+<li><strong>Replay.</strong> Every element with <code>data-amount</code> is evaluated again by a reader of Part 1 from <code>data-product</code> and <code>data-input</code> (§7.2), and its amount is compared to the cent. A grid cell is evaluated with the fixed choices of its table and its <code>data-x</code> and <code>data-y</code> on the two axes named by <code>data-axis-x</code> and <code>data-axis-y</code>; a matrix cell with all its <code>data-input</code>. Zero difference is required.</li>
+<li><strong>Text of the PDF.</strong> Each marked amount, as it is printed, is found in the text of the PDF, as many times as it is printed. A grid cut by the engine fails here.</li>
+<li><strong>No amount outside a mark</strong> (rule P9): no text of the output looks like an amount (a number followed by a currency symbol or code) outside a marked element, a <code>manual</code>, or the explanatory zones of §7.5 (<code>oqf-explain</code>, <code>oqf-option__form</code>).</li>
+<li><strong>Links.</strong> Every internal link points to an id of the document; the external ones are listed.</li>
+<li><strong>Pages.</strong> The number of pages and the size of every page agree with the paper and the named pages (<code>pdfinfo</code> or an equal tool): a page whose size is none of the papers of the document (its <code>@page</code> rules, or the <code>papers</code> the caller gives) is listed in <code>pages.mismatch</code>.</li>
+<li><strong>Raw ids.</strong> No raw identifier of the tariff is printed where a label should be (a value id, a property id): each one found is listed in <code>raw_ids</code>.</li>
+<li><strong>Hashes and resources.</strong> The files of <code>print/</code> are those of the package manifest (§2.2), the libraries have their hashes (§12), and the document loads nothing from outside (§2.3): every <code>src</code>, <code>href</code> of a resource, <code>url()</code> and <code>@import</code> that is not local is listed in <code>resources.remote</code>.</li>
+<li><strong>Errors and images.</strong> The count of visible errors (§5.6) is zero; the images that are missing are counted and reported.</li>
+</ol>
+<h3 id="132-the-report">13.2 The report<a class="anchor" href="#132-the-report" aria-label="#">#</a></h3>
+<p>A renderer writes a report as JSON, with at least:</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;model&quot;: &quot;price-list&quot;,
+  &quot;replay&quot;: { &quot;amounts&quot;: 128, &quot;tables&quot;: 3, &quot;mismatches&quot;: [] },
+  &quot;pdf&quot;: { &quot;expected&quot;: 128, &quot;missing&quot;: [] },
+  &quot;unmarked&quot;: [],
+  &quot;manual&quot;: [ { &quot;text&quot;: &quot;160 € excl. VAT&quot;, &quot;page&quot;: 2 }, { &quot;text&quot;: &quot;199.00 €&quot;, &quot;page&quot;: 11, &quot;kind&quot;: &quot;documentation&quot; } ],
+  &quot;filters&quot;: { &quot;amounts&quot;: 12 },
+  &quot;links&quot;: { &quot;internal&quot;: 14, &quot;broken&quot;: [], &quot;external&quot;: 2 },
+  &quot;pages&quot;: { &quot;count&quot;: 12, &quot;sizes&quot;: [&quot;210x297&quot;, &quot;210x297&quot;, &quot;420x297&quot;], &quot;mismatch&quot;: [] },
+  &quot;images&quot;: { &quot;placed&quot;: 9, &quot;distinct&quot;: 7, &quot;missing&quot;: 1, &quot;rules_unresolved&quot;: [] },
+  &quot;hashes&quot;: { &quot;checked&quot;: 22, &quot;bad&quot;: [] },
+  &quot;raw_ids&quot;: [],
+  &quot;resources&quot;: { &quot;remote&quot;: [] },
+  &quot;errors&quot;: []
+}
+</code></pre>
+<p>An entry of <code>manual</code> has <code>kind: &quot;documentation&quot;</code> when the amount is in documentation code (rules P1 and P9): it is listed but is neither a violation nor replayed.</p>
+<p><code>ok</code> is the verdict of §13.3. The step that builds the document writes a shorter report of its own, <code>report.json</code> beside the HTML, which the check completes: <code>package</code> (the tariff id), <code>model</code>, <code>paper</code> (the paper token), <code>amounts</code> (the number of marked amounts), <code>images</code> (<code>placed</code>, <code>distinct</code>, <code>missing</code>), <code>errors</code>, and <code>pages</code>, a list of <code>{ id, paper, amounts }</code>, one per page or part.</p>
+<p>A renderer MAY let its user choose how strictly the rights of §3.4 are enforced (for instance an option <code>--rights enforce|warn|off</code> of a command line). This is informative: rule P8 is required for conformance, and a validator reports it whatever the option.</p>
+<h3 id="133-verdict">13.3 Verdict<a class="anchor" href="#133-verdict" aria-label="#">#</a></h3>
+<p>The check <strong>passes</strong> (<code>ok</code> is <code>true</code>) when <code>replay.mismatches</code>, <code>pdf.missing</code>, <code>unmarked</code>, <code>links.broken</code>, <code>pages.mismatch</code>, <code>hashes.bad</code>, <code>raw_ids</code>, <code>resources.remote</code> and <code>errors</code> are empty. A program SHOULD signal a failure by a non-zero exit code, and SHOULD show the verdict of the check next to the document.</p>
+<hr>
+<h2 id="14-styles-and-themes">14. Styles and themes<a class="anchor" href="#14-styles-and-themes" aria-label="#">#</a></h2>
+<p>This section is <strong>informative</strong>. A style is a settings file (§4) and a sheet (§4.3), put in a folder that a model extends (§4.2); the starters are published in <code>print/0.3/starters/</code> (<code>classic</code>, <code>modern</code>, <code>inventive</code>, <code>catalogue</code>, <code>dense-list</code>, with the page layouts <code>table-and-photo</code>, <code>two-columns</code>, <code>photo</code> and <code>product-page</code>), free to copy and to change: each starter folder holds <code>settings.json</code>, <code>main.liquid</code> (a generic template) and <code>style.css</code>; the layouts (<code>table-and-photo.liquid</code>, <code>two-columns.liquid</code>, <code>photo.liquid</code>, <code>product-page.liquid</code>, <code>layouts.css</code>, in <code>starters/layouts/</code>) are copied into <code>print/shared/layouts/</code>. Copy the folder of a starter into <code>print/models/&lt;name&gt;/</code> of a package, and <code>extends: &quot;models/classic/settings.json&quot;</code> reads it. A copied starter MUST get a model id that is unique in the manifest (for example <code>starter-classic</code> when the package already has a model <code>classic</code>). Five are described.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Look</th>
+<th>Settings that make it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>a paper price list: a serif, a title with a thin rule, close tables with light borders, a quiet footer</td>
+<td><code>--oqf-font: Georgia, serif</code>, <code>--oqf-title-rule: 1px solid #999</code>, <code>--oqf-grid-head-bg: #efe9df</code></td>
+</tr>
+<tr>
+<td><code>modern</code></td>
+<td>airy: a sans-serif font, frank colours, generous margins, flat table heads</td>
+<td><code>--oqf-font: &quot;Inter&quot;, sans-serif</code>, <code>--oqf-accent-color: #0b5aa2</code>, <code>--oqf-margin-left: 22mm</code>, <code>--oqf-grid-rule: 0</code></td>
+</tr>
+<tr>
+<td><code>inventive</code></td>
+<td>a magazine: a visual grid, large photos, a colour band by range, brand colours</td>
+<td><code>layout.thumbnails: &quot;cards&quot;</code>, <code>show.images: true</code>, <code>--oqf-title-size: 28pt</code>, <code>--oqf-accent-color: #d1495b</code>, a sheet with a thick border by range</td>
+</tr>
+<tr>
+<td><code>catalogue</code></td>
+<td>commercial: a title in a colour band, large images, the prices under the thumbnails</td>
+<td><code>--oqf-title-color: #fff</code>, <code>layout.thumbnails: &quot;cards&quot;</code>, <code>show.thumbnail_price: true</code></td>
+</tr>
+<tr>
+<td><code>dense-list</code></td>
+<td>a long price list in small type: no images, tight tables</td>
+<td><code>--oqf-size: 7.4pt</code>, <code>--oqf-grid-size: 6.8pt</code>, <code>show.images: false</code>, small margins</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two illustrative renderings of a price list of the roller-shutter example, in the classic and in the modern style. Every amount shown is one the reader gives.</p>
+<p><img src="/specification/0.3/assets/render-classic.png" alt="" loading="lazy"></p>
+<p><img src="/specification/0.3/assets/render-modern.png" alt="" loading="lazy"></p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;modern&quot;,
+  &quot;extends&quot;: &quot;models/classic/settings.json&quot;,
+  &quot;theme&quot;: {
+    &quot;--oqf-font&quot;: &quot;Inter, Helvetica, Arial, sans-serif&quot;,
+    &quot;--oqf-size&quot;: &quot;9.5pt&quot;,
+    &quot;--oqf-accent-color&quot;: &quot;#0b5aa2&quot;,
+    &quot;--oqf-title-rule&quot;: &quot;0&quot;,
+    &quot;--oqf-grid-rule&quot;: &quot;0&quot;,
+    &quot;--oqf-grid-head-bg&quot;: &quot;#e8f0f8&quot;,
+    &quot;--oqf-margin-left&quot;: &quot;22mm&quot;,
+    &quot;--oqf-margin-right&quot;: &quot;22mm&quot;
+  },
+  &quot;layout&quot;: { &quot;thumbnails&quot;: &quot;cards&quot; }
+}
+</code></pre>
+<p>A fictitious supplier brand adds its logo, its colours and its fonts the same way: <code>extends</code> a style, one <code>logo</code>, some <code>theme</code> variables, a sheet in <code>css</code>.</p>
+<hr>
+<h2 id="15-rules-of-the-print-module">15. Rules of the print module<a class="anchor" href="#15-rules-of-the-print-module" aria-label="#">#</a></h2>
+<p>A package that carries <code>print/</code> conforms to this part when the documents of <code>print/</code> match their schemas and these rules hold. A validator MUST report a violation with the number of the rule. The rules of Part 1 §15 do not change.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>No template, Markdown page, settings file or style contains a hand-written amount (a number with a currency symbol or code) outside a declared <code>manual</code> (§7.4). An amount written in documentation code (<code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>, a <code>{% raw %}</code> block, a fenced Markdown block or inline code) is not a hand-written amount</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>No resource, library or style is addressed from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative address in <code>libs</code>, <code>src</code>, <code>url()</code>, <code>@import</code> (§2.3, §12)</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Every file of <code>print/</code> is listed in <code>files</code> of the package manifest, with its hash (§2.2)</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>The tariff document carries no information for printing: no member <code>print</code>, no member whose name begins with <code>x-print</code> (§1.2)</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>The hash of every library of <code>libs</code> equals the one listed for the file in the package manifest (§12)</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>The manifest and the settings are valid: unique model ids, at most one <code>default</code>, one of <code>template</code> or <code>pages</code> per model, the default paper in <code>formats</code>, every token of <code>named</code> and <code>formats</code> a paper token, no loop in <code>extends</code>, a <code>paper</code> outside <code>formats</code> refused (§3, §4)</td>
+</tr>
+<tr>
+<td>P7</td>
+<td><code>target.tariff</code> is the <code>tariff.id</code> of the package, and its <code>tariff.version</code> is in <code>target.versions</code> (§3.1)</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Every function that a template of a model calls has its rights declared in the <code>rights</code> of that model, and these are in the <code>rights</code> of the module (§3.4, Annex A). Checked by static analysis; a call built dynamically is not covered</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>The output has no amount outside a marked element, a <code>manual</code>, documentation code (as in P1) or an explanatory zone (<code>oqf-explain</code>, <code>oqf-option__form</code>) (§7.1, §7.5, §13.1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rules that a schema can check (P2 for <code>libs</code>, P4, P6 in part) have their wrong documents in the list of <code>schemas/0.3/check.mjs</code>. The others have fixtures in <code>conformance/0.2/print/</code> (this suite is unchanged in 0.3): <code>valid/</code> holds conforming packages, and <code>invalid/</code> holds one package per rule (<code>rule-P1-…</code>, <code>rule-P3-…</code>, <code>rule-P5-…</code>, two for P7, <code>rule-P8-…</code>, <code>rule-P9-…</code>). Rule P8 is checked by static analysis of the templates: a call built dynamically (a tag name computed at run time) is not covered.</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.3&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;modules&quot;: [&quot;print&quot;],
+  &quot;files&quot;: [ { &quot;path&quot;: &quot;print/manifest.json&quot;, &quot;sha256&quot;: &quot;…&quot; } ] }
+</code></pre>
+<hr>
+<h2 id="16-not-in-03">16. Not in 0.3<a class="anchor" href="#16-not-in-03" aria-label="#">#</a></h2>
+<p>Left for later versions: the entry page <code>print/index.html</code> with its parameters in the fragment of the address (<code>model</code>, <code>scope</code>, <code>range</code>, <code>product</code>, <code>selection</code>, <code>paper</code>, <code>lang</code>, <code>market</code>, <code>tax</code>), the member <code>entry</code> of the print manifest, and dealer conditions applied by a print document (the right <code>conditions.read</code>); a reference implementation MAY offer such a page, as an informative convenience that 0.3 does not define; dealer layers and buying-group layers that hide, move, add or replace pages of the supplier's models without touching its package; documents and presentation pages bound to a product, a range or a chosen value (data sheets, installation notices, page images), with their category and their <code>print</code> setting; a tariff increase announced as an adjustment document applied before the dealer conditions; free-text explanations written by the author with variables read in the tariff (<code>explain.json</code>); tariffs in a currency other than the euro; right-to-left and vertical writing; Word and other output formats than HTML and PDF; a visual editor and its preview protocol; automatic choice of the treatment of a wide grid; an engine-independent test of the PDF. The function reference is Annex A; the supplier order form is not part of this module: it is the <code>factory</code> module of Part 4 (<a href="/specification/0.3/part-4-factory/">part-4-factory.md</a>).</p>
+<nav class="pagernav" aria-label="Parts"><a href="/specification/0.3/part-2/">← Part 2 · Order</a><a href="/specification/0.3/part-4-factory/">Part 4 · Factory (optional module) →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

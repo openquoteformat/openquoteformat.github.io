@@ -58,7 +58,7 @@ for (const f of pages.filter(notViewer)) {
 }
 
 // ---- 2. English / French parity (documentation pages) ----
-const DOC = /^(spec|print|functions|guides)(\/|$)/;
+const DOC = /^(spec|print|factory|functions|guides)(\/|$)/;
 const en = new Set(pages.map(rel).filter((r) => DOC.test(r)));
 const fr = new Set(pages.map(rel).filter((r) => r.startsWith('fr/') && DOC.test(r.slice(3))).map((r) => r.slice(3)));
 for (const r of en) if (!fr.has(r)) bad(`no French twin for ${r}`);
@@ -109,6 +109,10 @@ try {
   const g = JSON.parse(readFileSync(join(SITE, 'print/gallery/gallery.json'), 'utf8'));
   for (const it of g.items) for (const u of [it.thumb, it.pdf]) { const p = join(SITE, u); if (!existsSync(p) || statSync(p).size < 2000) bad(`gallery: ${u} missing or empty`); }
 } catch (e) { bad('gallery.json unreadable: ' + e.message); }
+try {   // the factory gallery: the same rule
+  const g = JSON.parse(readFileSync(join(SITE, 'factory/gallery/gallery.json'), 'utf8'));
+  for (const it of g.items) for (const u of [it.thumb, it.pdf]) { const p = join(SITE, u); if (!existsSync(p) || statSync(p).size < 2000) bad(`factory gallery: ${u} missing or empty`); }
+} catch (e) { bad('factory/gallery/gallery.json unreadable: ' + e.message); }
 
 // ---- 4. analytics ----
 for (const f of pages.filter(notViewer)) {
