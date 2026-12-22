@@ -7,7 +7,8 @@ import { ctx, esc, page, emit } from './common.mjs';
 
 const T = {
   h1: ['Factory', 'Usine'],
-  desc: ['The optional factory module of OpenQuote Format 0.3 (working draft): the supplier order forms that a workshop asks for, filled from an order, as PDF forms with real fields, with a check. Gallery of example forms.', 'Le module usine facultatif d’OpenQuote Format 0.3 (brouillon de travail) : les bons de commande fournisseur qu’un atelier demande, remplis depuis une commande, en PDF à vrais champs, avec un contrôle. Galerie de bons d’exemple.'],
+  desc: ['Factory module (0.3 draft): the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples.', 'Module Usine (brouillon 0.3) : les bons de commande de l’atelier remplis depuis une commande, en PDF à vrais champs. Galerie d’exemples fictifs.'],
+  title: ['Supplier order forms in PDF', 'Bons de commande fournisseur en PDF'],
   lead: ['A workshop often asks for its own order form, filled in by hand from an order that already says everything. The factory module fills it. From the order and the package it writes a plan, draws the forms as PDF forms with real fields, and checks that the PDF says what the plan says.', 'Un atelier demande souvent son propre bon de commande, rempli à la main à partir d’une commande qui dit déjà tout. Le module usine le remplit. À partir de la commande et du paquet, il écrit un plan, dessine les bons en PDF à vrais champs, et vérifie que le PDF dit ce que dit le plan.'],
   opt: ['A working draft of 0.3 and an optional module: a reader that ignores factory/ stays conformant and prices the same way. A form helps the dealer, it does not decide: what the plan cannot say stays empty, highlighted, and every field can be edited. Nothing is sent, and no price is written.', 'Un brouillon de la 0.3 et un module facultatif : un lecteur qui ignore factory/ reste conforme et calcule pareil. Un bon aide le revendeur, il ne décide pas : ce que le plan ne sait pas dire reste vide, surligné, et chaque champ reste modifiable. Rien n’est envoyé, et aucun prix n’est écrit.'],
   b_gallery: ['Gallery of forms', 'Galerie de bons'], b_part4: ['Part 4, Factory', 'Partie 4, Usine'], b_guide: ['Guide: fill the order forms', 'Guide : remplir les bons de commande'],
@@ -67,7 +68,7 @@ export function buildFactory() {
         const [w, h] = dims(it);
         const id = `${it.example}-${it.form}-${it.lang}`;
         const alt = t('alt_thumb', L).replace('{x}', `${it.product[i]}, ${it.label[i]}`);
-        return `<li class="gcard" id="${id}" data-style="${it.layout}" data-lang="${it.lang}" data-example="${it.example}">
+        return `<li class="gcard" id="${id}" data-style="${it.layout}" data-lang="${it.lang}" data-example="${it.example}"${it.lang === L.code ? '' : ' hidden'}>
 <a class="th" href="${it.pdf}" aria-label="${esc(t('pdf', L))}: ${esc(it.label[i])}"><img src="${it.thumb}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(alt)}"></a>
 <div class="info"><h3>${esc(it.label[it.lang === 'fr' ? 1 : 0])}</h3><div class="sub2">${esc(it.product[i])} · ${esc(it.brand)}</div>
 <div class="chips" style="margin:2px 0"><span class="pill">${esc(t(it.layout, L))}</span><span class="pill">${it.lang.toUpperCase()}</span></div>
@@ -101,7 +102,7 @@ ${gal}
 <li><a href="${L.base}/guides/order-forms/">${esc(t('b_guide', L))}</a></li>
 <li><a href="${GH}/tree/main/examples">${fr ? 'Les exemples, avec leurs dossiers factory' : 'The examples, with their factory folders'}</a></li>
 <li><a href="${GH}/tree/main/conformance/0.3/factory">${fr ? 'La suite de conformité du module usine' : 'The conformance suite of the factory module'}</a></li></ul>`;
-    emit(L, '/factory/', page({ L, route: '/factory/', nav: 'factory', title: t('h1', L), h1: t('h1', L), desc: t('desc', L), main, kind: 'website' }));
+    emit(L, '/factory/', page({ L, route: '/factory/', nav: 'factory', title: t('title', L), h1: t('h1', L), desc: t('desc', L), main, kind: 'website' }));
   }
   return { problems, count: g?.items.length ?? 0 };
 }

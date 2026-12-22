@@ -11,7 +11,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.2/part-3/","url":"https://openquoteformat.org/specification/0.2/part-3/","name":"OpenQuote Format 0.2 — Part 3: Print","description":"The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/specification/0.2/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.2 — Part 3: Print (working draft)","item":"https://openquoteformat.org/specification/0.2/part-3/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.2 — Part 3: Print (working draft)","inLanguage":"en","version":"0.2","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.2/part-3/","url":"https://openquoteformat.org/specification/0.2/part-3/","name":"OpenQuote Format 0.2 — Part 3: Print","description":"The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.2","item":"https://openquoteformat.org/specification/0.2/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.2 — Part 3: Print (working draft)","item":"https://openquoteformat.org/specification/0.2/part-3/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.2/part-3/#article","url":"https://openquoteformat.org/specification/0.2/part-3/","mainEntityOfPage":"https://openquoteformat.org/specification/0.2/part-3/","headline":"OpenQuote Format 0.2 — Part 3: Print (working draft)","description":"The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.","inLanguage":"en","version":"0.2","datePublished":"2026-12-18","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -94,7 +94,7 @@
 <pre><code class="language-html">&lt;span class=&quot;oqf-from&quot; data-oqf=&quot;from&quot;&gt;from &lt;span class=&quot;oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:800,&quot;height&quot;:1000}' data-amount=&quot;150.00&quot;&gt;150.00 €&lt;/span&gt;&lt;/span&gt;
 </code></pre>
 <p>If the supplier changes the grid of <code>tariff.json</code> and prints again without touching <code>print/</code>, the numbers follow the tariff. If the check (§13) replays the document against the new tariff, the document and the reader still agree.</p>
-<p><img src="/specification/0.2/assets/build-chain.svg" alt="" loading="lazy"></p>
+<p><img width="760" height="170" src="/specification/0.2/assets/build-chain.svg" alt="" loading="lazy"></p>
 <hr>
 <h2 id="2-the-print-folder">2. The <code>print/</code> folder<a class="anchor" href="#2-the-print-folder" aria-label="#">#</a></h2>
 <h3 id="21-layout">2.1 Layout<a class="anchor" href="#21-layout" aria-label="#">#</a></h3>
@@ -136,7 +136,7 @@
 }
 </code></pre>
 <p>The manifest of the package lists <code>print</code> in <code>modules</code> (Part 1 §1.1).</p>
-<p><img src="/specification/0.2/assets/package-tree.svg" alt="" loading="lazy"></p>
+<p><img width="640" height="330" src="/specification/0.2/assets/package-tree.svg" alt="" loading="lazy"></p>
 <h3 id="23-paths-resources-and-the-network">2.3 Paths, resources and the network<a class="anchor" href="#23-paths-resources-and-the-network" aria-label="#">#</a></h3>
 <p>Every path of <code>print/manifest.json</code>, of the settings and of the templates is relative to <code>print/</code>, MUST NOT start with <code>/</code> and MUST NOT contain <code>..</code> (as Part 1 §1.1 says for the package). A document built from <code>print/</code> MUST NOT load a resource from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative (<code>//</code>) address in <code>src</code>, in <code>&lt;link rel=&quot;stylesheet&quot;&gt;</code>, in <code>url()</code> or <code>@import</code> of a style, in a font, in a script, and no <code>fetch</code> or <code>XMLHttpRequest</code> of such an address (rule P2). <code>data:</code> addresses of images and fonts are allowed. A hyperlink (<code>&lt;a href=&quot;https://example.org&quot;&gt;</code>) is not a resource and MAY point outside; it is not followed by the renderer.</p>
 <h3 id="24-without-print">2.4 Without <code>print/</code><a class="anchor" href="#24-without-print" aria-label="#">#</a></h3>
@@ -910,7 +910,7 @@
 {% endblock %}
 </code></pre>
 <p>A layout MAY itself use <code>layout</code> (a chain), and MAY give default content in a <code>block</code>.</p>
-<p><img src="/specification/0.2/assets/layout-block-render.svg" alt="" loading="lazy"></p>
+<p><img width="660" height="250" src="/specification/0.2/assets/layout-block-render.svg" alt="" loading="lazy"></p>
 <h3 id="53-blocks-and-components-with-parameters">5.3 Blocks and components with parameters<a class="anchor" href="#53-blocks-and-components-with-parameters" aria-label="#">#</a></h3>
 <p><code>render</code> includes another template and passes it <strong>values</strong>; the included template sees only those values and the global variables of §5.5. This is the <code>include ... with</code> of Twig.</p>
 <p><code>shared/components/product-card.liquid</code>:</p>
@@ -1494,7 +1494,7 @@ print/locales/fr-BE/models/sheet/pages/sheet.md  Belgian French variant
 </code></pre>
 <h3 id="83-named-pages">8.3 Named pages<a class="anchor" href="#83-named-pages" aria-label="#">#</a></h3>
 <p><code>page.named</code> gives names to formats: <code>&quot;named&quot;: { &quot;grid&quot;: &quot;A3-landscape&quot; }</code>. A page element that carries <code>data-page=&quot;grid&quot;</code> (or whose front matter has <code>page: grid</code>) is printed on that format, whatever the user's <code>paper</code>: a folding A3 grid in an A4 document. A renderer writes one <code>@page</code> rule per name and one <code>page:</code> rule per name.</p>
-<p><img src="/specification/0.2/assets/named-pages.svg" alt="" loading="lazy"></p>
+<p><img width="660" height="250" src="/specification/0.2/assets/named-pages.svg" alt="" loading="lazy"></p>
 <p>An engine that does not mix formats in one run (a page cut off, a table pushed to the next page) is not a limit of this specification: the renderer MAY convert <strong>series of pages of the same format</strong> and merge the PDFs, in which case it writes the page numbers itself (§8.5).</p>
 <h3 id="84-page-breaks">8.4 Page breaks<a class="anchor" href="#84-page-breaks" aria-label="#">#</a></h3>
 <p>The renderer supplies, and a model MUST NOT remove, these rules:</p>
@@ -1776,8 +1776,8 @@ p                    { orphans: 3; widows: 3; }
 </tbody>
 </table></div>
 <p>Two illustrative renderings of a price list of the roller-shutter example, in the classic and in the modern style. Every amount shown is one the reader gives.</p>
-<p><img src="/specification/0.2/assets/render-classic.png" alt="" loading="lazy"></p>
-<p><img src="/specification/0.2/assets/render-modern.png" alt="" loading="lazy"></p>
+<p><img width="794" height="1123" src="/specification/0.2/assets/render-classic.png" alt="" loading="lazy"></p>
+<p><img width="794" height="1123" src="/specification/0.2/assets/render-modern.png" alt="" loading="lazy"></p>
 <pre><code class="language-json">{
   &quot;id&quot;: &quot;modern&quot;,
   &quot;extends&quot;: &quot;models/classic/settings.json&quot;,

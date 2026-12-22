@@ -1,12 +1,26 @@
 // Shared by the documentation page builders: the page shell (head, header with the main navigation, language switch,
 // footer), the words of these pages (English | French) and the way a page is written to disk.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const ctx = {}; // filled by init(): SITE, ROOT, ORIGIN, GH, HEAD_ICONS, withAnalytics, LANGS
 export const init = (c) => Object.assign(ctx, c);
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** The plain text of a rendered HTML heading: no tag, no entity (the page shell escapes it again). */
+export const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+
+/** Gives every image of the site its width and height (read in the file), so that the page does not move while it loads. */
+export const withSizes = (html, site = ctx.SITE) => html.replace(/<img\b[^>]*\ssrc="(\/[^"]+)"[^>]*>/g, (tag, src) => {
+  if (/\swidth=/.test(tag) && /\sheight=/.test(tag)) return tag;
+  const b = readFileSync(join(site, src));
+  let w0, h0;
+  if (src.endsWith('.svg')) [, w0, h0] = /<svg[^>]*\swidth="(\d+)"\sheight="(\d+)"/.exec(b.toString('utf8')) ?? [];
+  else if (src.endsWith('.png')) [w0, h0] = [b.readUInt32BE(16), b.readUInt32BE(20)];
+  else if (b.toString('latin1', 12, 16) === 'VP8 ') [w0, h0] = [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (!w0 || !h0) throw new Error(`no size found in ${src}`);
+  return tag.replace(/\swidth="[^"]*"/, '').replace('<img', `<img width="${w0}" height="${h0}"`);
+});
 
 // ---------- words ----------
 export const W = {
@@ -31,6 +45,17 @@ export const w = (k, L) => { const v = W[k]; if (!v) throw new Error(`missing do
 
 const NAV = [['spec', '/specification/'], ['print', '/print/'], ['factory', '/factory/'], ['functions', '/functions/'], ['guides', '/guides/'], ['viewer', '/viewer/']];
 
+/** The links of the main navigation (the wide menu, and the second line shown on small screens). */
+export const navLinks = (L, current, sep = '') => NAV.map(([k, r]) => `<a href="${k === 'viewer' ? '/viewer/' : L.base + r}"${current === k ? ' aria-current="page"' : ''}>${esc(w('nav_' + k, L))}</a>`).join(sep);
+
+/** Structured data of one page of the specification. `date`: first publication of that version. */
+export const techArticle = (L, { route, headline, desc, version, date }) => {
+  const { ORIGIN } = ctx, url = `${ORIGIN}${L.base}${route}`;
+  return { '@type': 'TechArticle', '@id': `${url}#article`, url, mainEntityOfPage: url, headline, description: desc, inLanguage: L.code, version, datePublished: date,
+    image: `${ORIGIN}/og${L.ogSuffix}.png`, license: 'https://creativecommons.org/licenses/by/4.0/',
+    author: { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/` }, publisher: { '@id': `${ORIGIN}/#org` }, isPartOf: { '@id': `${ORIGIN}/#spec` } };
+};
+
 /** The two routes of a page: its English route, written once; the French one is /fr + route. */
 export const urlOf = (L, route) => `${L.base}${route}`;
 
@@ -38,7 +63,8 @@ export const urlOf = (L, route) => `${L.base}${route}`;
  * A full page. `route` is the English route ('/specification/0.2/part-3/'); the French page lives at '/fr' + route.
  * @param {object} o  L, route, title, desc, nav ('spec'|'print'|…), main (HTML of the content), toc (HTML of the side column), banner (HTML),
  *                    wide (no side column), altMap (heading id of this page -> id on the other language page), ld (extra JSON-LD nodes),
- *                    og (image path), scripts ([src]), kind ('article'|'website'), noindex
+ *                    og (image path), scripts ([src]), kind ('article'|'website'), noindex,
+ *                    canonical (address of the page this one repeats: no language versions are announced then)
  */
 export function page(o) {
   const { L, route } = o, { ORIGIN } = ctx;
@@ -56,20 +82,15 @@ export function page(o) {
     const alt = o.altMap ? ` data-altmap='${esc(JSON.stringify(o.altMap)).replace(/&quot;/g, '"').replace(/'/g, '&#39;')}'` : '';
     return `<a href="${target}" hreflang="${code}" lang="${code}" data-lang="${code}" title="${title}"${alt}>${label}</a>`;
   };
-  const navLinks = NAV.map(([k, r]) => {
-    const href = k === 'viewer' ? '/viewer/' : `${L.base}${r}`;
-    return `<a href="${href}"${o.nav === k ? ' aria-current="page"' : ''}>${esc(w('nav_' + k, L))}</a>`;
-  }).join('\n      ');
-  const mnav = NAV.map(([k, r]) => `<a href="${k === 'viewer' ? '/viewer/' : L.base + r}"${o.nav === k ? ' aria-current="page"' : ''}>${esc(w('nav_' + k, L))}</a>`).join('');
   const html = `<!doctype html>
 <html lang="${L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="${L.code}" href="${url}"><link rel="alternate" hreflang="${O.code}" href="${ORIGIN}${urlOf(O, route)}"><link rel="alternate" hreflang="x-default" href="${urlEn}">
-<meta property="og:type" content="${o.kind ?? 'article'}"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="${L.og}">
-<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${url}">
+<link rel="canonical" href="${o.canonical ?? url}">
+${o.canonical ? '' : `<link rel="alternate" hreflang="${L.code}" href="${url}"><link rel="alternate" hreflang="${O.code}" href="${ORIGIN}${urlOf(O, route)}"><link rel="alternate" hreflang="x-default" href="${urlEn}">
+`}<meta property="og:type" content="${o.kind ?? 'article'}"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="${L.og}">
+<meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${o.canonical ?? url}">
 <meta property="og:image" content="${ORIGIN}${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="${o.noindex ? 'noindex' : 'index,follow,max-image-preview:large'}">
 ${ctx.HEAD_ICONS}
@@ -81,11 +102,11 @@ ${ctx.HEAD_ICONS}
 <header class="top docs-top"><div class="wrap">
   <a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
   <nav class="main" aria-label="${esc(w('nav_label', L))}">
-      ${navLinks}
+      ${navLinks(L, o.nav, '\n      ')}
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
       <span class="lang" role="group" aria-label="${esc(w('lang_label', L))}">${switcher('en', 'EN', 'English')}${switcher('fr', 'FR', 'Français')}</span>
   </nav>
-</div><div class="mnav"><div class="wrap">${mnav}</div></div></header>
+</div><div class="mnav"><div class="wrap">${navLinks(L, o.nav)}</div></div></header>
 ${o.banner ?? ''}
 <main class="wrap docs${o.toc ? '' : ' wide'}" id="main">
 ${o.toc ? `<aside class="toc" aria-label="${esc(w('toc', L))}"><details open><summary>${esc(w('toc', L))}</summary>${o.toc}</details></aside>` : ''}
@@ -108,10 +129,10 @@ ${(o.scripts ?? []).concat(['/docs.js']).map((s) => `<script src="${s}" defer></
   return html;
 }
 
-/** Writes a page at SITE/<base><route>index.html (with the audience measurement, like every hosted page). */
-export function emit(L, route, html) {
+/** Writes a page at SITE/<base><route>index.html (with the audience measurement, like every hosted page). `listed`: in the sitemap. */
+export function emit(L, route, html, listed = true) {
   const dir = join(ctx.SITE, L.base.slice(1), route);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), ctx.withAnalytics(html));
-  ctx.pages.push({ route, lang: L.code });
+  writeFileSync(join(dir, 'index.html'), ctx.withAnalytics(withSizes(html)));
+  ctx.pages.push({ route, lang: L.code, listed });
 }

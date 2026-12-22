@@ -10,10 +10,12 @@ export const SPEC_PARTS = [
   { key: 'part-2', en: 'part-2-order.md', fr: 'part-2-order.fr.md', title: ['Part 2 · Order', 'Partie 2 · Commande'],
     sum: ['Sending a configured product to the supplier, and the acknowledgement.', 'Envoyer un produit configuré au fournisseur, et l’accusé de réception.'] },
   { key: 'part-3', en: 'part-3-print.md', fr: 'part-3-print.fr.md', title: ['Part 3 · Print (optional module)', 'Partie 3 · Impression (module facultatif)'],
-    sum: ['The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.', 'Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.'] },
+    sum: ['The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.', 'Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.'],
+    desc: [null, 'Le dossier print/, les gabarits, les balises de prix, les pages Markdown, le papier, les moteurs PDF et le contrôle qui rejoue chaque montant imprimé.'] },
   { key: 'annex-a', en: 'annex-a-functions.md', fr: 'annex-a-functions.fr.md', title: ['Annex A · Function reference', 'Annexe A · Référence des fonctions'],
     sum: ['Every tag and filter of the print templates, with parameters, rights and examples. Generated from the function catalogue.', 'Chaque balise et chaque filtre des gabarits d’impression, avec paramètres, droits et exemples. Généré depuis le catalogue des fonctions.'] },
   { key: 'part-4-factory', en: 'notes/0.3-factory.md', fr: 'notes/0.3-factory.fr.md', title: ['Part 4 · Factory (reserved, announced for 0.3)', 'Partie 4 · Usine (réservée, annoncée pour la 0.3)'],
+    tab: [null, 'Note : partie 4 « Usine », pour la 0.3'], // the browser title only, when the heading is too long for it
     sum: ['A note, not normative: the names reserved for supplier order forms, planned for 0.3.', 'Une note, non normative : les noms réservés pour les bons de commande fournisseur, prévus pour la 0.3.'] },
 ];
 // The parts of the 0.3 working draft (0.2 plus the optional Part 4, Factory). Part 1 is oqf-0.3.md; the changes from 0.2 are a page of their own.
@@ -25,9 +27,11 @@ export const SPEC_PARTS_03 = [
   { key: 'part-2', en: 'part-2-order.md', fr: 'part-2-order.fr.md', title: ['Part 2 · Order', 'Partie 2 · Commande'],
     sum: ['Sending a configured product to the supplier, and the acknowledgement.', 'Envoyer un produit configuré au fournisseur, et l’accusé de réception.'] },
   { key: 'part-3', en: 'part-3-print.md', fr: 'part-3-print.fr.md', title: ['Part 3 · Print (optional module)', 'Partie 3 · Impression (module facultatif)'],
-    sum: ['The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.', 'Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.'] },
+    sum: ['The folder print/, templates, price tags that ask the reader, Markdown pages, paper, PDF engines, and the check that replays every printed amount.', 'Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.'],
+    desc: [null, 'Le dossier print/, les gabarits, les balises de prix, les pages Markdown, le papier, les moteurs PDF et le contrôle qui rejoue chaque montant imprimé.'] },
   { key: 'part-4-factory', en: 'part-4-factory.md', fr: 'part-4-factory.fr.md', title: ['Part 4 · Factory (optional module)', 'Partie 4 · Usine (module facultatif)'],
-    sum: ['Supplier order forms filled from an order: the folder factory/, the slots, the correspondence tables, the plan, the scripts, the PDF forms with real fields, and the check.', 'Les bons de commande fournisseur remplis depuis une commande : le dossier factory/, les zones, les tables de correspondance, le plan, les scripts, les bons PDF à vrais champs, et le contrôle.'] },
+    sum: ['Supplier order forms filled from an order: the folder factory/, the slots, the correspondence tables, the plan, the scripts, the PDF forms with real fields, and the check.', 'Les bons de commande fournisseur remplis depuis une commande : le dossier factory/, les zones, les tables de correspondance, le plan, les scripts, les bons PDF à vrais champs, et le contrôle.'],
+    desc: ['Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.', 'Les bons de commande fournisseur remplis depuis une commande : dossier factory/, zones, tables de correspondance, plan, scripts, PDF à vrais champs, contrôle.'] },
   { key: 'annex-a', en: 'annex-a-functions.md', fr: 'annex-a-functions.fr.md', title: ['Annex A · Function reference', 'Annexe A · Référence des fonctions'],
     sum: ['Every tag and filter of the templates of Parts 3 and 4, with parameters, rights and examples. Generated from the function catalogue.', 'Chaque balise et chaque filtre des gabarits des parties 3 et 4, avec paramètres, droits et exemples. Généré depuis le catalogue des fonctions.'] },
 ];

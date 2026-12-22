@@ -3,10 +3,6 @@
 nav.main a[aria-current=page]{color:var(--ink);font-weight:650;border-bottom:2px solid var(--blue)}
 @media(max-width:1060px){nav.main>a:not(.gh):not(.keep){display:none}}
 @media(max-width:760px){nav.main>a.keep{display:none}}
-.mnav{display:none;border-top:1px solid var(--rule);background:var(--panel)}
-.mnav .wrap{display:flex;gap:6px 16px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;font-size:14.5px}
-.mnav a{color:var(--muted);text-decoration:none;font-weight:600}.mnav a[aria-current=page]{color:var(--ink)}
-@media(max-width:1060px){.mnav{display:block}}
 
 .vbanner{background:var(--blue-soft);border-bottom:1px solid var(--rule);font-size:14.5px}
 .vbanner .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
@@ -66,6 +62,9 @@ nav.main a[aria-current=page]{color:var(--ink);font-weight:650;border-bottom:2px
 .cards2>li{border:1.5px solid var(--ink);background:var(--panel);padding:14px 16px;margin:0}
 .cards2 h3{margin:0 0 6px;font-size:1.05rem}.cards2 p{margin:0 0 8px;font-size:.95rem;color:var(--muted)}
 .cards2 a.more{font-weight:650}
+/* a card heading that directly follows the h1 is an h2: it keeps the look of the h3 cards */
+.doc .cards2 h2,.doc .gcard h2{padding-top:0;border-top:0;letter-spacing:normal;font-weight:bold;max-width:none}
+.doc .cards2 h2{margin:0 0 6px;font-size:1.05rem;line-height:1.25}
 .cards2>li.cur{border-width:2.5px;border-color:var(--blue)}
 .docfig{margin:1.4em 0}.docfig img{width:100%;max-width:880px}.docfig figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
 .pagernav{display:flex;justify-content:space-between;gap:14px;margin:44px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;flex-wrap:wrap}
@@ -101,17 +100,18 @@ nav.main a[aria-current=page]{color:var(--ink);font-weight:650;border-bottom:2px
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;list-style:none;margin:0;padding:0}
 .gcard{margin:0;border:1.5px solid var(--ink);background:var(--panel);display:flex;flex-direction:column}
 .gcard[hidden]{display:none}
-.gcard .th{display:block;background:linear-gradient(var(--soft),var(--paper));padding:12px;text-align:center;border-bottom:1px solid var(--rule)}
+.gcard .th{display:flex;align-items:center;justify-content:center;height:275px;box-sizing:border-box;background:linear-gradient(var(--soft),var(--paper));padding:12px;border-bottom:1px solid var(--rule)}
 .gcard .th img{display:inline-block;max-height:250px;width:auto;max-width:100%;box-shadow:0 8px 22px -12px rgba(15,27,42,.55);border:1px solid var(--rule)}
 .gcard .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
-.gcard h3{font-size:.98rem;margin:0;line-height:1.25}
+.doc .gcard h2{font-size:.98rem;margin:0;line-height:1.25}
 .gcard .sub2{font-size:13px;color:var(--muted)}
 .gcard .facts{font:12px var(--mono);color:var(--muted)}
 .gcard .dlrow{margin-top:auto;padding-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .gcard .dlrow a{font-weight:650;font-size:14px}
 .gstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:18px 0}
 .gstrip a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--ink);background:var(--panel);padding:10px;text-align:center}
-.gstrip img{max-height:230px;width:auto;max-width:100%;margin:0 auto;border:1px solid var(--rule);box-shadow:0 8px 20px -12px rgba(15,27,42,.5)}
+/* --r is the ratio of the picture: a definite width reserves its place before it loads, and height:auto keeps it undistorted */
+.gstrip img{width:min(100%,calc(230px * var(--r)));height:auto;margin:0 auto;border:1px solid var(--rule);box-shadow:0 8px 20px -12px rgba(15,27,42,.5)}
 .gstrip span{font-size:13.5px;font-weight:650}.gstrip small{font-size:12px;color:var(--muted);font-weight:400}
 .engtbl td:not(:first-child),.engtbl th:not(:first-child){text-align:center}
 .chain{margin:20px 0}.chain img{width:100%;max-width:980px}

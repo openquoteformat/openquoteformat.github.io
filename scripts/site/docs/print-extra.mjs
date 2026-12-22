@@ -8,7 +8,8 @@ import { STYLES } from './print.mjs';
 
 const T = {
   s_h1: ['Starter models', 'Modèles de départ'],
-  s_desc: ['Five free starter models for printing a tariff (classic, modern, inventive, catalogue, dense list), CC0, with four page layouts: how to copy them and what they look like.', 'Cinq modèles de départ libres pour imprimer un tarif (classique, moderne, inventif, catalogue, liste dense), CC0, avec quatre mises en page : comment les copier et ce qu’ils donnent.'],
+  s_desc: ['Five free models for printing a price list: classic, modern, inventive, catalogue, dense list. How to copy them and what they look like.', 'Cinq modèles libres pour imprimer un tarif : classique, moderne, inventif, catalogue, liste dense. Comment les copier et ce qu’ils donnent.'],
+  s_title: ['Free price list templates (CC0)', 'Modèles de liste de prix gratuits (CC0)'],
   s_lead: ['Five styles and four page layouts, with no brand and no hand-written amount: every price is asked of the reader. They are CC0: copy them, change them, sell what you make with them. Below, each one printed on the roller-shutter example.', 'Cinq styles et quatre mises en page, sans marque ni montant écrit à la main : chaque prix est demandé au lecteur. Ils sont CC0 : copiez-les, modifiez-les, vendez ce que vous en faites. Ci-dessous, chacun imprimé sur l’exemple des volets roulants.'],
   s_info: ['Informative: Part 3 §14 describes the starters; they are not required by the specification.', 'Informatif : la partie 3, §14, décrit les modèles de départ ; la spécification ne les impose pas.'],
   s_how: ['How to copy a starter', 'Comment copier un modèle de départ'],
@@ -25,7 +26,7 @@ const T = {
   s_note: ['These renderings use the generic template of each starter on the roller-shutter tariff, without a brand; your own model will add its logo, fonts and wording.', 'Ces rendus emploient le gabarit générique de chaque modèle de départ sur le tarif des volets roulants, sans marque ; votre modèle ajoutera son logo, ses polices et ses mots.'],
   s_alt: ['{s} starter, {p}', 'Modèle de départ {s}, {p}'],
   e_h1: ['PDF engine capabilities', 'Capacités des moteurs PDF'],
-  e_desc: ['What each PDF engine (Chrome, Gotenberg, Paged.js) can do with an OpenQuote Format print document, capability by capability, as tested by the reference implementation.', 'Ce que chaque moteur PDF (Chrome, Gotenberg, Paged.js) sait faire d’un document d’impression OpenQuote Format, capacité par capacité, tel que testé par l’implémentation de référence.'],
+  e_desc: ['What each PDF engine (Chrome, Gotenberg, Paged.js) does with an OpenQuote Format print document, as tested by the reference implementation.', 'Ce que chaque moteur PDF (Chrome, Gotenberg, Paged.js) sait faire d’un document d’impression OpenQuote Format, testé par l’implémentation de référence.'],
   e_lead: ['The specification does not name a PDF engine: any program that turns HTML and CSS Paged Media into PDF will do (Part 3 §8.6). This table is the result of the tests of the reference implementation. It is generated from the README of the print tool, so it is always the current one.', 'La spécification ne nomme aucun moteur PDF : tout programme qui transforme du HTML et du CSS Paged Media en PDF convient (partie 3, §8.6). Ce tableau est le résultat des tests de l’implémentation de référence. Il est tiré du README de l’outil d’impression : c’est toujours le tableau à jour.'],
   e_out: ['Not in 0.2', 'Hors de la 0.2'],
   e_outp: ['The entry page print/index.html and its parameters in the fragment of the address (model, scope, range, product, selection, paper, lang, market, tax) are not part of 0.2. A reference implementation may offer such a page as an informative convenience; 0.2 does not define it (Part 3 §16).', 'La page d’entrée print/index.html et ses paramètres dans le fragment de l’adresse (model, scope, range, product, selection, paper, lang, market, tax) ne font pas partie de la 0.2. Une implémentation de référence peut offrir une telle page comme commodité informative ; la 0.2 ne la définit pas (partie 3, §16).'],
@@ -78,7 +79,7 @@ cp    spec/print/0.2/starters/layouts/*.liquid my-package/print/shared/layouts/<
 <h2 id="layouts">${esc(t('s_layouts_h', L))}</h2><p>${esc(t('s_layouts', L))}</p>
 <ul class="scards">${cards}</ul>
 <p class="meta-line">${esc(t('s_note', L))} ${esc(t('s_lic', L))} <a href="${L.base}/print/">${esc(t('e_back', L))}</a></p>`;
-      emit(L, '/print/starters/', page({ L, route: '/print/starters/', nav: 'print', title: t('s_h1', L), h1: t('s_h1', L), desc: t('s_desc', L), main, kind: 'website', og: '/og-print' + L.ogSuffix + '.png', crumbs: [[i ? 'Impression' : 'Print', `${L.base}/print/`]] }));
+      emit(L, '/print/starters/', page({ L, route: '/print/starters/', nav: 'print', title: t('s_title', L), h1: t('s_h1', L), desc: t('s_desc', L), main, kind: 'website', og: '/og-print' + L.ogSuffix + '.png', crumbs: [[i ? 'Impression' : 'Print', `${L.base}/print/`]] }));
     }
     // ---- engines ----
     const html = engineHtml(L, problems);

@@ -1,7 +1,7 @@
 {
   "name": "OpenQuote Format",
   "short_name": "OQF",
-  "description": "Open JSON format for configurable product price lists: options, rules, eco-contributions. Every software prices it the same, to the cent. Free viewer.",
+  "description": "Open JSON format for configurable product price lists: grids, options, rules, eco-contributions. Every software computes the same price, to the cent.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

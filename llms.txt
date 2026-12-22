@@ -1,6 +1,8 @@
 # OpenQuote Format (OQF)
 
-> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.2 is a working draft; it adds an optional print module (templates, price tags, PDF, a check that replays every printed amount). The specification is under CC BY 4.0; the reference reader and viewer are free software.
+> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.2 is the current working draft; it adds an optional print module. The specification is under CC BY 4.0; schemas, examples and conformance cases are CC0; the reference reader and viewer are free software (AGPL-3.0, or a commercial licence).
+
+The full name is OpenQuote Format, OQF for short. It is not related to other products named "OpenQuote".
 
 Key facts:
 
@@ -11,20 +13,24 @@ Key facts:
 - A `visual` block describes the configured product so a 2D or 3D renderer can draw it.
 - Example suppliers and prices are fictitious.
 
-## Specification
+## Specification 0.2 (current working draft)
 
-- [OQF 0.1, normative text (English)](https://raw.githubusercontent.com/openquoteformat/spec/main/spec/0.1/en/oqf-0.1.md): the format, its semantics and conformance rules
-- [Foundations](https://raw.githubusercontent.com/openquoteformat/spec/main/spec/0.1/en/part-0-foundations.md): package, identifiers, numbers and money
-- [Orders](https://raw.githubusercontent.com/openquoteformat/spec/main/spec/0.1/en/part-2-order.md): sending a configured product to the supplier
-- [JSON Schemas](https://github.com/openquoteformat/spec/tree/main/schemas/0.1): tariff, cases, result, order, translation, manifest
-- [Conformance suite](https://github.com/openquoteformat/spec/tree/main/conformance/0.1): valid and invalid packages with expected results
+- [Specification 0.2](https://openquoteformat.org/specification/0.2/): all the parts, with PDF downloads in English and French
+- [Part 0, Foundations](https://openquoteformat.org/specification/0.2/part-0/): package, identifiers, numbers and money, conformance classes
+- [Part 1, Core](https://openquoteformat.org/specification/0.2/part-1/): the tariff document, expressions, evaluation, the result, dealer conditions, supplier agreements
+- [Part 2, Order](https://openquoteformat.org/specification/0.2/part-2/): sending a configured product to the supplier
+- [Part 3, Print](https://openquoteformat.org/specification/0.2/part-3/): optional module, templates and checked PDF
+- [JSON Schemas 0.2](https://github.com/openquoteformat/spec/tree/main/schemas/0.2): tariff, cases, result, order, conditions, agreement, translation, manifest
+- [Conformance suite](https://github.com/openquoteformat/spec/tree/main/conformance): valid and invalid packages with expected results
 
 ## Guides
 
-- [Overview](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/overview.md)
-- [Implementing a reader](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/implementing-a-reader.md)
-- [Converting existing price lists](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/converting-existing-tariffs.md)
-- [Brief for an AI assistant writing an OQF price list](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/ai-brief.md)
+- [Overview](https://openquoteformat.org/guides/overview/)
+- [Implementing a reader](https://openquoteformat.org/guides/implementing-a-reader/)
+- [Converting existing price lists](https://openquoteformat.org/guides/converting-existing-tariffs/)
+- [Writing a price list with an AI assistant](https://openquoteformat.org/guides/ai-assisted-authoring/)
+- [Brief for an AI model writing an OQF price list](https://openquoteformat.org/guides/ai-brief/)
+- [Dealer conditions](https://openquoteformat.org/dealer-conditions/) and [supplier agreements](https://openquoteformat.org/agreements/), with worked examples
 - [Product profiles](https://github.com/openquoteformat/spec/tree/main/profiles): common properties for roller shutters, awnings, pergolas, gates, garage doors…
 
 ## Examples
@@ -36,18 +42,9 @@ Key facts:
 
 ## Print module (0.2)
 
-- [Specification 0.2](https://openquoteformat.org/specification/0.2/): Parts 0 to 3 and Annex A, one page per part; PDF downloads in English and French
 - [Print overview](https://openquoteformat.org/print/): what print/ is, the chain from the tariff to the checked PDF, the three engines
-- [Print gallery](https://openquoteformat.org/print/gallery/): every example printed with several models, in English and French, with PDF download
+- [Print gallery](https://openquoteformat.org/print/gallery/): every example printed with several models, in English and French
 - [Function reference](https://openquoteformat.org/functions/): the 39 template functions, each with parameters and rendered examples
-- [Guides](https://openquoteformat.org/guides/): print your tariff, write a print model, implement a print renderer
-
-## Factory module (0.3 working draft)
-
-- [Factory overview and gallery](https://openquoteformat.org/factory/): supplier order forms filled from an order, as PDF forms with real fields; twelve example forms in English and French
-- [Specification 0.3](https://openquoteformat.org/specification/0.3/): 0.2 plus the optional Part 4, Factory; one page per part
-- [Part 4, Factory](https://openquoteformat.org/specification/0.3/part-4-factory/): the folder factory/, slots, correspondence tables, the plan, scripts, rendering, the check, rules F1 to F14
-- [Guide: fill the supplier order forms](https://raw.githubusercontent.com/openquoteformat/spec/main/guides/order-forms.md): write a form (design, mapping, tables, scripts) and run `oqf factory plan | pdf | check | validate`
 
 ## Tools
 
@@ -56,7 +53,17 @@ Key facts:
 - [3D renderer](https://github.com/openquoteformat/render-3d)
 - [Agent kit](https://github.com/openquoteformat/agent-kit): help for converting a price list with an AI assistant
 
+## En français
+
+- [Accueil](https://openquoteformat.org/fr/)
+- [Spécification 0.2 en français](https://openquoteformat.org/fr/specification/0.2/) (le texte anglais fait foi)
+- [Le format en bref](https://openquoteformat.org/fr/guides/overview/)
+- [Convertir un tarif existant](https://openquoteformat.org/fr/guides/converting-existing-tariffs/)
+- [Conditions du revendeur](https://openquoteformat.org/fr/conditions/) et [accords particuliers](https://openquoteformat.org/fr/accords/)
+
 ## Optional
 
-- [Site in French](https://openquoteformat.org/fr/)
+- [Factory module (0.3 working draft)](https://openquoteformat.org/factory/): supplier order forms filled from an order, as PDF forms with real fields
+- [Specification 0.3 (working draft)](https://openquoteformat.org/specification/0.3/): 0.2 plus the optional Part 4, Factory
+- [Specification 0.1 (previous version)](https://github.com/openquoteformat/spec/tree/main/spec/0.1)
 - [Patent pledge](https://github.com/openquoteformat/spec/blob/main/PATENTS.md)

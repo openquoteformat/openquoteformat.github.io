@@ -90,6 +90,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       <span class="lang" role="group" aria-label="{{lang_label}}">{{L.switcher}}</span>
     </nav>
   </div>
+  <div class="mnav"><div class="wrap"><a href="{{L.base}}/specification/">{{nav_spec}}</a><a href="{{L.base}}/print/">{{nav_print}}</a><a href="{{L.base}}/factory/">{{nav_factory}}</a><a href="{{L.base}}/functions/">{{nav_functions}}</a><a href="{{L.base}}/guides/">{{nav_guides}}</a><a href="/viewer/">{{nav_viewer}}</a></div></div>
 </header>
 
 <main id="main">
@@ -277,7 +278,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>{{who2_h}}</h3><p class="tagline">{{who2_tag}}</p><p>{{who2_p}}</p>
         <ul><li><a href="https://github.com/openquoteformat/tools">{{who2_l1}}</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">{{who2_l2}}</a></li><li><a href="/viewer/">{{who2_l3}}</a></li></ul></article>
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><h3>{{who3_h}}</h3><p class="tagline">{{who3_tag}}</p><p>{{who3_p}}</p>
-        <ul><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief{{L.gs}}">{{who3_l1}}</a></li><li><a href="https://github.com/openquoteformat/agent-kit">{{who3_l2}}</a></li><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-assisted-authoring{{L.gs}}">{{who3_l3}}</a></li></ul></article>
+        <ul><li><a href="{{L.base}}/guides/ai-brief/">{{who3_l1}}</a></li><li><a href="https://github.com/openquoteformat/agent-kit">{{who3_l2}}</a></li><li><a href="{{L.base}}/guides/ai-assisted-authoring/">{{who3_l3}}</a></li></ul></article>
     </div>
   </div>
 </section>
@@ -343,7 +344,7 @@ $ oqf verdict showcase/tariff.json showcase/conformance/cases.json
     </div>
     <div class="cols3">
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><h3>{{im1_h}}</h3><p class="tagline">{{im1_tag}}</p><p>{{im1_p}}</p><ul><li><a href="https://github.com/openquoteformat/agent-kit">{{im1_a}}</a></li></ul></article>
-      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><h3>{{im2_h}}</h3><p class="tagline">{{im2_tag}}</p><p>{{im2_p}}</p><ul><li><a href="https://github.com/openquoteformat/spec/blob/main/guides/converting-existing-tariffs{{L.gs}}">{{im2_a}}</a></li></ul></article>
+      <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><h3>{{im2_h}}</h3><p class="tagline">{{im2_tag}}</p><p>{{im2_p}}</p><ul><li><a href="{{L.base}}/guides/converting-existing-tariffs/">{{im2_a}}</a></li></ul></article>
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><h3>{{im3_h}}</h3><p class="tagline">{{im3_tag}}</p><p>{{im3_p}}</p><ul><li><a href="mailto:openquoteformat@gmail.com?subject=Conversion">{{im3_a}}</a></li></ul></article>
     </div>
     <div class="offer">

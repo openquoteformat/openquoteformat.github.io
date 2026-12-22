@@ -8,10 +8,12 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import S from './site/strings.mjs';
+import { productFacts } from './site/product-facts.mjs';
 import { buildDocs } from './site/docs/index.mjs';
 import { frenchTypography } from './site/docs/typo.mjs';
 import { readdirSync, statSync } from 'node:fs';
 import { stripHtml, HOME_PICKS } from './site/docs/print.mjs';
+import { navLinks, w, withSizes } from './site/docs/common.mjs';
 
 const SITE = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const SRC = join(SITE, 'scripts', 'site');
@@ -118,7 +120,7 @@ const EXAMPLES = [ // id in the viewer, folder on GitHub, tab label, title, bull
   { id: () => 'window', dir: 'window', tab: ['Window', 'Fenêtre'], ex: 'ex-window', n: [3, 14, 10],
     h: ['A window in three languages and two countries', 'Une fenêtre en trois langues et deux pays'],
     b: ['One or two sashes sharing one block; a roller shutter as a component of the window', 'Markets FR and BE: a French eco-contribution only in France, a Belgian one in Belgium', 'A value hidden in Belgium, another sold there with a warning', 'Catalogues fr-BE and nl-BE (“châssis” where French says “fenêtre”), a message with a plural', 'A visual aligned with the window profile; weight with the shutter added up'],
-    fb: ['Une ou deux ouvrants partageant un bloc ; un volet roulant comme composant de la fenêtre', 'Marchés FR et BE : une éco-contribution française seulement en France, une belge en Belgique', 'Une valeur masquée en Belgique, une autre vendue avec un avertissement', 'Catalogues fr-BE et nl-BE (« châssis » là où le français dit « fenêtre »), un message avec pluriel', 'Un visuel aligné sur le profil de fenêtre ; le poids cumulé avec le volet'], vqFr: '&amp;lang=fr-BE&amp;market=BE' },
+    fb: ['Un ou deux ouvrants partageant un bloc ; un volet roulant comme composant de la fenêtre', 'Marchés FR et BE : une éco-contribution française seulement en France, une belge en Belgique', 'Une valeur masquée en Belgique, une autre vendue avec un avertissement', 'Catalogues fr-BE et nl-BE (« châssis » là où le français dit « fenêtre »), un message avec pluriel', 'Un visuel aligné sur le profil de fenêtre ; le poids cumulé avec le volet'], vqFr: '&amp;lang=fr-BE&amp;market=BE' },
   { id: () => 'entrance-door', dir: 'entrance-door', tab: ['Entrance door', 'Porte d’entrée'], ex: 'ex-door', n: [1, 9, 4],
     h: ['An entrance door with a drawing the renderer understands', 'Une porte d’entrée avec un dessin que le moteur comprend'],
     b: ['A panel model (a style keyword read by renderers), hinge side and swing direction', 'Bi-colour finish; glazing shown only for glazed models', 'A motorised lock with its own eco scheme', 'A visual aligned with the entrance-door profile; CE marking with its standard'],
@@ -151,7 +153,7 @@ const examples = (L) => EXAMPLES.map((e) => {
             <h3>${e.h[L.i]}</h3>
             <p class="cap" style="margin-top:14px">${t('ex_demonstrates', L)}</p>
             <ul class="f">${items.map((x) => `<li>${x}</li>`).join('')}</ul>
-            <div class="nums"><div><b>${e.n[0]}</b><span>${t('ex_products', L)}</span></div><div><b>${e.n[1]}</b><span>${t('ex_props', L)}</span></div><div class="pass"><b>${e.n[2]}</b><span>${t('ex_cases', L)}</span></div></div>
+            <div class="nums"><div><b>${e.n[0]}</b><span>${e.n[0] === 1 ? t('ex_products', L).slice(0, -1) : t('ex_products', L)}</span></div><div><b>${e.n[1]}</b><span>${t('ex_props', L)}</span></div><div class="pass"><b>${e.n[2]}</b><span>${t('ex_cases', L)}</span></div></div>
             <div class="btns" style="margin-top:20px"><a class="btn btn-primary btn-sm" href="${href}">${t('ex_open', L)}</a><a class="btn btn-sm" href="${GH}/tree/main/examples/${e.dir}">${t('ex_files', L)}</a></div>
           </div>
           <div><p class="cap">${t('ex_excerpt', L)}</p><pre data-json class="tall">${excerpt(e.ex, L)}</pre></div>
@@ -167,20 +169,20 @@ const HEAD_ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><l
 const ORIGIN = 'https://openquoteformat.org';
 function jsonld(L) {
   const page = `${ORIGIN}${L.base}/`, lang = L.code;
-  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: `${ORIGIN}/favicon.svg`, sameAs: ['https://github.com/openquoteformat', 'https://mastodon.social/@openquoteformat', 'https://bsky.app/profile/openquoteformat.org', 'https://x.com/openquoteformat'] };
+  const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'OpenQuote Format', url: `${ORIGIN}/`, logo: { '@type': 'ImageObject', url: `${ORIGIN}/icon-512.png`, width: 512, height: 512 }, sameAs: ['https://github.com/openquoteformat', 'https://mastodon.social/@openquoteformat', 'https://bsky.app/profile/openquoteformat.org', 'https://x.com/openquoteformat'] };
   const graph = [
     org,
     { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, name: 'OpenQuote Format', alternateName: 'OQF', url: `${ORIGIN}/`, description: t('ld_site', L), inLanguage: ['en', 'fr'], publisher: { '@id': org['@id'] } },
     { '@type': 'WebPage', '@id': page, url: page, name: t('meta_title', L), description: t('meta_desc', L), inLanguage: lang, isPartOf: { '@id': `${ORIGIN}/#site` },
-      primaryImageOfPage: `${ORIGIN}/og${L.ogSuffix}.png`, about: { '@id': `${ORIGIN}/#spec` } },
+      primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${ORIGIN}/og${L.ogSuffix}.png`, width: 1200, height: 630 }, about: { '@id': `${ORIGIN}/#spec` } },
     { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#viewer`, name: 'OpenQuote Format viewer', url: `${ORIGIN}/viewer/`, description: t('ld_viewer', L),
       applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': org['@id'] } },
     { '@type': 'TechArticle', '@id': `${ORIGIN}/#spec`, headline: t('ld_spec', L), name: t('ld_spec', L), description: t('ld_spec_desc', L), version: '0.2',
-      url: `${ORIGIN}/specification/0.2/`, inLanguage: 'en', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
+      url: `${ORIGIN}/specification/0.2/`, inLanguage: ['en', 'fr'], datePublished: '2026-12-18', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
     { '@type': 'Dataset', '@id': `${ORIGIN}/#examples`, name: t('ld_data', L), description: t('ld_data_desc', L), url: `${GH}/tree/main/examples`,
-      license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true, creator: { '@id': org['@id'] }, inLanguage: ['en', 'fr', 'de'],
+      license: 'https://creativecommons.org/publicdomain/zero/1.0/', isAccessibleForFree: true, creator: { '@id': org['@id'] }, inLanguage: ['en', 'fr', 'de'],
       keywords: ['price list', 'configurable products', 'CPQ', 'JSON', 'tarif', 'menuiserie'],
-      distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${GH}/tree/main/examples` }] },
+      distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/zip', contentUrl: `${GH}/archive/refs/heads/main.zip` }] },
   ];
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
@@ -195,23 +197,25 @@ function render(L) {
     .replace(/\{\{L\.(\w+)\}\}/g, (_, k) => { if (!(k in L)) throw new Error(`L.${k}`); return L[k]; })
     .replace(/\{\{(\w+)\}\}/g, (_, k) => t(k, L));
 }
-function notFound(L) {
+function notFound(L, also) { // GitHub Pages only serves /404.html, whatever the address: that one speaks both languages
+  const words = (M) => `<h1>${t('nf_h1', M)}</h1>
+<p>${t('nf_p', M)}</p>
+<p><a class="btn btn-primary" href="${M.base}/">${t('nf_btn', M)}</a></p>`;
   return `<!doctype html>
 <html lang="${L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t('nf_title', L)}</title><meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
-<body><main class="nf"><p class="eyebrow">404</p><h1>${t('nf_h1', L)}</h1>
-<p>${t('nf_p', L)}</p>
-<p><a class="btn btn-primary" href="${L.base}/">${t('nf_btn', L)}</a></p></main></body></html>
+<body><main class="nf"><p class="eyebrow">404</p>${words(L)}${also ? `\n<div lang="${also.code}" style="margin-top:48px">${words(also).replace(/h1>/g, 'h2>')}</div>` : ''}</main></body></html>
 `;
 }
+/** The header of the pages that are not documentation: brand, main navigation, language switch (`pathOf` gives the page in a language). */
+const siteHeader = (L, pathOf) => `<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="main" aria-label="${w('nav_label', L)}">${navLinks(L)}<a class="gh" href="https://github.com/openquoteformat">GitHub</a><span class="lang" role="group" aria-label="${w('lang_label', L)}">${[LANGS.en, LANGS.fr].map((M) => M === L ? `<span aria-current="true" lang="${M.code}">${M.code.toUpperCase()}</span>` : `<a href="${pathOf(M)}" hreflang="${M.code}" lang="${M.code}" data-lang="${M.code}">${M.code.toUpperCase()}</a>`).join('')}</span></nav></div><div class="mnav"><div class="wrap">${navLinks(L)}</div></div></header>`;
 // ---------- product pages (one per slide and language): share picture, breadcrumb, link to the configured product ----------
-function productPage(s, L) {
+function productPage(s, L, facts) {
   const O = LANGS[L.code === 'en' ? 'fr' : 'en'];
   const url = `${ORIGIN}${prodPath(s, L)}`, name = s.name[L.i], price = money(s.total, s.currency, L);
-  const k = s.children.length ? `${t('car_contains', L)} ${s.children.map(([n, lab]) => `${n} × ${lab[L.i]}`).join(', ')}.` : '';
-  const title = `${name} · ${t('prod_title', L)} · OpenQuote Format`;
-  const desc = `${t('prod_desc', L).replace('{name}', name).replace('{trade}', s.trade[L.i].toLowerCase())} ${k} ${price} ${t('car_excl', L)}.`.replace(/\s+/g, ' ').trim();
+  const title = `${t('prod_title', L).replace('{name}', name)} · OpenQuote Format`;
+  const desc = t('prod_desc', L).replace('{name}', name).replace('{trade}', s.trade[L.i].toLowerCase()).replace('{price}', price);
   const img = `${ORIGIN}${shareImg(s, L)}`, alt = t('prod_alt', L).replace('{name}', name);
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: L.code, isPartOf: { '@id': `${ORIGIN}/#site` }, about: { '@id': `${ORIGIN}/#examples` },
@@ -236,7 +240,7 @@ ${HEAD_ICONS}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="${prodPath(s, LANGS.en)}"${L.code === 'en' ? ' aria-current="page"' : ''} lang="en" data-lang="en">EN</a><a href="${prodPath(s, LANGS.fr)}"${L.code === 'fr' ? ' aria-current="page"' : ''} lang="fr" data-lang="fr">FR</a></nav></div></header>
+${siteHeader(L, (M) => prodPath(s, M))}
 <main class="wrap prod" id="main">
   <nav class="crumbs" aria-label="${esc(t('prod_crumbs', L))}"><a href="${L.base}/">OpenQuote Format</a> › <a href="${L.base}/#gallery">${esc(t('gal_eyebrow', L))}</a> › <span>${esc(name)}</span></nav>
   <div class="pgrid">
@@ -250,6 +254,7 @@ ${HEAD_ICONS}
       <p class="btns"><a class="btn btn-primary" href="${slideHref(s, L)}">${esc(t('car_go', L))} →</a> <a class="btn" href="https://github.com/openquoteformat/spec/tree/main/examples/${s.example}">${esc(t('ex_files', L))}</a></p>
     </div>
   </div>
+${facts}
   <p class="pmore"><a href="${L.base}/#gallery">← ${esc(t('prod_back', L))}</a></p>
 </main>
 </body></html>
@@ -262,12 +267,12 @@ const AGR_DIR = ['agreements', 'accords'];
 const agrPath = (L) => `${L.base}/${AGR_DIR[L.i]}/`;
 const AGR_BASE = 'example=supplier-agreements&product=screen_zip&market=BE';
 const AGR = {
-  title: ['Supplier agreements · OpenQuote Format', 'Accords particuliers · OpenQuote Format'],
+  title: ['Agreements: discounts and net prices · OpenQuote Format', 'Accords fournisseur, remises et prix nets · OpenQuote Format'],
   h1: ['Supplier agreements', 'Accords particuliers'],
   lead: ['Promotions, negotiated prices, a lower franco, offered fees, a code to type: what a supplier grants to some dealers, in a file of its own, without touching the price list.',
     'Promotions, prix négociés, franco abaissé, frais offerts, code à saisir : ce qu’un fournisseur accorde à certains revendeurs, dans un fichier à part, sans toucher au tarif.'],
-  desc: ['Supplier agreements in OpenQuote Format: season discounts, net prices, offered fees and promo codes on the purchase price, with fictitious examples you can open in the viewer.',
-    'Les accords particuliers dans OpenQuote Format : remises de saison, prix nets, frais offerts et codes promo sur le prix d’achat, avec des exemples fictifs à ouvrir dans le visualiseur.'],
+  desc: ['Season discounts, net prices, offered fees, promo codes: describe a supplier agreement on the purchase price without touching the price list.',
+    'Remises de saison, prix nets, frais offerts, codes promo : décrire un accord fournisseur sur le prix d’achat sans toucher au tarif. Exemples fictifs.'],
   forH: ['What it is for', 'À quoi ça sert'],
   forP: ['An agreement acts on the purchase price only: the price list stays the same for everyone, the dealer conditions (discount and coefficient) come first, then the advantages of the agreements apply. The sale price follows from the coefficient. The supplier always recalculates the order: the dealer’s program shows the advantages, the supplier’s answer decides.',
     'Un accord n’agit que sur le prix d’achat : le tarif reste le même pour tous, les conditions du revendeur (remise et coefficient) passent d’abord, puis les avantages des accords s’appliquent. Le prix de vente découle du coefficient. Le fournisseur recalcule toujours la commande : le programme du revendeur montre les avantages, la réponse du fournisseur fait foi.'],
@@ -323,7 +328,7 @@ ${HEAD_ICONS}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="${agrPath(LANGS.en)}"${L.code === 'en' ? ' aria-current="page"' : ''} lang="en" data-lang="en">EN</a><a href="${agrPath(LANGS.fr)}"${L.code === 'fr' ? ' aria-current="page"' : ''} lang="fr" data-lang="fr">FR</a></nav></div></header>
+${siteHeader(L, (M) => agrPath(M))}
 <main class="wrap prod agr" id="main">
   <nav class="crumbs" aria-label="breadcrumb"><a href="${L.base}/">OpenQuote Format</a> › <span>${esc(a.h1[i])}</span></nav>
   <p class="eyebrow">${L.code === 'fr' ? 'Format 0.1' : 'Format 0.1'}</p>
@@ -506,12 +511,12 @@ function dcFacts(L) {
   };
 }
 const DCS = {
-  title: ['Dealer conditions · OpenQuote Format', 'Conditions du revendeur · OpenQuote Format'],
+  title: ['Dealer conditions and discounts · OpenQuote Format', 'Conditions du revendeur et remises · OpenQuote Format'],
   h1: ['Dealer conditions', 'Conditions du revendeur'],
   lead: ['A discount between two dates, a product the dealer may not quote, a value being withdrawn, the conditions of the supplier and of the dealer added up: concrete examples of what the dealer conditions can say, with the numbers the reference reader gives.',
     'Une remise entre deux dates, un produit que le revendeur ne peut pas chiffrer, une valeur en cours de retrait, les conditions du fournisseur et du revendeur cumulées : des exemples concrets de ce que disent les conditions du revendeur, avec les chiffres que donne le lecteur de référence.'],
-  desc: ['Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results.',
-    'Les conditions du revendeur dans OpenQuote Format : remises datées, et restrictions qui masquent, grisent ou signalent produits, gammes, options et valeurs. Exemples fictifs avec les résultats du lecteur.'],
+  desc: ['Dealer discount and coefficient, dated discounts, products or options hidden or flagged: how OpenQuote Format describes dealer conditions.',
+    'Remise et coefficient du revendeur, remises datées, produits ou options masqués ou signalés : comment OpenQuote Format décrit les conditions.'],
   note: ['Everything below uses a fictitious supplier (Veltra Shading) and fictitious price lists. The results are produced by the reference reader when this page is built, on the example and the conformance fixtures linked on this page; the screenshots are the viewer on the same files.',
     'Tout ce qui suit utilise un fournisseur fictif (Veltra Shading) et des tarifs fictifs. Les résultats sont produits par le lecteur de référence à la construction de cette page, sur l’exemple et les jeux de conformité indiqués sur cette page ; les captures sont celles du visualiseur sur les mêmes fichiers. Les messages des jeux de conformité sont en anglais.'],
   hx: ['Every case, in the viewer', 'Chaque cas, dans le visualiseur'],
@@ -681,7 +686,7 @@ ${HEAD_ICONS}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="${L.base}/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="${dcPath(LANGS.en)}"${L.code === 'en' ? ' aria-current="page"' : ''} lang="en" data-lang="en">EN</a><a href="${dcPath(LANGS.fr)}"${L.code === 'fr' ? ' aria-current="page"' : ''} lang="fr" data-lang="fr">FR</a></nav></div></header>
+${siteHeader(L, (M) => dcPath(M))}
 <main class="wrap prod agr dc" id="main">
   <nav class="crumbs" aria-label="breadcrumb"><a href="${L.base}/">OpenQuote Format</a> › <span>${esc(d.h1[i])}</span></nav>
   <p class="eyebrow">Format 0.1</p>
@@ -750,6 +755,11 @@ ${cards}
 `;
 }
 
+// sitemap dates: a page keeps its date until its content changes (a rebuild must not move it), so the pages are read before they are written again
+const fileOf = (route) => join(SITE, route, 'index.html');
+const readPage = (route) => (existsSync(fileOf(route)) ? readFileSync(fileOf(route), 'utf8') : null);
+const oldMap = existsSync(join(SITE, 'sitemap.xml')) ? readFileSync(join(SITE, 'sitemap.xml'), 'utf8') : '';
+const BEFORE = new Map([...oldMap.matchAll(/<loc>https:\/\/[^/]+([^<]*\/)<\/loc><lastmod>([^<]+)/g)].map(([, route, date]) => [route, { date, html: readPage(route) }]));
 mkdirSync(join(SITE, 'fr'), { recursive: true });
 for (const L of [LANGS.en, LANGS.fr]) {
   rmSync(join(SITE, L.base.slice(1), PDIR[L.i]), { recursive: true, force: true }); // pages of removed products go away
@@ -757,7 +767,8 @@ for (const L of [LANGS.en, LANGS.fr]) {
     if (!s.slug) continue;
     const dir = join(SITE, prodPath(s, L));
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, 'index.html'), withAnalytics(productPage(s, L)));
+    const facts = await productFacts({ slide: s, L, ROOT, READER, t: (key) => t(key, L), esc, money, pretty });
+    writeFileSync(join(dir, 'index.html'), withAnalytics(productPage(s, L, facts)));
   }
 }
 for (const L of [LANGS.en, LANGS.fr]) {
@@ -768,19 +779,30 @@ for (const L of [LANGS.en, LANGS.fr]) {
 for (const L of [LANGS.en, LANGS.fr]) {
   const dir = join(SITE, dcPath(L));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), withAnalytics(dealerConditionsPage(L)));
+  writeFileSync(join(dir, 'index.html'), withAnalytics(withSizes(dealerConditionsPage(L), SITE)));
 }
 // documentation pages: specification 0.2, print (overview, gallery), function reference, guides (scripts/site/docs/)
 const DOCS = await buildDocs({ SITE, ROOT, ORIGIN, GH, HEAD_ICONS, withAnalytics, LANGS });
 writeFileSync(join(SITE, 'index.html'), withAnalytics(render(LANGS.en)));
 writeFileSync(join(SITE, 'fr', 'index.html'), withAnalytics(render(LANGS.fr)));
-writeFileSync(join(SITE, '404.html'), withAnalytics(notFound(LANGS.en)));
+writeFileSync(join(SITE, '404.html'), withAnalytics(notFound(LANGS.en, LANGS.fr)));
 writeFileSync(join(SITE, 'fr', '404.html'), withAnalytics(notFound(LANGS.fr)));
 // the hosted viewer is a copy of tools/viewer-html/dist/oqf-viewer-3d.html: add the measurement again after each copy
 const hosted = join(SITE, 'viewer', 'index.html');
 // one address for the viewer in search results: both copies point to /viewer/
 const canon = (h) => h.replace(/<link rel="canonical"[^>]*>\n?/, '').replace('</title>', `</title>\n<link rel="canonical" href="${ORIGIN}/viewer/">`);
-if (existsSync(hosted)) writeFileSync(hosted, withAnalytics(canon(readFileSync(hosted, 'utf8'))));
+// the hosted copy is also a page people find and share: a telling title, a description, the sharing tags
+const VIEWER_TITLE = 'Free price list viewer and configurator · OpenQuote Format';
+const VIEWER_DESC = 'Open an OpenQuote Format price list in the browser, configure a product, see the price lines and a 3D preview. Free, no account, works offline.';
+const share = (h) => {
+  const out = h.replace(/<title>[^<]*<\/title>/, `<title>${VIEWER_TITLE}</title>`).replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${VIEWER_DESC}">`);
+  // the tags of an earlier run go away first, so a change of the words above reaches them
+  return out.replace(/<meta property="og:type"[\s\S]*?summary_large_image">\n/, '').replace(/<link rel="canonical"[^>]*>\n/, (link) => `${link}<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format">
+<meta property="og:title" content="${VIEWER_TITLE}"><meta property="og:description" content="${VIEWER_DESC}"><meta property="og:url" content="${ORIGIN}/viewer/">
+<meta property="og:image" content="${ORIGIN}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+`);
+};
+if (existsSync(hosted)) writeFileSync(hosted, withAnalytics(share(canon(readFileSync(hosted, 'utf8')))));
 const copy = join(SITE, 'viewer', 'oqf-viewer.html');
 if (existsSync(copy)) writeFileSync(copy, canon(readFileSync(copy, 'utf8')));
 // web app manifest (name and icons when the site is added to a home screen)
@@ -798,22 +820,6 @@ writeFileSync(join(SITE, '.well-known', 'security.txt'), `Contact: https://githu
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
   'Google-Extended', 'Applebot-Extended', 'Applebot', 'Bingbot', 'DuckAssistBot', 'MistralAI-User', 'CCBot', 'meta-externalagent'];
 writeFileSync(join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\n\n${AI_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n\n# Summary for AI assistants: ${ORIGIN}/llms.txt\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-const day = new Date().toISOString().slice(0, 10);
-const alt = `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/"/><xhtml:link rel="alternate" hreflang="fr" href="${ORIGIN}/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/"/>`;
-writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>${ORIGIN}/</loc><lastmod>${day}</lastmod>${alt}</url>
-  <url><loc>${ORIGIN}/fr/</loc><lastmod>${day}</lastmod>${alt}</url>
-  ${[agrPath, dcPath].flatMap((pathOf) => [LANGS.en, LANGS.fr].map((L) => `<url><loc>${ORIGIN}${pathOf(L)}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${pathOf(M)}"/>`).join('')}</url>`)).join('\n  ')}
-  ${DOCS.pages.filter((p) => p.lang === 'en').map((p) => `<url><loc>${ORIGIN}${p.route}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${M.base}${p.route}"/>`).join('')}</url>\n  <url><loc>${ORIGIN}/fr${p.route}</loc><lastmod>${day}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${M.base}${p.route}"/>`).join('')}</url>`).join('\n  ')}
-  <url><loc>${ORIGIN}/viewer/</loc><lastmod>${day}</lastmod></url>
-  <url><loc>${ORIGIN}/llms.txt</loc><lastmod>${day}</lastmod></url>
-${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => {
-  const a = [LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${prodPath(s, M)}"/>`).join('');
-  return `  <url><loc>${ORIGIN}${prodPath(s, L)}</loc><lastmod>${day}</lastmod>${a}<image:image><image:loc>${ORIGIN}${shareImg(s, L)}</image:loc></image:image></url>`;
-})).join('\n')}
-</urlset>
-`);
 // French typography on every French page (no-break space before : ; ! ? and inside « »)
 (function walk(d) {
   for (const n of readdirSync(d)) {
@@ -824,4 +830,20 @@ ${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => 
     if (out !== src) writeFileSync(p, out);
   }
 })(join(SITE, 'fr'));
+const today = new Date().toISOString().slice(0, 10);
+const day = (route) => { const old = BEFORE.get(route); return old && old.html === readPage(route) ? old.date : today; };
+const alt = `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/"/><xhtml:link rel="alternate" hreflang="fr" href="${ORIGIN}/fr/"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/"/>`;
+writeFileSync(join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${ORIGIN}/</loc><lastmod>${day('/')}</lastmod>${alt}</url>
+  <url><loc>${ORIGIN}/fr/</loc><lastmod>${day('/fr/')}</lastmod>${alt}</url>
+  ${[agrPath, dcPath].flatMap((pathOf) => [LANGS.en, LANGS.fr].map((L) => `<url><loc>${ORIGIN}${pathOf(L)}</loc><lastmod>${day(pathOf(L))}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${pathOf(M)}"/>`).join('')}</url>`)).join('\n  ')}
+  ${DOCS.pages.filter((p) => p.lang === 'en' && p.listed).map((p) => `<url><loc>${ORIGIN}${p.route}</loc><lastmod>${day(p.route)}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${M.base}${p.route}"/>`).join('')}</url>\n  <url><loc>${ORIGIN}/fr${p.route}</loc><lastmod>${day('/fr' + p.route)}</lastmod>${[LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${M.base}${p.route}"/>`).join('')}</url>`).join('\n  ')}
+  <url><loc>${ORIGIN}/viewer/</loc><lastmod>${day('/viewer/')}</lastmod></url>
+${CAROUSEL.filter((s) => s.slug).flatMap((s) => [LANGS.en, LANGS.fr].map((L) => {
+  const a = [LANGS.en, LANGS.fr].map((M) => `<xhtml:link rel="alternate" hreflang="${M.code}" href="${ORIGIN}${prodPath(s, M)}"/>`).join('');
+  return `  <url><loc>${ORIGIN}${prodPath(s, L)}</loc><lastmod>${day(prodPath(s, L))}</lastmod>${a}<image:image><image:loc>${ORIGIN}${shareImg(s, L)}</image:loc></image:image></url>`;
+})).join('\n')}
+</urlset>
+`);
 console.log(`pages built: index.html, fr/index.html, 404.html, fr/404.html, robots.txt, sitemap.xml; docs: ${DOCS.pages.length} pages (${DOCS.functions} functions, ${DOCS.examples} examples, ${DOCS.guides} guides, ${DOCS.gallery} gallery PDFs, ${DOCS.factory} factory PDFs)`);

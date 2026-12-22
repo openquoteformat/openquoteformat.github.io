@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le format en bref (brouillon de travail 0.2) · OpenQuote Format</title>
-<meta name="description" content="Résumé du texte normatif. La spécification est traduite en français : oqf-0.2.fr.md. Le texte anglais oqf-0.2.md fait foi.">
+<title>Le format en bref · OpenQuote Format</title>
+<meta name="description" content="Ce que contient un tarif OpenQuote Format : gammes, produits, options, grilles de prix, composants, règles, et comment le prix se calcule.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://openquoteformat.org/fr/guides/overview/">
 <link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/overview/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/overview/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/overview/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Le format en bref (brouillon de travail 0.2) · OpenQuote Format"><meta property="og:description" content="Résumé du texte normatif. La spécification est traduite en français : oqf-0.2.fr.md. Le texte anglais oqf-0.2.md fait foi."><meta property="og:url" content="https://openquoteformat.org/fr/guides/overview/">
+<meta property="og:title" content="Le format en bref · OpenQuote Format"><meta property="og:description" content="Ce que contient un tarif OpenQuote Format : gammes, produits, options, grilles de prix, composants, règles, et comment le prix se calcule."><meta property="og:url" content="https://openquoteformat.org/fr/guides/overview/">
 <meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/overview/","url":"https://openquoteformat.org/fr/guides/overview/","name":"Le format en bref (brouillon de travail 0.2) · OpenQuote Format","description":"Résumé du texte normatif. La spécification est traduite en français : oqf-0.2.fr.md. Le texte anglais oqf-0.2.md fait foi.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Le format en bref (brouillon de travail 0.2)","item":"https://openquoteformat.org/fr/guides/overview/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/overview/","url":"https://openquoteformat.org/fr/guides/overview/","name":"Le format en bref · OpenQuote Format","description":"Ce que contient un tarif OpenQuote Format : gammes, produits, options, grilles de prix, composants, règles, et comment le prix se calcule.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Le format en bref (brouillon de travail 0.2)","item":"https://openquoteformat.org/fr/guides/overview/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -185,9 +185,9 @@
 </code></pre>
 <h2 id="imprimer-facultatif-à-partir-de-la-02">Imprimer (facultatif, à partir de la 0.2)<a class="anchor" href="#imprimer-facultatif-à-partir-de-la-02" aria-label="#">#</a></h2>
 <p>Un paquet peut porter un dossier <code>print/</code> qui dit comment son tarif s’imprime : listes de prix, fiches produit, catalogues, en HTML et en PDF. Le tarif ne porte rien pour l’impression, et un prix imprimé n’est jamais copié : chaque montant est demandé à un lecteur quand le document est fait, et marqué pour qu’un contrôle puisse le redemander.</p>
-<p><img src="/specification/0.2/assets/build-chain-fr.svg" alt="" loading="lazy"></p>
+<p><img width="760" height="170" src="/specification/0.2/assets/build-chain-fr.svg" alt="" loading="lazy"></p>
 <p>Une liste de prix illustrative de l’exemple des volets roulants, en deux styles :</p>
-<p><img src="/specification/0.2/assets/render-classic-fr.png" alt="" loading="lazy"></p>
+<p><img width="794" height="1123" src="/specification/0.2/assets/render-classic-fr.png" alt="" loading="lazy"></p>
 <p>Lire la <a href="/fr/specification/0.2/part-3/">partie 3</a> (commencer par les §1, §2 et §7), puis la <a href="/fr/specification/0.2/annex-a/">référence des fonctions</a>. Un lecteur qui ignore <code>print/</code> reste conforme.</p>
 <h2 id="ce-qui-ny-est-pas-encore">Ce qui n’y est pas encore<a class="anchor" href="#ce-qui-ny-est-pas-encore" aria-label="#">#</a></h2>
 <p>Voir le §16 de la <a href="/fr/specification/0.2/part-3/">Partie 3</a> pour l’impression, et la <a href="/fr/specification/0.2/part-4-factory/">note sur la 0.3 (Factory)</a> ; pour le noyau, le §16 de la <a href="/fr/specification/0.2/part-1/">spécification</a>.</p>

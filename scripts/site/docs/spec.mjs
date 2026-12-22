@@ -1,14 +1,15 @@
 // Specification pages 0.2: Parts 0 to 3, Annex A, the note on Part 4, the index, the changelog from 0.1, and the versions page.
 import { readFileSync, existsSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ctx, esc, page, emit, w } from './common.mjs';
+import { ctx, esc, page, emit, w, plain, techArticle } from './common.mjs';
 import { loadMarkdownIt, renderMarkdown } from './markdown.mjs';
 import { SPEC_PARTS, makeRoute } from './routes.mjs';
 
 export const PDF = { en: '/specification/0.2/pdf/openquote-format-0.2-en.pdf', fr: '/specification/0.2/pdf/openquote-format-0.2-fr.pdf' };
 const T = {
   spec_h1: ['Specification', 'Spécification'],
-  spec_desc: ['The OpenQuote Format specification: version 0.2 (current working draft, with the optional print module) and the previous version 0.1.', 'La spécification OpenQuote Format : la version 0.2 (brouillon de travail courant, avec le module d’impression facultatif) et la version précédente 0.1.'],
+  spec_desc: ['The OpenQuote Format specification in English and French: version 0.2 (current draft), print module, previous versions, JSON Schemas.', 'La spécification OpenQuote Format en français et en anglais : version 0.2 (brouillon courant), module d’impression, versions précédentes, schémas JSON.'],
+  spec_title: ['Open price list format specification', 'Spécification du format de tarif ouvert'],
   spec_lead: ['OpenQuote Format is specified in parts. Part 1 is the core; the other parts are optional modules a program may ignore. The text is written in English, which is normative, and mirrored in French.', 'OpenQuote Format est spécifié en parties. La partie 1 est le cœur ; les autres parties sont des modules facultatifs qu’un programme peut ignorer. Le texte est écrit en anglais, qui fait foi, et reflété en français.'],
   cur: ['Current working draft', 'Brouillon de travail courant'], prev: ['Previous version', 'Version précédente'],
   cur_p: ['0.2 is 0.1 plus an optional Part 3, Print, a function reference, and the member modules of the package manifest.', 'La 0.2 est la 0.1 plus une partie 3 facultative, Impression, une référence des fonctions, et le membre modules du manifeste de paquet.'],
@@ -16,7 +17,7 @@ const T = {
   next03: ['Working draft, not published', 'Brouillon de travail, non publié'], next03_p: ['0.3 is 0.2 plus an optional Part 4, Factory: supplier order forms filled from an order, as PDF forms with real fields. It is a draft; 0.2 stays the published version.', 'La 0.3 est la 0.2 plus une partie 4 facultative, Usine : les bons de commande fournisseur remplis depuis une commande, en PDF à vrais champs. C’est un brouillon ; la 0.2 reste la version publiée.'], read03: ['Read the 0.3 draft', 'Lire le brouillon 0.3'],
   read02: ['Read 0.2', 'Lire la 0.2'], read01: ['Read 0.1 on GitHub', 'Lire la 0.1 sur GitHub'], changes: ['Changes from 0.1 to 0.2', 'Changements de la 0.1 à la 0.2'],
   idx_h1: ['OpenQuote Format 0.2', 'OpenQuote Format 0.2'],
-  idx_desc: ['OpenQuote Format 0.2 working draft: Part 0 foundations, Part 1 core, Part 2 order, Part 3 print, Annex A function reference. Read online or download the PDF.', 'OpenQuote Format 0.2, brouillon de travail : partie 0 fondations, partie 1 base, partie 2 commande, partie 3 impression, annexe A référence des fonctions. À lire en ligne ou en PDF.'],
+  idx_desc: ['OpenQuote Format 0.2 working draft: Part 0 foundations, Part 1 core, Part 2 order, Part 3 print, Annex A function reference. Read online or download the PDF.', 'OpenQuote Format 0.2, brouillon de travail : fondations, base, commande, impression, référence des fonctions. À lire en ligne ou en PDF.'],
   idx_lead: ['Working draft. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Brouillon de travail. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
   parts_h: ['The parts', 'Les parties'], pdf_h: ['Download the whole specification', 'Télécharger toute la spécification'],
   pdf_p: ['One PDF with a cover, a contents with page numbers and every part. It is made with the print tool of this project, from the same Markdown files.', 'Un PDF avec une page de garde, un sommaire avec numéros de page et toutes les parties. Il est fabriqué avec l’outil d’impression de ce projet, à partir des mêmes fichiers Markdown.'],
@@ -26,7 +27,7 @@ const T = {
   b_funcs: ['Function reference, one page per function', 'Référence des fonctions, une page par fonction'], b_guides: ['Guides', 'Guides'], b_gallery: ['Print gallery', 'Galerie d’impression'], b_catalogue: ['The function catalogue (JSON, CC0)', 'Le catalogue des fonctions (JSON, CC0)'],
   mirror: ['French mirror', 'Miroir français'], english: ['English (normative)', 'Anglais (fait foi)'],
   ch_h1: ['Changes from 0.1 to 0.2', 'Changements de la 0.1 à la 0.2'],
-  ch_desc: ['What changes between OpenQuote Format 0.1 and 0.2: the optional print module, the function reference, the package manifest member modules; and what stays the same.', 'Ce qui change entre OpenQuote Format 0.1 et 0.2 : le module d’impression facultatif, la référence des fonctions, le membre modules du manifeste de paquet ; et ce qui ne change pas.'],
+  ch_desc: ['What changes between OpenQuote Format 0.1 and 0.2: the optional print module, the function reference, the package manifest; and what stays the same.', 'Ce qui change entre OpenQuote Format 0.1 et 0.2 : module d’impression facultatif, référence des fonctions, manifeste ; et ce qui ne change pas.'],
   ch_lead: ['0.2 is 0.1 plus one optional module. A program that implements 0.1 and ignores the folder print/ implements 0.2.', 'La 0.2 est la 0.1 plus un module facultatif. Un programme qui met en œuvre la 0.1 et ignore le dossier print/ met en œuvre la 0.2.'],
   ch_norm: ['The normative list (Part 0, section 6)', 'La liste normative (partie 0, section 6)'],
   ch_new: ['What is new, in practice', 'Ce qui est nouveau, en pratique'],
@@ -84,7 +85,7 @@ export function buildSpec() {
       const file = join(v02, L.code, L.code === 'en' ? p.en : p.fr);
       const r = renderMarkdown(readFileSync(file, 'utf8'), { MarkdownIt, file, repoRoot: specRoot, route, ghBase: GH, tocLevels: [2, 3, 4, 5] });
       for (const m of r.missing) problems.push(`${file}: link target not found: ${m}`);
-      rendered[`${L.code}/${p.key}`] = { ...r, file, h1: /<h1[^>]*>(.*?)<\/h1>/s.exec(r.html)?.[1].replace(/<[^>]+>/g, '') ?? p.title[L.i] };
+      rendered[`${L.code}/${p.key}`] = { ...r, file, h1: plain(/<h1[^>]*>(.*?)<\/h1>/s.exec(r.html)?.[1] ?? p.title[L.i]) };
     }
   }
   for (const L of Object.values(LANGS)) {
@@ -95,10 +96,10 @@ export function buildSpec() {
       const pager = `<nav class="pagernav" aria-label="${esc(w('parts', L))}">${prev ? `<a href="${L.base}/specification/0.2/${prev.key}/">← ${esc(prev.title[L.i])}</a>` : '<span></span>'}${next ? `<a href="${L.base}/specification/0.2/${next.key}/">${esc(next.title[L.i])} →</a>` : '<span></span>'}</nav>`;
       const src = `<p class="meta-line"><a href="${GH}/blob/main/spec/0.2/${L.code}/${L.code === 'en' ? p.en : p.fr}">${esc(w('source_gh', L))}</a></p>`;
       const html = page({
-        L, route: `/specification/0.2/${p.key}/`, nav: 'spec', title: r.h1.replace(/\s*\(working draft\)|\s*\(brouillon de travail\)/, ''), h1: r.h1,
-        desc: p.sum[L.i], banner: specBanner(L), toc: sideToc(L, p.key, r.toc), crumbs: [[w('nav_spec', L), `${L.base}/specification/`], ['0.2', `${L.base}/specification/0.2/`]],
+        L, route: `/specification/0.2/${p.key}/`, nav: 'spec', title: p.tab?.[L.i] ?? r.h1.replace(/\s*\(working draft\)|\s*\(brouillon de travail\)/, ''), h1: r.h1,
+        desc: p.desc?.[L.i] ?? p.sum[L.i], banner: specBanner(L), toc: sideToc(L, p.key, r.toc), crumbs: [[w('nav_spec', L), `${L.base}/specification/`], ['0.2', `${L.base}/specification/0.2/`]],
         altMap: altMapOf(r.toc, o.toc), main: r.html.replace('</h1>', `</h1>\n${src}`) + pager,
-        ld: [{ '@type': 'TechArticle', headline: r.h1, inLanguage: L.code, version: '0.2', license: 'https://creativecommons.org/licenses/by/4.0/', isPartOf: { '@id': `${ctx.ORIGIN}/#spec` } }],
+        ld: [techArticle(L, { route: `/specification/0.2/${p.key}/`, headline: r.h1, desc: p.desc?.[L.i] ?? p.sum[L.i], version: '0.2', date: '2026-12-18' })],
       });
       emit(L, `/specification/0.2/${p.key}/`, html);
     });
@@ -123,12 +124,12 @@ ${pdfs ? `<h2>${esc(t('pdf_h', L))}</h2><p>${esc(t('pdf_p', L))}</p><div class="
     // versions page
     const vmain = `<h1>${esc(t('spec_h1', L))}</h1><p class="lead2">${esc(t('spec_lead', L))}</p>
 <ul class="cards2">
-<li class="cur"><h3>0.2 <span class="pill">${esc(t('cur', L))}</span></h3><p>${esc(t('cur_p', L))}</p><div class="btnrow"><a class="btn btn-primary btn-sm" href="${L.base}/specification/0.2/">${esc(t('read02', L))}</a><a class="btn btn-sm" href="${L.base}/specification/0.2/changes/">${esc(t('changes', L))}</a></div></li>
-<li><h3>0.3 <span class="pill">${esc(t('next03', L))}</span></h3><p>${esc(t('next03_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${L.base}/specification/0.3/">${esc(t('read03', L))}</a></div></li>
-<li><h3>0.1 <span class="pill">${esc(t('prev', L))}</span></h3><p>${esc(t('prev_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${GH}/tree/main/spec/0.1">${esc(t('read01', L))}</a></div></li>
+<li class="cur"><h2>0.2 <span class="pill">${esc(t('cur', L))}</span></h2><p>${esc(t('cur_p', L))}</p><div class="btnrow"><a class="btn btn-primary btn-sm" href="${L.base}/specification/0.2/">${esc(t('read02', L))}</a><a class="btn btn-sm" href="${L.base}/specification/0.2/changes/">${esc(t('changes', L))}</a></div></li>
+<li><h2>0.3 <span class="pill">${esc(t('next03', L))}</span></h2><p>${esc(t('next03_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${L.base}/specification/0.3/">${esc(t('read03', L))}</a></div></li>
+<li><h2>0.1 <span class="pill">${esc(t('prev', L))}</span></h2><p>${esc(t('prev_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${GH}/tree/main/spec/0.1">${esc(t('read01', L))}</a></div></li>
 </ul>
 <h2>${esc(t('parts_h', L))}</h2><div class="tbl"><table><tbody>${rows}</tbody></table></div>`;
-    emit(L, '/specification/', page({ L, route: '/specification/', nav: 'spec', title: t('spec_h1', L), h1: t('spec_h1', L), desc: t('spec_desc', L), main: vmain, kind: 'website' }));
+    emit(L, '/specification/', page({ L, route: '/specification/', nav: 'spec', title: t('spec_title', L), h1: t('spec_h1', L), desc: t('spec_desc', L), main: vmain, kind: 'website' }));
     // changes page
     const r0 = rendered[`${L.code}/part-0`];
     const sec = /<h2 id="6-[^"]*">[\s\S]*?<\/h2>([\s\S]*)$/.exec(r0.html)?.[1] ?? '';

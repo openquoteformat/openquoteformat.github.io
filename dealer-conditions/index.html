@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dealer conditions · OpenQuote Format</title>
-<meta name="description" content="Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results.">
+<title>Dealer conditions and discounts · OpenQuote Format</title>
+<meta name="description" content="Dealer discount and coefficient, dated discounts, products or options hidden or flagged: how OpenQuote Format describes dealer conditions.">
 <link rel="canonical" href="https://openquoteformat.org/dealer-conditions/">
 <link rel="alternate" hreflang="en" href="https://openquoteformat.org/dealer-conditions/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/conditions/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/dealer-conditions/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="Dealer conditions · OpenQuote Format"><meta property="og:description" content="Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results."><meta property="og:url" content="https://openquoteformat.org/dealer-conditions/">
+<meta property="og:title" content="Dealer conditions · OpenQuote Format"><meta property="og:description" content="Dealer discount and coefficient, dated discounts, products or options hidden or flagged: how OpenQuote Format describes dealer conditions."><meta property="og:url" content="https://openquoteformat.org/dealer-conditions/">
 <meta property="og:image" content="https://openquoteformat.org/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/dealer-conditions/","url":"https://openquoteformat.org/dealer-conditions/","name":"Dealer conditions · OpenQuote Format","description":"Dealer conditions in OpenQuote Format: dated discounts, and restrictions that hide, grey out or warn about products, ranges, options and values. Fictitious examples with the reader’s results.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"},"about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Dealer conditions","item":"https://openquoteformat.org/dealer-conditions/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/dealer-conditions/","url":"https://openquoteformat.org/dealer-conditions/","name":"Dealer conditions and discounts · OpenQuote Format","description":"Dealer discount and coefficient, dated discounts, products or options hidden or flagged: how OpenQuote Format describes dealer conditions.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"},"about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Dealer conditions","item":"https://openquoteformat.org/dealer-conditions/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="/dealer-conditions/" aria-current="page" lang="en" data-lang="en">EN</a><a href="/fr/conditions/" lang="fr" data-lang="fr">FR</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="main" aria-label="Main"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a><a class="gh" href="https://github.com/openquoteformat">GitHub</a><span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/conditions/" hreflang="fr" lang="fr" data-lang="fr">FR</a></span></nav></div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 <main class="wrap prod agr dc" id="main">
   <nav class="crumbs" aria-label="breadcrumb"><a href="/">OpenQuote Format</a> › <span>Dealer conditions</span></nav>
   <p class="eyebrow">Format 0.1</p>
@@ -49,7 +49,7 @@
   "validTo": "2027-06-30",
   "codes": { "pergola": { "discounts": [ "2.5" ], "coefficient": "2.2" } }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15"><img src="/assets/screens/conditions/layers-en.webp" alt="Supplier, program and dealer added up" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15"><img width="428" height="506" src="/assets/screens/conditions/layers-en.webp" alt="Supplier, program and dealer added up" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>ok</code> · list 4693.33 · after the supplier 3153.16 · after the program 3063.07 · after the dealer 2996.70 · <b>purchase 2996.70</b> · <b>sale 6541.01</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -68,7 +68,7 @@
     "fr": "Nous ne vendons pas de screens intérieurs."
   }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15"><img src="/assets/screens/conditions/product-hidden-en.webp" alt="A product hidden by the dealer" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15"><img width="988" height="342" src="/assets/screens/conditions/product-hidden-en.webp" alt="A product hidden by the dealer" loading="lazy"></a></figure>
   </div>
   
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -87,7 +87,7 @@
     "fr": "Pergola XL : réservée aux revendeurs certifiés."
   }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15"><img src="/assets/screens/conditions/product-greyed-en.webp" alt="A product greyed out by the supplier" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15"><img width="988" height="388" src="/assets/screens/conditions/product-greyed-en.webp" alt="A product greyed out by the supplier" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>blocked</code> · list 7450.00 · after the supplier 4842.50 · after the program 4697.23 · after the dealer 4579.79 · <b>purchase 4579.79</b> · <b>sale 10075.54</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -106,7 +106,7 @@
     "fr": "Le chauffage est posé par les revendeurs certifiés seulement."
   }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15"><img src="/assets/screens/conditions/option-blocked-en.webp" alt="An option blocked" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15"><img width="546" height="166" src="/assets/screens/conditions/option-blocked-en.webp" alt="An option blocked" loading="lazy"></a></figure>
   </div>
   
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -125,7 +125,7 @@
     "fr": "Toile rayée : six semaines de délai."
   }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15"><img src="/assets/screens/conditions/value-warned-en.webp" alt="A value with a warning" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15"><img width="546" height="213" src="/assets/screens/conditions/value-warned-en.webp" alt="A value with a warning" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>ok</code> · list 1770.00 · after the supplier 1239.00 · after the program 1201.83 · after the dealer 1201.83 · <b>purchase 1201.83</b> · <b>sale 2043.12</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -145,7 +145,7 @@
     "fr": "Les screens ne sont pas vendus en Belgique."
   }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15"><img src="/assets/screens/conditions/by-country-en.webp" alt="A restriction in one country" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15"><img width="988" height="388" src="/assets/screens/conditions/by-country-en.webp" alt="A restriction in one country" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-05-15</b> · market FR · status <code>ok</code> · list 990.00 · after the supplier 693.00 · after the program 672.21 · after the dealer 672.21 · <b>purchase 672.21</b> · <b>sale 1142.76</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -177,7 +177,7 @@
     }
   ]
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15"><img src="/assets/screens/conditions/discount-period-en.webp" alt="A discount between two dates" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15"><img width="394" height="166" src="/assets/screens/conditions/discount-period-en.webp" alt="A discount between two dates" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-03-15</b> · status <code>ok</code> · list 4693.33 · after the supplier 3153.16 · after the program 3063.07 · after the dealer 2996.70 · agreement <code>active</code> · <b>purchase 2854.37</b> · <b>sale 6230.47</b></p><p class="dcnum"><b>order date 2027-05-15</b> · status <code>ok</code> · list 4693.33 · after the supplier 3153.16 · after the program 3063.07 · after the dealer 2996.70 · agreement <code>inactive</code> · <b>purchase 2996.70</b> · <b>sale 6541.01</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15">Open in the viewer →</a></p>
@@ -223,7 +223,7 @@
     "fr": "Nous ne chiffrons pas le bronze."
   }
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15"><img src="/assets/screens/conditions/conflict-en.webp" alt="Two layers disagree: the strictest wins" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15"><img width="546" height="259" src="/assets/screens/conditions/conflict-en.webp" alt="Two layers disagree: the strictest wins" loading="lazy"></a></figure>
   </div>
   
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15">Open in the viewer →</a></p>
@@ -243,7 +243,7 @@
   "validFrom": "2026-12-01",
   "validTo": "2027-06-30"
 }</pre></div>
-    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01"><img src="/assets/screens/conditions/layer-out-of-period-en.webp" alt="A layer out of its period" loading="lazy"></a></figure>
+    <figure><p class="dclabel">In the viewer</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01"><img width="424" height="574" src="/assets/screens/conditions/layer-out-of-period-en.webp" alt="A layer out of its period" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">The reader gives</p><p class="dcnum"><b>order date 2027-08-01</b> · refused</p><pre>the dealer conditions 'dealer-own-2027': these conditions are not in force on 2027-08-01: they are valid from 2026-12-01 to 2027-06-30</pre>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01">Open in the viewer →</a></p>

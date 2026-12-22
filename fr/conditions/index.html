@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conditions du revendeur · OpenQuote Format</title>
-<meta name="description" content="Les conditions du revendeur dans OpenQuote Format : remises datées, et restrictions qui masquent, grisent ou signalent produits, gammes, options et valeurs. Exemples fictifs avec les résultats du lecteur.">
+<title>Conditions du revendeur et remises · OpenQuote Format</title>
+<meta name="description" content="Remise et coefficient du revendeur, remises datées, produits ou options masqués ou signalés : comment OpenQuote Format décrit les conditions.">
 <link rel="canonical" href="https://openquoteformat.org/fr/conditions/">
 <link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/conditions/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/dealer-conditions/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/dealer-conditions/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Conditions du revendeur · OpenQuote Format"><meta property="og:description" content="Les conditions du revendeur dans OpenQuote Format : remises datées, et restrictions qui masquent, grisent ou signalent produits, gammes, options et valeurs. Exemples fictifs avec les résultats du lecteur."><meta property="og:url" content="https://openquoteformat.org/fr/conditions/">
+<meta property="og:title" content="Conditions du revendeur · OpenQuote Format"><meta property="og:description" content="Remise et coefficient du revendeur, remises datées, produits ou options masqués ou signalés : comment OpenQuote Format décrit les conditions."><meta property="og:url" content="https://openquoteformat.org/fr/conditions/">
 <meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/conditions/","url":"https://openquoteformat.org/fr/conditions/","name":"Conditions du revendeur · OpenQuote Format","description":"Les conditions du revendeur dans OpenQuote Format : remises datées, et restrictions qui masquent, grisent ou signalent produits, gammes, options et valeurs. Exemples fictifs avec les résultats du lecteur.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"},"about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Conditions du revendeur","item":"https://openquoteformat.org/fr/conditions/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/conditions/","url":"https://openquoteformat.org/fr/conditions/","name":"Conditions du revendeur et remises · OpenQuote Format","description":"Remise et coefficient du revendeur, remises datées, produits ou options masqués ou signalés : comment OpenQuote Format décrit les conditions.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"},"about":{"@id":"https://openquoteformat.org/#spec"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Conditions du revendeur","item":"https://openquoteformat.org/fr/conditions/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="lang" aria-label="Language"><a href="/dealer-conditions/" lang="en" data-lang="en">EN</a><a href="/fr/conditions/" aria-current="page" lang="fr" data-lang="fr">FR</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a><nav class="main" aria-label="Principale"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a><a class="gh" href="https://github.com/openquoteformat">GitHub</a><span class="lang" role="group" aria-label="Langue"><a href="/dealer-conditions/" hreflang="en" lang="en" data-lang="en">EN</a><span aria-current="true" lang="fr">FR</span></span></nav></div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
 <main class="wrap prod agr dc" id="main">
   <nav class="crumbs" aria-label="breadcrumb"><a href="/fr/">OpenQuote Format</a> › <span>Conditions du revendeur</span></nav>
   <p class="eyebrow">Format 0.1</p>
@@ -49,7 +49,7 @@
   "validTo": "2027-06-30",
   "codes": { "pergola": { "discounts": [ "2.5" ], "coefficient": "2.2" } }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/layers-fr.webp" alt="Fournisseur, logiciel et revendeur cumulés" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="424" height="506" src="/assets/screens/conditions/layers-fr.webp" alt="Fournisseur, logiciel et revendeur cumulés" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">Le lecteur donne</p><p class="dcnum"><b>date de commande 2027-05-15</b> · statut <code>ok</code> · catalogue 4693.33 · après le fournisseur 3153.16 · après le logiciel 3063.07 · après le revendeur 2996.70 · <b>achat 2996.70</b> · <b>vente 6541.01</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -68,7 +68,7 @@
     "fr": "Nous ne vendons pas de screens intérieurs."
   }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/product-hidden-fr.webp" alt="Un produit masqué par le revendeur" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="988" height="342" src="/assets/screens/conditions/product-hidden-fr.webp" alt="Un produit masqué par le revendeur" loading="lazy"></a></figure>
   </div>
   
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -87,7 +87,7 @@
     "fr": "Pergola XL : réservée aux revendeurs certifiés."
   }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/product-greyed-fr.webp" alt="Un produit grisé par le fournisseur" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="988" height="410" src="/assets/screens/conditions/product-greyed-fr.webp" alt="Un produit grisé par le fournisseur" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">Le lecteur donne</p><p class="dcnum"><b>date de commande 2027-05-15</b> · statut <code>blocked</code> · catalogue 7450.00 · après le fournisseur 4842.50 · après le logiciel 4697.23 · après le revendeur 4579.79 · <b>achat 4579.79</b> · <b>vente 10075.54</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -106,7 +106,7 @@
     "fr": "Le chauffage est posé par les revendeurs certifiés seulement."
   }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/option-blocked-fr.webp" alt="Une option bloquée" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="546" height="166" src="/assets/screens/conditions/option-blocked-fr.webp" alt="Une option bloquée" loading="lazy"></a></figure>
   </div>
   
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -125,7 +125,7 @@
     "fr": "Toile rayée : six semaines de délai."
   }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/value-warned-fr.webp" alt="Une valeur avec un avertissement" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="546" height="213" src="/assets/screens/conditions/value-warned-fr.webp" alt="Une valeur avec un avertissement" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">Le lecteur donne</p><p class="dcnum"><b>date de commande 2027-05-15</b> · statut <code>ok</code> · catalogue 1770.00 · après le fournisseur 1239.00 · après le logiciel 1201.83 · après le revendeur 1201.83 · <b>achat 1201.83</b> · <b>vente 2043.12</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=awning&amp;v.fabric=striped&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -145,7 +145,7 @@
     "fr": "Les screens ne sont pas vendus en Belgique."
   }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/by-country-fr.webp" alt="Une restriction dans un pays" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="988" height="410" src="/assets/screens/conditions/by-country-fr.webp" alt="Une restriction dans un pays" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">Le lecteur donne</p><p class="dcnum"><b>date de commande 2027-05-15</b> · marché FR · statut <code>ok</code> · catalogue 990.00 · après le fournisseur 693.00 · après le logiciel 672.21 · après le revendeur 672.21 · <b>achat 672.21</b> · <b>vente 1142.76</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=screen_zip&amp;market=BE&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -177,7 +177,7 @@
     }
   ]
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/discount-period-fr.webp" alt="Une remise entre deux dates" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15&amp;ui=fr&amp;lang=fr"><img width="390" height="166" src="/assets/screens/conditions/discount-period-fr.webp" alt="Une remise entre deux dates" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">Le lecteur donne</p><p class="dcnum"><b>date de commande 2027-03-15</b> · statut <code>ok</code> · catalogue 4693.33 · après le fournisseur 3153.16 · après le logiciel 3063.07 · après le revendeur 2996.70 · accord <code>active</code> · <b>achat 2854.37</b> · <b>vente 6230.47</b></p><p class="dcnum"><b>date de commande 2027-05-15</b> · statut <code>ok</code> · catalogue 4693.33 · après le fournisseur 3153.16 · après le logiciel 3063.07 · après le revendeur 2996.70 · accord <code>inactive</code> · <b>achat 2996.70</b> · <b>vente 6541.01</b></p>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;v.lighting=true&amp;odate=2027-03-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -223,7 +223,7 @@
     "fr": "Nous ne chiffrons pas le bronze."
   }
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/conflict-fr.webp" alt="Deux couches en désaccord : la plus stricte l’emporte" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr"><img width="546" height="259" src="/assets/screens/conditions/conflict-fr.webp" alt="Deux couches en désaccord : la plus stricte l’emporte" loading="lazy"></a></figure>
   </div>
   
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-05-15&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>
@@ -243,7 +243,7 @@
   "validFrom": "2026-12-01",
   "validTo": "2027-06-30"
 }</pre></div>
-    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01&amp;ui=fr&amp;lang=fr"><img src="/assets/screens/conditions/layer-out-of-period-fr.webp" alt="Une couche hors de sa période" loading="lazy"></a></figure>
+    <figure><p class="dclabel">Dans le visualiseur</p><a href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01&amp;ui=fr&amp;lang=fr"><img width="424" height="618" src="/assets/screens/conditions/layer-out-of-period-fr.webp" alt="Une couche hors de sa période" loading="lazy"></a></figure>
   </div>
   <p class="dclabel">Le lecteur donne</p><p class="dcnum"><b>date de commande 2027-08-01</b> · refusé</p><pre>the dealer conditions 'dealer-own-2027': these conditions are not in force on 2027-08-01: they are valid from 2026-12-01 to 2027-06-30</pre>
   <p><a class="btn btn-sm" href="/viewer/#example=dealer-conditions&amp;product=pergola&amp;odate=2027-08-01&amp;ui=fr&amp;lang=fr">Ouvrir dans le visualiseur →</a></p>

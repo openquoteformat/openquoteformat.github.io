@@ -1,17 +1,16 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenQuote Format 0.3 — Partie 3 : Impression</title>
-<meta name="description" content="Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.">
+<meta name="description" content="Le dossier print/, les gabarits, les balises de prix, les pages Markdown, le papier, les moteurs PDF et le contrôle qui rejoue chaque montant imprimé.">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.3/part-3/">
-<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.3/part-3/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.3/part-3/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.3/part-3/">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.2/part-3/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="OpenQuote Format 0.3 — Partie 3 : Impression"><meta property="og:description" content="Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.3/part-3/">
+<meta property="og:title" content="OpenQuote Format 0.3 — Partie 3 : Impression"><meta property="og:description" content="Le dossier print/, les gabarits, les balises de prix, les pages Markdown, le papier, les moteurs PDF et le contrôle qui rejoue chaque montant imprimé."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.2/part-3/">
 <meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.3/part-3/","url":"https://openquoteformat.org/fr/specification/0.3/part-3/","name":"OpenQuote Format 0.3 — Partie 3 : Impression","description":"Le dossier print/, les gabarits, les balises de prix qui interrogent le lecteur, les pages Markdown, le papier, les moteurs PDF, et le contrôle qui rejoue chaque montant imprimé.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/fr/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Partie 3 : Impression (brouillon de travail)","item":"https://openquoteformat.org/fr/specification/0.3/part-3/"}]},{"@type":"TechArticle","headline":"OpenQuote Format 0.3 — Partie 3 : Impression (brouillon de travail)","inLanguage":"fr","version":"0.3","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.3/part-3/","url":"https://openquoteformat.org/fr/specification/0.3/part-3/","name":"OpenQuote Format 0.3 — Partie 3 : Impression","description":"Le dossier print/, les gabarits, les balises de prix, les pages Markdown, le papier, les moteurs PDF et le contrôle qui rejoue chaque montant imprimé.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/fr/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Partie 3 : Impression (brouillon de travail)","item":"https://openquoteformat.org/fr/specification/0.3/part-3/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/fr/specification/0.3/part-3/#article","url":"https://openquoteformat.org/fr/specification/0.3/part-3/","mainEntityOfPage":"https://openquoteformat.org/fr/specification/0.3/part-3/","headline":"OpenQuote Format 0.3 — Partie 3 : Impression (brouillon de travail)","description":"Le dossier print/, les gabarits, les balises de prix, les pages Markdown, le papier, les moteurs PDF et le contrôle qui rejoue chaque montant imprimé.","inLanguage":"fr","version":"0.3","datePublished":"2026-12-18","image":"https://openquoteformat.org/og-fr.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -94,7 +93,7 @@
 <pre><code class="language-html">&lt;span class=&quot;oqf-from&quot; data-oqf=&quot;from&quot;&gt;à partir de &lt;span class=&quot;oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:800,&quot;height&quot;:1000}' data-amount=&quot;150.00&quot;&gt;150,00 €&lt;/span&gt;&lt;/span&gt;
 </code></pre>
 <p>Si le fournisseur change la grille de <code>tariff.json</code> et imprime de nouveau sans toucher à <code>print/</code>, les nombres suivent le tarif. Si le contrôle (§13) rejoue le document contre le nouveau tarif, le document et le lecteur restent d’accord.</p>
-<p><img src="/specification/0.3/assets/build-chain-fr.svg" alt="" loading="lazy"></p>
+<p><img width="760" height="170" src="/specification/0.3/assets/build-chain-fr.svg" alt="" loading="lazy"></p>
 <hr>
 <h2 id="2-le-dossier-print">2. Le dossier <code>print/</code><a class="anchor" href="#2-le-dossier-print" aria-label="#">#</a></h2>
 <h3 id="21-arborescence">2.1 Arborescence<a class="anchor" href="#21-arborescence" aria-label="#">#</a></h3>
@@ -119,7 +118,7 @@
   locales/&lt;tag&gt;/            variantes par langue des pages et des textes, mêmes chemins que ci-dessus (§6.6)
 </code></pre>
 <p>Un moteur DOIT trouver un modèle par son <code>path</code> dans le manifeste, jamais en parcourant les dossiers. Les noms des sous-dossiers de <code>models/</code> et <code>shared/</code> sont des conventions, sauf <code>libs/</code> et <code>manifest.json</code> : un manifeste PEUT nommer n’importe quel chemin sous <code>print/</code>.</p>
-<p><img src="/specification/0.3/assets/package-tree-fr.svg" alt="" loading="lazy"></p>
+<p><img width="640" height="330" src="/specification/0.3/assets/package-tree-fr.svg" alt="" loading="lazy"></p>
 <h3 id="22-fichiers-et-empreintes">2.2 Fichiers et empreintes<a class="anchor" href="#22-fichiers-et-empreintes" aria-label="#">#</a></h3>
 <p>Les fichiers de <code>print/</code> sont des fichiers du paquet comme les autres : chacun est listé dans <code>files</code> du manifeste du paquet <code>manifest.json</code> (partie 1 §1.1) avec son SHA-256, et un lecteur DOIT rejeter le paquet si une empreinte ne correspond pas. Un fichier de <code>print/</code> absent de cette liste rend le paquet invalide (règle P3).</p>
 <p>La version du manifeste du paquet et la version du tarif sont indépendantes : un manifeste de paquet de la 0.3 (avec <code>modules</code>) PEUT accompagner un tarif dont <code>oqf</code> vaut <code>&quot;0.1&quot;</code>, et un lecteur de la 0.3 lit ce tarif. <code>print</code> dans le manifeste d’impression est la version de la partie 3 seulement.</p>
@@ -910,7 +909,7 @@
 {% endblock %}
 </code></pre>
 <p>Une mise en page PEUT elle-même employer <code>layout</code> (une chaîne), et PEUT donner un contenu par défaut dans un <code>block</code>.</p>
-<p><img src="/specification/0.3/assets/layout-block-render-fr.svg" alt="" loading="lazy"></p>
+<p><img width="660" height="250" src="/specification/0.3/assets/layout-block-render-fr.svg" alt="" loading="lazy"></p>
 <h3 id="53-blocs-et-composants-à-paramètres">5.3 Blocs et composants à paramètres<a class="anchor" href="#53-blocs-et-composants-à-paramètres" aria-label="#">#</a></h3>
 <p><code>render</code> inclut un autre gabarit et lui passe des <strong>valeurs</strong> ; le gabarit inclus ne voit que ces valeurs et les variables globales du §5.5. C’est l'<code>include ... with</code> de Twig.</p>
 <p><code>shared/components/product-card.liquid</code> :</p>
@@ -1495,7 +1494,7 @@ print/locales/fr-BE/models/sheet/pages/sheet.md  variante du français de Belgiq
 <h3 id="83-pages-nommées">8.3 Pages nommées<a class="anchor" href="#83-pages-nommées" aria-label="#">#</a></h3>
 <p><code>page.named</code> donne des noms à des formats : <code>&quot;named&quot;: { &quot;grid&quot;: &quot;A3-landscape&quot; }</code>. Un élément de page qui porte <code>data-page=&quot;grid&quot;</code> (ou dont l’en-tête a <code>page: grid</code>) s’imprime sur ce format, quel que soit le <code>paper</code> de l’utilisateur : une grille A3 dépliable dans un document A4. Un moteur écrit une règle <code>@page</code> par nom et une règle <code>page:</code> par nom.</p>
 <p>Un moteur qui ne mélange pas les formats dans une même passe (une page coupée, un tableau repoussé à la page suivante) n’est pas une limite de cette spécification : le moteur de rendu PEUT convertir des <strong>séries de pages de même format</strong> et fusionner les PDF, auquel cas il écrit lui-même les numéros de page (§8.5).</p>
-<p><img src="/specification/0.3/assets/named-pages-fr.svg" alt="" loading="lazy"></p>
+<p><img width="660" height="250" src="/specification/0.3/assets/named-pages-fr.svg" alt="" loading="lazy"></p>
 <h3 id="84-sauts-de-page">8.4 Sauts de page<a class="anchor" href="#84-sauts-de-page" aria-label="#">#</a></h3>
 <p>Le moteur fournit, et un modèle NE DOIT PAS retirer, ces règles :</p>
 <pre><code class="language-css">.oqf-page            { break-after: page; }
@@ -1776,8 +1775,8 @@ p                    { orphans: 3; widows: 3; }
 </tbody>
 </table></div>
 <p>Deux rendus illustratifs d’une liste de prix de l’exemple des volets roulants, au style classique et au style moderne. Chaque montant montré est un montant que donne le lecteur.</p>
-<p><img src="/specification/0.3/assets/render-classic-fr.png" alt="" loading="lazy"></p>
-<p><img src="/specification/0.3/assets/render-modern-fr.png" alt="" loading="lazy"></p>
+<p><img width="794" height="1123" src="/specification/0.3/assets/render-classic-fr.png" alt="" loading="lazy"></p>
+<p><img width="794" height="1123" src="/specification/0.3/assets/render-modern-fr.png" alt="" loading="lazy"></p>
 <pre><code class="language-json">{
   &quot;id&quot;: &quot;modern&quot;,
   &quot;extends&quot;: &quot;models/classic/settings.json&quot;,

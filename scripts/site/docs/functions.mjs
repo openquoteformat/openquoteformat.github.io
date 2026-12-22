@@ -16,9 +16,17 @@ const CAT = {
 // what a function returns: a block of HTML or a piece of text (shown translated)
 const RET = { block: ['block', 'bloc'], inline: ['inline', 'en ligne'], text: ['text', 'texte'], object: ['object', 'objet'], boolean: ['boolean', 'booléen'] };
 const KIND = { tag: ['tag', 'balise'], filter: ['filter', 'filtre'] };
+// search descriptions written by hand where the catalogue summary would be cut in the middle of a sentence
+const DESC = {
+  field: ['Form field tag: an input on screen and a real PDF form field after post-processing (text, list, check box, radio), with an optional calculation.',
+    'Balise de champ de formulaire : un champ à l’écran, un vrai champ dans le PDF (texte, liste, case à cocher, radio), avec un calcul facultatif.'],
+  matrix: ['Ready-to-print table from one or several price grids of the package: groups side by side, colour zones, row and column selection, prices from the reader.',
+    'Tableau prêt à imprimer tiré d’une ou plusieurs grilles du paquet : groupes côte à côte, zones de couleur, sélection, prix demandés au lecteur.'],
+};
 const T = {
   h1: ['Function reference', 'Référence des fonctions'],
-  desc: ['Every tag and filter of the OpenQuote Format print templates: parameters, French alias, rights, and for each example the template, the expected output and the rendered result.', 'Chaque balise et chaque filtre des gabarits d’impression OpenQuote Format : paramètres, alias français, droits, et pour chaque exemple le gabarit, la sortie attendue et le résultat rendu.'],
+  desc: ['Every tag and filter of the OpenQuote Format print templates: parameters, French alias, examples and rendered result.', 'Toutes les balises et tous les filtres des gabarits d’impression OpenQuote Format : paramètres, alias français, exemples et résultat rendu.'],
+  title: ['Print template functions', 'Fonctions des gabarits d’impression'],
   lead: ['The print templates (Part 3) call small functions: filters that find or format a value, tags that write a block. This reference is generated from the function catalogue, the same file that the print tool and its tests read. Every example below was rendered when this site was built, with the print library, on a fictitious example package, and compared with the expected output.', 'Les gabarits d’impression (partie 3) appellent de petites fonctions : des filtres qui trouvent ou mettent en forme une valeur, des balises qui écrivent un bloc. Cette référence est générée depuis le catalogue des fonctions, le même fichier que lisent l’outil d’impression et ses tests. Chaque exemple ci-dessous a été rendu à la construction du site, avec la bibliothèque d’impression, sur un paquet d’exemple fictif, et comparé à la sortie attendue.'],
   search: ['Filter the functions…', 'Filtrer les fonctions…'], all: ['all', 'toutes'],
   alias: ['French alias', 'Alias français'], rights: ['Rights', 'Droits'], none: ['none', 'aucun'],
@@ -34,6 +42,21 @@ const T = {
   ex1: ['example', 'exemple'], exn: ['examples', 'exemples'],
 };
 const t = (k, L) => T[k][L.i];
+/** What the page is about, in one sentence: a heading made of a bare name says nothing by itself. */
+const whatIs = (list, L) => {
+  const { name, aliases, category } = list[0], both = list.length > 1, n = `<code>${escText(name)}</code>`, same = aliases.fr === name;
+  const kinds = list.map((f) => (L.i ? (f.kind === 'tag' ? 'une balise' : 'un filtre') : `a ${f.kind}`));
+  const kind = both ? (L.i ? `à la fois ${kinds.join(' et ')}` : `both ${kinds.join(' and ')}`) : kinds[0];
+  const alias = same ? (L.i ? 'Son alias français est identique à son nom.' : 'Its French alias is the same word.') : `${L.i ? 'Son alias français est' : 'Its French alias is'} <code>${escText(aliases.fr)}</code>.`;
+  return L.i ? `${n} est ${kind} des gabarits d’impression OpenQuote Format, dans la catégorie « ${esc(CAT[category][1])} ». ${alias}`
+    : `${n} is ${kind} of the OpenQuote Format print templates, in the category “${esc(CAT[category][0])}”. ${alias}`;
+};
+/** The description of a page for search results: the whole sentences that fit, otherwise a cut between two words. */
+const short = (s, n = 158) => {
+  if (s.length <= n) return s;
+  const end = Math.max(...['. ', '! ', '? '].map((p) => s.lastIndexOf(p, n - 1)));
+  return end > 60 ? s.slice(0, end + 1) : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[\s,;:.(]+$/, '') + '…';
+};
 
 export const CATEGORY_LABELS = CAT;
 const PREVIEW_CSS = `body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}`;
@@ -160,18 +183,18 @@ ${ex}
 <div class="fnidx"><input type="search" id="fnq" placeholder="${esc(t('search', L))}" aria-label="${esc(t('search', L))}"> <button class="pill" type="button" data-kindfilter="">${esc(t('all', L))}</button><button class="pill tag" type="button" data-kindfilter="tag">${esc(KIND.tag[i])}</button><button class="pill filter" type="button" data-kindfilter="filter">${esc(KIND.filter[i])}</button></div>
 ${groups}
 <p class="meta-line"><a href="${L.base}/specification/0.2/annex-a/">${esc(t('annex', L))}</a> · <a href="${L.base}/specification/0.2/part-3/#${L.code === 'fr' ? '5-gabarits' : '5-templates'}">${esc(t('part3', L))}</a> · <a href="${GH}/blob/main/print/0.2/functions.json">functions.json</a></p>`;
-    emit(L, '/functions/', page({ L, route: '/functions/', nav: 'functions', title: t('h1', L), h1: t('h1', L), desc: t('desc', L), main, kind: 'website' }));
+    emit(L, '/functions/', page({ L, route: '/functions/', nav: 'functions', title: t('title', L), h1: t('h1', L), desc: t('desc', L), main, kind: 'website' }));
     names.forEach((name, n) => {
       const list = byName.get(name), f0 = list[0];
       const prev = names[n - 1], next = names[n + 1];
       const rights = list.map((f) => (f.rights.length ? f.rights.map(code).join(', ') : esc(t('none', L)))).filter((x, k, a) => a.indexOf(x) === k).join(' · ');
       const chips = `<div class="chips">${list.map((f) => `<span class="pill ${f.kind}">${esc(KIND[f.kind][i])}</span>`).join('')}<span class="pill">${esc(CAT[f0.category][i])}</span><span class="pill">${esc(t('alias', L))}: ${esc(f0.aliases.fr)}</span></div>
 <p class="meta-line">${esc(t('rights', L))}: ${rights}</p>`;
-      const main2 = `<p class="meta-line"><a href="${L.base}/functions/">← ${esc(t('all_fn', L))}</a></p><h1>${code(name)}</h1>${chips}
+      const main2 = `<p class="meta-line"><a href="${L.base}/functions/">← ${esc(t('all_fn', L))}</a></p><h1>${code(name)}</h1><p>${whatIs(list, L)}</p>${chips}
 ${list.map((f) => entryHtml(f, L)).join('\n')}
 <nav class="pagernav">${prev ? `<a href="${L.base}/functions/${prev}/">← ${esc(prev)}</a>` : '<span></span>'}${next ? `<a href="${L.base}/functions/${next}/">${esc(next)} →</a>` : '<span></span>'}</nav>`;
       const sum = f0.summary[L.code].replace(/`/g, '');
-      emit(L, `/functions/${name}/`, page({ L, route: `/functions/${name}/`, nav: 'functions', title: `${name} · ${t('h1', L)}`, h1: name, desc: sum.length > 200 ? sum.slice(0, 197) + '…' : sum, main: main2,
+      emit(L, `/functions/${name}/`, page({ L, route: `/functions/${name}/`, nav: 'functions', title: `${name} · ${t('h1', L)}`, h1: name, desc: DESC[name]?.[i] ?? short(sum), main: main2,
         crumbs: [[t('h1', L), `${L.base}/functions/`]] }));
     });
   }
