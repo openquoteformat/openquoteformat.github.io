@@ -26,6 +26,7 @@ Key facts:
 ## Guides
 
 - [Overview](https://openquoteformat.org/guides/overview/)
+- [Comparison with the existing formats](https://openquoteformat.org/guides/comparison/): FAB-DIS, ETIM xChange, BMEcat, OFML/OCD, IDM, Configurator File Type, with the sources
 - [Implementing a reader](https://openquoteformat.org/guides/implementing-a-reader/)
 - [Converting existing price lists](https://openquoteformat.org/guides/converting-existing-tariffs/)
 - [Writing a price list with an AI assistant](https://openquoteformat.org/guides/ai-assisted-authoring/)
@@ -59,6 +60,7 @@ Key facts:
 - [Spécification 0.2 en français](https://openquoteformat.org/fr/specification/0.2/) (le texte anglais fait foi)
 - [Le format en bref](https://openquoteformat.org/fr/guides/overview/)
 - [Convertir un tarif existant](https://openquoteformat.org/fr/guides/converting-existing-tariffs/)
+- [Comparatif avec les formats existants](https://openquoteformat.org/fr/guides/comparison/)
 - [Conditions du revendeur](https://openquoteformat.org/fr/conditions/) et [accords particuliers](https://openquoteformat.org/fr/accords/)
 
 ## Optional

@@ -11,6 +11,7 @@ import { buildFunctions } from './functions.mjs';
 import { buildPrint, loadGallery } from './print.mjs';
 import { buildPrintExtra } from './print-extra.mjs';
 import { buildGuides } from './guides.mjs';
+import { buildComparison } from './comparison.mjs';
 
 export async function buildDocs(base) {
   init({ ...base, pages: [] });
@@ -37,6 +38,7 @@ export async function buildDocs(base) {
   const sp = buildSpec();    problems.push(...sp.problems);
   const s3 = buildSpec03();  problems.push(...s3.problems);
   const gu = buildGuides();  problems.push(...gu.problems);
+  buildComparison();         // the comparison with the other formats, listed on the guides page
   const pr = buildPrint();   problems.push(...pr.problems);
   problems.push(...buildPrintExtra().problems);   // starters and engines pages
   const fa = buildFactory(); problems.push(...fa.problems);   // the factory page and its gallery

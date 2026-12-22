@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { ctx, esc, page, emit, w, plain } from './common.mjs';
 import { loadMarkdownIt, renderMarkdown } from './markdown.mjs';
 import { GUIDES, makeRoute } from './routes.mjs';
+import { COMPARISON } from './comparison.mjs';
 
 const T = {
   h1: ['Guides', 'Guides'],
@@ -62,7 +63,7 @@ export function buildGuides() {
       const main = r.html.replace('</h1>', `</h1>\n<p class="meta-line"><a href="${GH}/blob/main/guides/${g}${L.code === 'fr' ? '.fr' : ''}.md">${esc(t('on_gh', L))}</a></p>`);
       emit(L, `/guides/${g}/`, page({ L, route: `/guides/${g}/`, nav: 'guides', title: META[g].title?.[L.i] ?? r.title, h1: r.title, desc: META[g].desc[L.i], toc, main, altMap, crumbs: [[t('h1', L), `${L.base}/guides/`]] }));
     }
-    const sets = SETS.map(([k, list]) => `<h2>${esc(t(k, L))}</h2><ul class="cards2">${list.map((g) => { const r = rendered[`${L.code}/${g}`]; return r ? `<li><h3><a href="${L.base}/guides/${g}/">${esc(r.title)}</a></h3><p>${esc(META[g].desc[L.i])}</p></li>` : ''; }).join('')}</ul>`).join('');
+    const sets = SETS.map(([k, list]) => `<h2>${esc(t(k, L))}</h2><ul class="cards2">${list.map((g) => { const r = rendered[`${L.code}/${g}`]; return r ? `<li><h3><a href="${L.base}/guides/${g}/">${esc(r.title)}</a></h3><p>${esc(META[g].desc[L.i])}</p></li>` : ''; }).join('')}${k === 'g_core' ? `<li><h3><a href="${L.base}${COMPARISON.route}">${esc(COMPARISON.title[L.i])}</a></h3><p>${esc(COMPARISON.desc[L.i])}</p></li>` : ''}</ul>`).join('');
     emit(L, '/guides/', page({ L, route: '/guides/', nav: 'guides', title: t('title', L), h1: t('h1', L), desc: t('desc', L), kind: 'website', main: `<h1>${esc(t('h1', L))}</h1><p class="lead2">${esc(t('lead', L))}</p>${sets}` }));
   }
   return { problems, guides: GUIDES.length };

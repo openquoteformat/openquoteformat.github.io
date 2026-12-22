@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFML, BMEcat, ETIM, FAB-DIS compared · OpenQuote Format</title>
+<meta name="description" content="Which format for a supplier price list? FAB-DIS, OFML/OCD, IDM, BMEcat, ETIM xChange and OpenQuote Format compared, with the sources.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/comparison/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/comparison/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/comparison/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/comparison/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OFML, BMEcat, ETIM, FAB-DIS compared · OpenQuote Format"><meta property="og:description" content="Which format for a supplier price list? FAB-DIS, OFML/OCD, IDM, BMEcat, ETIM xChange and OpenQuote Format compared, with the sources."><meta property="og:url" content="https://openquoteformat.org/guides/comparison/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/comparison/","url":"https://openquoteformat.org/guides/comparison/","name":"OFML, BMEcat, ETIM, FAB-DIS compared · OpenQuote Format","description":"Which format for a supplier price list? FAB-DIS, OFML/OCD, IDM, BMEcat, ETIM xChange and OpenQuote Format compared, with the sources.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"OpenQuote Format and the existing formats","item":"https://openquoteformat.org/guides/comparison/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/comparison/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/guides/">← All guides</a></p><h1>OpenQuote Format and the existing formats</h1><p class="lead2">Several formats already exchange products and their prices. This page says what each one is for, what it can price, and when another format than OpenQuote Format will suit you better.</p>
+<p class="meta-line">Facts checked on 22 December 2026, in the documents listed under each format.</p>
+<h2 id="which">Which format for which need</h2><ul><li>You sell fixed references to building trade distributors in France: <b>FAB-DIS</b>.</li>
+<li>You exchange technical and commercial product data, ETIM-classified in particular: <b>ETIM xChange</b>.</li>
+<li>You feed purchasing software with XML catalogues: <b>BMEcat</b>.</li>
+<li>You sell office furniture: <b>OFML</b>, with its commercial part, OCD.</li>
+<li>You sell kitchens, bathroom furniture or upholstery: <b>IDM</b>.</li>
+<li>You make building modules off site: <b>Configurator File Type</b> (.cto), still a draft.</li>
+<li>You sell made-to-measure products (windows, shutters, awnings, pergolas, doors), their price depends on the size and the options, and several programs must find the same price: <b>OpenQuote Format</b>, also a draft.</li></ul>
+<h2 id="table">The formats side by side</h2><p>Four of these formats besides OpenQuote Format can price a configured product, each in its own way.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="The formats side by side"><table><thead><tr><th scope="col">Format</th><th scope="col">Made for</th><th scope="col">Files</th><th scope="col">Price of a configured product</th><th scope="col">Terms of use</th><th scope="col">Version</th></tr></thead><tbody><tr><th scope="row" style="white-space:normal">OpenQuote Format</th><td>Made-to-measure and configurable products</td><td>JSON</td><td>Computed: price grids, prices per m² or per metre, options, rules, products inside products, eco-contribution kept out of the total. Test cases can travel with the price list.</td><td>Text CC BY 4.0; schemas and examples CC0</td><td>0.2, working draft, December 2026</td></tr>
+<tr><th scope="row" style="white-space:normal">FAB-DIS</th><td>Building products, between manufacturers and distributors, France</td><td>Excel workbook; XLS or JSON download on its platform</td><td>One price per reference, eco-contribution kept apart, in the 2.3 manual. The full 3.0 manual is sold: not read.</td><td>Subscription; property of the FAB-DIS company</td><td>3.0, 2023</td></tr>
+<tr><th scope="row" style="white-space:normal">ETIM xChange</th><td>Product and trade item data, with or without ETIM classification</td><td>JSON</td><td>Prices per item. A flag marks a customisable product.</td><td>Apache 2.0 licence</td><td>2.0, November 2025</td></tr>
+<tr><th scope="row" style="white-space:normal">BMEcat</th><td>Electronic product catalogues for purchasing</td><td>XML</td><td>Computed since the 2005 version: configuration steps, surcharges, price formulas, rules.</td><td>Free right of use granted by BME</td><td>2005.2, 2022</td></tr>
+<tr><th scope="row" style="white-space:normal">OFML / OCD</th><td>Office furniture</td><td>CSV tables for OCD</td><td>Computed: base price, conditional surcharges, discounts, relations between properties.</td><td>Free download; no open licence found</td><td>OCD 4.3, June 2020</td></tr>
+<tr><th scope="row" style="white-space:normal">IDM</th><td>Kitchens, bathrooms, living room furniture, upholstery</td><td>XML</td><td>Computed: price groups, surcharges as an amount or a percentage, prices that depend on dimensions, permitted or excluded combinations.</td><td>Free download; licence not found</td><td>Kitchen and bath 3.1.0, Living 4.1.1</td></tr>
+<tr><th scope="row" style="white-space:normal">Configurator File Type (.cto)</th><td>Off-site building construction</td><td>JSON</td><td>List price of the product, plus the price of the options. No price by dimension found.</td><td>Community Specification License 1.0</td><td>0.2.0, draft, April 2026</td></tr></tbody></table></div>
+<h2 id="brings">What OpenQuote Format brings</h2><ul class="cards2"><li><h3>The proof travels with the price</h3><p>A package can hold test cases: a configuration and the price it must give. A program can replay them and check that it finds the right price for those configurations. We found no equivalent in the documents of the other formats that we read.</p></li><li><h3>Grids are part of the format</h3><p>A price grid has one to eight axes: width, height, but also a choice such as the operation. The width × height table of a paper price list is copied straight into it.</p></li><li><h3>A computation spelled out</h3><p>Exact decimals, rounding line by line, order of evaluation: the text sets each step, so that two programs reach the same cent. OCD also sets an order and a rounding rule.</p></li></ul>
+<h2 id="limits">What it does not bring</h2><ul><li><b>Stability.</b> Version 0.2 is a working draft and can still change. The first versions of BMEcat (1999), IDM (2002) and FAB-DIS (2014) are much older.</li>
+<li><b>An installed base.</b> The programs that read it today are those of the project.</li>
+<li><b>Catalogue data.</b> There is no field for a barcode (GTIN), an ETIM class or packaging.</li>
+<li><b>Ready-made converters.</b> The project offers none from or to the formats of this page.</li></ul>
+<h2 id="together">Using them together</h2><p>Nothing forces you to pick one. A manufacturer can publish its standard items in FAB-DIS or ETIM xChange, and its made-to-measure products in OpenQuote Format.</p>
+<p>The two complement each other well for a customisable product: the catalogue says that it exists, the OpenQuote Format price list says what can be chosen and what it costs.</p>
+<p><a href="/guides/converting-existing-tariffs/">Converting an existing price list</a> · <a href="/guides/overview/">The format in brief</a> · <a href="/specification/0.2/part-1/">Specification, part 1</a></p>
+<h2 id="formats">Format by format</h2><h3 id="fab-dis">FAB-DIS</h3><p>The French data model for exchanges between manufacturers and distributors of building products. It is driven by two federations, IGNES and COEDIS, and published by the FAB-DIS company. Version 1.0 dates from 2014, version 3.0 from 2023. In the 2.3 manual of 28 August 2018, the latest one we could read in full, each reference carries a public price excluding tax; we found no size grid, priced option or price formula in it. The full 3.0 manual is part of a paid kit and we did not read it: ask FAB-DIS if made-to-measure products matter to you.</p><p class="meta-line">Sources: <a href="https://fabdis.fr/fr/lhistoire-de-fab-dis/">history of FAB-DIS</a>, <a href="https://fabdis.fr/fr/nos-tarifs/">FAB-DIS offers</a>, <a href="https://fabdis.fr/wp-content/uploads/2026/11/FABDIS-CONNECT-CGF-CGU-novembre-2026.pdf">FAB-DIS terms, November 2026 (PDF)</a>.</p>
+<h3 id="etim-xchange">ETIM xChange</h3><p>The JSON format of ETIM International for product data; the ETIM classification is encouraged but optional in it. Version 2.0 dates from 27 November 2025. It carries prices per item: list price, net price, recommended retail price, discounts and surcharges. A flag marks a customisable product; the guideline adds that ordering one always requires an exchange with the supplier.</p><p class="meta-line">Source: <a href="https://etim.org.pl/wp-content/uploads/2026/05/ETIM-xChange_Guideline_V2.0-2025-11-27.pdf">ETIM xChange 2.0 guideline (PDF)</a>.</p>
+<h3 id="bmecat">BMEcat</h3><p>An XML standard for electronic catalogues, published by the German association BME since 1999. It is not limited to fixed prices: the 2005 version also describes configurable products: configuration steps, rules, and a price that comes from added surcharges, from a formula or from a predefined configuration. These elements are still in version 2005.2, of 2022. We did not measure how many programs use them: check with your partners.</p><p class="meta-line">Sources: <a href="https://a.storyblok.com/f/104752/x/b47ef07a8b/bmecat_2005_conf_en.pdf">BMEcat 2005, Product Configuration (PDF)</a>, <a href="https://www.bme.de/initiativen/bmecat/download/">BMEcat downloads</a>.</p>
+<h3 id="ofml">OFML / OCD</h3><p>The standard of the office furniture trade, published by the German association IBA. Its commercial part, OCD 4.3 (25 June 2020), is a set of CSV tables. A whole chapter describes the price of a configured article: base price, conditional surcharges, discounts. OFML also covers 2D and 3D geometry and the exchange of orders.</p><p class="meta-line">Source: <a href="https://iba.online/en/knowledge/space-planning/ofml/specifications/">OFML specifications, IBA</a>.</p>
+<h3 id="idm">IDM</h3><p>The data model of the German association DCC, started in 2002 for kitchens and bathrooms and extended since to living room furniture and upholstery. It is XML, with public schemas. A price can depend on a price group, on dimensions and on surcharges, as an amount or a percentage; restrictions say which combinations are permitted.</p><p class="meta-line">Sources: <a href="https://www.dcc-moebel.org/download.html">IDM downloads, DCC</a>, <a href="https://www.dcc-moebel.org/ueber-uns.html">about the DCC</a>.</p>
+<h3 id="cto">Configurator File Type (.cto)</h3><p>A JSON format for buildings made off site, announced by the Linux Foundation on 19 November 2026. Its draft 0.2.0 gives every product a list price, to which the price of the options is added. It mainly describes how the elements of a building fit together, perform and are delivered.</p><p class="meta-line">Sources: <a href="https://github.com/configurator-file-type/cto-specification">.cto specification on GitHub</a>, <a href="https://www.linuxfoundation.org/press/linux-foundation-launches-configurator-file-type-project-to-bring-interoperability-to-manufactured-construction">announcement of 19 November 2026</a>.</p>
+<h2 id="method">How this page was made</h2><ul><li>We read the documents linked under each format, some of them in part. “Not found” means that we did not see it, not that it does not exist. We found no official address for the FAB-DIS 2.3 manual, so it is not linked.</li>
+<li>The names of the formats belong to their owners, who neither reviewed nor approved this page.</li>
+<li>Something wrong or out of date? <a href="mailto:openquoteformat@gmail.com?subject=Comparison">Write to us</a>, we will correct it.</li></ul>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

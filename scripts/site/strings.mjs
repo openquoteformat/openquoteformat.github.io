@@ -151,6 +151,7 @@ export default {
   who1_l1: ['Grids, options, rules, eco-contributions', 'Grilles, options, règles, éco-contributions'], who1_l2: ['Test cases that prove the prices', 'Des cas de test qui prouvent les prix'], who1_l3: ['Start from a CC0 example', 'Partir d’un exemple CC0'],
   who2_h: ['Software vendors', 'Éditeurs de logiciels'], who2_tag: ['One reader', 'Un seul lecteur'],
   who2_p: ['Read every supplier’s price list with the same code, and check your own reader against the conformance suite.', 'Lisez le tarif de tous vos fournisseurs avec le même code, et vérifiez votre propre lecteur avec la suite de conformité.'],
+  who2_l4: ['Compare with OFML, BMEcat, ETIM, FAB-DIS', 'Comparer avec FAB-DIS, OFML, ETIM, BMEcat'],
   who2_l1: ['Reference reader and <code>oqf</code> CLI', 'Lecteur de référence et ligne de commande <code>oqf</code>'], who2_l2: ['Conformance suite', 'Suite de conformité'], who2_l3: ['Embeddable viewer and React component', 'Visualiseur intégrable et composant React'],
   who3_h: ['Integrators and AI', 'Intégrateurs et IA'], who3_tag: ['Convert and prove', 'Convertir et prouver'],
   who3_p: ['The format is strict and small enough for a model to write correctly. The agent proposes; the validator and the cases decide.', 'Le format est assez strict et assez compact pour qu’un modèle l’écrive correctement. L’agent propose ; le validateur et les cas tranchent.'],
