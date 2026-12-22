@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabricants : du PDF au configurateur · OpenQuote Format</title>
+<meta name="description" content="Vous avez un tarif en PDF ou en Excel. Voici comment il devient un configurateur : ce que vous fournissez, ce que vous obtenez, et les limites.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/for/manufacturers/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/for/manufacturers/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/for/manufacturers/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/for/manufacturers/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Fabricants : du PDF au configurateur · OpenQuote Format"><meta property="og:description" content="Vous avez un tarif en PDF ou en Excel. Voici comment il devient un configurateur : ce que vous fournissez, ce que vous obtenez, et les limites."><meta property="og:url" content="https://openquoteformat.org/fr/for/manufacturers/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/for/manufacturers/","url":"https://openquoteformat.org/fr/for/manufacturers/","name":"Fabricants : du PDF au configurateur · OpenQuote Format","description":"Vous avez un tarif en PDF ou en Excel. Voici comment il devient un configurateur : ce que vous fournissez, ce que vous obtenez, et les limites.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Fabricants : de votre tarif à un configurateur","item":"https://openquoteformat.org/fr/for/manufacturers/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/for/manufacturers/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/#who">← À qui ça sert</a></p><h1>Fabricants : de votre tarif à un configurateur</h1><p class="lead2">Votre tarif est un PDF ou un tableur. OpenQuote Format est une façon ouverte et gratuite de l’écrire pour qu’un logiciel puisse poser les questions, appliquer vos règles et afficher le prix.</p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Le format est un brouillon de travail : il peut encore changer avant la version 1.0. Aucun bouton ne transforme tout seul un PDF en configurateur : une personne fait la conversion et la vérifie.</span></p>
+<figure class="docfig"><picture><source srcset="/assets/screens/poster-shutter-fr-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp"><img src="/assets/screens/poster-shutter-fr-light.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Un volet roulant en cours de configuration : le dessin, le prix total et les lignes de prix"></picture><figcaption>Le configurateur du projet sur un volet roulant fictif. Fournisseur et prix sont inventés.</figcaption></figure>
+<h2 id="steps">Du PDF au configurateur</h2>
+<ol class="steps"><li><h3>1. Vous rassemblez vos documents</h3><p>Le tarif, la liste des options, les règles, quelques devis déjà émis. Le détail est plus bas.</p></li>
+<li><h3>2. Quelqu’un recopie le tarif dans le format</h3><p>À la main pour un petit tarif, avec l’aide d’un assistant IA, ou par un programme si vos données sont déjà dans un logiciel. Cette étape demande une personne à l’aise avec l’informatique : un collègue ou un prestataire. Le résultat est un dossier de fichiers, appelé « paquet ».</p></li>
+<li><h3>3. Les doutes reviennent vers vous</h3><p>La méthode le demande : aucun prix ni aucune limite n’est inventé. Deux sources qui se contredisent, une règle mal comprise : la question est notée pour que votre bureau technique réponde. Ce qui n’a pas été converti est listé.</p></li>
+<li><h3>4. On compare avec vos devis</h3><p>Chaque devis devient un « cas de test » : une configuration et le prix qu’elle doit donner. Un programme refait le calcul. S’il ne tombe pas sur votre prix, on cherche la cause : la conversion, le devis ou le tarif lui-même.</p></li>
+<li><h3>5. Vous essayez le configurateur</h3><p>Vous ouvrez le paquet dans le visualiseur, la page web du projet qui sert de configurateur. Vous choisissez un produit, des dimensions, des options, et vous lisez le prix.</p></li></ol>
+<p>Les cas de test prouvent ce qu’ils parcourent, pas plus. Un prix qu’aucun cas ne traverse n’est pas prouvé : plus vos devis sont variés, mieux vous savez.</p>
+<h2 id="provide">Ce que vous fournissez</h2>
+<ul class="cards2 four"><li><h3>Le tarif</h3><p>Le PDF ou le catalogue, et le tarif informatique (tableur, export) si vous en avez un. Le second contient souvent des règles que le papier ne dit pas.</p></li>
+<li><h3>Les options et les règles</h3><p>Ce qu’on peut choisir, ce qui est interdit ensemble, les dimensions mini et maxi, les notes de bas de page.</p></li>
+<li><h3>Des devis déjà émis</h3><p>Des configurations réelles avec leur prix. Ils servent de preuve : un prix calculé par celui qui convertit ne prouve rien.</p></li>
+<li><h3>Des réponses</h3><p>Une personne qui connaît les produits, pour les règles qui ne sont écrites nulle part.</p></li></ul>
+<h2 id="get">Ce que vous obtenez</h2>
+<ul class="cards2"><li><h3>Un configurateur</h3><p>Les questions, les règles, le prix détaillé ligne par ligne, à partir de votre fichier. Il peut aussi montrer un dessin en 3D pour les produits qui le décrivent.</p></li>
+<li><h3>Un tarif imprimé</h3><p>Une liste de prix ou une fiche produit peut être tirée du même fichier, après avoir préparé un modèle de mise en page. C’est facultatif. <a href="/fr/print/">L’impression</a>.</p></li>
+<li><h3>Des bons de commande (brouillon 0.3)</h3><p>Votre bon d’atelier, rempli à partir de la commande, une fois ce bon décrit dans le paquet. Ce qui manque reste vide et surligné. C’est facultatif. <a href="/fr/factory/">Le module Usine</a>.</p></li></ul>
+<h2 id="effort">Ce qui rend une conversion courte ou longue</h2>
+<p>Nous ne donnons ni coût ni délai : aucun n’est établi. Le format, lui, est gratuit. Le temps de conversion, et ce qu’un prestataire ou un assistant IA peut facturer, dépendent de votre tarif.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Ce qui rend une conversion courte ou longue"><table><thead><tr><th scope="col" style="white-space:normal"></th><th scope="col" style="white-space:normal">Plutôt court</th><th scope="col" style="white-space:normal">Plutôt long</th></tr></thead><tbody><tr><td>Grilles de prix (tableaux largeur × hauteur)</td><td>Peu de tableaux</td><td>Beaucoup de tableaux</td></tr>
+<tr><td>Options</td><td>Peu d’options, indépendantes</td><td>Beaucoup d’options, ou des produits dans des produits (un store dans une pergola)</td></tr>
+<tr><td>Règles</td><td>Écrites dans le tarif</td><td>En notes de bas de page, ou seulement connues de quelques personnes</td></tr>
+<tr><td>Le PDF</td><td>Texte que l’on peut sélectionner, tableaux réguliers</td><td>Pages scannées, colonnes décalées, cellules fusionnées</td></tr>
+<tr><td>Les preuves</td><td>Des devis déjà émis et variés</td><td>Aucun devis : il faut calculer des exemples à la main</td></tr></tbody></table></div>
+<h2 id="data">Qui garde vos données</h2>
+<ul><li>Le paquet est un dossier de fichiers, chez vous. Vous décidez qui le reçoit.</li>
+<li>Il n’est pas chiffré : la personne qui le reçoit peut lire vos prix.</li>
+<li>Le visualiseur travaille dans le navigateur : le fichier que vous y ouvrez n’est envoyé nulle part.</li>
+<li>Si la conversion passe par un assistant IA, vos documents sont envoyés à son fournisseur. Lisez ses conditions avant.</li>
+<li>Les remises de chaque revendeur ne sont pas dans votre tarif : elles vont dans un fichier à part.</li></ul>
+<h2 id="limits">Ce que le format ne fait pas</h2>
+<ul><li>Ce n’est pas un logiciel de devis ni de facturation. Il décrit des produits et leurs prix.</li>
+<li>Aujourd’hui, les programmes qui le lisent sont ceux du projet.</li>
+<li>Il n’a pas de champ pour un code-barres ni pour le conditionnement.</li>
+<li>Il n’envoie pas de commandes et ne calcule pas la TVA.</li>
+<li>Un fichier contient le tarif d’un seul fournisseur.</li>
+<li>Il peut encore changer avant la version 1.0.</li></ul>
+<p><a href="/fr/guides/comparison/">Vous vendez des articles à référence fixe ? Comparez avec les autres formats</a></p>
+<p class="meta-line">Ne convertissez que votre tarif, ou avec l’accord de son fournisseur. Pour la personne qui fera la conversion : <a href="/fr/guides/converting-existing-tariffs/">le guide de conversion</a>, <a href="/fr/guides/ai-assisted-authoring/">le guide avec un assistant IA</a>.</p>
+<h2 id="next">Pour commencer</h2><p>Changez la largeur ou le moteur de ce volet roulant fictif et regardez le prix. Puis écrivez-nous votre question : ce que vous vendez, la forme de votre tarif, ce qui vous bloque.</p>
+<p class="btns"><a class="btn btn-primary" href="/viewer/#example=showcase&amp;product=rs_comfort&amp;lang=fr">Essayer un exemple fictif</a> <a class="btn" href="mailto:openquoteformat@gmail.com?subject=Fabricant">Nous écrire</a></p>
+<p class="meta-line">N’envoyez pas de tarif confidentiel. <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

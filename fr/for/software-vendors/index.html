@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Éditeurs de logiciels : un importateur · OpenQuote Format</title>
+<meta name="description" content="Implémentez OpenQuote Format une fois : spécification, lecteur de référence, suite de conformité, licences exactes, limites et point de départ.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/for/software-vendors/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/for/software-vendors/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/for/software-vendors/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/for/software-vendors/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Éditeurs de logiciels : un importateur · OpenQuote Format"><meta property="og:description" content="Implémentez OpenQuote Format une fois : spécification, lecteur de référence, suite de conformité, licences exactes, limites et point de départ."><meta property="og:url" content="https://openquoteformat.org/fr/for/software-vendors/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/for/software-vendors/","url":"https://openquoteformat.org/fr/for/software-vendors/","name":"Éditeurs de logiciels : un importateur · OpenQuote Format","description":"Implémentez OpenQuote Format une fois : spécification, lecteur de référence, suite de conformité, licences exactes, limites et point de départ.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Éditeurs : un seul importateur pour les tarifs configurables","item":"https://openquoteformat.org/fr/for/software-vendors/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/for/software-vendors/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/#who">← À qui ça sert</a></p><h1>Éditeurs : un seul importateur pour les tarifs configurables</h1><p class="lead2">Au lieu d’un importateur par fournisseur, écrivez un lecteur : il lit alors tout tarif écrit en OpenQuote Format, grilles, options, règles et produits dans des produits compris.</p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>La version courante, 0.2, est un brouillon de travail, et un brouillon 0.3 est disponible. Le format peut changer avant la 1.0.</span></p>
+<h2 id="tools">Sur quoi vous appuyer</h2>
+<ul class="cards2 four"><li><h3>La spécification</h3><p>Le texte anglais fait foi. Il fixe l’ordre de calcul et les arrondis, pour que deux programmes tombent sur le même centime. Des schémas JSON l’accompagnent. <a href="/fr/specification/">La lire</a>.</p></li>
+<li><h3>Le lecteur de référence</h3><p>En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1, 0.2 et le brouillon 0.3, avec une ligne de commande, <code>oqf</code>. <a href="https://github.com/openquoteformat/tools/tree/main/reader">Code</a>.</p></li>
+<li><h3>La suite de conformité</h3><p>Des fichiers valides à accepter, des fichiers fautifs à refuser, et des cas avec leur prix attendu. Lancez-la sur votre propre lecteur. <a href="https://github.com/openquoteformat/spec/tree/main/conformance">La suite</a>.</p></li>
+<li><h3>Le visualiseur</h3><p>Une page HTML autonome ou un composant React, à intégrer ou à comparer avec vos écrans. <a href="https://github.com/openquoteformat/tools/tree/main/viewer-html">Code</a>.</p></li></ul>
+<figure class="docfig"><img src="/assets/screens/test-cases.webp" width="1200" height="516" loading="lazy" decoding="async" alt="L’onglet des cas de test du visualiseur : 93 cas sur 93 réussis"><figcaption>Le visualiseur rejoue les cas de test d’un exemple fictif (interface en anglais).</figcaption></figure>
+<h2 id="licences">Les licences</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Les licences"><table><thead><tr><th scope="col" style="white-space:normal">Quoi</th><th scope="col" style="white-space:normal">Licence</th></tr></thead><tbody><tr><td>Texte de la spécification, guides, profils, README du dépôt <code>spec</code></td><td>CC BY 4.0</td></tr>
+<tr><td>Schémas, exemples, suite de conformité</td><td>CC0 1.0</td></tr>
+<tr><td>Lecteur, visualiseur et autres outils ; kit de conversion ; moteur 3D</td><td>AGPL-3.0 seule, ou licence commerciale</td></tr></tbody></table></div>
+<ul><li>Vous pouvez écrire votre propre lecteur, écrivain ou convertisseur, ouvert ou fermé, gratuitement. Le mainteneur ne fera valoir aucun droit contre les implémentations conformes (<a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>).</li>
+<li>Pour mettre le code du projet dans un produit ou un service fermé sans les obligations de l’AGPL, il faut une licence commerciale.</li>
+<li>Le nom « OpenQuote Format » et le label « OQF » restent contrôlés : ils servent à dire avec quoi vous êtes compatible, pas à suggérer un parrainage.</li>
+<li>three.js, inclus dans le moteur 3D, est sous licence MIT.</li></ul>
+<h2 id="limits">Les limites</h2>
+<ul><li>La spécification est un brouillon de travail ; le lecteur de référence vient du même projet qu’elle.</li>
+<li>Pas de convertisseur tout prêt depuis ou vers d’autres formats de tarif.</li>
+<li>Hors de la 0.2 : plusieurs fournisseurs dans un paquet, les prix par paliers de quantité d’une ligne, la signature des paquets.</li>
+<li>Pas de champ pour un code-barres (GTIN), une classe ETIM ou le conditionnement.</li></ul>
+<h2 id="start">Par où commencer</h2>
+<p>Essayez le lecteur sur un exemple, avec les deux dépôts côte à côte.</p>
+<pre tabindex="0" style="white-space:pre"><code style="white-space:pre">git clone https://github.com/openquoteformat/spec
+git clone https://github.com/openquoteformat/tools
+cd tools/reader
+node bin/oqf.js validate ../../spec/examples/pergola/tariff.json
+node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples/pergola/cases.json</code></pre>
+<p>Puis, pour écrire le vôtre :</p>
+<ol class="steps"><li><h3>1. Les nombres et les expressions</h3><p>Des décimaux exacts, jamais de virgule flottante binaire.</p></li>
+<li><h3>2. Un produit sans composants</h3><p>Les valeurs par défaut, les choix permis, les lignes de prix, sur l’exemple du volet roulant.</p></li>
+<li><h3>3. Les messages, puis les produits dans des produits</h3><p>Les règles et les limites, puis la pergola et le vélo.</p></li>
+<li><h3>4. La suite de conformité</h3><p>Puis dites à quel niveau vous êtes conforme : 1 pour le calcul des prix, 2 avec les commandes.</p></li></ol>
+<p><a href="/fr/guides/implementing-a-reader/">Guide : écrire un lecteur</a> · <a href="/fr/functions/">Référence des fonctions</a> · <a href="/fr/guides/comparison/">Comparaison avec les autres formats</a></p>
+<h2 id="next">Essayez, puis écrivez</h2><p>Ouvrez un produit fictif, puis regardez son JSON et ses cas de test dans le visualiseur. Une question, un point du texte qui n’est pas clair, une licence commerciale : écrivez-nous.</p>
+<p class="btns"><a class="btn btn-primary" href="/viewer/#example=showcase&amp;product=pg_bio&amp;lang=fr">Essayer un exemple fictif</a> <a class="btn" href="mailto:openquoteformat@gmail.com?subject=%C3%89diteur%20de%20logiciel">Nous écrire</a></p>
+<p class="meta-line">N’envoyez pas de tarif confidentiel. <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

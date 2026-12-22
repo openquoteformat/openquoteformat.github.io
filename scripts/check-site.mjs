@@ -58,7 +58,7 @@ for (const f of pages.filter(notViewer)) {
 }
 
 // ---- 2. English / French parity (documentation pages) ----
-const DOC = /^(spec|print|factory|functions|guides)(\/|$)/;
+const DOC = /^(spec|print|factory|functions|guides|for|news)(\/|$)/;
 const en = new Set(pages.map(rel).filter((r) => DOC.test(r)));
 const fr = new Set(pages.map(rel).filter((r) => r.startsWith('fr/') && DOC.test(r.slice(3))).map((r) => r.slice(3)));
 for (const r of en) if (!fr.has(r)) bad(`no French twin for ${r}`);

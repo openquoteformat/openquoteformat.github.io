@@ -5,6 +5,7 @@ import { ctx, esc, page, emit, w, plain } from './common.mjs';
 import { loadMarkdownIt, renderMarkdown } from './markdown.mjs';
 import { GUIDES, makeRoute } from './routes.mjs';
 import { COMPARISON } from './comparison.mjs';
+import { TARIFF_GUIDES } from './tariff-guides.mjs';
 
 const T = {
   h1: ['Guides', 'Guides'],
@@ -15,6 +16,7 @@ const T = {
   new: ['new in 0.2', 'nouveau en 0.2'], on_gh: ['Source on GitHub', 'Source sur GitHub'], all: ['All guides', 'Tous les guides'],
 };
 const t = (k, L) => T[k][L.i];
+const card = (L, route, title, desc) => `<li><h3><a href="${L.base}${route}">${esc(title)}</a></h3><p>${esc(desc)}</p></li>`;
 const SETS = [['g_print', ['print-your-tariff', 'write-a-print-model', 'implementing-a-print-renderer']], ['g_factory', ['order-forms']], ['g_core', ['overview', 'implementing-a-reader', 'converting-existing-tariffs', 'ai-assisted-authoring', 'ai-brief']]];
 // what search results show for each guide (also the text of its card): written here, because the first paragraph of a guide is too long for that.
 // `title` only when it differs from the heading of the guide.
@@ -63,7 +65,7 @@ export function buildGuides() {
       const main = r.html.replace('</h1>', `</h1>\n<p class="meta-line"><a href="${GH}/blob/main/guides/${g}${L.code === 'fr' ? '.fr' : ''}.md">${esc(t('on_gh', L))}</a></p>`);
       emit(L, `/guides/${g}/`, page({ L, route: `/guides/${g}/`, nav: 'guides', title: META[g].title?.[L.i] ?? r.title, h1: r.title, desc: META[g].desc[L.i], toc, main, altMap, crumbs: [[t('h1', L), `${L.base}/guides/`]] }));
     }
-    const sets = SETS.map(([k, list]) => `<h2>${esc(t(k, L))}</h2><ul class="cards2">${list.map((g) => { const r = rendered[`${L.code}/${g}`]; return r ? `<li><h3><a href="${L.base}/guides/${g}/">${esc(r.title)}</a></h3><p>${esc(META[g].desc[L.i])}</p></li>` : ''; }).join('')}${k === 'g_core' ? `<li><h3><a href="${L.base}${COMPARISON.route}">${esc(COMPARISON.title[L.i])}</a></h3><p>${esc(COMPARISON.desc[L.i])}</p></li>` : ''}</ul>`).join('');
+    const sets = SETS.map(([k, list]) => `<h2>${esc(t(k, L))}</h2><ul class="cards2">${list.map((g) => { const r = rendered[`${L.code}/${g}`]; return r ? `<li><h3><a href="${L.base}/guides/${g}/">${esc(r.title)}</a></h3><p>${esc(META[g].desc[L.i])}</p></li>` : ''; }).join('')}${k === 'g_core' ? card(L, COMPARISON.route, COMPARISON.title[L.i], COMPARISON.desc[L.i]) + TARIFF_GUIDES.map((g) => card(L, g.route, g.h1[L.i], g.desc[L.i])).join('') : ''}</ul>`).join('');
     emit(L, '/guides/', page({ L, route: '/guides/', nav: 'guides', title: t('title', L), h1: t('h1', L), desc: t('desc', L), kind: 'website', main: `<h1>${esc(t('h1', L))}</h1><p class="lead2">${esc(t('lead', L))}</p>${sets}` }));
   }
   return { problems, guides: GUIDES.length };

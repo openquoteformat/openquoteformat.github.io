@@ -284,6 +284,21 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
   </div>
 </section>
 
+<section id="latest">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">News</p>
+      <h2>Latest news</h2>
+    </div>
+    <div class="latest">
+      <article class="nw"><img src="/assets/news/comparatif-en.webp" alt="A list of seven formats with what each one is made for: FAB-DIS, ETIM xChange, BMEcat, OFML, IDM, .cto and OpenQuote Format." loading="lazy" decoding="async"><div class="txt"><time datetime="2026-12-22">22 December 2026</time><h3><a href="/news/#comparison-page">A comparison with the other formats</a></h3></div></article>
+      <article class="nw"><img src="/assets/news/bons-de-commande-en.webp" alt="A workshop order form for windows, filled from an order. A magnifier shows the boxes still to complete, in yellow. Fictitious example, 0.3 draft." loading="lazy" decoding="async"><div class="txt"><time datetime="2026-12-18">18 December 2026</time><h3><a href="/news/#draft-0-3">Draft 0.3 available: workshop order forms</a></h3></div></article>
+      <article class="nw"><img src="/specification/0.2/assets/package-tree.svg" alt="The files of a package: manifest.json, tariff.json and the optional print folder with its models, shared blocks and images." loading="lazy" decoding="async"><div class="txt"><time datetime="2026-12-18">18 December 2026</time><h3><a href="/news/#draft-0-2">Draft 0.2: an optional print module</a></h3></div></article>
+    </div>
+    <div class="btns"><a class="btn" href="/news/">All news</a></div>
+  </div>
+</section>
+
 <section id="examples" class="band">
   <div class="wrap">
     <div class="head">
@@ -574,12 +589,13 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
     </div>
     <div class="cols3">
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-factory"/></svg><h3>Manufacturers</h3><p class="tagline">Publish once</p><p>Describe your price list one time. Every software that reads OQF computes the same price, the same options and the same messages.</p>
-        <ul><li>Grids, options, rules, eco-contributions</li><li>Test cases that prove the prices</li><li><a href="https://github.com/openquoteformat/spec/tree/main/examples">Start from a CC0 example</a></li></ul></article>
+        <ul><li>Grids, options, rules, eco-contributions</li><li>Test cases that prove the prices</li><li><a href="https://github.com/openquoteformat/spec/tree/main/examples">Start from a CC0 example</a></li><li><a href="/for/manufacturers/">From your PDF to a configurator</a></li></ul></article>
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>Software vendors</h3><p class="tagline">One reader</p><p>Read every supplier’s price list with the same code, and check your own reader against the conformance suite.</p>
-        <ul><li><a href="https://github.com/openquoteformat/tools">Reference reader and <code>oqf</code> CLI</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">Conformance suite</a></li><li><a href="/viewer/">Embeddable viewer and React component</a></li><li><a href="/guides/comparison/">Compare with OFML, BMEcat, ETIM, FAB-DIS</a></li></ul></article>
+        <ul><li><a href="https://github.com/openquoteformat/tools">Reference reader and <code>oqf</code> CLI</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">Conformance suite</a></li><li><a href="/viewer/">Embeddable viewer and React component</a></li><li><a href="/guides/comparison/">Compare with OFML, BMEcat, ETIM, FAB-DIS</a></li><li><a href="/for/software-vendors/">The page for software vendors</a></li></ul></article>
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><h3>Integrators and AI</h3><p class="tagline">Convert and prove</p><p>The format is strict and small enough for a model to write correctly. The agent proposes; the validator and the cases decide.</p>
         <ul><li><a href="/guides/ai-brief/">The AI brief</a></li><li><a href="https://github.com/openquoteformat/agent-kit">The conversion kit (agent kit)</a></li><li><a href="/guides/ai-assisted-authoring/">AI-assisted authoring guide</a></li></ul></article>
     </div>
+    <p>Do you sell the products of several suppliers? <a href="/for/dealers/">The page for dealers</a></p>
   </div>
 </section>
 
@@ -722,8 +738,10 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
       <li>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
       <li>Tools, agent kit, 3D engine: AGPL-3.0 or commercial</li>
       <li><a href="/specification/0.2/">Specification 0.2</a> · <a href="/print/gallery/">Print</a> · <a href="/functions/">Functions</a> · <a href="/guides/">Guides</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/agreements/">Supplier agreements</a></li>
       <li><a href="/dealer-conditions/">Dealer conditions</a></li>
+      <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
       <li><a href="https://github.com/openquoteformat">GitHub</a></li>
       <li><a rel="me" href="https://mastodon.social/@openquoteformat">Mastodon</a></li>
       <li><a rel="me" href="https://bsky.app/profile/openquoteformat.org">Bluesky</a></li>

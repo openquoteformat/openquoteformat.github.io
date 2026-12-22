@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarif Excel en JSON, pas à pas · OpenQuote Format</title>
+<meta name="description" content="Une grille largeur × hauteur et trois options dans un tableur, le fichier JSON OpenQuote Format obtenu, et la vraie sortie du contrôle.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/excel-to-json/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/excel-to-json/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/excel-to-json/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/excel-to-json/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Tarif Excel en JSON, pas à pas · OpenQuote Format"><meta property="og:description" content="Une grille largeur × hauteur et trois options dans un tableur, le fichier JSON OpenQuote Format obtenu, et la vraie sortie du contrôle."><meta property="og:url" content="https://openquoteformat.org/fr/guides/excel-to-json/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/excel-to-json/","url":"https://openquoteformat.org/fr/guides/excel-to-json/","name":"Tarif Excel en JSON, pas à pas · OpenQuote Format","description":"Une grille largeur × hauteur et trois options dans un tableur, le fichier JSON OpenQuote Format obtenu, et la vraie sortie du contrôle.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"D’un tarif Excel à un fichier JSON","item":"https://openquoteformat.org/fr/guides/excel-to-json/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/excel-to-json/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/guides/">← Tous les guides</a></p><h1>D’un tarif Excel à un fichier JSON</h1>
+<p class="lead2">Un tarif dans un tableur : une grille largeur × hauteur et trois options. Voici le fichier obtenu, puis le contrôle qui compare ses prix à ceux du tableur.</p>
+<h2 id="sheet">1. Le tableur</h2>
+<p>Première feuille : le prix du volet, hors taxes, en euros. Cotes en millimètres.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Feuille de la grille de prix"><table><thead><tr><th scope="col"></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">1</th><td>Hauteur \ Largeur</td><td>800</td><td>1 200</td><td>1 600</td><td>2 000</td></tr>
+<tr><th scope="row" style="white-space:normal">2</th><td>1 000</td><td>150,00</td><td>172,00</td><td>198,00</td><td>226,00</td></tr>
+<tr><th scope="row" style="white-space:normal">3</th><td>1 500</td><td>171,00</td><td>199,00</td><td>231,00</td><td>266,00</td></tr>
+<tr><th scope="row" style="white-space:normal">4</th><td>2 000</td><td>194,00</td><td>228,00</td><td>267,00</td><td>309,00</td></tr></tbody></table></div>
+<p>Seconde feuille : la manœuvre du volet.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Feuille des options"><table><thead><tr><th scope="col"></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">1</th><td>Manœuvre</td><td>Supplément</td></tr>
+<tr><th scope="row" style="white-space:normal">2</th><td>Sangle</td><td>compris</td></tr>
+<tr><th scope="row" style="white-space:normal">3</th><td>Treuil et manivelle</td><td>45,00</td></tr>
+<tr><th scope="row" style="white-space:normal">4</th><td>Moteur filaire</td><td>129,00</td></tr>
+<tr><th scope="row" style="white-space:normal">5</th><td>Moteur radio</td><td>189,00</td></tr></tbody></table></div>
+<h2 id="decide">2. Ce que le tableur ne dit pas</h2>
+<p>Demandez à la personne responsable du tarif avant de saisir.</p>
+<ul>
+<li>Quel prix entre deux cotes ? Ici : la cote immédiatement supérieure (<code>"lookup": "ceil"</code>).</li>
+<li>Que veut dire une case vide ? En général « non réalisable » : écrivez <code>null</code>, jamais 0.</li>
+<li>Quelles sont les cotes minimale et maximale ? Ici 400 mm, et la dernière cote de la grille.</li>
+</ul>
+<h2 id="file">3. Le fichier</h2>
+<p>Voici le tarif entier, enregistré sous le nom <code>shutter.json</code>. Les montants sont des textes avec un point décimal, comme <code>"199.00"</code>.</p>
+<pre tabindex="0"><code>{
+  &quot;oqf&quot;: &quot;0.2&quot;,
+  &quot;tariff&quot;: {
+    &quot;id&quot;: &quot;demo_guide&quot;,
+    &quot;version&quot;: &quot;2026.1&quot;,
+    &quot;label&quot;: &quot;Volet de démonstration (fictif)&quot;,
+    &quot;currency&quot;: &quot;EUR&quot;,
+    &quot;defaultLanguage&quot;: &quot;fr&quot;,
+    &quot;defaultDiscountCode&quot;: &quot;shutter&quot;
+  },
+  &quot;supplier&quot;: { &quot;id&quot;: &quot;demo&quot;, &quot;name&quot;: &quot;Volets Démo (fictif)&quot; },
+  &quot;discountCodes&quot;: [{ &quot;id&quot;: &quot;shutter&quot;, &quot;label&quot;: &quot;Volets roulants&quot; }],
+  &quot;products&quot;: {
+    &quot;vr_alu37&quot;: {
+      &quot;label&quot;: &quot;Volet roulant, lames de 37 mm&quot;,
+      &quot;properties&quot;: [
+        {
+          &quot;id&quot;: &quot;width&quot;,
+          &quot;type&quot;: &quot;number&quot;,
+          &quot;label&quot;: &quot;Largeur&quot;,
+          &quot;unit&quot;: &quot;MMT&quot;,
+          &quot;min&quot;: 400,
+          &quot;max&quot;: 2000,
+          &quot;required&quot;: true
+        },
+        {
+          &quot;id&quot;: &quot;height&quot;,
+          &quot;type&quot;: &quot;number&quot;,
+          &quot;label&quot;: &quot;Hauteur&quot;,
+          &quot;unit&quot;: &quot;MMT&quot;,
+          &quot;min&quot;: 400,
+          &quot;max&quot;: 2000,
+          &quot;required&quot;: true
+        },
+        {
+          &quot;id&quot;: &quot;operation&quot;,
+          &quot;type&quot;: &quot;choice&quot;,
+          &quot;label&quot;: &quot;Manœuvre&quot;,
+          &quot;required&quot;: true,
+          &quot;default&quot;: &quot;strap&quot;,
+          &quot;values&quot;: [
+            { &quot;id&quot;: &quot;strap&quot;, &quot;label&quot;: &quot;Sangle&quot; },
+            {
+              &quot;id&quot;: &quot;crank&quot;,
+              &quot;label&quot;: &quot;Treuil et manivelle&quot;,
+              &quot;price&quot;: &quot;45.00&quot;
+            },
+            { &quot;id&quot;: &quot;wired&quot;, &quot;label&quot;: &quot;Moteur filaire&quot;, &quot;price&quot;: &quot;129.00&quot; },
+            { &quot;id&quot;: &quot;radio&quot;, &quot;label&quot;: &quot;Moteur radio&quot;, &quot;price&quot;: &quot;189.00&quot; }
+          ]
+        }
+      ],
+      &quot;lines&quot;: [
+        {
+          &quot;id&quot;: &quot;base&quot;,
+          &quot;kind&quot;: &quot;base&quot;,
+          &quot;label&quot;: &quot;Volet roulant&quot;,
+          &quot;price&quot;: { &quot;grid&quot;: &quot;base&quot;, &quot;at&quot;: [&quot;height&quot;, &quot;width&quot;] }
+        }
+      ]
+    }
+  },
+  &quot;tables&quot;: {
+    &quot;base&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [
+        { &quot;id&quot;: &quot;height&quot;, &quot;values&quot;: [1000, 1500, 2000], &quot;lookup&quot;: &quot;ceil&quot; },
+        { &quot;id&quot;: &quot;width&quot;, &quot;values&quot;: [800, 1200, 1600, 2000], &quot;lookup&quot;: &quot;ceil&quot; }
+      ],
+      &quot;values&quot;: [
+        [&quot;150.00&quot;, &quot;172.00&quot;, &quot;198.00&quot;, &quot;226.00&quot;],
+        [&quot;171.00&quot;, &quot;199.00&quot;, &quot;231.00&quot;, &quot;266.00&quot;],
+        [&quot;194.00&quot;, &quot;228.00&quot;, &quot;267.00&quot;, &quot;309.00&quot;]
+      ]
+    }
+  }
+}</code></pre>
+<div class="tbl" tabindex="0" role="region" aria-label="Du tableur au fichier"><table><thead><tr><th scope="col">Dans le tableur</th><th scope="col">Dans le fichier</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">En-têtes de lignes et de colonnes</th><td>Les valeurs des deux axes d’une grille</td></tr>
+<tr><th scope="row" style="white-space:normal">Les cases de la grille</th><td>values : une liste par hauteur, un montant par largeur</td></tr>
+<tr><th scope="row" style="white-space:normal">Une option et son supplément</th><td>Une valeur d’une propriété à choix, avec son prix</td></tr>
+<tr><th scope="row" style="white-space:normal">« Le prix est la case plus l’option »</th><td>Une ligne de base qui lit la grille ; chaque choix chiffré ajoute sa ligne</td></tr></tbody></table></div>
+<h2 id="cases">4. Quelques prix calculés à la main</h2>
+<p>Lisez-les dans le tableur, pas dans le fichier. Pour 1 200 × 1 400 mm avec le moteur radio : 1 400 est entre 1 000 et 1 500, donc la ligne 1 500 ; la case vaut 199,00 ; ajoutez 189,00 ; le prix est 388,00. Enregistrez-les dans <code>cases.json</code>.</p>
+<pre tabindex="0"><code>{
+  &quot;oqf&quot;: &quot;0.2&quot;,
+  &quot;cases&quot;: [
+    {
+      &quot;id&quot;: &quot;radio-1200x1400&quot;,
+      &quot;input&quot;: {
+        &quot;product&quot;: &quot;vr_alu37&quot;,
+        &quot;values&quot;: { &quot;width&quot;: 1200, &quot;height&quot;: 1400, &quot;operation&quot;: &quot;radio&quot; }
+      },
+      &quot;expect&quot;: { &quot;status&quot;: &quot;ok&quot;, &quot;total&quot;: &quot;388.00&quot; }
+    },
+    {
+      &quot;id&quot;: &quot;crank-800x1000&quot;,
+      &quot;input&quot;: {
+        &quot;product&quot;: &quot;vr_alu37&quot;,
+        &quot;values&quot;: { &quot;width&quot;: 800, &quot;height&quot;: 1000, &quot;operation&quot;: &quot;crank&quot; }
+      },
+      &quot;expect&quot;: { &quot;status&quot;: &quot;ok&quot;, &quot;total&quot;: &quot;195.00&quot; }
+    },
+    {
+      &quot;id&quot;: &quot;strap-2000x2000&quot;,
+      &quot;input&quot;: {
+        &quot;product&quot;: &quot;vr_alu37&quot;,
+        &quot;values&quot;: { &quot;width&quot;: 2000, &quot;height&quot;: 2000, &quot;operation&quot;: &quot;strap&quot; }
+      },
+      &quot;expect&quot;: { &quot;status&quot;: &quot;ok&quot;, &quot;total&quot;: &quot;309.00&quot; }
+    }
+  ]
+}</code></pre>
+<h2 id="check">5. Le contrôle</h2>
+<p>Les commandes sont celles du <a href="https://github.com/openquoteformat/tools/tree/main/reader">lecteur de référence</a>, dont les messages sont en anglais (Node 22 ou plus récent, rien à installer), lancées depuis son dossier où les fichiers sont enregistrés. La sortie ci-dessous est celle obtenue à la construction de cette page.</p>
+<pre tabindex="0"><code>$ node bin/oqf.js validate shutter.json
+valid (0 warning(s))
+
+$ node bin/oqf.js test shutter.json cases.json
+cases.json
+  PASS radio-1200x1400
+  PASS crank-800x1000
+  PASS strap-2000x2000
+3 passed, 0 failed</code></pre>
+<p>Le même fichier avec une case mal saisie, 189,00 au lieu de 199,00. Le contrôle nomme le cas et l’écart.</p>
+<pre tabindex="0"><code>$ node bin/oqf.js test shutter.json cases.json
+cases.json
+  FAIL radio-1200x1400
+    total
+      expected: &quot;388.00&quot;
+      obtained: &quot;378.00&quot;
+  PASS crank-800x1000
+  PASS strap-2000x2000
+2 passed, 1 failed</code></pre>
+<p>Trois cas ne vérifient pas toutes les cases. Pour un vrai tarif, prenez des cas dans plusieurs lignes, colonnes et options, tirés de devis existants si vous en avez.</p>
+<h2 id="price">6. Le prix, ligne par ligne</h2>
+<p>Ce que le lecteur calcule pour 1 200 × 1 400 mm avec le moteur radio.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Lignes de prix"><table><thead><tr><th scope="col">Ligne</th><th scope="col">Montant</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">Volet roulant</th><td>199,00 €</td></tr>
+<tr><th scope="row" style="white-space:normal">Manœuvre : Moteur radio</th><td>189,00 €</td></tr>
+<tr><th scope="row" style="white-space:normal">Total</th><td>388,00 €</td></tr></tbody></table></div>
+<h2 id="next">Pour continuer</h2>
+<ul>
+<li><a href="/fr/guides/price-grid/">La grille de prix largeur × hauteur</a> : entre deux cotes, cases vides, erreurs de lecture</li>
+<li><a href="/fr/guides/converting-existing-tariffs/">Convertir un tarif existant</a> : les tarifs plus grands, et comment prouver le résultat</li>
+</ul>
+<p><a href="/viewer/#example=roller-shutter&amp;product=vr_alu37&amp;v.width=1200&amp;v.height=1400&amp;v.operation=radio&amp;ui=fr&amp;lang=fr">Configurer le volet d’exemple (1 200 × 1 400 mm, moteur radio) →</a><br>L’exemple complet a plus d’options et de règles que cette page, et affiche une éco-contribution à part du total.</p>
+<p class="meta-line">Fournisseur et prix sont fictifs. OpenQuote Format 0.2 est un brouillon de travail : le format peut changer avant la 1.0.</p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

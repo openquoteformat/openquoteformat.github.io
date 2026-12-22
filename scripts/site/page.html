@@ -234,6 +234,8 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
   </div>
 </section>
 
+{{LATEST}}
+
 <section id="examples" class="band">
   <div class="wrap">
     <div class="head">
@@ -274,12 +276,13 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
     </div>
     <div class="cols3">
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-factory"/></svg><h3>{{who1_h}}</h3><p class="tagline">{{who1_tag}}</p><p>{{who1_p}}</p>
-        <ul><li>{{who1_l1}}</li><li>{{who1_l2}}</li><li><a href="https://github.com/openquoteformat/spec/tree/main/examples">{{who1_l3}}</a></li></ul></article>
+        <ul><li>{{who1_l1}}</li><li>{{who1_l2}}</li><li><a href="https://github.com/openquoteformat/spec/tree/main/examples">{{who1_l3}}</a></li><li><a href="{{L.base}}/for/manufacturers/">{{who1_l4}}</a></li></ul></article>
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>{{who2_h}}</h3><p class="tagline">{{who2_tag}}</p><p>{{who2_p}}</p>
-        <ul><li><a href="https://github.com/openquoteformat/tools">{{who2_l1}}</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">{{who2_l2}}</a></li><li><a href="/viewer/">{{who2_l3}}</a></li><li><a href="{{L.base}}/guides/comparison/">{{who2_l4}}</a></li></ul></article>
+        <ul><li><a href="https://github.com/openquoteformat/tools">{{who2_l1}}</a></li><li><a href="https://github.com/openquoteformat/spec/tree/main/conformance">{{who2_l2}}</a></li><li><a href="/viewer/">{{who2_l3}}</a></li><li><a href="{{L.base}}/guides/comparison/">{{who2_l4}}</a></li><li><a href="{{L.base}}/for/software-vendors/">{{who2_l5}}</a></li></ul></article>
       <article class="who"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><h3>{{who3_h}}</h3><p class="tagline">{{who3_tag}}</p><p>{{who3_p}}</p>
         <ul><li><a href="{{L.base}}/guides/ai-brief/">{{who3_l1}}</a></li><li><a href="https://github.com/openquoteformat/agent-kit">{{who3_l2}}</a></li><li><a href="{{L.base}}/guides/ai-assisted-authoring/">{{who3_l3}}</a></li></ul></article>
     </div>
+    <p>{{who_dealers}} <a href="{{L.base}}/for/dealers/">{{who_dealers_a}}</a></p>
   </div>
 </section>
 
@@ -414,8 +417,10 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
       <li>{{foot_spec}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
       <li>{{foot_code}}</li>
       <li><a href="{{L.base}}/specification/0.2/">{{foot_spec02}}</a> · <a href="{{L.base}}/print/gallery/">{{nav_print}}</a> · <a href="{{L.base}}/functions/">{{nav_functions}}</a> · <a href="{{L.base}}/guides/">{{nav_guides}}</a></li>
+      <li><a href="{{L.base}}/news/">{{foot_news}}</a></li>
       <li>{{foot_agr}}</li>
       <li>{{foot_dc}}</li>
+      <li>{{foot_for}} <a href="{{L.base}}/for/manufacturers/">{{foot_manu}}</a> · <a href="{{L.base}}/for/dealers/">{{foot_deal}}</a> · <a href="{{L.base}}/for/software-vendors/">{{foot_soft}}</a></li>
       <li><a href="https://github.com/openquoteformat">GitHub</a></li>
       <li><a rel="me" href="https://mastodon.social/@openquoteformat">Mastodon</a></li>
       <li><a rel="me" href="https://bsky.app/profile/openquoteformat.org">Bluesky</a></li>

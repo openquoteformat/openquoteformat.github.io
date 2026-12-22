@@ -32,6 +32,8 @@ export const W = {
   foot_spec: ['Specification and examples under', 'Spécification et exemples sous licence'],
   foot_code: ['Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.', 'Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.'],
   foot_contact: ['Contact', 'Contact'],
+  foot_for: ['For:', 'Pour les :'], foot_manu: ['manufacturers', 'fabricants'], foot_deal: ['dealers', 'revendeurs'], foot_soft: ['software vendors', 'éditeurs de logiciels'],
+  foot_news: ['News', 'Actualités'],
   toc: ['On this page', 'Sur cette page'], parts: ['Parts', 'Parties'],
   prev: ['Previous', 'Précédent'], next: ['Next', 'Suivant'],
   v_current: ['0.2 · current working draft', '0.2 · brouillon de travail courant'],
@@ -63,7 +65,7 @@ export const urlOf = (L, route) => `${L.base}${route}`;
  * A full page. `route` is the English route ('/specification/0.2/part-3/'); the French page lives at '/fr' + route.
  * @param {object} o  L, route, title, desc, nav ('spec'|'print'|…), main (HTML of the content), toc (HTML of the side column), banner (HTML),
  *                    wide (no side column), altMap (heading id of this page -> id on the other language page), ld (extra JSON-LD nodes),
- *                    og (image path), scripts ([src]), kind ('article'|'website'), noindex,
+ *                    head (extra tags), og (image path), scripts ([src]), kind ('article'|'website'), noindex,
  *                    canonical (address of the page this one repeats: no language versions are announced then)
  */
 export function page(o) {
@@ -93,7 +95,7 @@ ${o.canonical ? '' : `<link rel="alternate" hreflang="${L.code}" href="${url}"><
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${o.canonical ?? url}">
 <meta property="og:image" content="${ORIGIN}${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="${o.noindex ? 'noindex' : 'index,follow,max-image-preview:large'}">
-${ctx.HEAD_ICONS}
+${ctx.HEAD_ICONS}${o.head ? `\n${o.head}` : ''}
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
@@ -119,6 +121,8 @@ ${o.main}
   <ul>
     <li>${esc(w('foot_spec', L))} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>${esc(w('foot_code', L))}</li>
+    <li>${esc(w('foot_for', L))} <a href="${L.base}/for/manufacturers/">${esc(w('foot_manu', L))}</a> · <a href="${L.base}/for/dealers/">${esc(w('foot_deal', L))}</a> · <a href="${L.base}/for/software-vendors/">${esc(w('foot_soft', L))}</a></li>
+    <li><a href="${L.base}/news/">${esc(w('foot_news', L))}</a></li>
     <li><a href="https://github.com/openquoteformat">GitHub</a></li>
     <li><a href="mailto:openquoteformat@gmail.com">${esc(w('foot_contact', L))}</a></li>
   </ul>

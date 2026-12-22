@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manufacturers: PDF to configurator · OpenQuote Format</title>
+<meta name="description" content="You have a price list in PDF or Excel. See how it becomes a configurator, what you provide, what you get, and what the format does not do.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/for/manufacturers/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/for/manufacturers/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/for/manufacturers/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/for/manufacturers/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Manufacturers: PDF to configurator · OpenQuote Format"><meta property="og:description" content="You have a price list in PDF or Excel. See how it becomes a configurator, what you provide, what you get, and what the format does not do."><meta property="og:url" content="https://openquoteformat.org/for/manufacturers/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/for/manufacturers/","url":"https://openquoteformat.org/for/manufacturers/","name":"Manufacturers: PDF to configurator · OpenQuote Format","description":"You have a price list in PDF or Excel. See how it becomes a configurator, what you provide, what you get, and what the format does not do.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Manufacturers: from your price list to a configurator","item":"https://openquoteformat.org/for/manufacturers/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/for/manufacturers/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/#who">← Who it is for</a></p><h1>Manufacturers: from your price list to a configurator</h1><p class="lead2">Your price list is a PDF or a spreadsheet. OpenQuote Format is a free, open way of writing it down so that a program can ask the questions, apply your rules and show the price.</p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>The format is a working draft: it can still change before version 1.0. There is no button that turns a PDF into a configurator by itself: a person does the conversion and checks it.</span></p>
+<figure class="docfig"><picture><source srcset="/assets/screens/poster-shutter-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp"><img src="/assets/screens/poster-shutter-light.webp" width="1200" height="800" loading="lazy" decoding="async" alt="A roller shutter being configured: the drawing, the total price and the price lines"></picture><figcaption>The configurator of the project on a fictitious roller shutter. Supplier and prices are invented.</figcaption></figure>
+<h2 id="steps">From the PDF to the configurator</h2>
+<ol class="steps"><li><h3>1. You gather your documents</h3><p>The price list, the options, the rules, a few quotes already issued. Details below.</p></li>
+<li><h3>2. Someone writes the price list in the format</h3><p>By hand for a small price list, with the help of an AI assistant, or by a program if your data is already in a system. This step needs a person who is at ease with computers: a colleague or a contractor. The result is a folder of files, called a “package”.</p></li>
+<li><h3>3. The doubts come back to you</h3><p>The method asks for it: no price and no limit is made up. Two sources that disagree, a rule that is not clear: the question is written down for your technical office. What was not converted is listed.</p></li>
+<li><h3>4. It is compared with your quotes</h3><p>Each quote becomes a “test case”: a configuration and the price it must give. A program computes it again. If it does not reach your price, the cause is looked for: the conversion, the quote or the price list itself.</p></li>
+<li><h3>5. You try the configurator</h3><p>You open the package in the viewer, the web page of the project that works as a configurator. You pick a product, sizes and options, and read the price.</p></li></ol>
+<p>What the test cases prove is what they cover. A price that no case goes through has not been proven: the more varied your quotes, the more you know.</p>
+<h2 id="provide">What you provide</h2>
+<ul class="cards2 four"><li><h3>The price list</h3><p>The PDF or catalogue, and the computer version (spreadsheet, export) if you have one. The second often holds rules that the paper does not state.</p></li>
+<li><h3>Options and rules</h3><p>What can be chosen, what cannot go together, the smallest and largest sizes, the footnotes.</p></li>
+<li><h3>Quotes already issued</h3><p>Real configurations with their price. They are the proof: a price computed by the person who converts proves nothing.</p></li>
+<li><h3>Answers</h3><p>Someone who knows the products, for the rules that are written nowhere.</p></li></ul>
+<h2 id="get">What you get</h2>
+<ul class="cards2"><li><h3>A configurator</h3><p>The questions, the rules, the price line by line, all from your file. It can also show a 3D drawing for the products that describe one.</p></li>
+<li><h3>A printed price list</h3><p>A price list or a product sheet can be made from the same file, once a page model has been prepared. This is optional. <a href="/print/">Printing</a>.</p></li>
+<li><h3>Order forms (draft 0.3)</h3><p>Your workshop form, filled from the order, once the form has been described in the package. What is missing stays empty and highlighted. This is optional. <a href="/factory/">The Factory module</a>.</p></li></ul>
+<h2 id="effort">What makes a conversion short or long</h2>
+<p>We give no price and no duration: none is established. The format itself is free. The time spent converting, and what a contractor or an AI assistant may charge, depend on your price list.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="What makes a conversion short or long"><table><thead><tr><th scope="col" style="white-space:normal"></th><th scope="col" style="white-space:normal">Rather short</th><th scope="col" style="white-space:normal">Rather long</th></tr></thead><tbody><tr><td>Price grids (width × height tables)</td><td>Few tables</td><td>Many tables</td></tr>
+<tr><td>Options</td><td>Few options, independent</td><td>Many options, or products inside products (a screen in a pergola)</td></tr>
+<tr><td>Rules</td><td>Written in the price list</td><td>In footnotes, or known only by a few people</td></tr>
+<tr><td>The PDF</td><td>Text that can be selected, regular tables</td><td>Scanned pages, shifted columns, merged cells</td></tr>
+<tr><td>Proof</td><td>Varied quotes already issued</td><td>No quote: examples have to be computed by hand</td></tr></tbody></table></div>
+<h2 id="data">Who keeps your data</h2>
+<ul><li>The package is a folder of files, on your side. You decide who receives it.</li>
+<li>It is not encrypted: whoever receives it can read your prices.</li>
+<li>The viewer works in your browser: a file you open in it is not sent anywhere.</li>
+<li>If the conversion uses an AI assistant, your documents are sent to its provider. Read its terms first.</li>
+<li>The discounts of each dealer are not in your price list: they go in a separate file.</li></ul>
+<h2 id="limits">What the format does not do</h2>
+<ul><li>It is not quoting or invoicing software. It describes products and their prices.</li>
+<li>Today, the programs that read it are those of the project.</li>
+<li>It has no field for a barcode or for packaging.</li>
+<li>It sends no order and computes no VAT.</li>
+<li>One file holds the price list of one supplier.</li>
+<li>It can still change before version 1.0.</li></ul>
+<p><a href="/guides/comparison/">Selling fixed references? Compare with the other formats</a></p>
+<p class="meta-line">Convert only your own price list, or one whose supplier has agreed. To hand this over to the person who will convert: <a href="/guides/converting-existing-tariffs/">the conversion guide</a>, <a href="/guides/ai-assisted-authoring/">the guide with an AI assistant</a>.</p>
+<h2 id="next">Start</h2><p>Change the width or the motor of this fictitious roller shutter and watch the price. Then write to us with your question: what you sell, the form of your price list, what blocks you.</p>
+<p class="btns"><a class="btn btn-primary" href="/viewer/#example=showcase&amp;product=rs_comfort">Try a fictitious example</a> <a class="btn" href="mailto:openquoteformat@gmail.com?subject=Manufacturer">Write to us</a></p>
+<p class="meta-line">Do not send a confidential price list. <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

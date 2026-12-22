@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealers: your suppliers, your discounts · OpenQuote Format</title>
+<meta name="description" content="One way to read supplier price lists, your discounts in a file of their own, dated promotions, restrictions. A free, open format, still a draft.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/for/dealers/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/for/dealers/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/for/dealers/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/for/dealers/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dealers: your suppliers, your discounts · OpenQuote Format"><meta property="og:description" content="One way to read supplier price lists, your discounts in a file of their own, dated promotions, restrictions. A free, open format, still a draft."><meta property="og:url" content="https://openquoteformat.org/for/dealers/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/for/dealers/","url":"https://openquoteformat.org/for/dealers/","name":"Dealers: your suppliers, your discounts · OpenQuote Format","description":"One way to read supplier price lists, your discounts in a file of their own, dated promotions, restrictions. A free, open format, still a draft.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Dealers: read your suppliers the same way","item":"https://openquoteformat.org/for/dealers/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/for/dealers/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/#who">← Who it is for</a></p><h1>Dealers: read your suppliers the same way</h1><p class="lead2">You sell the products of several suppliers, each with its own price list and its own way of presenting it. In OpenQuote Format, a free and open format, a price list is read the same way whoever wrote it.</p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>This works for the price lists written in this format. It is a working draft, and today the programs that read it are those of the project: ask your supplier and your software vendor before counting on it.</span></p>
+<h2 id="same">One way to read every price list</h2>
+<ul><li>The same notions everywhere: products, sizes, options, rules, price lines.</li>
+<li>The same result: with the same price list and the same choices, two conforming programs must find the same price.</li>
+<li>Nothing is corrected silently: a size out of bounds is reported, a missing price blocks instead of counting as zero.</li></ul>
+<h2 id="conditions">Your discounts, in a file apart</h2>
+<p>The price list gives the list prices of the supplier. Your discounts and your sale coefficient are written in a second file, the “dealer conditions”, one per supplier. Each price line carries a discount code: the file says what each code gives. The eco-contribution takes neither discount nor coefficient.</p>
+<p>A new version of the price list does not erase your conditions: you keep your file. Check the discount codes all the same: a code your file does not cover gets no discount and a coefficient of 1.</p>
+<figure class="docfig"><img width="428" height="506" src="/assets/screens/conditions/layers-en.webp" style="max-width:424px" loading="lazy" decoding="async" alt="Totals of a configured product: catalogue price, purchase price after the supplier, the software and the dealer, sale price"><figcaption>A fictitious example in the viewer: list price, purchase price and sale price. The conditions of a supplier, of a piece of software and of a dealer are applied one after the other.</figcaption></figure>
+<h2 id="dates">Promotions and dates</h2>
+<p>Conditions can carry a first and a last day. A promotion, a net price or a code given at a trade show is written in a <a href="/agreements/">supplier agreement</a>, with its period. The date that counts is the day the order is launched at the supplier. When the program gives that date, conditions out of their period are refused.</p>
+<h2 id="restrictions">What you may not quote</h2>
+<p>A product, a range, an option or one choice of an option can be hidden, blocked or flagged with a warning, with a message. The supplier can decide it, a piece of software can, and so can you for your own shop. When they disagree, the strictest wins. <a href="/dealer-conditions/">Dealer conditions, case by case</a>.</p>
+<h2 id="retype">Type less</h2>
+<ul><li>The prices come from the supplier’s file: you do not type them again.</li>
+<li>An order can be written in the same format and checked against the price list.</li>
+<li>With the Factory module (draft 0.3, optional), the supplier’s order form is filled from the order, if the supplier has described it in its package. You read it over and fill the empty boxes. <a href="/factory/">The Factory module</a>.</li></ul>
+<h2 id="next">Try it</h2><p>This link opens a fictitious roller shutter. In the viewer, open the “Dealer conditions” panel, type a discount and a coefficient on the closures line, and read your purchase and sale prices.</p>
+<p class="btns"><a class="btn btn-primary" href="/viewer/#example=showcase&amp;product=rs_comfort">Try a fictitious example</a> <a class="btn" href="mailto:openquoteformat@gmail.com?subject=Dealer">Write to us</a></p>
+<p class="meta-line">Do not send a confidential price list or your discounts. <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

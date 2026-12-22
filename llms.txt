@@ -29,6 +29,8 @@ Key facts:
 - [Comparison with the existing formats](https://openquoteformat.org/guides/comparison/): FAB-DIS, ETIM xChange, BMEcat, OFML/OCD, IDM, Configurator File Type, with the sources
 - [Implementing a reader](https://openquoteformat.org/guides/implementing-a-reader/)
 - [Converting existing price lists](https://openquoteformat.org/guides/converting-existing-tariffs/)
+- [From an Excel price list to a JSON file](https://openquoteformat.org/guides/excel-to-json/)
+- [The width × height price grid](https://openquoteformat.org/guides/price-grid/)
 - [Writing a price list with an AI assistant](https://openquoteformat.org/guides/ai-assisted-authoring/)
 - [Brief for an AI model writing an OQF price list](https://openquoteformat.org/guides/ai-brief/)
 - [Dealer conditions](https://openquoteformat.org/dealer-conditions/) and [supplier agreements](https://openquoteformat.org/agreements/), with worked examples
@@ -61,6 +63,8 @@ Key facts:
 - [Le format en bref](https://openquoteformat.org/fr/guides/overview/)
 - [Convertir un tarif existant](https://openquoteformat.org/fr/guides/converting-existing-tariffs/)
 - [Comparatif avec les formats existants](https://openquoteformat.org/fr/guides/comparison/)
+- [D’un tarif Excel à un fichier JSON](https://openquoteformat.org/fr/guides/excel-to-json/)
+- [La grille de prix largeur × hauteur](https://openquoteformat.org/fr/guides/price-grid/)
 - [Conditions du revendeur](https://openquoteformat.org/fr/conditions/) et [accords particuliers](https://openquoteformat.org/fr/accords/)
 
 ## Optional

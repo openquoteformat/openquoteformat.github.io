@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grille de prix largeur × hauteur · OpenQuote Format</title>
+<meta name="description" content="Comment lire une grille largeur × hauteur : entre deux cotes, cases vides, au-delà du maximum, plus de deux axes. Avec un calcul complet.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/price-grid/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/price-grid/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/price-grid/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/price-grid/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Grille de prix largeur × hauteur · OpenQuote Format"><meta property="og:description" content="Comment lire une grille largeur × hauteur : entre deux cotes, cases vides, au-delà du maximum, plus de deux axes. Avec un calcul complet."><meta property="og:url" content="https://openquoteformat.org/fr/guides/price-grid/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/price-grid/","url":"https://openquoteformat.org/fr/guides/price-grid/","name":"Grille de prix largeur × hauteur · OpenQuote Format","description":"Comment lire une grille largeur × hauteur : entre deux cotes, cases vides, au-delà du maximum, plus de deux axes. Avec un calcul complet.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"La grille de prix largeur × hauteur","item":"https://openquoteformat.org/fr/guides/price-grid/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/price-grid/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/guides/">← Tous les guides</a></p><h1>La grille de prix largeur × hauteur</h1>
+<p class="lead2">Une grille donne un prix pour une largeur et une hauteur. Les questions qui changent le montant d’un devis sont autour : entre deux cotes, sur une case vide, au-delà du bord.</p>
+<h2 id="read">Comment la lire</h2>
+<p>Le volet roulant fictif à lames de 37 mm, prix hors taxes en euros. Hauteurs en lignes, largeurs en colonnes, en millimètres. Un tiret est une case vide.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Grille de prix"><table><thead><tr><th scope="col">Hauteur \ Largeur</th><th scope="col">800</th><th scope="col">1 200</th><th scope="col">1 600</th><th scope="col">2 000</th><th scope="col">2 500</th><th scope="col">3 100</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">1 000</th><td>150,00</td><td>172,00</td><td>198,00</td><td>226,00</td><td>261,00</td><td>305,00</td></tr>
+<tr><th scope="row" style="white-space:normal">1 500</th><td>171,00</td><td>199,00</td><td>231,00</td><td>266,00</td><td>309,00</td><td>362,00</td></tr>
+<tr><th scope="row" style="white-space:normal">2 000</th><td>194,00</td><td>228,00</td><td>267,00</td><td>309,00</td><td>361,00</td><td>424,00</td></tr>
+<tr><th scope="row" style="white-space:normal">2 500</th><td>219,00</td><td>259,00</td><td>305,00</td><td>355,00</td><td>416,00</td><td>—</td></tr>
+<tr><th scope="row" style="white-space:normal">3 300</th><td>252,00</td><td>300,00</td><td>355,00</td><td>414,00</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>Dans le fichier, l’ordre des axes donne l’ordre des listes : ici une liste par hauteur, et dedans un montant par largeur. Le produit la lit avec <code>"at": ["height", "width"]</code>.</p>
+<pre tabindex="0"><code>{
+  &quot;tables&quot;: {
+    &quot;base&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [
+        {
+          &quot;id&quot;: &quot;height&quot;,
+          &quot;values&quot;: [1000, 1500, 2000, 2500, 3300],
+          &quot;lookup&quot;: &quot;ceil&quot;
+        },
+        {
+          &quot;id&quot;: &quot;width&quot;,
+          &quot;values&quot;: [800, 1200, 1600, 2000, 2500, 3100],
+          &quot;lookup&quot;: &quot;ceil&quot;
+        }
+      ],
+      &quot;values&quot;: [
+        [&quot;150.00&quot;, &quot;172.00&quot;, &quot;198.00&quot;, &quot;226.00&quot;, &quot;261.00&quot;, &quot;305.00&quot;],
+        [&quot;171.00&quot;, &quot;199.00&quot;, &quot;231.00&quot;, &quot;266.00&quot;, &quot;309.00&quot;, &quot;362.00&quot;],
+        [&quot;194.00&quot;, &quot;228.00&quot;, &quot;267.00&quot;, &quot;309.00&quot;, &quot;361.00&quot;, &quot;424.00&quot;],
+        [&quot;219.00&quot;, &quot;259.00&quot;, &quot;305.00&quot;, &quot;355.00&quot;, &quot;416.00&quot;, null],
+        [&quot;252.00&quot;, &quot;300.00&quot;, &quot;355.00&quot;, &quot;414.00&quot;, null, null]
+      ]
+    }
+  }
+}</code></pre>
+<h2 id="between">Entre deux cotes</h2>
+<p>Chaque axe dit comment il se lit, avec <code>lookup</code>. Le tableau montre la case lue pour trois cotes.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Les trois façons de lire un axe"><table><thead><tr><th scope="col">lookup</th><th scope="col">Cote retenue</th><th scope="col">1 200 × 1 400</th><th scope="col">1 300 × 1 400</th><th scope="col">1 200 × 1 500</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">ceil</th><td>la cote immédiatement supérieure (par défaut)</td><td>199,00</td><td>231,00</td><td>199,00</td></tr>
+<tr><th scope="row" style="white-space:normal">floor</th><td>la cote immédiatement inférieure</td><td>172,00</td><td>172,00</td><td>199,00</td></tr>
+<tr><th scope="row" style="white-space:normal">exact</th><td>seulement une cote écrite dans la grille</td><td>pas de prix</td><td>pas de prix</td><td>199,00</td></tr></tbody></table></div>
+<p>Une cote écrite dans la grille reste sur sa ligne ou sa colonne : 1 500 se lit sur la ligne 1 500. Il n’y a jamais de moyenne entre deux cases.</p>
+<h2 id="empty">Cases vides</h2>
+<p>Une case vide s’écrit <code>null</code> : il n’y a pas de prix. Pour 3 100 × 2 500 mm, le lecteur bloque la configuration et ne donne pas de total. Son message, en anglais :</p>
+<pre tabindex="0"><code>price-unavailable  The price of line 'base' is unavailable.</code></pre>
+<p>Écrite 0, la même case donnerait un devis de 189,00 €, le moteur radio seul, pour un volet qui ne se fabrique pas. Mieux encore : ajoutez une <a href="/fr/specification/0.2/part-1/">règle</a> qui dit pourquoi, avec des mots que le client comprend.</p>
+<h2 id="beyond">Au-delà des bords</h2>
+<p>Après la dernière cote, pas de prix non plus : une grille ne se prolonge jamais. Sans maximum sur la propriété, une largeur de 3 200 mm donne ceci.</p>
+<pre tabindex="0"><code>price-unavailable  The price of line 'base' is unavailable.</code></pre>
+<p>Avec <code>"max": 3100</code> sur la largeur, le lecteur dit en plus quelle valeur dépasse.</p>
+<pre tabindex="0"><code>out-of-range       The value of 'Largeur' is out of range.
+price-unavailable  The price of line 'base' is unavailable.</code></pre>
+<p>Avant la première cote, c’est l’inverse : avec <code>ceil</code>, une largeur de 700 mm est chiffrée comme 800 mm (171,00 € pour une hauteur de 1 400 mm). Posez un <code>min</code> pour refuser ce que vous ne fabriquez pas.</p>
+<h2 id="axes">Plus de deux axes</h2>
+<p>Une grille a de un à huit axes, et un axe peut être un choix. Ici la manœuvre est le premier : une grille largeur × hauteur pour la sangle, une pour le moteur radio, sur un petit extrait. C’est utile quand le supplément change avec la taille ; sinon, un prix sur l’option est plus court.</p>
+<pre tabindex="0"><code>{
+  &quot;lines&quot;: [
+    {
+      &quot;id&quot;: &quot;base&quot;,
+      &quot;kind&quot;: &quot;base&quot;,
+      &quot;label&quot;: &quot;Volet roulant&quot;,
+      &quot;price&quot;: { &quot;grid&quot;: &quot;base&quot;, &quot;at&quot;: [&quot;operation&quot;, &quot;height&quot;, &quot;width&quot;] }
+    }
+  ],
+  &quot;tables&quot;: {
+    &quot;base&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [
+        { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;text&quot;, &quot;values&quot;: [&quot;strap&quot;, &quot;radio&quot;] },
+        { &quot;id&quot;: &quot;height&quot;, &quot;values&quot;: [1000, 1500], &quot;lookup&quot;: &quot;ceil&quot; },
+        { &quot;id&quot;: &quot;width&quot;, &quot;values&quot;: [800, 1200], &quot;lookup&quot;: &quot;ceil&quot; }
+      ],
+      &quot;values&quot;: [
+        [[&quot;150.00&quot;, &quot;172.00&quot;], [&quot;171.00&quot;, &quot;199.00&quot;]],
+        [[&quot;339.00&quot;, &quot;361.00&quot;], [&quot;360.00&quot;, &quot;388.00&quot;]]
+      ]
+    }
+  }
+}</code></pre>
+<p>Pour 1 200 × 1 400 mm avec le moteur radio, cette grille donne aussi 388,00 €.</p>
+<h2 id="calc">Un calcul complet</h2>
+<p>Un volet de 1 200 × 1 400 mm avec moteur radio.</p>
+<ol>
+<li>Largeur 1 200 : elle est écrite dans la grille.</li>
+<li>Hauteur 1 400 : absente ; la cote supérieure est 1 500.</li>
+<li>Case lue : 199,00 €.</li>
+<li>Moteur radio : 189,00 € en plus.</li>
+<li>Total : <b>388,00 €</b> hors taxes.</li>
+</ol>
+<p>Le fichier contrôlé ci-dessous, <code>grid.json</code>, contient toute la grille ci-dessus, les deux cotes, la manœuvre et une ligne qui lit la grille. <a href="/fr/guides/excel-to-json/">Voir un tel fichier en entier</a>.</p>
+<p>Les commandes sont celles du <a href="https://github.com/openquoteformat/tools/tree/main/reader">lecteur de référence</a>, dont les messages sont en anglais (Node 22 ou plus récent, rien à installer), lancées depuis son dossier où les fichiers sont enregistrés. La sortie ci-dessous est celle obtenue à la construction de cette page.</p>
+<pre tabindex="0"><code>$ node bin/oqf.js validate grid.json
+valid (0 warning(s))
+
+$ node bin/oqf.js test grid.json cases.json
+cases.json
+  PASS radio-1200x1400
+1 passed, 0 failed</code></pre>
+<h2 id="cell">La case n’est pas toujours le prix de l’article</h2>
+<p>Dans l’exemple complet, au-dessus de 6 m², la manœuvre choisie par défaut est le moteur radio. Pour 2 500 × 2 500 mm, la case vaut 416,00 €, mais le total de l’article est de <b>605,00 €</b> : le moteur s’ajoute. L’éco-contribution, 2,10 €, est affichée à part de ce total.</p>
+<h2 id="errors">Les erreurs de lecture classiques</h2>
+<p>Même volet, 1 200 × 1 400 mm avec moteur radio : le bon total est de 388,00 €.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Erreurs de lecture et leur coût"><table><thead><tr><th scope="col">Erreur</th><th scope="col">Total obtenu</th><th scope="col">Écart</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">Lignes et colonnes inversées</th><td>420,00 €</td><td>+32,00 €</td></tr>
+<tr><th scope="row" style="white-space:normal">Hauteur arrondie au-dessous</th><td>361,00 €</td><td>−27,00 €</td></tr>
+<tr><th scope="row" style="white-space:normal">Moyenne entre deux lignes</th><td>382,60 €</td><td>−5,40 €</td></tr>
+<tr><th scope="row" style="white-space:normal">Moteur radio oublié</th><td>199,00 €</td><td>−189,00 €</td></tr></tbody></table></div>
+<h2 id="next">Pour continuer</h2>
+<ul>
+<li><a href="/fr/guides/excel-to-json/">D’un tarif Excel à un fichier JSON</a> : le fichier entier et son contrôle</li>
+<li><a href="/fr/guides/converting-existing-tariffs/">Convertir un tarif existant</a></li>
+<li><a href="/fr/specification/0.2/part-1/">Spécification, partie 1</a> : la section 7.1 définit la grille</li>
+</ul>
+<p><a href="/viewer/#example=roller-shutter&amp;product=vr_alu37&amp;v.width=1200&amp;v.height=1400&amp;v.operation=radio&amp;ui=fr&amp;lang=fr">Configurer le volet d’exemple (1 200 × 1 400 mm, moteur radio) →</a><br>L’exemple complet a plus d’options et de règles que cette page, et affiche une éco-contribution à part du total.</p>
+<p class="meta-line">Fournisseur et prix sont fictifs. OpenQuote Format 0.2 est un brouillon de travail : le format peut changer avant la 1.0.</p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

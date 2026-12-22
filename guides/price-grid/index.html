@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Width × height price grid in JSON · OpenQuote Format</title>
+<meta name="description" content="How a width × height price grid is read: between two sizes, empty cells, beyond the last size, more than two axes. With a full calculation.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/price-grid/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/price-grid/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/price-grid/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/price-grid/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Width × height price grid in JSON · OpenQuote Format"><meta property="og:description" content="How a width × height price grid is read: between two sizes, empty cells, beyond the last size, more than two axes. With a full calculation."><meta property="og:url" content="https://openquoteformat.org/guides/price-grid/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/price-grid/","url":"https://openquoteformat.org/guides/price-grid/","name":"Width × height price grid in JSON · OpenQuote Format","description":"How a width × height price grid is read: between two sizes, empty cells, beyond the last size, more than two axes. With a full calculation.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"The width × height price grid","item":"https://openquoteformat.org/guides/price-grid/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/price-grid/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/guides/">← All guides</a></p><h1>The width × height price grid</h1>
+<p class="lead2">A price grid gives a price for a width and a height. The questions that change the amount of a quote are all around it: between two sizes, in an empty cell, beyond the edge.</p>
+<h2 id="read">How to read it</h2>
+<p>The fictitious 37 mm roller shutter, price excluding tax in euros. Heights in rows, widths in columns, in millimetres. A dash is an empty cell.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Price grid"><table><thead><tr><th scope="col">Height \ Width</th><th scope="col">800</th><th scope="col">1,200</th><th scope="col">1,600</th><th scope="col">2,000</th><th scope="col">2,500</th><th scope="col">3,100</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">1,000</th><td>150.00</td><td>172.00</td><td>198.00</td><td>226.00</td><td>261.00</td><td>305.00</td></tr>
+<tr><th scope="row" style="white-space:normal">1,500</th><td>171.00</td><td>199.00</td><td>231.00</td><td>266.00</td><td>309.00</td><td>362.00</td></tr>
+<tr><th scope="row" style="white-space:normal">2,000</th><td>194.00</td><td>228.00</td><td>267.00</td><td>309.00</td><td>361.00</td><td>424.00</td></tr>
+<tr><th scope="row" style="white-space:normal">2,500</th><td>219.00</td><td>259.00</td><td>305.00</td><td>355.00</td><td>416.00</td><td>—</td></tr>
+<tr><th scope="row" style="white-space:normal">3,300</th><td>252.00</td><td>300.00</td><td>355.00</td><td>414.00</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>In the file, the order of the axes gives the order of the lists: here one list per height, and in it one amount per width. The product reads it with <code>"at": ["height", "width"]</code>.</p>
+<pre tabindex="0"><code>{
+  &quot;tables&quot;: {
+    &quot;base&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [
+        {
+          &quot;id&quot;: &quot;height&quot;,
+          &quot;values&quot;: [1000, 1500, 2000, 2500, 3300],
+          &quot;lookup&quot;: &quot;ceil&quot;
+        },
+        {
+          &quot;id&quot;: &quot;width&quot;,
+          &quot;values&quot;: [800, 1200, 1600, 2000, 2500, 3100],
+          &quot;lookup&quot;: &quot;ceil&quot;
+        }
+      ],
+      &quot;values&quot;: [
+        [&quot;150.00&quot;, &quot;172.00&quot;, &quot;198.00&quot;, &quot;226.00&quot;, &quot;261.00&quot;, &quot;305.00&quot;],
+        [&quot;171.00&quot;, &quot;199.00&quot;, &quot;231.00&quot;, &quot;266.00&quot;, &quot;309.00&quot;, &quot;362.00&quot;],
+        [&quot;194.00&quot;, &quot;228.00&quot;, &quot;267.00&quot;, &quot;309.00&quot;, &quot;361.00&quot;, &quot;424.00&quot;],
+        [&quot;219.00&quot;, &quot;259.00&quot;, &quot;305.00&quot;, &quot;355.00&quot;, &quot;416.00&quot;, null],
+        [&quot;252.00&quot;, &quot;300.00&quot;, &quot;355.00&quot;, &quot;414.00&quot;, null, null]
+      ]
+    }
+  }
+}</code></pre>
+<h2 id="between">Between two sizes</h2>
+<p>Each axis says how it is read, with <code>lookup</code>. The table shows the cell read for three sizes.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="The three ways of reading an axis"><table><thead><tr><th scope="col">lookup</th><th scope="col">Size taken</th><th scope="col">1,200 × 1,400</th><th scope="col">1,300 × 1,400</th><th scope="col">1,200 × 1,500</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">ceil</th><td>the next size up (default)</td><td>199.00</td><td>231.00</td><td>199.00</td></tr>
+<tr><th scope="row" style="white-space:normal">floor</th><td>the next size down</td><td>172.00</td><td>172.00</td><td>199.00</td></tr>
+<tr><th scope="row" style="white-space:normal">exact</th><td>only a size written in the grid</td><td>no price</td><td>no price</td><td>199.00</td></tr></tbody></table></div>
+<p>A size written in the grid stays on its own row or column: 1,500 is read on row 1,500. Nothing is ever averaged between two cells.</p>
+<h2 id="empty">Empty cells</h2>
+<p>An empty cell is written <code>null</code>: there is no price. For 3,100 × 2,500 mm, the reader blocks the configuration and gives no total. Its message:</p>
+<pre tabindex="0"><code>price-unavailable  The price of line 'base' is unavailable.</code></pre>
+<p>Written 0 instead, the same file would quote €189.00, the radio motor alone, for a shutter that is not made. Better still, add a <a href="/specification/0.2/part-1/">rule</a> that says why, in words the customer understands.</p>
+<h2 id="beyond">Beyond the edges</h2>
+<p>After the last size there is no price either: a grid is never extended. Without a maximum on the property, a 3,200 mm width gives this.</p>
+<pre tabindex="0"><code>price-unavailable  The price of line 'base' is unavailable.</code></pre>
+<p>With <code>"max": 3100</code> on the width, the reader also says which value is out of range.</p>
+<pre tabindex="0"><code>out-of-range       The value of 'Width' is out of range.
+price-unavailable  The price of line 'base' is unavailable.</code></pre>
+<p>Below the first size, it is the opposite: with <code>ceil</code>, a 700 mm width is priced as 800 mm (€171.00 for a height of 1,400 mm). Set a <code>min</code> to refuse the sizes you do not make.</p>
+<h2 id="axes">More than two axes</h2>
+<p>A grid has one to eight axes, and an axis can be a choice. Here the operation is the first one: one width × height grid for the strap, one for the radio motor, on a small extract. This is useful when the surcharge changes with the size; when it does not, an option price is shorter.</p>
+<pre tabindex="0"><code>{
+  &quot;lines&quot;: [
+    {
+      &quot;id&quot;: &quot;base&quot;,
+      &quot;kind&quot;: &quot;base&quot;,
+      &quot;label&quot;: &quot;Roller shutter&quot;,
+      &quot;price&quot;: { &quot;grid&quot;: &quot;base&quot;, &quot;at&quot;: [&quot;operation&quot;, &quot;height&quot;, &quot;width&quot;] }
+    }
+  ],
+  &quot;tables&quot;: {
+    &quot;base&quot;: {
+      &quot;type&quot;: &quot;grid&quot;,
+      &quot;axes&quot;: [
+        { &quot;id&quot;: &quot;operation&quot;, &quot;type&quot;: &quot;text&quot;, &quot;values&quot;: [&quot;strap&quot;, &quot;radio&quot;] },
+        { &quot;id&quot;: &quot;height&quot;, &quot;values&quot;: [1000, 1500], &quot;lookup&quot;: &quot;ceil&quot; },
+        { &quot;id&quot;: &quot;width&quot;, &quot;values&quot;: [800, 1200], &quot;lookup&quot;: &quot;ceil&quot; }
+      ],
+      &quot;values&quot;: [
+        [[&quot;150.00&quot;, &quot;172.00&quot;], [&quot;171.00&quot;, &quot;199.00&quot;]],
+        [[&quot;339.00&quot;, &quot;361.00&quot;], [&quot;360.00&quot;, &quot;388.00&quot;]]
+      ]
+    }
+  }
+}</code></pre>
+<p>For 1,200 × 1,400 mm with the radio motor, this grid gives €388.00 too.</p>
+<h2 id="calc">A complete calculation</h2>
+<p>A shutter of 1,200 × 1,400 mm with a radio motor.</p>
+<ol>
+<li>Width 1,200: it is written in the grid.</li>
+<li>Height 1,400: not written; the next size up is 1,500.</li>
+<li>Cell: €199.00.</li>
+<li>Radio motor: €189.00 more.</li>
+<li>Total: <b>€388.00</b> excluding tax.</li>
+</ol>
+<p>The file checked below, <code>grid.json</code>, holds the whole grid above, the two sizes, the operation and one line that reads the grid. <a href="/guides/excel-to-json/">See such a file in full</a>.</p>
+<p>The commands are those of the <a href="https://github.com/openquoteformat/tools/tree/main/reader">reference reader</a> (Node 22 or later, nothing to install), run from its folder with the files saved there. The output below is the one obtained when this page was built.</p>
+<pre tabindex="0"><code>$ node bin/oqf.js validate grid.json
+valid (0 warning(s))
+
+$ node bin/oqf.js test grid.json cases.json
+cases.json
+  PASS radio-1200x1400
+1 passed, 0 failed</code></pre>
+<h2 id="cell">The cell is not always the price of the item</h2>
+<p>In the full example, above 6 m² the operation chosen by default is the radio motor. For 2,500 × 2,500 mm the cell reads €416.00, but the total of the item is <b>€605.00</b>: the motor is added. The eco-contribution, €2.10, is shown apart from that total.</p>
+<h2 id="errors">Classic reading errors</h2>
+<p>Same shutter, 1,200 × 1,400 mm with the radio motor: the right total is €388.00.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Reading errors and what they cost"><table><thead><tr><th scope="col">Error</th><th scope="col">Total obtained</th><th scope="col">Difference</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">Rows and columns swapped</th><td>€420.00</td><td>+€32.00</td></tr>
+<tr><th scope="row" style="white-space:normal">Rounding the height down</th><td>€361.00</td><td>−€27.00</td></tr>
+<tr><th scope="row" style="white-space:normal">Averaging between two rows</th><td>€382.60</td><td>−€5.40</td></tr>
+<tr><th scope="row" style="white-space:normal">Radio motor forgotten</th><td>€199.00</td><td>−€189.00</td></tr></tbody></table></div>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="/guides/excel-to-json/">From an Excel price list to a JSON file</a>: the whole file and its check</li>
+<li><a href="/guides/converting-existing-tariffs/">Converting existing price lists</a></li>
+<li><a href="/specification/0.2/part-1/">Specification, part 1</a>: section 7.1 defines the grid</li>
+</ul>
+<p><a href="/viewer/#example=roller-shutter&amp;product=vr_alu37&amp;v.width=1200&amp;v.height=1400&amp;v.operation=radio">Configure the example shutter (1,200 × 1,400 mm, radio motor) →</a><br>The full example has more options and rules than this page, and shows an eco-contribution apart from the total.</p>
+<p class="meta-line">All suppliers and prices here are fictitious. OpenQuote Format 0.2 is a working draft: the format can change before 1.0.</p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revendeurs : vos tarifs, vos remises · OpenQuote Format</title>
+<meta name="description" content="Une même façon de lire les tarifs, vos remises dans un fichier à part, des promotions datées, des restrictions. Un format ouvert, encore en brouillon.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/for/dealers/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/for/dealers/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/for/dealers/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/for/dealers/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Revendeurs : vos tarifs, vos remises · OpenQuote Format"><meta property="og:description" content="Une même façon de lire les tarifs, vos remises dans un fichier à part, des promotions datées, des restrictions. Un format ouvert, encore en brouillon."><meta property="og:url" content="https://openquoteformat.org/fr/for/dealers/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/for/dealers/","url":"https://openquoteformat.org/fr/for/dealers/","name":"Revendeurs : vos tarifs, vos remises · OpenQuote Format","description":"Une même façon de lire les tarifs, vos remises dans un fichier à part, des promotions datées, des restrictions. Un format ouvert, encore en brouillon.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Revendeurs : lire vos fournisseurs de la même façon","item":"https://openquoteformat.org/fr/for/dealers/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/for/dealers/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/#who">← À qui ça sert</a></p><h1>Revendeurs : lire vos fournisseurs de la même façon</h1><p class="lead2">Vous vendez les produits de plusieurs fournisseurs, chacun avec son tarif et sa façon de le présenter. Dans OpenQuote Format, un format ouvert et gratuit, un tarif se lit de la même façon quel que soit son auteur.</p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Cela vaut pour les tarifs écrits dans ce format. C’est un brouillon de travail, et les programmes qui le lisent aujourd’hui sont ceux du projet : interrogez votre fournisseur et votre éditeur de logiciel avant de compter dessus.</span></p>
+<h2 id="same">Une seule façon de lire chaque tarif</h2>
+<ul><li>Les mêmes notions partout : des produits, des dimensions, des options, des règles, des lignes de prix.</li>
+<li>Le même résultat : avec le même tarif et les mêmes choix, deux programmes conformes doivent trouver le même prix.</li>
+<li>Rien n’est corrigé en silence : une dimension hors limites est signalée, un prix manquant bloque au lieu de compter pour zéro.</li></ul>
+<h2 id="conditions">Vos remises, dans un fichier à part</h2>
+<p>Le tarif donne les prix publics du fournisseur. Vos remises et votre coefficient de vente sont écrits dans un second fichier, les « conditions revendeur », un par fournisseur. Chaque ligne de prix porte un code de remise : le fichier dit ce que donne chaque code. L’éco-contribution ne prend ni remise ni coefficient.</p>
+<p>Une nouvelle version du tarif n’efface pas vos conditions : vous gardez votre fichier. Contrôlez tout de même les codes de remise : un code que votre fichier ne couvre pas n’a aucune remise et un coefficient de 1.</p>
+<figure class="docfig"><img width="424" height="506" src="/assets/screens/conditions/layers-fr.webp" style="max-width:424px" loading="lazy" decoding="async" alt="Totaux d’un produit configuré : prix catalogue, prix d’achat après le fournisseur, le logiciel et le revendeur, prix de vente"><figcaption>Un exemple fictif dans le visualiseur : prix catalogue, prix d’achat et prix de vente. Les conditions d’un fournisseur, d’un logiciel et d’un revendeur s’appliquent l’une après l’autre.</figcaption></figure>
+<h2 id="dates">Promotions et dates</h2>
+<p>Les conditions peuvent porter un premier et un dernier jour. Une promotion, un prix net ou un code donné sur un salon s’écrit dans un <a href="/fr/accords/">accord fournisseur</a>, avec sa période. La date qui compte est celle du lancement de la commande chez le fournisseur. Quand le logiciel donne cette date, des conditions hors période sont refusées.</p>
+<h2 id="restrictions">Ce que vous ne pouvez pas chiffrer</h2>
+<p>Un produit, une gamme, une option ou un choix d’une option peut être masqué, bloqué ou signalé par un avertissement, avec un message. Le fournisseur peut le décider, un logiciel aussi, et vous pour votre magasin. S’ils ne disent pas la même chose, le plus strict l’emporte. <a href="/fr/conditions/">Les conditions du revendeur, cas par cas</a>.</p>
+<h2 id="retype">Moins ressaisir</h2>
+<ul><li>Les prix viennent du fichier du fournisseur : vous ne les ressaisissez pas.</li>
+<li>Une commande peut être écrite dans le même format et contrôlée par rapport au tarif.</li>
+<li>Avec le module Usine (brouillon 0.3, facultatif), le bon de commande du fournisseur est rempli à partir de la commande, si le fournisseur l’a décrit dans son paquet. Vous le relisez et complétez les cases vides. <a href="/fr/factory/">Le module Usine</a>.</li></ul>
+<h2 id="next">Essayez</h2><p>Ce lien ouvre un volet roulant fictif. Dans le visualiseur, ouvrez le panneau « Conditions revendeur », saisissez une remise et un coefficient sur la ligne des fermetures, puis lisez vos prix d’achat et de vente.</p>
+<p class="btns"><a class="btn btn-primary" href="/viewer/#example=showcase&amp;product=rs_comfort&amp;lang=fr">Essayer un exemple fictif</a> <a class="btn" href="mailto:openquoteformat@gmail.com?subject=Revendeur">Nous écrire</a></p>
+<p class="meta-line">N’envoyez ni tarif confidentiel ni vos remises. <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

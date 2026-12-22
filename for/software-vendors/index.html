@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For software vendors: one importer · OpenQuote Format</title>
+<meta name="description" content="Implement OpenQuote Format once: specification, reference reader, conformance suite, exact licences, limits of the draft, and where to start.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/for/software-vendors/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/for/software-vendors/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/for/software-vendors/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/for/software-vendors/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="For software vendors: one importer · OpenQuote Format"><meta property="og:description" content="Implement OpenQuote Format once: specification, reference reader, conformance suite, exact licences, limits of the draft, and where to start."><meta property="og:url" content="https://openquoteformat.org/for/software-vendors/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/for/software-vendors/","url":"https://openquoteformat.org/for/software-vendors/","name":"For software vendors: one importer · OpenQuote Format","description":"Implement OpenQuote Format once: specification, reference reader, conformance suite, exact licences, limits of the draft, and where to start.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Software vendors: one importer for configurable price lists","item":"https://openquoteformat.org/for/software-vendors/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/for/software-vendors/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/#who">← Who it is for</a></p><h1>Software vendors: one importer for configurable price lists</h1><p class="lead2">Instead of one importer per supplier, write one reader: it then reads every price list written in OpenQuote Format, grids, options, rules and products inside products included.</p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>The current version, 0.2, is a working draft, and a draft of 0.3 is available. The format may change before 1.0.</span></p>
+<h2 id="tools">What you can rely on</h2>
+<ul class="cards2 four"><li><h3>The specification</h3><p>The English text is normative. It sets the order of evaluation and the rounding, so that two programs reach the same cent. JSON Schemas come with it. <a href="/specification/">Read it</a>.</p></li>
+<li><h3>The reference reader</h3><p>JavaScript (ES modules), no dependency, Node 22 or later, also usable in a browser. It reads versions 0.1, 0.2 and the draft 0.3, with a command line, <code>oqf</code>. <a href="https://github.com/openquoteformat/tools/tree/main/reader">Code</a>.</p></li>
+<li><h3>The conformance suite</h3><p>Valid files to accept, faulty files to refuse, and cases with their expected price. Run it on your own reader. <a href="https://github.com/openquoteformat/spec/tree/main/conformance">The suite</a>.</p></li>
+<li><h3>The viewer</h3><p>One HTML page or a React component, to embed or to compare your screens with. <a href="https://github.com/openquoteformat/tools/tree/main/viewer-html">Code</a>.</p></li></ul>
+<figure class="docfig"><img src="/assets/screens/test-cases.webp" width="1200" height="516" loading="lazy" decoding="async" alt="The test cases tab of the viewer: 93 of 93 cases pass"><figcaption>The viewer replays the test cases of a fictitious example.</figcaption></figure>
+<h2 id="licences">Licences</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Licences"><table><thead><tr><th scope="col" style="white-space:normal">What</th><th scope="col" style="white-space:normal">Licence</th></tr></thead><tbody><tr><td>Specification text, guides, profiles, READMEs of the <code>spec</code> repository</td><td>CC BY 4.0</td></tr>
+<tr><td>Schemas, examples, conformance suite</td><td>CC0 1.0</td></tr>
+<tr><td>Reader, viewer and other tools; conversion kit; 3D engine</td><td>AGPL-3.0-only, or a commercial licence</td></tr></tbody></table></div>
+<ul><li>You may write your own reader, writer or converter, open or closed, free of charge. The maintainer will not assert any rights against conforming implementations (<a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>).</li>
+<li>To put the code of the project into a closed product or service without the obligations of the AGPL, you need a commercial licence.</li>
+<li>The name “OpenQuote Format” and the “OQF” label remain controlled: use them to say what you are compatible with, not to suggest endorsement.</li>
+<li>three.js, included in the 3D engine, is under the MIT licence.</li></ul>
+<h2 id="limits">Limits</h2>
+<ul><li>The specification is a working draft; the reference reader comes from the same project.</li>
+<li>No ready-made converter from or to other price list formats.</li>
+<li>Not in 0.2: several suppliers in one package, quantity break prices, package signatures.</li>
+<li>No field for a barcode (GTIN), an ETIM class or packaging.</li></ul>
+<h2 id="start">Where to start</h2>
+<p>Try the reader on an example, with the two repositories side by side.</p>
+<pre tabindex="0" style="white-space:pre"><code style="white-space:pre">git clone https://github.com/openquoteformat/spec
+git clone https://github.com/openquoteformat/tools
+cd tools/reader
+node bin/oqf.js validate ../../spec/examples/pergola/tariff.json
+node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples/pergola/cases.json</code></pre>
+<p>Then, to write your own:</p>
+<ol class="steps"><li><h3>1. Numbers and expressions</h3><p>Exact decimals, never binary floating point.</p></li>
+<li><h3>2. One product without components</h3><p>Defaults, allowed choices, price lines, on the roller shutter example.</p></li>
+<li><h3>3. Messages, then products inside products</h3><p>Rules and limits, then the pergola and the bicycle.</p></li>
+<li><h3>4. The conformance suite</h3><p>Then state the level you reach: 1 for pricing, 2 with orders.</p></li></ol>
+<p><a href="/guides/implementing-a-reader/">Guide: implementing a reader</a> · <a href="/functions/">Function reference</a> · <a href="/guides/comparison/">Comparison with the other formats</a></p>
+<h2 id="next">Try, then write</h2><p>Open a fictitious product, then look at its JSON and its test cases in the viewer. A question, a point of the text that is not clear, a commercial licence: write to us.</p>
+<p class="btns"><a class="btn btn-primary" href="/viewer/#example=showcase&amp;product=pg_bio">Try a fictitious example</a> <a class="btn" href="mailto:openquoteformat@gmail.com?subject=Software%20vendor">Write to us</a></p>
+<p class="meta-line">Do not send a confidential price list. <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

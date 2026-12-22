@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import S from './site/strings.mjs';
 import { productFacts } from './site/product-facts.mjs';
 import { buildDocs } from './site/docs/index.mjs';
+import { latestNews } from './site/docs/news.mjs';
 import { frenchTypography } from './site/docs/typo.mjs';
 import { readdirSync, statSync } from 'node:fs';
 import { stripHtml, HOME_PICKS } from './site/docs/print.mjs';
@@ -190,7 +191,7 @@ function jsonld(L) {
 // ---------- render ----------
 const template = readFileSync(join(SRC, 'page.html'), 'utf8');
 function render(L) {
-  const blocks = { HEAD_ICONS, JSONLD: jsonld(L), CAROUSEL: carousel(L), NEWS: news(L), FEATURES: features(L), EXAMPLES: examples(L), PRINT_STRIP: stripHtml(L, HOME_PICKS), PR_SUB: esc(S.pr_sub[L.i].replace('{f}', DOCS.functions)) };
+  const blocks = { HEAD_ICONS, JSONLD: jsonld(L), CAROUSEL: carousel(L), NEWS: news(L), FEATURES: features(L), EXAMPLES: examples(L), PRINT_STRIP: stripHtml(L, HOME_PICKS), LATEST: latestNews(L), PR_SUB: esc(S.pr_sub[L.i].replace('{f}', DOCS.functions)) };
   return template
     .replace(/\{\{([A-Z_]+)\}\}/g, (_, k) => blocks[k] ?? (() => { throw new Error(`block ${k}`); })())
     .replace(/\{\{@([\w-]+)\}\}/g, (_, n) => excerpt(n, L))
