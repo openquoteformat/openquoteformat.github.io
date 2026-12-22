@@ -106,11 +106,11 @@
 <p><code>conformance/0.2/print/</code> holds complete packages (Part 3 §15):</p>
 <ul>
 <li><code>valid/…</code>: a validator must accept them (no violation of P1 to P9), and a renderer must build and check them.</li>
-<li><code>invalid/rule-P*-…</code>: one package per rule, each refused for the single reason in its folder name: a hand-written amount (P1), a file of <code>print/</code> missing from the manifest (P3), a library whose hash differs (P5), a target that does not match the tariff (P7), a function called without its right (P8), an amount printed outside a mark (P9).</li>
+<li><code>invalid/rule-P*-…</code>: one package per rule, each refused for the single reason in its folder name: a hand-written amount (P1), a file of <code>print/</code> missing from the manifest (P3), a library whose hash differs (P5), a target that does not match the tariff (P7), a function called without its right (P8), an amount printed outside a mark (P9). <code>conformance/0.3/print/</code> adds what 0.3 refuses, a tariff that is not in <code>EUR</code> (P7).</li>
 </ul>
 <p>A validator reports each violation with its rule number. P8 needs a static look at the templates: list the functions each model calls and compare with the rights it declares (the catalogue gives the rights of each function).</p>
 <h2 id="5-the-pdf-step">5. The PDF step<a class="anchor" href="#5-the-pdf-step" aria-label="#">#</a></h2>
-<p>Any engine that implements CSS Paged Media will do. It must read the size and margins from the CSS, print backgrounds, use the <strong>print</strong> media, and <strong>wait</strong> until <code>window.oqfReady === true</code> (Part 3 §10.1). Do not let it shrink the content to fit another paper. The reference implementation drives headless Chrome over the DevTools protocol (<code>Page.printToPDF</code> with <code>preferCSSPageSize</code>), and has been tested with Gotenberg and Paged.js; the <a href="/print/#engines">engines table</a> lists what each does and does not do. Two points matter:</p>
+<p>Any engine that implements CSS Paged Media will do. It must read the size and margins from the CSS, print backgrounds, use the <strong>print</strong> media, and <strong>wait</strong> until <code>window.oqfReady === true</code> when the page carries a script (Part 3 §10.1). Cut the network while you render, and refuse files outside the folder of the document; if your engine cannot, refuse a document that contains a script (Part 3 §2.3). Do not let it shrink the content to fit another paper. The reference implementation drives headless Chrome over the DevTools protocol (<code>Page.printToPDF</code> with <code>preferCSSPageSize</code>), and has been tested with Gotenberg and Paged.js; the <a href="/print/#engines">engines table</a> lists what each does and does not do. Two points matter:</p>
 <ul>
 <li>A <strong>table of contents with page numbers</strong> cannot use <code>target-counter()</code> in Chrome: make two passes. Print once, read the page of each link target from the PDF destinations, write the numbers in the HTML, print again.</li>
 <li>A <strong>grid wider than the paper</strong> is cut without a warning by every engine. This is why the check counts the amounts in the PDF.</li>
@@ -120,7 +120,7 @@
 <ol>
 <li><strong>Replay</strong>: for every element with <code>data-amount</code>, call your reader again from <code>data-product</code> and <code>data-input</code>, and compare to the cent. Zero difference.</li>
 <li><strong>Text of the PDF</strong>: extract the text (<code>pdftotext</code>) and find each printed amount, as many times as it is printed.</li>
-<li>No amount outside a mark; 4. links; 5. pages and sizes; 6. no raw identifiers; 7. hashes of <code>print/</code> and no network address; 8. no visible error.</li>
+<li>No amount outside a mark; 4. links; 5. pages and sizes; 6. no raw identifiers; 7. hashes of <code>print/</code>, no network address and no blocked request; 8. no visible error.</li>
 </ol>
 <p>Write the report as JSON (Part 3 §13.2) and signal failure with a non-zero exit code. A document that fails the check must not be presented as a result of the module.</p>
 <h2 id="7-a-route-that-works">7. A route that works<a class="anchor" href="#7-a-route-that-works" aria-label="#">#</a></h2>

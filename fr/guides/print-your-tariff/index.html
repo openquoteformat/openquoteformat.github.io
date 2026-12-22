@@ -66,7 +66,7 @@ node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/volets --pdf
 <p>Autres modèles du même paquet : <code>product-sheet</code>, <code>catalogue</code>. Autre langue : <code>--language en</code>. Autre papier : <code>--paper A3-landscape</code>, pour un modèle dont le manifeste déclare ce papier dans <code>formats</code> (règle P6 ; l’exemple pergola déclare l’A3 paysage, le volet roulant non).</p>
 <p>Ouvrez <code>main.html</code> dans un navigateur pour voir la version écran ; <code>oqf print preview &lt;paquet&gt;</code> sert un aperçu en direct des pages Markdown pendant que vous les écrivez.</p>
 <h2 id="4-lire-le-verdict">4. Lire le verdict<a class="anchor" href="#4-lire-le-verdict" aria-label="#">#</a></h2>
-<p><code>report.json</code> et la sortie de <code>check</code> suivent la partie 3 §13.2. Le contrôle réussit quand ces listes sont vides : <code>replay.mismatches</code> (un montant que le lecteur ne donne plus), <code>pdf.missing</code> (un montant absent du PDF, par exemple une grille coupée par le moteur), <code>unmarked</code> (un nombre suivi d’un symbole monétaire hors d’une marque), <code>links.broken</code>, <code>hashes.bad</code> (un fichier de <code>print/</code> qui n’est pas celui du manifeste du paquet) et <code>errors</code> (une erreur visible dans la page).</p>
+<p><code>report.json</code> et la sortie de <code>check</code> suivent la partie 3 §13.2. Le contrôle réussit quand ces listes sont vides : <code>replay.mismatches</code> (un montant que le lecteur ne donne plus), <code>pdf.missing</code> (un montant absent du PDF, par exemple une grille coupée par le moteur), <code>unmarked</code> (un nombre suivi d’un symbole monétaire hors d’une marque), <code>links.broken</code>, <code>resources.remote</code> (une adresse hors du paquet, ou une demande bloquée parce que le réseau est coupé pendant le rendu du document, partie 3 §2.3), <code>hashes.bad</code> (un fichier de <code>print/</code> qui n’est pas celui du manifeste du paquet) et <code>errors</code> (une erreur visible dans la page).</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -91,6 +91,10 @@ node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/volets --pdf
 <td><code>hashes.bad</code></td>
 <td>un fichier de <code>print/</code> a changé : inscrire son nouveau <code>sha256</code> dans le manifeste du paquet (règle P3)</td>
 </tr>
+<tr>
+<td><code>resources.remote</code></td>
+<td>un style, une image ou un script demande quelque chose hors du dossier du document : mettre le fichier dans <code>print/</code></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="5-tout-imprimer-dun-coup">5. Tout imprimer d’un coup<a class="anchor" href="#5-tout-imprimer-dun-coup" aria-label="#">#</a></h2>
@@ -101,7 +105,7 @@ node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/volets --pdf
 <h2 id="6-imprimer-votre-propre-tarif">6. Imprimer votre propre tarif<a class="anchor" href="#6-imprimer-votre-propre-tarif" aria-label="#">#</a></h2>
 <ol>
 <li>Copiez le dossier <code>print/</code> de l’exemple le plus proche dans votre paquet, avec le modèle que vous préférez. Choisissez un style dans la <a href="/fr/print/gallery/">galerie</a>.</li>
-<li>Dans <code>print/manifest.json</code>, mettez dans <code>target.tariff</code> l’identifiant de votre tarif et dans <code>target.versions</code> les versions qu’il accepte (règle P7).</li>
+<li>Dans <code>print/manifest.json</code>, mettez dans <code>target.tariff</code> l’identifiant de votre tarif et dans <code>target.versions</code> les versions qu’il accepte (règle P7). Le tarif doit être en <code>EUR</code> : l’impression d’une autre monnaie est refusée.</li>
 <li>Remplacez les produits nommés dans les gabarits (<code>vr_alu37</code>, …) par les vôtres : la <a href="/fr/functions/">référence des fonctions</a> dit ce que prend chaque balise.</li>
 <li>Mettez votre logo et vos polices dans <code>print/images/</code> et <code>print/fonts/</code> ; ce sont des fichiers du paquet, jamais des adresses (règle P2).</li>
 <li>Listez chaque fichier de <code>print/</code> avec son <code>sha256</code> dans <code>files</code> du manifeste du paquet, et ajoutez <code>&quot;modules&quot;: [&quot;print&quot;]</code> (partie 1 §1.1).</li>

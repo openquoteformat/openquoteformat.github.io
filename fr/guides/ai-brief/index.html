@@ -77,7 +77,7 @@
   ]
 }
 </code></pre>
-<p>Ne calcule jamais les empreintes toi-même : <code>node reference/reader/scripts/make-manifest.js my-tariff demo_shutters 1</code> écrit <code>manifest.json</code>. L'<code>id</code> et la <code>version</code> doivent être ceux de <code>tariff.json</code>. Une version publiée n’est jamais modifiée : une correction est une nouvelle version. Pour un premier essai, <code>oqf validate tariff.json</code> accepte un document seul, sans manifeste.</p>
+<p>Ne calcule jamais les empreintes toi-même : <code>node reference/reader/scripts/make-manifest.js my-tariff demo_shutters 1</code> écrit <code>manifest.json</code>. L'<code>id</code> et la <code>version</code> doivent être ceux de <code>tariff.json</code>. Ce qui calcule dans une version publiée (<code>tariff.json</code> et ses fichiers inclus) n’est jamais modifié : le corriger est une nouvelle version. Pour un premier essai, <code>oqf validate tariff.json</code> accepte un document seul, sans manifeste.</p>
 <h2 id="2-le-squelette-minimal-complet">2. Le squelette minimal complet<a class="anchor" href="#2-le-squelette-minimal-complet" aria-label="#">#</a></h2>
 <p>Ce tarif est valide. Chaque exemple de la section 3 s’y ajoute (ils lisent <code>width</code>, <code>height</code> et la ligne <code>base</code>). Pars de lui.</p>
 <!-- check: skeleton -->

@@ -66,7 +66,7 @@ node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/shutters --p
 <p>Other models of the same package: <code>product-sheet</code>, <code>catalogue</code>. Other language: <code>--language fr</code>. Other paper: <code>--paper A3-landscape</code>, for a model whose manifest declares that paper in <code>formats</code> (rule P6; the pergola example declares A3 landscape, the roller-shutter does not).</p>
 <p>Open <code>main.html</code> in a browser to see the screen version; <code>oqf print preview &lt;package&gt;</code> serves a live preview of Markdown pages while you write them.</p>
 <h2 id="4-read-the-verdict">4. Read the verdict<a class="anchor" href="#4-read-the-verdict" aria-label="#">#</a></h2>
-<p><code>report.json</code> and the output of <code>check</code> follow Part 3 §13.2. The check passes when these lists are empty: <code>replay.mismatches</code> (an amount that the reader no longer gives), <code>pdf.missing</code> (an amount that is not in the PDF, for example a grid cut by the engine), <code>unmarked</code> (a number with a currency symbol outside a mark), <code>links.broken</code>, <code>hashes.bad</code> (a file of <code>print/</code> that is not the one listed in the package manifest) and <code>errors</code> (a visible error in the page).</p>
+<p><code>report.json</code> and the output of <code>check</code> follow Part 3 §13.2. The check passes when these lists are empty: <code>replay.mismatches</code> (an amount that the reader no longer gives), <code>pdf.missing</code> (an amount that is not in the PDF, for example a grid cut by the engine), <code>unmarked</code> (a number with a currency symbol outside a mark), <code>links.broken</code>, <code>resources.remote</code> (an address outside the package, or a request blocked because the network is cut while the document is rendered, Part 3 §2.3), <code>hashes.bad</code> (a file of <code>print/</code> that is not the one listed in the package manifest) and <code>errors</code> (a visible error in the page).</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -91,6 +91,10 @@ node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/shutters --p
 <td><code>hashes.bad</code></td>
 <td>a file of <code>print/</code> changed: list its new <code>sha256</code> in the manifest of the package (rule P3)</td>
 </tr>
+<tr>
+<td><code>resources.remote</code></td>
+<td>a style, an image or a script asks for something outside the folder of the document: put the file in <code>print/</code></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="5-print-everything-the-package-offers">5. Print everything the package offers<a class="anchor" href="#5-print-everything-the-package-offers" aria-label="#">#</a></h2>
@@ -101,7 +105,7 @@ node bin/oqf.js print check ../../spec/examples/roller-shutter /tmp/shutters --p
 <h2 id="6-print-your-own-tariff">6. Print your own tariff<a class="anchor" href="#6-print-your-own-tariff" aria-label="#">#</a></h2>
 <ol>
 <li>Copy the folder <code>print/</code> of the closest example into your package, and the model you like best. Pick a look in the <a href="/print/gallery/">gallery</a>.</li>
-<li>In <code>print/manifest.json</code>, set <code>target.tariff</code> to the id of your tariff and <code>target.versions</code> to the versions it accepts (rule P7).</li>
+<li>In <code>print/manifest.json</code>, set <code>target.tariff</code> to the id of your tariff and <code>target.versions</code> to the versions it accepts (rule P7). The tariff must be in <code>EUR</code>: a print of another currency is refused.</li>
 <li>Replace the products named in the templates (<code>vr_alu37</code>, …) with yours: the <a href="/functions/">function reference</a> says what each tag takes.</li>
 <li>Put your logo and fonts under <code>print/images/</code> and <code>print/fonts/</code>; they are files of the package, never addresses (rule P2).</li>
 <li>List every file of <code>print/</code> with its <code>sha256</code> in <code>files</code> of the package manifest, and add <code>&quot;modules&quot;: [&quot;print&quot;]</code> (Part 1 §1.1).</li>

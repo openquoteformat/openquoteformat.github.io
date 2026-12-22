@@ -1,5 +1,5 @@
 // Specification pages 0.3 (working draft): Parts 0 to 4, Annex A, the changes from 0.2, the index. 0.3 is 0.2 plus the optional
-// Part 4, Factory. The 0.2 pages are built by spec.mjs and are not touched by this file. No PDF of the whole text is made for 0.3.
+// Part 4, Factory, and corrections. The 0.2 pages are built by spec.mjs and are not touched by this file. No PDF of the whole text is made for 0.3.
 import { readFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ctx, esc, page, emit, w, plain, techArticle } from './common.mjs';
@@ -12,10 +12,10 @@ const T = {
   prev02: ['Previous draft: 0.2', 'Brouillon précédent : 0.2'], changes: ['Changes from 0.2', 'Changements depuis la 0.2'],
   h1: ['OpenQuote Format 0.3', 'OpenQuote Format 0.3'],
   desc: ['OpenQuote Format 0.3 working draft: version 0.2 plus an optional Part 4, Factory: supplier order forms filled from an order, as PDF forms.', 'OpenQuote Format 0.3, brouillon de travail : la 0.2 plus une partie 4 facultative, Usine, pour remplir les bons de commande fournisseur en PDF.'],
-  lead: ['Working draft, not yet published as a version. 0.3 is 0.2 unchanged plus one optional module: Part 4, Factory. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Brouillon de travail, pas encore publié comme version. La 0.3 est la 0.2 inchangée plus un module facultatif : la partie 4, Usine. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
+  lead: ['Working draft, not yet published as a version. 0.3 is 0.2 plus one optional module, Part 4, Factory, and corrections: package security, orders of a dealer with restrictions, currency. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Brouillon de travail, pas encore publié comme version. La 0.3 est la 0.2 plus un module facultatif, la partie 4, Usine, et des corrections : sécurité des paquets, commandes d’un revendeur qui a des restrictions, devise. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
   parts_h: ['The parts', 'Les parties'], mirror: ['French mirror', 'Miroir français'],
   beside_h: ['Beside the text', 'À côté du texte'],
-  ch_desc: ['What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, program classes, schemas, conformance; and what stays the same.', 'Ce qui change entre OpenQuote Format 0.2 et 0.3 : module usine facultatif, classes de programme, schémas, conformité ; et ce qui ne change pas.'],
+  ch_desc: ['What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, package security, orders, schemas, conformance; and what stays the same.', 'Ce qui change entre OpenQuote Format 0.2 et 0.3 : module usine facultatif, sécurité des paquets, commandes, schémas, conformité ; et ce qui ne change pas.'],
   read02: ['Read 0.2', 'Lire la 0.2'], gal: ['Factory gallery', 'Galerie de l’usine'],
 };
 const t = (k, L) => T[k][L.i];
@@ -61,15 +61,12 @@ export function buildSpec03() {
       const pager = isPart ? `<nav class="pagernav" aria-label="${esc(w('parts', L))}">${prev ? `<a href="${L.base}/specification/0.3/${prev.key}/">← ${esc(prev.title[L.i])}</a>` : '<span></span>'}${next ? `<a href="${L.base}/specification/0.3/${next.key}/">${esc(next.title[L.i])} →</a>` : '<span></span>'}</nav>` : '';
       const src = `<p class="meta-line"><a href="${GH}/blob/main/spec/0.3/${L.code}/${L.code === 'en' ? p.en : p.fr}">${esc(w('source_gh', L))}</a></p>`;
       const desc = isPart ? p.desc?.[L.i] ?? p.sum[L.i] : t('ch_desc', L);
-      // the text of these parts is the one of 0.2, the current version: search engines are sent there. To reverse when 0.3 becomes current.
-      const same = ['part-1', 'part-2', 'part-3'].includes(p.key);
       emit(L, `/specification/0.3/${p.key}/`, page({
         L, route: `/specification/0.3/${p.key}/`, nav: 'spec', title: r.h1.replace(/\s*\(working draft\)|\s*\(brouillon de travail\)/, ''), h1: r.h1,
         desc, banner: banner(L), toc: isPart ? sideToc(L, p.key, r.toc) : undefined, crumbs: [[w('nav_spec', L), `${L.base}/specification/`], ['0.3', `${L.base}/specification/0.3/`]],
         altMap: altMapOf(r.toc, o.toc), main: r.html.replace('</h1>', `</h1>\n${src}`) + pager,
-        ld: [techArticle(L, { route: `/specification/0.3/${p.key}/`, headline: r.h1, desc, version: '0.3', date: '2026-12-18' })],
-        canonical: same ? `${ctx.ORIGIN}${L.base}/specification/0.2/${p.key}/` : undefined,
-      }), !same);
+        ld: [techArticle(L, { route: `/specification/0.3/${p.key}/`, headline: r.h1, desc, version: '0.3', date: '2026-12-22' })],
+      }));
     });
     // 0.3 index
     const rows = PARTS.map((p) => `<tr><th><a href="${L.base}/specification/0.3/${p.key}/">${esc(p.title[L.i])}</a></th><td>${esc(p.sum[L.i])}</td><td><a href="${O.base}/specification/0.3/${p.key}/" hreflang="${O.code}">${O.code.toUpperCase()}</a></td></tr>`).join('');
@@ -84,7 +81,7 @@ export function buildSpec03() {
 ${card(t('gal', L), fr ? 'Les bons des deux exemples, en PDF à vrais champs, en français et en anglais.' : 'The forms of the two examples, as PDF forms with real fields, in English and French.', `${L.base}/factory/`, open)}
 ${card(fr ? 'Remplir les bons de commande fournisseur' : 'Fill the supplier order forms', fr ? 'Le guide : un bon, un mapping, une table de codes, un dessin, un script.' : 'The guide: a form, a mapping, a table of codes, a design, a script.', `${L.base}/guides/order-forms/`, open)}
 ${card(fr ? 'Schémas JSON 0.3' : 'JSON Schemas 0.3', fr ? 'Schémas de chaque document, avec ceux des modules d’impression et usine.' : 'Schemas of every document, with those of the print and factory modules.', `${GH}/tree/main/schemas/0.3`, 'GitHub')}
-${card(fr ? 'Suite de conformité 0.3 : module usine' : 'Conformance suite 0.3: factory module', fr ? 'Paquets valides et invalides, un paquet invalide par règle.' : 'Valid and invalid packages, one invalid package per rule.', `${GH}/tree/main/conformance/0.3/factory`, 'GitHub')}
+${card(fr ? 'Suite de conformité 0.3' : 'Conformance suite 0.3', fr ? 'Paquets, commandes et conditions, valides ou à refuser.' : 'Valid and invalid packages, orders and conditions, with the refusals expected.', `${GH}/tree/main/conformance/0.3`, 'GitHub')}
 ${card(fr ? 'Exemples avec leurs bons' : 'Examples with their forms', fr ? 'Les exemples window et entrance-door portent un dossier factory/.' : 'The examples window and entrance-door carry a factory/ folder.', `${GH}/tree/main/examples`, 'GitHub')}
 </ul>`;
     emit(L, '/specification/0.3/', page({ L, route: '/specification/0.3/', nav: 'spec', title: t('h1', L) + ' · ' + w('nav_spec', L), h1: t('h1', L), desc: t('desc', L), banner: banner(L), main,

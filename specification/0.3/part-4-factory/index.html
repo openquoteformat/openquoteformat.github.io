@@ -11,7 +11,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.3/part-4-factory/","url":"https://openquoteformat.org/specification/0.3/part-4-factory/","name":"OpenQuote Format 0.3 — Part 4: Factory","description":"Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Part 4: Factory (working draft)","item":"https://openquoteformat.org/specification/0.3/part-4-factory/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.3/part-4-factory/#article","url":"https://openquoteformat.org/specification/0.3/part-4-factory/","mainEntityOfPage":"https://openquoteformat.org/specification/0.3/part-4-factory/","headline":"OpenQuote Format 0.3 — Part 4: Factory (working draft)","description":"Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.","inLanguage":"en","version":"0.3","datePublished":"2026-12-18","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.3/part-4-factory/","url":"https://openquoteformat.org/specification/0.3/part-4-factory/","name":"OpenQuote Format 0.3 — Part 4: Factory","description":"Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Part 4: Factory (working draft)","item":"https://openquoteformat.org/specification/0.3/part-4-factory/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.3/part-4-factory/#article","url":"https://openquoteformat.org/specification/0.3/part-4-factory/","mainEntityOfPage":"https://openquoteformat.org/specification/0.3/part-4-factory/","headline":"OpenQuote Format 0.3 — Part 4: Factory (working draft)","description":"Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.","inLanguage":"en","version":"0.3","datePublished":"2026-12-22","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -63,7 +63,7 @@
 <li><strong>The reader ignores <code>factory/</code>.</strong> A package with no <code>factory/</code>, or with one that a reader does not know, is priced exactly the same way. A module MUST NOT change the result of an evaluation (Part 0 §4.5).</li>
 <li><strong>The plan is the single source.</strong> The path is <em>order and package → plan → HTML → PDF</em>. Everything written on a form is first in the plan; a template draws the plan and computes nothing, and tests nothing on the order.</li>
 <li><strong>Help, not decide.</strong> Nothing blocks. A value that the plan cannot give is left empty and <strong>reported</strong>; every field stays editable by hand. The form does not say whether an order is valid: that stays with the tariff and with Part 2 §4. Nothing is sent: this part has no network right (§3.6).</li>
-<li><strong>Determinism.</strong> The same order, the same package and the same request give the same plan, byte for byte (§6.6).</li>
+<li><strong>Determinism.</strong> The same program, given the same order, the same package and the same request, gives the same plan, byte for byte; two programs give <strong>equivalent</strong> plans, the same in their comparable form (§6.6).</li>
 <li><strong>No amount.</strong> A form carries no price and no total of prices, and no right to compute one exists in this module (rule F10).</li>
 <li><strong>Two stages, one portable.</strong> The <strong>planner</strong> (order to plan) is pure JavaScript-like logic with no PDF library and no DOM, so that it runs in a browser as well as on a server; the <strong>renderer</strong> (plan to HTML, then to PDF with fields) is the chain of Part 3 (§10).</li>
 </ol>
@@ -148,7 +148,7 @@
     mapping.json             the slots and their sources (§4)
     design.json              the description of the form (§9), OR
     main.liquid              the template of the form (§8)
-    settings.json            optional: the settings of Part 3 §4.1 (theme, css, paper, footer, logo, show, layout)
+    settings.json            optional: the settings of Part 3 §4.1 (theme, css, footer, logo, show, layout)
     style.css                optional
     preview.png              optional
   tables/*.json              correspondence tables (§5)
@@ -159,11 +159,12 @@
   images/  fonts/            pictograms and fonts of the module
   locales/&lt;tag&gt;/             variants by language, with the same paths (Part 3 §6.6)
 </code></pre>
+<p>The member <code>paper</code> of Part 3 §4.1 does not apply to a form and is ignored: the paper of a form is given by §3.5.</p>
 <p>As for <code>print/</code> (Part 3 §2.1), a reader finds a form by its <code>path</code> in the manifest and never by walking the folders.</p>
 <h3 id="22-files-and-hashes">2.2 Files and hashes<a class="anchor" href="#22-files-and-hashes" aria-label="#">#</a></h3>
-<p>The files of <code>factory/</code> are files of the package like the others: each is listed in <code>files</code> of the package manifest (Part 1 §1.1) with its SHA-256, and a reader MUST reject the package if one hash does not match. A file of <code>factory/</code> missing from that list makes the package invalid, and so does a <code>factory/</code> that <code>modules</code> does not list (rule F1). Consequence, wanted: a change to a form, a table or a script is a new version of the package.</p>
+<p>The files of <code>factory/</code> are files of the package like the others: each is listed in <code>files</code> of the package manifest (Part 1 §1.1) with its SHA-256, and a reader MUST reject the package if one hash does not match. A file of <code>factory/</code> missing from that list makes the package invalid, and so does a <code>factory/</code> that <code>modules</code> does not list (rule F1). Consequence, wanted: a change to a form, a table or a script is a new version of the package. It is not a new <code>tariff.version</code>, and an order that carries <code>tariff.contentSha256</code> still passes (Part 2 §2).</p>
 <h3 id="23-paths-resources-and-the-network">2.3 Paths, resources and the network<a class="anchor" href="#23-paths-resources-and-the-network" aria-label="#">#</a></h3>
-<p>Every path of the manifest, of the forms and of the scripts is relative to <code>factory/</code>, MUST NOT start with <code>/</code> and MUST NOT contain <code>..</code>. Nothing is loaded from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative (<code>//</code>) address in a resource, a library, a style, a font or a script (rule F2). A script has no means to reach the network (§7.4).</p>
+<p>Every path of the manifest, of the forms and of the scripts is relative to <code>factory/</code>, MUST NOT start with <code>/</code> and MUST NOT contain <code>..</code>. Nothing is loaded from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative (<code>//</code>) address in a resource, a library, a style, a font or a script (rule F2). A script of <code>factory/scripts/</code> has no means to reach the network (§7.4). A <strong>script of a page</strong> (a <code>script</code> element or an event attribute in the HTML written from a template) is allowed, and the renderer cuts the network while it renders, as Part 3 §2.3 says: a request that it blocks is listed in <code>resources.remote</code> of the report and fails the check (rule F2).</p>
 <h3 id="24-links-with-print">2.4 Links with <code>print/</code><a class="anchor" href="#24-links-with-print" aria-label="#">#</a></h3>
 <p><code>factory/</code> has its own manifest, its own forms and its own folder, and it <strong>reuses</strong> from Part 3 what both modules share: the template language (Part 3 §5), the CSS contract (Part 3 §4.3), the settings schema, the functions of Annex A, and the chain HTML to PDF to fields (Part 3 §8, §11.3). It is not a model of <code>print/</code>, because a print model is chosen by the user, a form is chosen by the <strong>order</strong>, several forms serve one order, and a form has line rules. A package with no <code>print/</code> has a complete <code>factory/</code>.</p>
 <p><code>uses.print</code> lists files of <code>print/</code> (fonts, <code>shared/theme.css</code>, images, libraries) that the templates of <code>factory/</code> MAY read, in read-only, without copying them. Each path MUST be a file of <code>print/</code> and <code>print</code> MUST be in <code>modules</code> (rule F1). The link goes from <code>factory/</code> to <code>print/</code>, never the other way round.</p>
@@ -204,7 +205,7 @@
 <tr>
 <td><code>target</code></td>
 <td>yes</td>
-<td><code>{ &quot;tariff&quot;: id, &quot;versions&quot;?: range, &quot;sha256&quot;?: hash }</code> as Part 3 §3.1; <code>tariff</code> MUST be the <code>tariff.id</code> of the package (rule F4)</td>
+<td><code>{ &quot;tariff&quot;: id, &quot;versions&quot;?: range, &quot;sha256&quot;?: hash }</code> as Part 3 §3.1; <code>tariff</code> MUST be the <code>tariff.id</code> of the package; <code>sha256</code> is the SHA-256 of the bytes of <code>tariff.json</code> (never of <code>manifest.json</code>), to tie the module to one exact version (rule F4)</td>
 </tr>
 <tr>
 <td><code>page</code></td>
@@ -335,7 +336,7 @@
 <p>A form is chosen by the order, not by the user. The word <code>group</code> is reserved (§13) and refused in 0.3.</p>
 <h3 id="33-units-and-which-forms-serve-them">3.3 Units, and which forms serve them<a class="anchor" href="#33-units-and-which-forms-serve-them" aria-label="#">#</a></h3>
 <p><strong>Units.</strong> A form is not chosen for the items of the order but for <strong>units</strong>: an ordered item (<code>items[]</code>, Part 2 §2) and, recursively, each instance of each of its components (<code>result.components[].instances[]</code>, Part 1 §12). A unit has a <strong>path</strong>: <code>1</code> is the item of line 1, <code>1/left_screen/0</code> is the first instance of the component <code>left_screen</code> of that item. This is what lets a motor or a glass be served by its own form. <code>level</code> restricts: <code>item</code> for root units only, <code>instance</code> for instances only, <code>any</code>.</p>
-<p><strong>The expression scope of a unit.</strong> <code>when</code>, <code>expr</code> and <code>check</code> (§4.2) are expressions of Part 1 §8 read in the scope of the <strong>unit</strong>: the properties of the unit by their id (the value of <code>result.properties</code>, <code>null</code> when the property is not visible), <code>quantity</code>, <code>market</code>, <code>parent.x</code>, <code>c.x</code> (the first instance of the component <code>c</code>), and <code>item.product</code>, <code>item.range</code>, <code>item.mark</code>, <code>item.line</code>, <code>item.quantity</code> (<code>item</code> is a reserved word of Part 1 §2.1). There are no computed values, no constants and no tables of the tariff: a form reads what the order already contains, and <strong>no evaluation and no price</strong> is needed. A name that resolves in no product served by the form is a validation error (rule F5).</p>
+<p><strong>The expression scope of a unit.</strong> <code>when</code>, <code>expr</code> and <code>check</code> (§4.2) are expressions of Part 1 §8 read in the scope of the <strong>unit</strong>: the properties of the unit by their id (the value of <code>result.properties</code>, <code>null</code> when the property is not visible), <code>quantity</code>, <code>market</code>, <code>parent.x</code>, <code>c.x</code> (the first instance of the component <code>c</code>), and <code>item.product</code>, <code>item.range</code>, <code>item.mark</code>, <code>item.line</code>, <code>item.quantity</code> (<code>item</code> is a reserved word of Part 1 §2.1). There are no computed values, no constants and no tables of the tariff: a form reads what the order already contains, and <strong>no evaluation and no price</strong> is needed. <code>item.range</code> is the id of the first range, in the order of the document, that lists the product in its <code>products</code> (<code>null</code> if none does). An instance has the <code>line</code> and the <code>mark</code> of its ordered item; its <code>product</code>, <code>quantity</code>, <code>market</code> and <code>orderCode</code> are those of its own result. A name that resolves in no product served by the form is a validation error (rule F5).</p>
 <p><strong>Selection.</strong> For each form, in the order of the manifest, the planner keeps the units that match <code>serves</code> (product or range) and <code>level</code>, then those for which <code>when</code> is true. The product comes first: the choice between new-build and renovation is nearly always a choice of product, so a form per product family needs no condition. <code>when</code> only refines inside a served product (an option, a type of glazing).</p>
 <p><strong>Annexes.</strong> An <strong>annex</strong> is a form like the others (mapping, template or design, entries, paper) that carries <code>follows</code> instead of <code>serves</code>. Its units are those of the followed form for which <code>when</code> is true; with no unit there is no annex and no page. Its pages come after the last page of the form it follows, in the order of <code>forms[]</code> of the plan (§6.2, §10.3): an annex is never interleaved with the pages of the form it follows. An annex MAY have its own paper (an A3 plan) and MAY itself be followed; a chain has no loop (rule F4).</p>
 <!-- check: form -->
@@ -361,7 +362,7 @@
 <tbody>
 <tr>
 <td><code>mode</code></td>
-<td><code>per-unit</code>: one entry for each unit, with the quantity of the unit; <code>per-piece</code>: one entry for each piece (a unit of quantity 3 gives three entries of quantity 1); <code>merge-identical</code>: units that differ by no identity slot are <strong>merged into one entry</strong> whose quantity is the sum. Default <code>per-unit</code></td>
+<td><code>per-unit</code>: one entry for each unit, with the quantity of the unit; <code>per-piece</code>: one entry for each piece (a unit of quantity 3 gives three entries of quantity 1; its slots are evaluated with <code>quantity</code> and <code>item.quantity</code> equal to 1); <code>merge-identical</code>: units that differ by no identity slot are <strong>merged into one entry</strong> whose quantity is the sum. Default <code>per-unit</code></td>
 </tr>
 <tr>
 <td><code>perPage</code></td>
@@ -373,10 +374,10 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Identity.</strong> Each slot of a form has a <code>merge</code> in <code>mapping.json</code> (§4.1): <code>identity</code> (the default: two units merge only if the values are equal), <code>join</code> (the values are joined with <code>, </code>, for the mark), <code>sum</code> (the quantities add up), <code>first</code> and <code>ignore</code> (outside the identity: the first is kept). Two units merge if <strong>all their <code>identity</code> cells are equal</strong>, as value <strong>and</strong> as state: a cell to complete (<code>todo</code>) never equals a filled cell. The identity is the one of the cells <strong>printed on the form</strong>: two items that differ only by a property that does not appear on the form are indistinguishable for the workshop and merge. The order of the entries is the order of the <code>line</code> of the order, then the rank of the instance; a merged entry takes the place of its first unit. The cells of a merged entry keep the origin of the cell of that first unit; for an origin of kind <code>item</code>, <code>units</code> lists every unit of the entry and <code>merge</code> names the rule (§6.3).</p>
+<p><strong>Identity.</strong> Each slot of a form has a <code>merge</code> in <code>mapping.json</code> (§4.1): <code>identity</code> (the default: two units merge only if the values are equal), <code>join</code> (the values are joined with <code>, </code>, for the mark), <code>sum</code> (the quantities add up), <code>first</code> and <code>ignore</code> (outside the identity: the first is kept). Two units merge if <strong>all their <code>identity</code> cells are equal</strong> (the cells of the <code>identity</code> slots that are not <code>unused</code>). Two cells are equal when they have the same <code>state</code> and, for <code>filled</code> and <code>empty</code>, the same <code>value</code>; so a cell to complete (<code>todo</code>) never equals a filled cell. Two <code>todo</code> cells are equal only if they <strong>wait for the same thing</strong>: the same <code>reason</code> and the same <code>origin</code> (compared as JSON), leaving aside the <code>unit</code> that the origin names; for an origin of kind <code>script</code>, also leaving aside <code>op</code>, but adding the text that the script asked for (the <code>hint</code> of its <code>todo</code> operation). Two windows whose glazing is unknown in the table, one <code>dg_a</code> and one <code>dg_b</code>, stay on two lines. The identity is the one of the cells <strong>printed on the form</strong>: two items that differ only by a property that does not appear on the form are indistinguishable for the workshop and merge. The order of the entries is the order of the <code>line</code> of the order, then the rank of the instance; a merged entry takes the place of its first unit. The cells of a merged entry keep the origin of the cell of that first unit (for <code>join</code> and <code>sum</code>, which combine the <code>filled</code> cells only, of the first unit whose cell is <code>filled</code>); for an origin of kind <code>item</code>, <code>units</code> lists every unit of the entry and, for <code>join</code>, <code>sum</code> and <code>first</code>, <code>merge</code> names the rule (§6.3).</p>
 <p>The number of lines is written once, in <code>perPage</code>: a template or a design never writes it (rule F12).</p>
 <h3 id="35-paper">3.5 Paper<a class="anchor" href="#35-paper" aria-label="#">#</a></h3>
-<p><code>page</code> has the members of Part 3 §3.3 (<code>size</code>, <code>orientation</code>, <code>margin</code>) and the paper of a form is <strong>fixed</strong>: a supplier's form is not printed in another format by choice of the user. The paper of a form is the first found of: its <code>page</code>, the <code>paper</code> of its design (§9.2), the <code>page</code> of the module, A4 portrait. The template writes it in its CSS (<code>@page { size: A4 landscape }</code>), never in the parameters of the PDF engine (Part 3 §8.2). The plan carries the paper token of each form (Part 3 §8.1) and the check compares it with the PDF (§11.1).</p>
+<p><code>page</code> has the members of Part 3 §3.3 (<code>size</code>, <code>orientation</code>, <code>margin</code>) and the paper of a form is <strong>fixed</strong>: a supplier's form is not printed in another format by choice of the user. Each of the three members is taken, <strong>member by member</strong>, from the first of these that gives it: the <code>page</code> of the form, the <code>paper</code> of its design (§9.2), the <code>page</code> of the module; then A4, <code>portrait</code> and a margin of 10 mm. A form whose <code>page</code> says only <code>{ &quot;orientation&quot;: &quot;landscape&quot; }</code>, in a module whose <code>page</code> says <code>A3</code>, is printed on A3 landscape. The template writes it in its CSS (<code>@page { size: A4 landscape }</code>), never in the parameters of the PDF engine (Part 3 §8.2). The plan carries the paper token of each form (Part 3 §8.1) and the check compares it with the PDF (§11.1).</p>
 <h3 id="36-rights">3.6 Rights<a class="anchor" href="#36-rights" aria-label="#">#</a></h3>
 <p><code>rights</code> is a <strong>closed</strong> list, declared by the module (the union), by each form and by each script, with the same rule as Part 3 §3.4: a form or a script has only the rights it declares, and each is among those of the module.</p>
 <div class="tbl"><table>
@@ -413,10 +414,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>There is <strong>no network right, no right to write a file and no right to compute a price</strong>: nothing is sent, because there is no right to send. A renderer MUST refuse a template that calls a function whose rights are not all declared by its form (rule F7).</p>
+<p>There is <strong>no network right, no right to write a file and no right to compute a price</strong>: nothing is sent, because there is no right to send; and a renderer cuts the network while it renders (§2.3). A renderer MUST refuse a template that calls a function whose rights are not all declared by its form (rule F7).</p>
 <hr>
 <h2 id="4-the-slots-mappingjson">4. The slots: <code>mapping.json</code><a class="anchor" href="#4-the-slots-mappingjson" aria-label="#">#</a></h2>
-<p>The file <code>mapping</code> of a form declares its <strong>slots</strong> and the <strong>source</strong> of each one. This is the declarative part, which a form editor can write without code. It is validated by <code>schemas/0.3/factory-mapping.schema.json</code>. The order of the slots has no meaning.</p>
+<p>The file <code>mapping</code> of a form declares its <strong>slots</strong> and the <strong>source</strong> of each one. This is the declarative part, which a form editor can write without code. It is validated by <code>schemas/0.3/factory-mapping.schema.json</code>. The order of the slots changes nothing on a form; it is only the order in which the cells to complete are listed in <code>todo[]</code> (§6.2).</p>
 <!-- check: mapping name="window-reno" -->
 <pre><code class="language-json">{
   &quot;form&quot;: &quot;window-reno&quot;,
@@ -499,7 +500,7 @@
 <tbody>
 <tr>
 <td><code>{ &quot;order&quot;: &quot;&lt;path&gt;&quot; }</code></td>
-<td>a member of the order: <code>dealer.name</code>, <code>order.reference</code>, <code>delivery.address.city</code></td>
+<td>a member of the order, among the paths listed below</td>
 <td><code>filled</code>, or <code>empty</code> if absent</td>
 </tr>
 <tr>
@@ -544,7 +545,16 @@
 </tr>
 </tbody>
 </table></div>
-<p>A numeric value is written in the plan as a decimal string in its shortest form (<code>&quot;1200&quot;</code>, <code>&quot;0.5&quot;</code>), with no exponent, no thousands separator and a <code>.</code> as separator; a sum is exact (Part 1 §2.2). A slot of type <code>check</code> has a <code>check</code> source or a <code>value</code> source compared by the form, and a slot of type <code>choice</code> has a <code>value</code> source.</p>
+<p>A numeric value is written in the plan as a decimal string in its shortest form (<code>&quot;1200&quot;</code>, <code>&quot;0.5&quot;</code>), with no exponent, no thousands separator and a <code>.</code> as separator; a sum is exact (Part 1 §2.2). A slot of type <code>check</code> has a <code>check</code> source and no other, and a slot of type <code>choice</code> has a <code>value</code> source; a validator refuses any other source (rule F4).</p>
+<p>The <code>path</code> of an <code>order</code> source is one of a <strong>closed list</strong>, so that no amount of the order can reach a form (rule F10):</p>
+<ul>
+<li><code>order.id</code>, <code>order.date</code>, <code>order.reference</code>, <code>order.requestedDelivery</code>, <code>order.comment</code>, <code>order.market</code>;</li>
+<li><code>supplier.id</code>, <code>tariff.id</code>, <code>tariff.version</code>;</li>
+<li><code>dealer.id</code>, <code>dealer.name</code>, <code>dealer.account</code>, <code>dealer.contact.name</code>, <code>dealer.contact.email</code>, <code>dealer.contact.phone</code>;</li>
+<li><code>delivery.name</code>, <code>delivery.address.lines</code>, <code>delivery.address.postalCode</code>, <code>delivery.address.city</code>, <code>delivery.address.country</code>, <code>delivery.contact.name</code>, <code>delivery.contact.email</code>, <code>delivery.contact.phone</code>, <code>delivery.instructions</code>;</li>
+<li>an extension member <code>order.x-…</code>, <code>dealer.x-…</code> or <code>delivery.x-…</code> (one name of letters, digits, <code>_</code> and <code>-</code> after the dot), when the order carries it.</li>
+</ul>
+<p>The schema and <code>validate</code> refuse any other path (rule F10). A list of texts (<code>delivery.address.lines</code>) is written joined with <code>, </code>; a member that is an object gives no value.</p>
 <p>Another slot of the same form, a door sheet:</p>
 <!-- check: mapping name="door-sheet" -->
 <pre><code class="language-json">{
@@ -605,7 +615,7 @@
 <h3 id="52-use-absence-and-completeness">5.2 Use, absence and completeness<a class="anchor" href="#52-use-absence-and-completeness" aria-label="#">#</a></h3>
 <ul>
 <li>A source <code>{ &quot;table&quot;, &quot;key&quot;, &quot;column&quot; }</code> reads the properties named in <code>key</code> <strong>of the unit</strong>, in the order of the key columns of the table, and gives the column <code>column</code> (default <code>code</code>) of the first row that fits.</li>
-<li><strong>No row</strong>: <code>onMiss</code>. <code>todo</code> (default) leaves the slot empty and reported (<code>reason: table-miss</code>, in <code>todo</code> of the plan); <code>empty</code> leaves it empty and not reported; <code>raw</code> writes the id of the value; <code>error</code> is a visible error that makes the check fail (§11.1).</li>
+<li><strong>No row</strong>: <code>onMiss</code>. <code>todo</code> (default) leaves the slot empty and reported (<code>reason: table-miss</code>, in <code>todo</code> of the plan); <code>empty</code> leaves it empty and not reported; <code>raw</code> writes the id of the value (with a composite key, the ids of the key values joined with <code>/</code>, a <code>null</code> as an empty text), with an origin <code>choice</code> naming the first property of <code>key</code> and its value id; when there is no value to write, that is when the value of that first property is <code>null</code>, the cell is <code>empty</code> with <code>reason: no-value</code>, as for a source <code>value</code> with no value; <code>error</code> is a visible error that makes the check fail (§11.1).</li>
 <li><strong>Static completeness</strong> (rule F6). The tariff is in the package, so a validator can read the possible values of each property a form serves. For each table slot it lists the values with no row (<code>uncovered</code>) and the rows that aim at a value that no longer exists (<code>stale</code>). A <code>stale</code> row is a <strong>violation</strong>: a value renamed in the tariff breaks the table. <code>uncovered</code> values are only reported: at use the cell will be <code>todo</code>, and the authors see them.</li>
 </ul>
 <h3 id="53-what-a-script-keeps">5.3 What a script keeps<a class="anchor" href="#53-what-a-script-keeps" aria-label="#">#</a></h3>
@@ -641,6 +651,19 @@
   summary            { forms, sheets, entries, cells, todo, unserved }
 </code></pre>
 <p><code>unserved</code> gives <code>no-form</code> when no form serves the product, and <code>not-selected</code> when a form serves it and its <code>when</code> is false. <code>summary.cells</code> counts the cells of <code>common</code>, of <code>entries</code> and of <code>totals</code>. <code>scripts</code> is <code>[]</code> when the module has none; <code>ops</code> is the number of operations the script returned and <code>failed</code> is present when the script failed (§7.4).</p>
+<p><strong>What fills each member.</strong> Two planners agree only if they fill these members the same way, since all but those of §6.6 are compared.</p>
+<ul>
+<li><code>order.id</code> is <code>order.id</code> of the order document. <code>package.tariff.id</code> and <code>version</code> are those of the tariff; <code>package.tariff.sha256</code> is the SHA-256, in lower-case hexadecimal, of the bytes of the <code>manifest.json</code> of the package (the hash of Part 2 §2, not that of <code>target.sha256</code>, §3.1). A planner that reads a package from its files MUST write it. <code>package.factory.id</code> and <code>version</code> are those of <code>factory/manifest.json</code>.</li>
+<li><code>request</code> holds <code>locale</code> (by default <code>defaultLocale</code> of the module) and <code>documents</code> (by default <code>output.documents</code>, else <code>one</code>), and <code>generatedOn</code> only when it was given.</li>
+<li><strong>Order of the units</strong>, used everywhere below: by <code>line</code> of the order; each item is followed by its instances, depth first, in the order of <code>result.components[]</code> and of their <code>instances[]</code>.</li>
+<li><code>forms[]</code> holds the forms that have at least one unit. Each form that is not an annex comes in the order of the manifest, followed at once by its annexes, in the order of the manifest, each followed by its own. An annex whose followed form is not in the plan is not in the plan. <code>units[]</code> is in the order of the units, without repetition.</li>
+<li><code>slots</code> lists every slot of the mapping, <code>unused</code> ones included. <code>common</code> has a cell for every slot of scope <code>order</code>, and every entry a cell for every slot of scope <code>entry</code>. <code>totals</code> has the cells of the totals that the page carries (§6.4); the member is absent when there is none. <code>blank</code> is always present, 0 for a <code>sheet</code>.</li>
+<li><code>documents[]</code>: with <code>documents: one</code>, a single document whose <code>id</code> is <code>all</code> and whose <code>forms</code> are the ids of <code>forms[]</code>, in the same order (no document when there is no form); with <code>per-form</code>, one document for each entry of <code>forms[]</code>, in the same order, whose <code>id</code> is the id of the form.</li>
+<li><code>unserved[]</code> is in the order of the units. The <code>reason</code> is <code>not-selected</code> when a form that is not an annex serves the unit (<code>serves</code> and <code>level</code>) and its <code>when</code> is false for it, <code>no-form</code> in every other case.</li>
+<li><code>todo[]</code> has one entry for each cell whose <code>state</code> is <code>todo</code>: form by form in the order of <code>forms[]</code>; in a form, first the cells of <code>common</code>, then page by page and entry by entry; among the cells of <code>common</code> or of one entry, in the order of the slots in <code>mapping.json</code>. A cell of <code>common</code> is listed once and has no <code>unit</code>; the <code>unit</code> of a cell of an entry is the first of its <code>units</code>. <code>form</code>, <code>slot</code> and <code>reason</code> are those of the cell.</li>
+<li><code>scripts[]</code> has one entry for each script that the planner ran or could not run: the dispatcher first, then the form scripts of the forms that have units, in the order of <code>forms</code> in the manifest (not that of the plan). <code>ops</code> is 0 when the script failed. <code>rejected[]</code> is in the order of the operations, <code>op</code> being the rank of the operation from 0, as in an origin <code>script</code>. When several reasons apply to an operation, the first of these is given: a name that is not an operation (<code>wrong-type</code>), <code>no-right</code>, <code>outside-form</code>, a badly formed operation (<code>wrong-type</code>), <code>unknown-target</code>, a value of the wrong type (<code>wrong-type</code>).</li>
+<li><code>summary</code>: <code>forms</code>, <code>sheets</code> (the pages of all forms) and <code>entries</code> count those of <code>forms[]</code>; <code>todo</code> and <code>unserved</code> are the lengths of the two lists.</li>
+</ul>
 <h3 id="63-cells-and-origins">6.3 Cells and origins<a class="anchor" href="#63-cells-and-origins" aria-label="#">#</a></h3>
 <p>A <strong>cell</strong> is:</p>
 <pre><code>CELL = { &quot;state&quot;: &quot;filled&quot; | &quot;empty&quot; | &quot;todo&quot;,
@@ -712,7 +735,16 @@
 </tr>
 </tbody>
 </table></div>
-<p>A ticked box is a cell of a slot of type <code>check</code> whose <code>value</code> is <code>true</code> or <code>false</code>, with the origin <code>choice</code> and the test in <code>test</code>. A group of choices is a cell of a slot of type <code>choice</code> whose <code>value</code> is the value kept: the template draws N boxes and ticks the one that is equal (<code>pick</code>, §8.4).</p>
+<p>A box is a cell of a slot of type <code>check</code> whose <code>value</code> is <code>true</code> or <code>false</code>: <code>true</code> only when the expression of its <code>check</code> source gives <code>true</code>. Its origin is <code>choice</code> or <code>calc</code>, by this rule. Take the names that the expression reads and keep those that are <strong>properties of the unit itself</strong> (an id of <code>result.properties</code> of the unit; <code>quantity</code>, <code>market</code>, <code>item.…</code>, <code>parent.…</code> and the names of components are not). If exactly <strong>one</strong> property is kept, however many times it is read, and its value is not <code>null</code>, the origin is <code>choice</code>: <code>unit</code>, <code>property</code>, <code>valueId</code> (its value) and <code>test</code> (the expression). Otherwise (no property, several, or a value <code>null</code>) the origin is <code>calc</code>: <code>expr</code>, <code>inputs</code>, <code>unit</code>. An <code>expr</code> source always gives <code>calc</code>.</p>
+<p>The <code>reason</code> and <code>origin</code> of a cell that is not <code>filled</code> are: a <code>when</code> that is not true, <code>no-value</code> with <code>none</code> (a <code>when</code> that cannot be evaluated: <code>expr-null</code> with <code>none</code> and <code>error: expr-error</code>); a source <code>order</code>, <code>item</code> or <code>value</code> with no value, <code>no-value</code> with <code>none</code>; an expression that gives <code>null</code> or cannot be evaluated, <code>expr-null</code> with <code>calc</code> (and <code>error: expr-error</code> in the second case); a table with no row, or with a row whose column is empty, <code>table-miss</code> with <code>table</code>; a <code>todo</code> source, <code>source-todo</code> with <code>none</code>; a script <code>todo</code> operation, <code>script-flag</code> with <code>script</code>. A group of choices is a cell of a slot of type <code>choice</code> whose <code>value</code> is the value kept: the template draws N boxes and ticks the one that is equal (<code>pick</code>, §8.4).</p>
+<p><strong>Values and members.</strong> <code>value</code> and every member of <code>origin</code> are compared, so they are written this way:</p>
+<ul>
+<li>a text by language (<code>const</code>, <code>todo</code>, the label of <code>as: label</code>) is resolved as a label of Part 1 §2.3 in <code>request.locale</code>, the <code>defaultLocale</code> of the module standing for the default language of a text of the module;</li>
+<li><code>sum</code> adds the <code>filled</code> cells of the slot that are numbers, and <code>count</code> counts the <code>filled</code> cells, a box only when <code>true</code>; a total takes no <code>when</code>;</li>
+<li>in a merged entry, when a <code>join</code> or a <code>sum</code> has no <code>filled</code> cell, or a <code>sum</code> meets a value that is not a number, the cell is that of the first unit, without <code>merge</code>;</li>
+<li>in an origin <code>table</code>, <code>key</code> gives each name of the key with the value of the property as in <code>result.properties</code> (a number stays a number), <code>null</code> when there is none;</li>
+<li><code>expr</code> of an origin <code>calc</code> and <code>test</code> of an origin <code>choice</code> are the expression as the mapping writes it; <code>valueId</code> is the value as text (a number as a decimal string).</li>
+</ul>
 <h3 id="64-pagination-and-order">6.4 Pagination and order<a class="anchor" href="#64-pagination-and-order" aria-label="#">#</a></h3>
 <ul>
 <li><code>table</code>: the entries are ordered as §3.4 says and cut by <code>perPage</code>. The page <code>n</code> of <code>of</code> starts at 1 <strong>for each form</strong> (it is the page number of the form, not of the whole PDF). The header cells (<code>common</code>) are repeated on every page. The totals are those of the last page (<code>over: form</code>), or of each page (<code>over: sheet</code>).</li>
@@ -724,6 +756,16 @@
 <p><code>locale</code> (the language of the forms, among <code>locales</code>), <code>generatedOn</code> (an ISO date, optional: the only way to get a date into a form, otherwise <code>order.date</code>), <code>documents</code> (<code>one</code> or <code>per-form</code>, by default that of <code>output</code>). <code>options</code> is reserved. These values go into the plan and into its hash; a planner never adds the time by itself.</p>
 <h3 id="66-canonical-form-and-hash">6.6 Canonical form and hash<a class="anchor" href="#66-canonical-form-and-hash" aria-label="#">#</a></h3>
 <p>A plan is written in canonical JSON (RFC 8785). Its <code>sha256</code> is the SHA-256, in lower-case hexadecimal, of its canonical form as UTF-8; the plan does not carry its own hash, the report does (§11.2). The <code>sha256</code> of the order is that of the canonical form of the order document in the same way.</p>
+<p><strong>Comparable form.</strong> The hash identifies a file: it proves that two files are the same, not that two programs agree. Two plans are <strong>equivalent</strong> when their comparable forms have the same canonical JSON. The <strong>comparable form</strong> of a plan is the plan without these members, which are texts for a person or details of diagnosis, and only these, at these places:</p>
+<ul>
+<li><code>selected</code> of each entry of <code>forms[]</code>;</li>
+<li><code>label</code> of each slot of <code>forms[].slots</code>;</li>
+<li><code>hint</code> of every cell (<code>common</code>, <code>sheets[].entries[].cells</code>, <code>sheets[].totals</code>) and of every entry of <code>todo[]</code>;</li>
+<li><code>inputs</code> and <code>row</code> of the <code>origin</code> of every cell;</li>
+<li><code>log</code> of each entry of <code>scripts[]</code>.</li>
+</ul>
+<p>Everything else is compared, among it, for every cell, <code>state</code>, <code>value</code>, <code>reason</code>, <code>error</code> and <code>origin</code>. A member of the same name elsewhere (a property <code>hint</code> in the <code>key</code> of a table origin) is compared.</p>
+<p>The same program gives, for the same inputs, the same plan byte for byte. Two conforming planners give equivalent plans.</p>
 <h3 id="67-an-example">6.7 An example<a class="anchor" href="#67-an-example" aria-label="#">#</a></h3>
 <p>The order has four items: three windows (lines 1 to 3, product <code>win_pvc_reno_2v</code>, 1200 × 1400, white; the first two have the glass <code>dg_4_16_4</code>, the third <code>dg_acoustic_44_2</code>, which the table <code>glass_code</code> does not know) and an entrance door (line 4, <code>door_entry_alu</code>, 900 × 2150, left hand, multi-point lock, fanlight). Units 1 and 2 are identical on every identity slot: they are <strong>merged</strong> into one entry of quantity 2, with the marks joined. Unit 3 has a glass that is not in the table: its cell is <code>todo</code>. The door is served by <code>door-sheet</code>, and, since <code>fanlight != 'none'</code>, by its annex.</p>
 <!-- check: plan -->
@@ -856,7 +898,7 @@
   role:     &quot;dispatcher&quot; | &quot;form&quot;,
   form?:    the id of the form                   (role form)
   request:  { locale, generatedOn?, documents },
-  order:    the whole order, Part 2 §2           (read only; needs order.read)
+  order:    the order without amounts (below)    (read only; needs order.read)
   units:    [ { path, product, range, line, mark, quantity, parent?: path,
                 values:  { &lt;property&gt;: value | null },     // result.properties[].value, null if not visible
                 visible: { &lt;property&gt;: boolean } } ],
@@ -869,7 +911,7 @@ api = {
   label(productId | &quot;prop.valueId&quot;, locale?) -&gt; text | null
 }
 </code></pre>
-<p>The order carries no price that the script did not get with the order, and the script is not a means to compute one (rule F10).</p>
+<p>The <strong>order without amounts</strong> is the order document (Part 2 §2) without these members: <code>basket</code>, <code>purchaseTotal</code> and <code>agreements</code> at its root; and <code>lines</code>, <code>unitTotal</code>, <code>total</code>, <code>eco</code> and <code>steps</code> in the <code>result</code> of every item and, recursively, of every instance of every component. Every other member is given as it is. A script therefore gets no price, and it is not a means to compute one (rule F10).</p>
 <h3 id="73-output-operations-not-a-plan">7.3 Output: operations, not a plan<a class="anchor" href="#73-output-operations-not-a-plan" aria-label="#">#</a></h3>
 <pre><code>output = { ops: [ OP … ], log?: [ text … ] }      log: at most 100 lines of 1 000 characters, put in the report
 OP = { op: &quot;add-form&quot;,  form, units: [paths], why }       // right plan.route
@@ -913,7 +955,7 @@ export default function dispatch(input) {
 <h3 id="75-the-planning-in-order">7.5 The planning, in order<a class="anchor" href="#75-the-planning-in-order" aria-label="#">#</a></h3>
 <p>The planner is plain computation with no DOM and no PDF: it runs unchanged in a browser, in Node and in an embedded interpreter, and its input and output are JSON. The order of the steps is part of the contract:</p>
 <ol>
-<li><strong>Verify</strong> the order against the package: the same <code>tariff.id</code>, <code>version</code> and, if given, <code>sha256</code> (rule F11); apply the checks of Part 2 §4 (the reader of level 1 is always available, because the tariff is in the package). An order that Part 2 §4 refuses is refused here too, not corrected.</li>
+<li><strong>Verify</strong> the order against the package: the same <code>tariff.id</code> and <code>version</code>, and the hashes as rule F11 says; apply the checks of Part 2 §4 (the reader of level 1 is always available, because the tariff is in the package). An order that Part 2 §4 refuses is refused here too, not corrected.</li>
 <li><strong>Build the units</strong> (the items and, recursively, the instances).</li>
 <li><strong>Select</strong>: for each form in the order of the manifest, the units that match <code>serves</code> and <code>level</code>, then <code>when</code>; then the annexes (<code>follows</code>).</li>
 <li><strong>Dispatcher</strong> (<code>plan.route</code>), if there is one.</li>
@@ -956,7 +998,7 @@ export default function dispatch(input) {
 </tr>
 <tr>
 <td><code>plan</code>, <code>order</code></td>
-<td>the whole plan, the order given to the renderer (right <code>order.read</code>)</td>
+<td>the whole plan, and the order without amounts (§7.2) (right <code>order.read</code>)</td>
 </tr>
 <tr>
 <td><code>tariff</code></td>
@@ -1235,9 +1277,9 @@ export default function dispatch(input) {
 <p>A planner and a renderer offer the check; a document that fails it MUST NOT be presented as a result of this module. Steps 1 to 5 work on the plan alone (a browser included); steps 6 to 9 need the HTML and the PDF.</p>
 <h3 id="111-what-is-checked">11.1 What is checked<a class="anchor" href="#111-what-is-checked" aria-label="#">#</a></h3>
 <ol>
-<li><strong>Order.</strong> It matches its schema and the <code>tariff.id</code>, <code>version</code> and <code>sha256</code> of the package (rule F11), and passes Part 2 §4.</li>
-<li><strong>Replay of the plan.</strong> The plan is <strong>recomputed</strong> from <code>(order, package, request)</code> and MUST be identical, byte for byte (the hash, rule F9). Each script is run twice and the two outputs MUST be equal.</li>
-<li><strong>Replay of the origins.</strong> Each <code>filled</code> cell is rebuilt from its <code>origin</code>: the <code>valueId</code> is the one of <code>result.properties</code> of the unit, the row of the table exists for that key, the expression replayed on its <code>inputs</code> gives the value, and the operations of a script are within its rights. The replay of a merged slot recomputes the cell of each unit over <code>entry.units</code> and applies again the <code>merge</code> of the slot.</li>
+<li><strong>Order.</strong> It matches its schema and the <code>tariff.id</code>, <code>version</code> and hashes of the package (rule F11), and passes Part 2 §4.</li>
+<li><strong>Replay of the plan.</strong> The plan is <strong>recomputed</strong> from <code>(order, package, request)</code>; its comparable form (§6.6) MUST equal that of the plan under check (rule F9). The check does not compare <code>planHash</code>. Each script is run twice and the two outputs MUST be equal.</li>
+<li><strong>Replay of the origins.</strong> Each <code>filled</code> cell is rebuilt from its <code>origin</code>: the <code>valueId</code> is the one of <code>result.properties</code> of the unit, the row of the table exists for that key, the expression of a <code>calc</code> origin, evaluated again in the scope of the unit (§3.3), gives the value (<code>inputs</code> is there for a person and is not compared), and the operations of a script are within its rights. The replay of a merged slot recomputes the cell of each unit over <code>entry.units</code> and applies again the <code>merge</code> of the slot.</li>
 <li><strong>Coverage and conservation.</strong> Every unit is served by at least one form or is listed in <code>unserved</code>; the sum of the <code>qty</code> of a form that has a <code>qty</code> slot equals the sum of the quantities of its units (no piece lost or doubled by a merge); every <code>follows</code> has a followed form.</li>
 <li><strong>Signals.</strong> The count of the <code>todo</code>, of the <code>unserved</code> and of the cells <code>empty</code> because of an <code>expr-null</code>. They are <strong>signals</strong>: they do not make the check fail.</li>
 <li><strong>Pages.</strong> The number of pages of the PDF is the number of <code>sheets</code>, and the size of each page is the <code>paper</code> of its form.</li>
@@ -1259,12 +1301,13 @@ export default function dispatch(input) {
   &quot;pages&quot;: { &quot;count&quot;: 3, &quot;sizes&quot;: [&quot;297x210&quot;, &quot;210x297&quot;, &quot;210x297&quot;], &quot;mismatch&quot;: [] },
   &quot;pdf&quot;: { &quot;checked&quot;: true, &quot;absent&quot;: [], &quot;unmatched&quot;: [], &quot;fields_expected&quot;: 98, &quot;missing&quot;: [], &quot;different&quot;: [], &quot;orphans&quot;: [], &quot;free_fields&quot;: 0 },
   &quot;hashes&quot;: { &quot;checked&quot;: 31, &quot;bad&quot;: [] },
-  &quot;resources&quot;: { &quot;remote&quot;: [] },
+  &quot;resources&quot;: { &quot;remote&quot;: [], &quot;rendered&quot;: true },
   &quot;errors&quot;: [],
   &quot;validation&quot;: { &quot;violations&quot;: [], &quot;warnings&quot;: [], &quot;uncovered&quot;: [], &quot;stale&quot;: [] },
   &quot;violations&quot;: []
 }
 </code></pre>
+<p><code>resources.rendered</code> is <code>true</code> when the HTML of every document was loaded with the network cut; when it is <code>false</code>, the network was not checked by a rendering (the static rules of §12 still apply), and a program MUST say so beside the verdict.</p>
 <p><code>fields_expected</code> counts the fields of the cells of the plan and those of the blank lines. <code>pdf.checked</code> is <code>true</code> when a PDF was read; <code>pdf.absent</code> lists the documents of the plan that have no PDF, and <code>pdf.unmatched</code> the PDFs that are the PDF of no document. <code>coverage.lost</code> lists the units that no form serves and that <code>unserved</code> does not list (and an annex whose followed form is not in the plan). <code>validation</code> is the report of the static rules F1 to F14 on the package (the same as <code>oqf factory validate</code>: <code>violations</code>, <code>warnings</code>, and the <code>uncovered</code> and <code>stale</code> rows of the tables). <code>violations</code> gathers the failures that carry a rule number (and the absent or unmatched PDFs, with no rule), each with its place in the report, so that a program can list them without walking the report.</p>
 <h3 id="113-verdict">11.3 Verdict<a class="anchor" href="#113-verdict" aria-label="#">#</a></h3>
 <p>The check <strong>passes</strong> (<code>ok</code> is <code>true</code>) when <code>plan.differences</code>, <code>origins.mismatches</code>, <code>coverage.quantities.mismatches</code>, <code>coverage.lost</code>, <code>scripts[].rejected</code>, <code>pages.mismatch</code>, <code>pdf.absent</code>, <code>pdf.unmatched</code>, <code>pdf.missing</code>, <code>pdf.different</code>, <code>pdf.orphans</code>, <code>hashes.bad</code>, <code>resources.remote</code>, <code>errors</code> and <code>validation.violations</code> are empty. <code>signals.todo</code> and <code>coverage.unserved</code> do <strong>not</strong> count in the verdict: they are <strong>alerts for a person, not defects of the document</strong>. A program SHOULD show the verdict and the list of signals side by side, and SHOULD fail with a non-zero exit code when <code>ok</code> is false.</p>
@@ -1285,7 +1328,7 @@ export default function dispatch(input) {
 </tr>
 <tr>
 <td>F2</td>
-<td>No resource, library, style, font or script is addressed from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative address; a path contains no <code>..</code> and does not start with <code>/</code> (§2.3)</td>
+<td>No resource, library, style, font or script is addressed from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative address; a path contains no <code>..</code> and does not start with <code>/</code>; a renderer cuts the network while it renders, and a request that it blocks breaks this rule (§2.3, Part 3 §2.3)</td>
 </tr>
 <tr>
 <td>F3</td>
@@ -1293,7 +1336,7 @@ export default function dispatch(input) {
 </tr>
 <tr>
 <td>F4</td>
-<td>The manifest is valid: unique form ids, a known <code>layout</code>, exactly one of <code>template</code> and <code>design</code>, a known <code>entries.mode</code>, <code>perPage</code> present if and only if <code>layout</code> is <code>table</code>, <code>serves</code> present if and only if there is no <code>follows</code>, <code>follows</code> aims at an existing form and has no loop, at most one <code>dispatcher</code> and at most one <code>form</code> script for each form, <code>target.tariff</code> is the <code>tariff.id</code> of the package, and the version of the tariff is in <code>target.versions</code> (§3)</td>
+<td>The manifest is valid: unique form ids, a known <code>layout</code>, exactly one of <code>template</code> and <code>design</code>, a known <code>entries.mode</code>, <code>perPage</code> present if and only if <code>layout</code> is <code>table</code>, <code>serves</code> present if and only if there is no <code>follows</code>, <code>follows</code> aims at an existing form and has no loop, at most one <code>dispatcher</code> and at most one <code>form</code> script for each form, <code>target.tariff</code> is the <code>tariff.id</code> of the package, the version of the tariff is in <code>target.versions</code>, <code>target.sha256</code>, when given, is the SHA-256 of <code>tariff.json</code>, and a slot of type <code>check</code> has a <code>check</code> source (§3, §4.2)</td>
 </tr>
 <tr>
 <td>F5</td>
@@ -1313,15 +1356,15 @@ export default function dispatch(input) {
 </tr>
 <tr>
 <td>F9</td>
-<td>The plan is a pure function of <code>(order, package, request)</code>: no script and no renderer reads the time, a random number, the machine or the network; the replay gives an identical plan (§6.6, §7.4)</td>
+<td>The plan is a pure function of <code>(order, package, request)</code>: no script and no renderer reads the time, a random number, the machine or the network; the replay gives an equivalent plan, and the same program the same bytes (§6.6, §7.4)</td>
 </tr>
 <tr>
 <td>F10</td>
-<td>No template, <code>mapping.json</code>, table, design or script contains an amount (a number followed by a currency symbol or code, as P1) or writes one in its output (as P9); no price function (§8.7)</td>
+<td>No template, <code>mapping.json</code>, table, design or script contains an amount (a number followed by a currency symbol or code, as P1) or writes one in its output (as P9); no price function (§8.7); an <code>order</code> source reads only the paths of §4.2; the order given to a script or a template carries no amount (§7.2)</td>
 </tr>
 <tr>
 <td>F11</td>
-<td>The order given to the module is for the tariff of the package: the same <code>tariff.id</code> and <code>tariff.version</code>, and the same <code>tariff.sha256</code> when it is present; otherwise it is refused, not corrected (Part 2 §4)</td>
+<td>The order given to the module is for the tariff of the package: the same <code>tariff.id</code> and <code>tariff.version</code>, and the hashes of Part 2 §4: when the order carries <code>tariff.contentSha256</code> (Part 2 §2), it decides, and a different <code>tariff.sha256</code> is only information; otherwise <code>tariff.sha256</code>, when present, is the SHA-256 of <code>manifest.json</code>. Else the order is refused, not corrected</td>
 </tr>
 <tr>
 <td>F12</td>
@@ -1333,11 +1376,11 @@ export default function dispatch(input) {
 </tr>
 <tr>
 <td>F14</td>
-<td>Nothing is sent: no file of <code>factory/</code> declares a right, a function or a script that reaches the network; the output is a file that a person keeps, prints or sends themselves (§3.6, §7.4)</td>
+<td>Nothing is sent: no file of <code>factory/</code> declares a right, a function or a script that reaches the network, and no request leaves the machine while a renderer renders; the output is a file that a person keeps, prints or sends themselves (§2.3, §3.6, §7.4)</td>
 </tr>
 </tbody>
 </table></div>
-<p>The rules that a schema can check (F2 for <code>libs</code> and paths, F3, F4 in part, F12 for the design) have their wrong documents in the list of <code>schemas/0.3/check.mjs</code>. The conformance cases of the module are in <code>conformance/0.3/factory/</code>: <code>valid/</code> for conforming packages and <code>invalid/</code> for packages that break one rule each (<code>rule-F1-…</code>, and so on), as for <code>conformance/0.2/print/</code> (the print suite is the one of 0.2, unchanged in 0.3). Complete example packages, each with a <code>factory/</code> folder, are <code>examples/window/</code> and <code>examples/entrance-door/</code>.</p>
+<p>The rules that a schema can check (F2 for <code>libs</code> and paths, F3, F4 in part, F12 for the design) have their wrong documents in the list of <code>schemas/0.3/check.mjs</code>. The conformance cases of the module are in <code>conformance/0.3/factory/</code>: <code>valid/</code> for conforming packages and <code>invalid/</code> for packages that break one rule each (<code>rule-F1-…</code>, and so on), as for the print suite (<code>conformance/0.2/print/</code>, completed by <code>conformance/0.3/print/</code>). Complete example packages, each with a <code>factory/</code> folder, are <code>examples/window/</code> and <code>examples/entrance-door/</code>.</p>
 <hr>
 <h2 id="13-not-in-03">13. Not in 0.3<a class="anchor" href="#13-not-in-03" aria-label="#">#</a></h2>
 <p>Left for later versions, without being promised. The design leaves the doors open:</p>

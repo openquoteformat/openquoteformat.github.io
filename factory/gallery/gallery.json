@@ -1,6 +1,6 @@
 {
  "engine": "chrome",
- "generated": "2026-12-18",
+ "generated": "2026-12-22",
  "items": [
   {
    "example": "window",
@@ -26,7 +26,7 @@
    "entries": 3,
    "todo": 8,
    "pdf": "/factory/gallery/pdf/window/window-new-en.pdf",
-   "pdfBytes": 651429,
+   "pdfBytes": 651435,
    "thumb": "/factory/gallery/thumb/window-window-new-en.webp"
   },
   {
@@ -53,7 +53,7 @@
    "entries": 2,
    "todo": 5,
    "pdf": "/factory/gallery/pdf/window/window-reno-en.pdf",
-   "pdfBytes": 670170,
+   "pdfBytes": 670188,
    "thumb": "/factory/gallery/thumb/window-window-reno-en.webp"
   },
   {
@@ -80,7 +80,7 @@
    "entries": 3,
    "todo": 3,
    "pdf": "/factory/gallery/pdf/window/shutter-list-en.pdf",
-   "pdfBytes": 540241,
+   "pdfBytes": 540237,
    "thumb": "/factory/gallery/thumb/window-shutter-list-en.webp"
   },
   {
@@ -107,7 +107,7 @@
    "entries": 1,
    "todo": 1,
    "pdf": "/factory/gallery/pdf/window/shutter-fit-en.pdf",
-   "pdfBytes": 81204,
+   "pdfBytes": 81202,
    "thumb": "/factory/gallery/thumb/window-shutter-fit-en.webp"
   },
   {
@@ -134,7 +134,7 @@
    "entries": 3,
    "todo": 8,
    "pdf": "/factory/gallery/pdf/window/window-new-fr.pdf",
-   "pdfBytes": 652923,
+   "pdfBytes": 652926,
    "thumb": "/factory/gallery/thumb/window-window-new-fr.webp"
   },
   {
@@ -161,7 +161,7 @@
    "entries": 2,
    "todo": 5,
    "pdf": "/factory/gallery/pdf/window/window-reno-fr.pdf",
-   "pdfBytes": 671818,
+   "pdfBytes": 671837,
    "thumb": "/factory/gallery/thumb/window-window-reno-fr.webp"
   },
   {
@@ -188,7 +188,7 @@
    "entries": 3,
    "todo": 3,
    "pdf": "/factory/gallery/pdf/window/shutter-list-fr.pdf",
-   "pdfBytes": 542781,
+   "pdfBytes": 542777,
    "thumb": "/factory/gallery/thumb/window-shutter-list-fr.webp"
   },
   {
@@ -215,7 +215,7 @@
    "entries": 1,
    "todo": 1,
    "pdf": "/factory/gallery/pdf/window/shutter-fit-fr.pdf",
-   "pdfBytes": 82696,
+   "pdfBytes": 82693,
    "thumb": "/factory/gallery/thumb/window-shutter-fit-fr.webp"
   },
   {
@@ -242,7 +242,7 @@
    "entries": 5,
    "todo": 11,
    "pdf": "/factory/gallery/pdf/entrance-door/door-sheet-en.pdf",
-   "pdfBytes": 555888,
+   "pdfBytes": 555895,
    "thumb": "/factory/gallery/thumb/entrance-door-door-sheet-en.webp"
   },
   {
@@ -269,7 +269,7 @@
    "entries": 2,
    "todo": 4,
    "pdf": "/factory/gallery/pdf/entrance-door/door-glazing-en.pdf",
-   "pdfBytes": 87963,
+   "pdfBytes": 87965,
    "thumb": "/factory/gallery/thumb/entrance-door-door-glazing-en.webp"
   },
   {
@@ -296,7 +296,7 @@
    "entries": 5,
    "todo": 11,
    "pdf": "/factory/gallery/pdf/entrance-door/door-sheet-fr.pdf",
-   "pdfBytes": 555892,
+   "pdfBytes": 555899,
    "thumb": "/factory/gallery/thumb/entrance-door-door-sheet-fr.webp"
   },
   {
@@ -323,7 +323,7 @@
    "entries": 2,
    "todo": 4,
    "pdf": "/factory/gallery/pdf/entrance-door/door-glazing-fr.pdf",
-   "pdfBytes": 88819,
+   "pdfBytes": 88821,
    "thumb": "/factory/gallery/thumb/entrance-door-door-glazing-fr.webp"
   }
  ]

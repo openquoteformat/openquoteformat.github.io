@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenQuote Format 0.3 — Changes from 0.2</title>
-<meta name="description" content="What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, program classes, schemas, conformance; and what stays the same.">
+<meta name="description" content="What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, package security, orders, schemas, conformance; and what stays the same.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://openquoteformat.org/specification/0.3/changes/">
 <link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.3/changes/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.3/changes/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.3/changes/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="OpenQuote Format 0.3 — Changes from 0.2"><meta property="og:description" content="What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, program classes, schemas, conformance; and what stays the same."><meta property="og:url" content="https://openquoteformat.org/specification/0.3/changes/">
+<meta property="og:title" content="OpenQuote Format 0.3 — Changes from 0.2"><meta property="og:description" content="What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, package security, orders, schemas, conformance; and what stays the same."><meta property="og:url" content="https://openquoteformat.org/specification/0.3/changes/">
 <meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.3/changes/","url":"https://openquoteformat.org/specification/0.3/changes/","name":"OpenQuote Format 0.3 — Changes from 0.2","description":"What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, program classes, schemas, conformance; and what stays the same.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Changes from 0.2 (working draft)","item":"https://openquoteformat.org/specification/0.3/changes/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.3/changes/#article","url":"https://openquoteformat.org/specification/0.3/changes/","mainEntityOfPage":"https://openquoteformat.org/specification/0.3/changes/","headline":"OpenQuote Format 0.3 — Changes from 0.2 (working draft)","description":"What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, program classes, schemas, conformance; and what stays the same.","inLanguage":"en","version":"0.3","datePublished":"2026-12-18","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.3/changes/","url":"https://openquoteformat.org/specification/0.3/changes/","name":"OpenQuote Format 0.3 — Changes from 0.2","description":"What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, package security, orders, schemas, conformance; and what stays the same.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.3","item":"https://openquoteformat.org/specification/0.3/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.3 — Changes from 0.2 (working draft)","item":"https://openquoteformat.org/specification/0.3/changes/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.3/changes/#article","url":"https://openquoteformat.org/specification/0.3/changes/","mainEntityOfPage":"https://openquoteformat.org/specification/0.3/changes/","headline":"OpenQuote Format 0.3 — Changes from 0.2 (working draft)","description":"What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, package security, orders, schemas, conformance; and what stays the same.","inLanguage":"en","version":"0.3","datePublished":"2026-12-22","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -26,7 +26,7 @@
       <a href="/guides/">Guides</a>
       <a href="/viewer/">Viewer</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
-      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.3/changes/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-summary":"1-résumé","2-added":"2-ajouté","3-changed":"3-changé","4-reserved":"4-réservé","5-unchanged":"5-inchangé","6-for-implementers":"6-pour-les-développeurs"}'>FR</a></span>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.3/changes/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-summary":"1-résumé","2-added":"2-ajouté","3-changed":"3-changé","4-reserved":"4-réservé","5-unchanged":"5-inchangé","6-for-implementers":"6-pour-les-développeurs","7-corrections-to-the-draft-since-v030-draft":"7-corrections-du-brouillon-depuis-v030-draft"}'>FR</a></span>
   </nav>
 </div><div class="mnav"><div class="wrap"><a href="/specification/" aria-current="page">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 <div class="vbanner"><div class="wrap"><b>OQF WORKING DRAFT 0.3</b>
@@ -39,10 +39,10 @@
 <h1 id="openquote-format-03--changes-from-02-working-draft">OpenQuote Format 0.3 — Changes from 0.2 (working draft)</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.3/en/changes-0.2-0.3.md">Source on GitHub</a></p>
 <p>Status: <strong>working draft 0.3</strong>. This file is informative; Part 0 §6 is the normative list. Its French mirror is <a href="/fr/specification/0.3/changes/">changes-0.2-0.3.fr.md</a>.</p>
-<p>Contents: 1 Summary · 2 Added · 3 Changed · 4 Reserved · 5 Unchanged · 6 For implementers</p>
+<p>Contents: 1 Summary · 2 Added · 3 Changed · 4 Reserved · 5 Unchanged · 6 For implementers · 7 Corrections to the draft (since v0.3.0-draft)</p>
 <hr>
 <h2 id="1-summary">1. Summary<a class="anchor" href="#1-summary" aria-label="#">#</a></h2>
-<p>0.3 is 0.2 plus one optional module, <strong>Part 4 (Factory)</strong>: the supplier order forms that a workshop needs beside the dealer's order, filled from an order and a package. A program that implements 0.2 and ignores <code>factory/</code> implements 0.3. No tariff, no result and no price changes.</p>
+<p>0.3 is 0.2 plus one optional module, <strong>Part 4 (Factory)</strong>: the supplier order forms that a workshop needs beside the dealer's order, filled from an order and a package. The draft has since been corrected (§7). No price changes.</p>
 <h2 id="2-added">2. Added<a class="anchor" href="#2-added" aria-label="#">#</a></h2>
 <ul>
 <li><strong>Part 4 (Factory)</strong>: the module <code>factory</code>, the folder <code>factory/</code> of a package, the filling plan (the document that says what each form must show for an order), and rules F1 to F14.</li>
@@ -62,12 +62,28 @@
 <li>Names that Part 4 keeps without defining them in 0.3, for example <code>group</code>, <code>send</code>, <code>writers</code> and the script role <code>item</code>. A package MUST NOT use them for anything else.</li>
 </ul>
 <h2 id="5-unchanged">5. Unchanged<a class="anchor" href="#5-unchanged" aria-label="#">#</a></h2>
-<p>The tariff document, the expressions, the evaluation, the result, the dealer conditions, the supplier agreements, the conformance cases, the order and the acknowledgement (Parts 1 and 2), and the print module (Part 3). A module never changes the result of an evaluation (Part 0 §4.5, rule 1), and a form carries no price.</p>
+<p>The tariff document, the expressions, the evaluation and its amounts, and the conformance cases (Part 1). What the corrections of §7 touch in the other documents is listed there. A module never changes the result of an evaluation (Part 0 §4.5, rule 1), and a form carries no price.</p>
 <h2 id="6-for-implementers">6. For implementers<a class="anchor" href="#6-for-implementers" aria-label="#">#</a></h2>
 <ul>
-<li>A reader of level 1 or 2 that ignores <code>factory/</code> stays conforming.</li>
-<li>A print renderer of 0.2 reads a package of 0.3 as it read one of 0.2; it ignores <code>factory/</code>.</li>
-<li>Text that mentions the number of the version (the member <code>oqf</code> of the examples, the paths) was moved from 0.2 to 0.3 without any other change in Parts 1, 2 and 3.</li>
+<li>A program of 0.2 refuses a document marked <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. It reads a package of 0.3 only if the documents it reads (the manifest, the tariff) are still marked <code>0.2</code> or <code>0.1</code>; it then ignores <code>factory/</code>.</li>
+<li>A reader of 0.3 reads <code>0.1</code>, <code>0.2</code> and <code>0.3</code>, and refuses <code>0.4</code>.</li>
+<li>A reader of level 1 that ignores <code>factory/</code> stays conforming.</li>
+</ul>
+<h2 id="7-corrections-to-the-draft-since-v030-draft">7. Corrections to the draft (since v0.3.0-draft)<a class="anchor" href="#7-corrections-to-the-draft-since-v030-draft" aria-label="#">#</a></h2>
+<ul>
+<li><strong>Versions</strong> (Part 0 §5): a reader accepts <code>0.1</code>, <code>0.2</code> and <code>0.3</code> for every document, the manifest included, and refuses any other.</li>
+<li><strong>Order</strong> (Part 2 §2, §3): the <code>result</code> of an ordered item is that of the tariff alone; it carries no member added by dealer conditions, restrictions or agreements, and the check refuses it. A dealer with restrictions writes the values they changed into <code>input.values</code> before sending.</li>
+<li><strong>Check of an order</strong> (Part 2 §4): exactly the same components and instances; <code>taxCategory</code> compared on item lines.</li>
+<li><strong>Orders waiting at the supplier</strong> (Part 2 §2, §4; Part 1 §1.1): the new member <code>tariff.contentSha256</code>, the hash of <code>tariff.json</code> and its included files, decides when present. A published <code>tariff.version</code> fixes what computes; forms, print models, pictures and translations may change.</li>
+<li><strong>Acknowledgement</strong> (Part 2 §5): <code>accepted</code> means that nothing changes, the basket included; the optional member <code>basket</code> gives the basket applied.</li>
+<li><strong>Schemas</strong> (Part 1 §12, §13): <code>result.schema.json</code> is the result of the tariff alone, without <code>restrictions</code> or the message <code>restricted</code>; <code>priced-result.schema.json</code> describes a result with conditions, restrictions and agreements.</li>
+<li><strong>Dealer conditions</strong> (Part 1 §13): a discount is from 0 to 100, a coefficient is greater than 0.</li>
+<li><strong>Currency</strong> (Part 1 §12, §13.1; Part 2 §2): the optional member <code>currency</code> of a result, of the <code>tariff</code> of an order and of an agreement.</li>
+<li><strong>Package</strong> (Part 1 §1.1): in 0.3 a file that is not listed refuses the package; in 0.1 and 0.2 it is never read; symbolic links are refused; <code>modules</code> is checked in 0.3 as in 0.2.</li>
+<li><strong>Security</strong> (Part 0 §8): a new chapter.</li>
+<li><strong>Printing and the network</strong> (Part 3 §2.3; Part 4 §2.3): a script is allowed in a page, and the renderer cuts the network and the files outside the document folder while it renders; a blocked request fails the check.</li>
+<li><strong>Currency of a print</strong> (Part 3 §7.7): a tariff that is not in <code>EUR</code> is refused (rule P7).</li>
+<li><strong>Factory</strong> (Part 4): <code>target.sha256</code> is the hash of <code>tariff.json</code>; two cells to complete merge only if they wait for the same thing; two programs give plans equal in their comparable form, not byte for byte; an <code>order</code> source reads a closed list of paths; scripts and templates get the order without amounts; a <code>check</code> slot has a <code>check</code> source; the paper of a form is taken member by member.</li>
 </ul>
 
 </article>

@@ -112,7 +112,7 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
 <ul>
 <li><code>layout: table</code> is a table of lines. <code>perPage</code> says how many lines a page has, and <code>blank: fill</code> completes the last page with blank lines to fill in by hand. 13 distinct lines with <code>perPage: 12</code> give two pages.</li>
 <li><code>layout: sheet</code> is one sheet for each entry.</li>
-<li><code>merge-identical</code> merges units that show the same on the form into one line, with the quantities added. A cell to complete never equals a filled cell, so those units stay apart.</li>
+<li><code>merge-identical</code> merges units that show the same on the form into one line, with the quantities added. A cell to complete never equals a filled cell, and two cells to complete merge only when they wait for the same thing, so those units stay apart.</li>
 <li>The <code>merge</code> member of a slot says how its values combine when units merge: <code>identity</code> (the default: the values must be equal, or the units stay apart), <code>join</code> (the values are joined with a comma, for the mark), <code>sum</code> (the quantities add up), <code>first</code> (the first value is kept) and <code>ignore</code> (the slot is not compared, the first value is kept). See Part 4 §3.4 and §4.1.</li>
 <li>An <strong>annex</strong> carries <code>follows</code> instead of <code>serves</code>: it is a form for the units of another form for which <code>when</code> is true. See <code>door-glazing</code> in the example <code>entrance-door</code>.</li>
 </ul>
@@ -128,7 +128,7 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
     &quot;glass_thick&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;todo&quot;: &quot;Glass thickness to specify&quot; } }
   } }
 </code></pre>
-<p><code>scope</code> is <code>order</code> (a header, the same on every page), <code>entry</code> (one cell for each line or sheet) or <code>total</code>. The sources are <code>order</code>, <code>item</code>, <code>value</code>, <code>table</code>, <code>expr</code>, <code>check</code>, <code>const</code>, <code>todo</code>, <code>sum</code> and <code>count</code> (Part 4 §4.2). A <code>todo</code> source is a field to complete by hand: declare it in the mapping, and it is in the plan and in the list.</p>
+<p><code>scope</code> is <code>order</code> (a header, the same on every page), <code>entry</code> (one cell for each line or sheet) or <code>total</code>. The sources are <code>order</code>, <code>item</code>, <code>value</code>, <code>table</code>, <code>expr</code>, <code>check</code>, <code>const</code>, <code>todo</code>, <code>sum</code> and <code>count</code> (Part 4 §4.2). A <code>todo</code> source is a field to complete by hand: declare it in the mapping, and it is in the plan and in the list. An <code>order</code> source reads only the paths that Part 4 §4.2 lists (none is an amount), and a slot of type <code>check</code> has a <code>check</code> source.</p>
 <h3 id="53-a-table-of-codes">5.3 A table of codes<a class="anchor" href="#53-a-table-of-codes" aria-label="#">#</a></h3>
 <p>A workshop has its own codes. A table turns the id of a value of the tariff into the code of the workshop.</p>
 <pre><code class="language-json">{ &quot;type&quot;: &quot;rows&quot;, &quot;id&quot;: &quot;glass_code&quot;,
@@ -204,7 +204,7 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
   return { ops };
 }
 </code></pre>
-<p>A script has no clock, no random number, no network and no file. The same input gives the same output. A script that fails leaves the declared plan as it was and makes the check fail. An operation outside the rights of the script is rejected and listed.</p>
+<p>A script has no clock, no random number, no network and no file. The same input gives the same output. A script that fails leaves the declared plan as it was and makes the check fail. An operation outside the rights of the script is rejected and listed. The order it reads carries no amount (Part 4 §7.2).</p>
 <h2 id="6-the-names-of-the-pdf-fields">6. The names of the PDF fields<a class="anchor" href="#6-the-names-of-the-pdf-fields" aria-label="#">#</a></h2>
 <p>Every cell has a field with a name that is derived, stable and unique in the whole PDF:</p>
 <pre><code>&lt;form&gt;__s&lt;n&gt;__r&lt;m&gt;__&lt;slot&gt;     a cell of a line (n the page of the form, m the line in the page, from 1)

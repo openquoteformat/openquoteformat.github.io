@@ -113,7 +113,7 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
 <ul>
 <li><code>layout: table</code> est un tableau de lignes. <code>perPage</code> dit combien de lignes a une page, et <code>blank: fill</code> complète la dernière page avec des lignes vides à remplir à la main. 13 lignes distinctes avec <code>perPage: 12</code> donnent deux pages.</li>
 <li><code>layout: sheet</code> est une fiche par entrée.</li>
-<li><code>merge-identical</code> fusionne en une ligne les unités qui s’écrivent pareil sur le bon, en additionnant les quantités. Une cellule à compléter n’est jamais égale à une cellule remplie : ces unités restent séparées.</li>
+<li><code>merge-identical</code> fusionne en une ligne les unités qui s’écrivent pareil sur le bon, en additionnant les quantités. Une cellule à compléter n’est jamais égale à une cellule remplie, et deux cellules à compléter ne fusionnent que si elles attendent la même chose : ces unités restent séparées.</li>
 <li>Le membre <code>merge</code> d’une zone dit comment ses valeurs se combinent quand des unités fusionnent : <code>identity</code> (le défaut : les valeurs doivent être égales, sinon les unités restent séparées), <code>join</code> (les valeurs sont jointes par une virgule, pour le repère), <code>sum</code> (les quantités s’additionnent), <code>first</code> (la première valeur est gardée) et <code>ignore</code> (la zone n’est pas comparée, la première valeur est gardée). Voir la partie 4 §3.4 et §4.1.</li>
 <li>Une <strong>annexe</strong> porte <code>follows</code> au lieu de <code>serves</code> : c’est un bon pour les unités d’un autre bon pour lesquelles <code>when</code> est vrai. Voir <code>door-glazing</code> dans l’exemple <code>entrance-door</code>.</li>
 </ul>
@@ -129,7 +129,7 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
     &quot;glass_thick&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;todo&quot;: &quot;Glass thickness to specify&quot; } }
   } }
 </code></pre>
-<p><code>scope</code> vaut <code>order</code> (un en-tête, le même sur chaque page), <code>entry</code> (une cellule par ligne ou par fiche) ou <code>total</code>. Les sources sont <code>order</code>, <code>item</code>, <code>value</code>, <code>table</code>, <code>expr</code>, <code>check</code>, <code>const</code>, <code>todo</code>, <code>sum</code> et <code>count</code> (partie 4 §4.2). Une source <code>todo</code> est un champ à compléter à la main : déclarez-la dans le mapping, et elle figure dans le plan et dans la liste.</p>
+<p><code>scope</code> vaut <code>order</code> (un en-tête, le même sur chaque page), <code>entry</code> (une cellule par ligne ou par fiche) ou <code>total</code>. Les sources sont <code>order</code>, <code>item</code>, <code>value</code>, <code>table</code>, <code>expr</code>, <code>check</code>, <code>const</code>, <code>todo</code>, <code>sum</code> et <code>count</code> (partie 4 §4.2). Une source <code>todo</code> est un champ à compléter à la main : déclarez-la dans le mapping, et elle figure dans le plan et dans la liste. Une source <code>order</code> ne lit que les chemins que liste la partie 4 §4.2 (aucun n’est un montant), et une zone de type <code>check</code> a une source <code>check</code>.</p>
 <h3 id="53-une-table-de-codes">5.3 Une table de codes<a class="anchor" href="#53-une-table-de-codes" aria-label="#">#</a></h3>
 <p>Un atelier a ses propres codes. Une table transforme l’identifiant d’une valeur du tarif en code de l’atelier.</p>
 <pre><code class="language-json">{ &quot;type&quot;: &quot;rows&quot;, &quot;id&quot;: &quot;glass_code&quot;,
@@ -205,7 +205,7 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
   return { ops };
 }
 </code></pre>
-<p>Un script n’a ni horloge, ni nombre aléatoire, ni réseau, ni fichier. La même entrée donne la même sortie. Un script qui échoue laisse le plan déclaré tel quel et fait échouer le contrôle. Une opération hors des droits du script est rejetée et listée.</p>
+<p>Un script n’a ni horloge, ni nombre aléatoire, ni réseau, ni fichier. La même entrée donne la même sortie. Un script qui échoue laisse le plan déclaré tel quel et fait échouer le contrôle. Une opération hors des droits du script est rejetée et listée. La commande qu’il lit ne porte aucun montant (partie 4 §7.2).</p>
 <h2 id="6-les-noms-des-champs-du-pdf">6. Les noms des champs du PDF<a class="anchor" href="#6-les-noms-des-champs-du-pdf" aria-label="#">#</a></h2>
 <p>Chaque cellule a un champ dont le nom est dérivé, stable et unique dans tout le PDF :</p>
 <pre><code>&lt;form&gt;__s&lt;n&gt;__r&lt;m&gt;__&lt;slot&gt;     une cellule d'une ligne (n la page du bon, m la ligne dans la page, à partir de 1)
