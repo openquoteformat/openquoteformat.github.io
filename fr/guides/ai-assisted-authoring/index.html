@@ -143,6 +143,9 @@
 <li><strong>Poids et contributions écologiques.</strong> Quand le papier donne des poids (verre en kg/m², profilés en kg/m, un poids par modèle), écrire une mesure <code>weight</code> (<code>KGM</code>). Une contribution écologique est une ligne de type <code>eco</code> avec son <code>scheme</code> (codes dans <code>profiles/vocabulary.json</code>, indicatif), une ligne par éco-organisme ; ne jamais la laisser mêlée à un prix, ne jamais écrire un éco-organisme que le papier ne nomme pas. Une catégorie de TVA imprimée sur le papier est un <code>taxCategory</code> sur la ligne.</li>
 <li><strong>Le visuel vient du profil.</strong> Pour un produit d’un profil connu, écrire <code>visual</code> avec le chemin <code>type</code> et les membres que le profil recommande, reliés aux propriétés et valeurs du tarif. Un membre que le tarif ne peut pas fournir est omis, pas deviné.</li>
 <li><strong>Les gammes forment un arbre.</strong> Familles et sous-familles deviennent des gammes imbriquées ; une gamme contient des produits ou des sous-gammes, jamais les deux.</li>
+<li><strong>Version 0.3.</strong> Tout document dit <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. Chaque fichier du paquet est listé dans <code>manifest.json</code>, sinon le paquet est refusé ; aucun lien symbolique, aucun ZIP avec deux entrées de même chemin, aucun objet JSON avec deux membres de même nom.</li>
+<li><strong>Argent.</strong> <code>tariff.currency</code> est le code ISO 4217 des montants de la source ; ne convertis jamais. Les remises et coefficients du revendeur restent hors du tarif : dans un document de conditions, une remise va de 0 à 100 et un coefficient est supérieur à 0.</li>
+<li><strong>Versions du tarif.</strong> Une fois publiés, <code>tariff.json</code> et ses fichiers inclus ne sont jamais modifiés : une correction est une nouvelle <code>tariff.version</code>. <code>print/</code>, <code>factory/</code>, les médias et les catalogues de traduction peuvent changer sans nouvelle version.</li>
 </ol>
 <h2 id="5-doù-viennent-les-cas-de-conformité">5. D’où viennent les cas de conformité<a class="anchor" href="#5-doù-viennent-les-cas-de-conformité" aria-label="#">#</a></h2>
 <p>Un cas calculé par l’assistant à partir du tarif qu’il vient d’écrire ne prouve rien : la même erreur est des deux côtés. Les cas doivent venir d’ailleurs :</p>
@@ -183,17 +186,17 @@
                      ▲                                                      │
                      └────────────── corrects, or asks a person ◀───────────┘
 </code></pre>
-<pre><code class="language-bash">node bin/oqf.js validate path/to/package
-node bin/oqf.js test path/to/package
+<pre><code class="language-bash">node ../tools/reader/bin/oqf.js validate path/to/package
+node ../tools/reader/bin/oqf.js test path/to/package
 </code></pre>
-<p>Pour fabriquer le manifeste d’un paquet : <code>node reference/reader/scripts/make-manifest.js</code>. Pour un premier essai, passer <code>tariff.json</code> seul au valideur (un document seul n’a pas besoin de manifeste).</p>
+<p>Pour fabriquer le manifeste d’un paquet : <code>node ../agent-kit/tools/make_manifest.mjs chemin/du/paquet</code> (dépôt <code>agent-kit</code> ; <code>make-manifest.js</code> du lecteur écrit un manifeste 0.1). Pour un premier essai, passer <code>tariff.json</code> seul au valideur (un document seul n’a pas besoin de manifeste).</p>
 <p>Un écart a trois causes possibles, et l’assistant doit dire laquelle il croit et pourquoi : le tarif est faux, le cas est faux, ou les sources divergent.</p>
 <p>Le travail est terminé quand le valideur accepte le paquet, que chaque cas passe, et que le compte rendu liste ce qui a été laissé de côté.</p>
 <h2 id="7-instructions-à-donner-à-lassistant">7. Instructions à donner à l’assistant<a class="anchor" href="#7-instructions-à-donner-à-lassistant" aria-label="#">#</a></h2>
-<pre><code>Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.1.
+<pre><code>Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.3.
 
-Lis d'abord, en entier : la spécification (spec/0.1/en/oqf-0.1.md), les schémas JSON
-(schemas/0.1/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
+Lis d'abord, en entier : la spécification (spec/0.3/en/oqf-0.3.md), les schémas JSON
+(schemas/0.3/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
 (examples/pergola/).
 
 Sources, par ordre d'autorité :
@@ -219,6 +222,8 @@ Règles :
    contribution écologique en ligne &quot;eco&quot; avec son &quot;scheme&quot;, jamais mêlée à un prix. &quot;visual&quot; tiré du profil du
    type de produit. Les gammes imbriquées en arbre. Une chose vendue en « option » qui a ses propres options ou
    limites est un composant (restructurer la présentation à plat du papier).
+10. Tout document dit &quot;oqf&quot;: &quot;0.3&quot;. Chaque fichier du paquet est listé dans le manifeste ; aucun lien
+   symbolique, aucun membre JSON en double. &quot;currency&quot; est celle de la source.
 
 Travaille dans cet ordre : inventaire, squelette, propriétés et valeurs, règles, prix, sens, cas.
 Après chaque étape, lance le valideur ; après les prix, lance les cas. Pour chaque écart, dis si tu

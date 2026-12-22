@@ -143,6 +143,9 @@
 <li><strong>Weights and eco-contributions.</strong> When the paper gives weights (glass in kg/m², profiles in kg/m, a weight per model), write a <code>weight</code> measure (<code>KGM</code>). An eco-contribution is a line of kind <code>eco</code> with its <code>scheme</code> (codes in <code>profiles/vocabulary.json</code>, informative), one line per scheme; never leave it mixed into a price, never write a scheme the paper does not name. A VAT category printed on the paper is a <code>taxCategory</code> on the line.</li>
 <li><strong>Visual from the profile.</strong> For a product of a known profile, write <code>visual</code> with the <code>type</code> path and the members the profile recommends, mapped to the tariff's own properties and values. A member the tariff cannot supply is left out, not guessed.</li>
 <li><strong>Ranges are a tree.</strong> Families and sub-families become nested ranges; a range holds products or sub-ranges, never both.</li>
+<li><strong>Version 0.3.</strong> Every document says <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. Every file of the package is listed in <code>manifest.json</code>, or the package is refused; no symbolic link, no ZIP with two entries of the same path, no JSON object with two members of the same name.</li>
+<li><strong>Money.</strong> <code>tariff.currency</code> is the ISO 4217 code of the amounts of the source; never convert. Dealer discounts and coefficients stay outside the tariff: in a conditions document a discount is from 0 to 100 and a coefficient is greater than 0.</li>
+<li><strong>Versions of the tariff.</strong> Once published, <code>tariff.json</code> and its included files are never modified: a correction is a new <code>tariff.version</code>. <code>print/</code>, <code>factory/</code>, media and translation catalogues may change without one.</li>
 </ol>
 <h2 id="5-where-conformance-cases-come-from">5. Where conformance cases come from<a class="anchor" href="#5-where-conformance-cases-come-from" aria-label="#">#</a></h2>
 <p>A case computed by the assistant from the tariff it has just written proves nothing: the same mistake is on both sides. Cases must come from somewhere else:</p>
@@ -186,14 +189,14 @@
 <pre><code class="language-bash">node ../tools/reader/bin/oqf.js validate path/to/package
 node ../tools/reader/bin/oqf.js test path/to/package
 </code></pre>
-<p>To make the manifest of a package: <code>node ../tools/reader/scripts/make-manifest.js</code>. For a first trial, give <code>tariff.json</code> alone to the validator (a single document needs no manifest).</p>
+<p>To make the manifest of a package: <code>node ../agent-kit/tools/make_manifest.mjs path/to/package</code> (the <code>agent-kit</code> repository; <code>make-manifest.js</code> of the reader writes a 0.1 manifest). For a first trial, give <code>tariff.json</code> alone to the validator (a single document needs no manifest).</p>
 <p>A difference has three possible causes, and the assistant must say which one it believes and why: the tariff is wrong, the case is wrong, or the sources disagree.</p>
 <p>The work is finished when the validator accepts the package, every case passes, and the report lists what was left out.</p>
 <h2 id="7-instructions-to-give-the-assistant">7. Instructions to give the assistant<a class="anchor" href="#7-instructions-to-give-the-assistant" aria-label="#">#</a></h2>
-<pre><code>You are converting a supplier's tariff into an OpenQuote Format 0.1 package.
+<pre><code>You are converting a supplier's tariff into an OpenQuote Format 0.3 package.
 
-Read first, completely: the specification (spec/0.1/en/oqf-0.1.md), the JSON Schemas
-(schemas/0.1/), the profile of each product type involved (profiles/), and one complete example
+Read first, completely: the specification (spec/0.3/en/oqf-0.3.md), the JSON Schemas
+(schemas/0.3/), the profile of each product type involved (profiles/), and one complete example
 (examples/pergola/).
 
 Sources, in order of authority:
@@ -217,6 +220,8 @@ Rules:
    eco-contribution as an &quot;eco&quot; line with its &quot;scheme&quot;, never mixed into a price. &quot;visual&quot; from the profile of
    the product type. Ranges nested as a tree. A thing sold as an &quot;option&quot; that has its own options or limits
    is a component (restructure the paper's flat layout).
+10. Every document says &quot;oqf&quot;: &quot;0.3&quot;. Every file of the package is listed in the manifest; no symbolic link, no JSON
+   member twice. &quot;currency&quot; is that of the source.
 
 Work in this order: inventory, skeleton, properties and values, rules, prices, meaning, cases.
 After each step run the validator; after prices run the cases. For each difference, state whether you

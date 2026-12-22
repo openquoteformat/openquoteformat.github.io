@@ -36,7 +36,7 @@
 <h1 id="implementing-a-print-renderer">Implementing a print renderer</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.md">Source on GitHub</a></p>
 <blockquote>
-<p>Guide, not normative. The rules are in <a href="/specification/0.2/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/specification/0.2/annex-a/">function reference</a>.</p>
+<p>Guide, not normative. The rules are in <a href="/specification/0.3/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/specification/0.3/annex-a/">function reference</a>.</p>
 </blockquote>
 <p>For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an <strong>optional module</strong> (Part 0 §4.5): a reader that ignores <code>print/</code> stays conformant. This guide is a route through what a <strong>print renderer</strong> must do (Part 0 §4.2: it implements Part 3 and Annex A, asks every amount of a reader of level 1, marks every amount, and offers the check).</p>
 <p>You already need a reader of level 1 (<a href="/guides/implementing-a-reader/">implementing a reader</a>). The reference implementation is the folder <code>print/</code> of the <a href="https://github.com/openquoteformat/tools">tools repository</a>: a small JavaScript program.</p>
@@ -68,7 +68,7 @@
 </tr>
 <tr>
 <td>The catalogue of functions</td>
-<td>Annex A, <code>print/0.2/functions.json</code></td>
+<td>Annex A, <code>print/0.3/functions.json</code></td>
 <td>the tags and filters you must provide, with their French aliases</td>
 </tr>
 <tr>
@@ -103,7 +103,7 @@
 </ol>
 <p>Start with the cheapest functions (<code>product</code>, <code>label</code>, <code>euros</code>, <code>mm</code>, <code>percent</code>), then <code>price</code>, <code>from</code>, <code>grid</code>, then the options, then the rest. An error must be visible in the document and counted in the report, and never replaced by a made-up amount (Part 3 §5.6).</p>
 <h2 id="4-the-conformance-suite">4. The conformance suite<a class="anchor" href="#4-the-conformance-suite" aria-label="#">#</a></h2>
-<p><code>conformance/0.2/print/</code> holds complete packages (Part 3 §15):</p>
+<p><code>conformance/0.3/print/</code> holds complete packages (Part 3 §15):</p>
 <ul>
 <li><code>valid/…</code>: a validator must accept them (no violation of P1 to P9), and a renderer must build and check them.</li>
 <li><code>invalid/rule-P*-…</code>: one package per rule, each refused for the single reason in its folder name: a hand-written amount (P1), a file of <code>print/</code> missing from the manifest (P3), a library whose hash differs (P5), a target that does not match the tariff (P7), a function called without its right (P8), an amount printed outside a mark (P9). <code>conformance/0.3/print/</code> adds what 0.3 refuses, a tariff that is not in <code>EUR</code> (P7).</li>

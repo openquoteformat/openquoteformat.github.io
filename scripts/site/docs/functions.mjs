@@ -65,6 +65,12 @@ export async function buildFunctions() {
   const { SITE, ROOT, GH, LANGS } = ctx;
   const problems = [];
   const cat = JSON.parse(readFileSync(join(ROOT, 'spec/print/0.2/functions.json'), 'utf8'));
+  // the print tool is 0.3: where the 0.3 catalogue has the same example, its expected output is the one of this tool (the 0.2 catalogue stays as published)
+  const next = JSON.parse(readFileSync(join(ROOT, 'spec/print/0.3/functions.json'), 'utf8')).functions;
+  for (const f of cat.functions) for (const ex of f.examples ?? []) {
+    const same = next.find((g) => g.name === f.name && g.kind === f.kind)?.examples?.find((e) => e.id === ex.id && e.template === ex.template);
+    if (same) { ex.output = same.output; ex.outputContains = same.outputContains; }
+  }
   const MarkdownIt = loadMarkdownIt(ROOT);
   const md = new MarkdownIt({ html: false });
   const inline = (s) => md.renderInline(s);

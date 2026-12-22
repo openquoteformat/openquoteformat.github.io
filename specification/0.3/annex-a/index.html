@@ -666,7 +666,7 @@
 </code></pre>
 <h4 id="minimum-filter"><code>minimum</code> (filter) <a id="fn-filter-minimum"></a><a class="anchor" href="#minimum-filter" aria-label="#">#</a></h4>
 <p>French alias: <code>minimum</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
-<p>The smallest base price of a product (the amount of its line <code>base</code>), the one of &quot;from&quot;. Fixing a dimension or a choice narrows the search. Formatted by a format filter it is a marked element, replayed by the check (as for <code>amount</code>).</p>
+<p>The smallest price of a product, the one of &quot;from&quot;: the smallest unit total of an article that can be made. Fixing a dimension or a choice narrows the search. When it cannot be computed safely, an error. Formatted by a format filter it is a marked element, replayed by the check (as for <code>amount</code>).</p>
 <p><strong>Parameters</strong></p>
 <div class="tbl"><table>
 <thead>
@@ -731,7 +731,7 @@
 <p>Position: 0: <code>product</code>, 1: <code>width</code>, 2: <code>height</code>, 3: <code>options</code></p>
 <p><strong>Writes</strong>: A decimal text (&quot;388.00&quot;); formatted, a marked <code>&lt;span class=&quot;oqf-price&quot; data-oqf=&quot;filter&quot;&gt;</code>. (kind: <code>text</code>)</p>
 <p><strong>Examples</strong></p>
-<p>The smallest base price of the grid. (Package: <code>examples/roller-shutter</code>)</p>
+<p>The smallest price of an article of the product. (Package: <code>examples/roller-shutter</code>)</p>
 <pre><code class="language-liquid">{{ &quot;vr_alu37&quot; | minimum }}
 </code></pre>
 <p>Output:</p>
@@ -815,7 +815,7 @@
 </code></pre>
 <h4 id="price-tag"><code>price</code> (tag) <a id="fn-tag-price"></a><a class="anchor" href="#price-tag" aria-label="#">#</a></h4>
 <p>French alias: <code>prix</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
-<p>Prints the price of a product (its unit total) for dimensions and choices, computed by the reader, and marks it (<code>data-amount</code>). An amount that has no price (a dimension that cannot be made, a refused choice) becomes a visible error.</p>
+<p>Prints the price of a product for dimensions and choices, computed by the reader, and marks it (<code>data-amount</code>): its unit total, or with <code>price: &quot;base&quot;</code> its base price alone (the lines <code>base</code> and those of the choices given), for a product with or without a price table. An amount that has no price (a dimension that cannot be made, a refused choice) becomes a visible error.</p>
 <p><strong>Parameters</strong></p>
 <div class="tbl"><table>
 <thead>
@@ -911,6 +911,15 @@
 <td>source <code>values</code> (depends on <code>product</code>, <code>property</code>); any property of the product</td>
 <td>Any property of the product can be given by its own name (&quot;operation: &quot;radio&quot;&quot;).</td>
 </tr>
+<tr>
+<td><code>price</code></td>
+<td><code>price</code></td>
+<td><code>choice</code></td>
+<td></td>
+<td></td>
+<td>one of <code>base</code>, <code>total</code></td>
+<td>Which price: &quot;total&quot; (default) the unit total, &quot;base&quot; the base price alone.</td>
+</tr>
 </tbody>
 </table></div>
 <p><strong>Writes</strong>: A <code>span</code> carrying <code>data-amount</code>, <code>data-product</code> and <code>data-input</code>. Classes: <code>oqf-price</code>. (kind: <code>inline</code>)</p>
@@ -929,7 +938,7 @@
 </code></pre>
 <h4 id="from-tag"><code>from</code> (tag) <a id="fn-tag-from"></a><a class="anchor" href="#from-tag" aria-label="#">#</a></h4>
 <p>French alias: <code>depuis</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
-<p>Prints &quot;from&quot; followed by the smallest base price of the product (the smallest of the prices the reader computes over the whole table). The element carries the input of the cheapest cell, so that the check can replay it.</p>
+<p>Prints &quot;from&quot; followed by the smallest price of the product: the smallest unit total of an article that can be made, over the dimensions of the tables, the choices, the components and the other numbers. When it cannot be computed safely in a reasonable time, an error: never a price that may not be the smallest. The element carries the input of that article, so that the check can replay it.</p>
 <p><strong>Parameters</strong></p>
 <div class="tbl"><table>
 <thead>
@@ -1581,7 +1590,7 @@
 <h3 id="a55-options">A.5.5 Options<a class="anchor" href="#a55-options" aria-label="#">#</a></h3>
 <h4 id="option-tag"><code>option</code> (tag) <a id="fn-tag-option"></a><a class="anchor" href="#option-tag" aria-label="#">#</a></h4>
 <p>French alias: <code>option</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
-<p>Prints an option: its label, and its surcharge computed by the reader when the dimensions are given (or when the price is a constant). A value with no surcharge is written &quot;Included&quot; without an amount.</p>
+<p>Prints an option: its label, and its surcharge over the base price computed by the reader when the dimensions are given (or when the price is a constant). A free value is written &quot;Included&quot; without an amount; a value that does not apply there is said so, never &quot;Included&quot;; a value limited to some sizes or choices, or fitted by default for some, carries a mention.</p>
 <p><strong>Parameters</strong></p>
 <div class="tbl"><table>
 <thead>
@@ -1668,17 +1677,17 @@
 <pre><code class="language-liquid">{% option &quot;vr_alu37.operation.radio&quot;, width: 1200, height: 1500 %}
 </code></pre>
 <p>Output:</p>
-<pre><code class="language-html">&lt;span class=&quot;oqf-option&quot; data-oqf=&quot;option&quot;&gt;&lt;span class=&quot;oqf-option__label&quot;&gt;Motor with a remote control&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;189.00&quot; data-line=&quot;operation&quot;&gt;+ 189.00 €&lt;/span&gt;&lt;/span&gt;
+<pre><code class="language-html">&lt;span class=&quot;oqf-option&quot; data-oqf=&quot;option&quot;&gt;&lt;span class=&quot;oqf-option__label&quot;&gt;Motor with a remote control&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;189.00&quot; data-line=&quot;operation&quot;&gt;+ 189.00 €&lt;small class=&quot;oqf-option__limit&quot;&gt; (fitted by default for some sizes or choices)&lt;/small&gt;&lt;/span&gt;&lt;/span&gt;
 </code></pre>
 <p>Only the surcharge. (Package: <code>examples/roller-shutter</code>)</p>
 <pre><code class="language-liquid">{% option &quot;vr_alu37.operation.radio&quot;, width: 1200, height: 1500, display: &quot;price&quot; %}
 </code></pre>
 <p>Output:</p>
-<pre><code class="language-html">&lt;span class=&quot;oqf-option&quot; data-oqf=&quot;option&quot;&gt;&lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;189.00&quot; data-line=&quot;operation&quot;&gt;+ 189.00 €&lt;/span&gt;&lt;/span&gt;
+<pre><code class="language-html">&lt;span class=&quot;oqf-option&quot; data-oqf=&quot;option&quot;&gt;&lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;189.00&quot; data-line=&quot;operation&quot;&gt;+ 189.00 €&lt;small class=&quot;oqf-option__limit&quot;&gt; (fitted by default for some sizes or choices)&lt;/small&gt;&lt;/span&gt;&lt;/span&gt;
 </code></pre>
 <h4 id="options-tag"><code>options</code> (tag) <a id="fn-tag-options"></a><a class="anchor" href="#options-tag" aria-label="#">#</a></h4>
 <p>French alias: <code>options</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
-<p>A table of all the values of a property of the product (label, surcharge computed by the reader when the dimensions are given). Without <code>property</code>, all the surcharges of the product.</p>
+<p>A table of all the values of a property of the product (label, surcharge over the base price computed by the reader when the dimensions are given; &quot;Included&quot; and the mentions are those of <code>option</code>). Without <code>property</code>, all the surcharges of the product.</p>
 <p><strong>Parameters</strong></p>
 <div class="tbl"><table>
 <thead>
@@ -1801,7 +1810,7 @@
 <pre><code class="language-liquid">{% options product: &quot;vr_alu37&quot;, property: &quot;operation&quot;, width: 1200, height: 1500 %}
 </code></pre>
 <p>Output:</p>
-<pre><code class="language-html">&lt;table class=&quot;oqf-options&quot; data-oqf=&quot;options&quot;&gt;&lt;caption&gt;How to open the shutter&lt;/caption&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Strap to pull&lt;/td&gt;&lt;td class=&quot;oqf-option__included&quot;&gt;Included&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Handle to turn&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;crank&quot;}' data-amount=&quot;45.00&quot; data-line=&quot;operation&quot;&gt;+ 45.00 €&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Motor with a switch&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;wired&quot;}' data-amount=&quot;129.00&quot; data-line=&quot;operation&quot;&gt;+ 129.00 €&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Motor with a remote control&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;189.00&quot; data-line=&quot;operation&quot;&gt;+ 189.00 €&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Solar motor, no cable to run&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;solar&quot;}' data-amount=&quot;349.00&quot; data-line=&quot;operation&quot;&gt;+ 349.00 €&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+<pre><code class="language-html">&lt;table class=&quot;oqf-options&quot; data-oqf=&quot;options&quot;&gt;&lt;caption&gt;How to open the shutter&lt;/caption&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Strap to pull&lt;/td&gt;&lt;td class=&quot;oqf-option__included&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;strap&quot;}' data-property=&quot;operation&quot;&gt;Included&lt;small class=&quot;oqf-option__limit&quot;&gt; (not for every size or choice)&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Handle to turn&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;crank&quot;}' data-amount=&quot;45.00&quot; data-line=&quot;operation&quot;&gt;+ 45.00 €&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Motor with a switch&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;wired&quot;}' data-amount=&quot;129.00&quot; data-line=&quot;operation&quot;&gt;+ 129.00 €&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Motor with a remote control&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;radio&quot;}' data-amount=&quot;189.00&quot; data-line=&quot;operation&quot;&gt;+ 189.00 €&lt;small class=&quot;oqf-option__limit&quot;&gt; (fitted by default for some sizes or choices)&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td class=&quot;oqf-option__label&quot;&gt;Solar motor, no cable to run&lt;/td&gt;&lt;td class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;operation&quot;:&quot;solar&quot;}' data-amount=&quot;349.00&quot; data-line=&quot;operation&quot;&gt;+ 349.00 €&lt;small class=&quot;oqf-option__limit&quot;&gt; (not for every size or choice)&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
 </code></pre>
 <h4 id="swatch-tag"><code>swatch</code> (tag) <a id="fn-tag-swatch"></a><a class="anchor" href="#swatch-tag" aria-label="#">#</a></h4>
 <p>French alias: <code>nuancier</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
@@ -1893,12 +1902,12 @@
 <pre><code class="language-liquid">{% swatch &quot;slat_color&quot;, product: &quot;vr_alu37&quot;, width: 1200, height: 1500, columns: 3 %}
 </code></pre>
 <p>Output:</p>
-<pre><code class="language-html">&lt;ul class=&quot;oqf-swatch&quot; data-oqf=&quot;swatch&quot; data-product=&quot;vr_alu37&quot; data-property=&quot;slat_color&quot; style=&quot;--oqf-columns:3&quot;&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;white&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#f1f0ea&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;White&lt;/span&gt; &lt;span class=&quot;oqf-option__included&quot;&gt;Included&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;grey&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#8b8c8d&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Anthracite grey&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;grey&quot;}' data-amount=&quot;15.92&quot; data-line=&quot;slat_color&quot;&gt;+ 15.92 €&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;oak&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#8b5a2b&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Golden oak&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;oak&quot;}' data-amount=&quot;24.88&quot; data-line=&quot;slat_color&quot;&gt;+ 24.88 €&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+<pre><code class="language-html">&lt;ul class=&quot;oqf-swatch&quot; data-oqf=&quot;swatch&quot; data-product=&quot;vr_alu37&quot; data-property=&quot;slat_color&quot; style=&quot;--oqf-columns:3&quot;&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;white&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#f1f0ea&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;White&lt;/span&gt; &lt;span class=&quot;oqf-option__included&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;white&quot;}' data-property=&quot;slat_color&quot;&gt;Included&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;grey&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#8b8c8d&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Anthracite grey&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;grey&quot;}' data-amount=&quot;15.92&quot; data-line=&quot;slat_color&quot;&gt;+ 15.92 €&lt;/span&gt;&lt;/li&gt;&lt;li class=&quot;oqf-swatch__cell&quot; data-value=&quot;oak&quot;&gt;&lt;i class=&quot;oqf-swatch__dot&quot; style=&quot;background:#8b5a2b&quot;&gt;&lt;/i&gt;&lt;span class=&quot;oqf-swatch__label&quot;&gt;Golden oak&lt;/span&gt; &lt;span class=&quot;oqf-option__price oqf-price&quot; data-product=&quot;vr_alu37&quot; data-input='{&quot;width&quot;:1200,&quot;height&quot;:1500,&quot;slat_color&quot;:&quot;oak&quot;}' data-amount=&quot;24.88&quot; data-line=&quot;slat_color&quot;&gt;+ 24.88 €&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
 </code></pre>
 <h3 id="a56-tables">A.5.6 Tables<a class="anchor" href="#a56-tables" aria-label="#">#</a></h3>
 <h4 id="grid-tag"><code>grid</code> (tag) <a id="fn-tag-grid"></a><a class="anchor" href="#grid-tag" aria-label="#">#</a></h4>
 <p>French alias: <code>grille</code> · Rights: <code>tariff.read</code>, <code>price.compute</code></p>
-<p>The base price grid of a product: whole, a slice of dimensions, or for fixed choices (any property that the table depends on). Each cell is a price computed by the reader; a cell that cannot be made stays empty.</p>
+<p>The base price grid of a product: whole, a slice of dimensions, or for fixed choices. Each cell is the base price computed by the reader (the lines <code>base</code>, and those of the choices given in <code>options</code>), never an option included without saying so; the grid says what comes on top. A cell stays empty only when no choice makes the article at these dimensions. <code>price: &quot;total&quot;</code> prints the unit total with the default choices instead, and says what it holds.</p>
 <p><strong>Parameters</strong></p>
 <div class="tbl"><table>
 <thead>
@@ -2047,6 +2056,15 @@
 <td></td>
 <td>source <code>values</code> (depends on <code>product</code>, <code>property</code>); any property of the product</td>
 <td>Any property of the product can be given by its own name (&quot;operation: &quot;radio&quot;&quot;).</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><code>price</code></td>
+<td><code>choice</code></td>
+<td></td>
+<td></td>
+<td>one of <code>base</code>, <code>total</code></td>
+<td>What a cell prints: &quot;base&quot; (default) the base price, &quot;total&quot; the unit total with the default choices.</td>
 </tr>
 </tbody>
 </table></div>

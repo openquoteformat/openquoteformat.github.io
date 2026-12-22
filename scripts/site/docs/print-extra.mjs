@@ -67,15 +67,15 @@ export function buildPrintExtra() {
         const img = (p, lab) => `<figure><img src="/print/starters/${s}-${L.code}-p${p}.webp" alt="${esc(t('s_alt', L).replace('{s}', STYLES[s][i]).replace('{p}', lab))}" loading="lazy"><figcaption>${esc(lab)}</figcaption></figure>`;
         return `<li class="scard" id="${s}"><h2>${esc(STYLES[s][i])} <code>${s}</code></h2><p>${esc(STYLES[s][2 + i])}</p>
 <div class="spair">${img(1, t('s_cover', L))}${it.pages > 1 ? img(2, t('s_inside', L)) : ''}</div>
-<p class="facts">${it.pages} ${it.pages === 1 ? 'page' : 'pages'} · <a href="/print/starters/${s}-${L.code}.pdf" download>${esc(t('s_pdf', L))} (${Math.round(it.pdfBytes / 1024)} KB)</a> · <a href="${GH}/tree/main/print/0.2/starters/${s}">${esc(t('s_src', L))}</a></p></li>`;
+<p class="facts">${it.pages} ${it.pages === 1 ? 'page' : 'pages'} · <a href="/print/starters/${s}-${L.code}.pdf" download>${esc(t('s_pdf', L))} (${Math.round(it.pdfBytes / 1024)} KB)</a> · <a href="${GH}/tree/main/print/0.3/starters/${s}">${esc(t('s_src', L))}</a></p></li>`;
       }).join('\n');
       const steps = T.s_steps.map((x) => `<li>${esc(x[i])}</li>`).join('');
       const main = `<h1>${esc(t('s_h1', L))}</h1><p class="lead2">${esc(t('s_lead', L))}</p>
 ${NOTICE(t('s_info', L))}
-<p><a class="btn btn-sm" href="${L.base}/specification/0.2/part-3/#${SLUG.s14[i]}">${i ? 'Lire la partie 3, §14' : 'Read Part 3, §14'} →</a> <a class="btn btn-sm" href="${GH}/tree/main/print/0.2/starters">GitHub</a></p>
+<p><a class="btn btn-sm" href="${L.base}/specification/0.3/part-3/#${SLUG.s14[i]}">${i ? 'Lire la partie 3, §14' : 'Read Part 3, §14'} →</a> <a class="btn btn-sm" href="${GH}/tree/main/print/0.3/starters">GitHub</a></p>
 <h2 id="how">${esc(t('s_how', L))}</h2><ol>${steps}</ol><p>${esc(t('s_rights', L))}</p>
-<pre><code>cp -r spec/print/0.2/starters/classic   my-package/print/models/classic
-cp    spec/print/0.2/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
+<pre><code>cp -r spec/print/0.3/starters/classic   my-package/print/models/classic
+cp    spec/print/0.3/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
 <h2 id="layouts">${esc(t('s_layouts_h', L))}</h2><p>${esc(t('s_layouts', L))}</p>
 <ul class="scards">${cards}</ul>
 <p class="meta-line">${esc(t('s_note', L))} ${esc(t('s_lic', L))} <a href="${L.base}/print/">${esc(t('e_back', L))}</a></p>`;

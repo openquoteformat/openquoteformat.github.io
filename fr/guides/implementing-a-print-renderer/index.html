@@ -36,7 +36,7 @@
 <h1 id="écrire-un-moteur-de-rendu-dimpression">Écrire un moteur de rendu d’impression</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.fr.md">Source sur GitHub</a></p>
 <blockquote>
-<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.2/part-3/">partie 3, Impression</a> (surtout §5, §7, §10 et §13) et dans la <a href="/fr/specification/0.2/annex-a/">référence des fonctions</a>.</p>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.3/part-3/">partie 3, Impression</a> (surtout §5, §7, §10 et §13) et dans la <a href="/fr/specification/0.3/annex-a/">référence des fonctions</a>.</p>
 </blockquote>
 <p>Pour un éditeur de logiciel qui veut imprimer des tarifs OpenQuote Format depuis son programme : un outil de devis, un configurateur, une boutique en ligne. L’impression est un <strong>module facultatif</strong> (partie 0 §4.5) : un lecteur qui ignore <code>print/</code> reste conforme. Ce guide est un chemin à travers ce que doit faire un <strong>moteur de rendu d’impression</strong> (partie 0 §4.2 : il met en œuvre la partie 3 et l’annexe A, demande chaque montant à un lecteur de niveau 1, marque chaque montant, et offre le contrôle).</p>
 <p>Il vous faut déjà un lecteur de niveau 1 (<a href="/fr/guides/implementing-a-reader/">écrire un lecteur</a>). L’implémentation de référence est le dossier <code>print/</code> du <a href="https://github.com/openquoteformat/tools">dépôt tools</a> : un petit programme JavaScript.</p>
@@ -68,7 +68,7 @@
 </tr>
 <tr>
 <td>Le catalogue de fonctions</td>
-<td>annexe A, <code>print/0.2/functions.json</code></td>
+<td>annexe A, <code>print/0.3/functions.json</code></td>
 <td>les balises et filtres que vous devez fournir, avec leurs alias français</td>
 </tr>
 <tr>
@@ -103,7 +103,7 @@
 </ol>
 <p>Commencez par les fonctions les moins chères (<code>product</code>, <code>label</code>, <code>euros</code>, <code>mm</code>, <code>percent</code>), puis <code>price</code>, <code>from</code>, <code>grid</code>, puis les options, puis le reste. Une erreur doit être visible dans le document et comptée dans le rapport, jamais remplacée par un montant inventé (partie 3 §5.6).</p>
 <h2 id="4-la-suite-de-conformité">4. La suite de conformité<a class="anchor" href="#4-la-suite-de-conformité" aria-label="#">#</a></h2>
-<p><code>conformance/0.2/print/</code> contient des paquets complets (partie 3 §15) :</p>
+<p><code>conformance/0.3/print/</code> contient des paquets complets (partie 3 §15) :</p>
 <ul>
 <li><code>valid/…</code> : un validateur doit les accepter (aucune violation de P1 à P9), et un moteur de rendu doit les construire et les contrôler.</li>
 <li><code>invalid/rule-P*-…</code> : un paquet par règle, refusé pour la seule raison que dit le nom de son dossier : un montant écrit à la main (P1), un fichier de <code>print/</code> absent du manifeste (P3), une bibliothèque dont l’empreinte diffère (P5), une cible qui ne correspond pas au tarif (P7), une fonction appelée sans son droit (P8), un montant imprimé hors d’une marque (P9). <code>conformance/0.3/print/</code> ajoute ce que la 0.3 refuse, un tarif qui n’est pas en <code>EUR</code> (P7).</li>

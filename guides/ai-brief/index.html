@@ -36,9 +36,9 @@
 <h1 id="openquote-format-in-one-read-the-brief-for-an-ai-model">OpenQuote Format in one read: the brief for an AI model</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief.md">Source on GitHub</a></p>
 <blockquote>
-<p>Guide, not normative. The normative text is <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">the specification</a>; where this brief and the specification differ, the specification wins.</p>
+<p>Guide, not normative. The normative text is <a href="/specification/0.3/part-1/">the specification</a>; where this brief and the specification differ, the specification wins.</p>
 </blockquote>
-<p>This document is given to a model that must <strong>write a tariff that is right the first time</strong>. It is short on purpose. Every JSON example in it is checked by the reference reader (<code>node guides/tools/check-ai-brief.mjs</code>), so you can copy them.</p>
+<p>This document is given to a model that must <strong>write a tariff that is right the first time</strong>. It describes version 0.3: every document you write says <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. It is short on purpose. Every JSON example in it is checked by the reference reader (<code>node guides/tools/check-ai-brief.mjs</code>), so you can copy them.</p>
 <p>Five rules before anything else:</p>
 <ol>
 <li><strong>The proof decides.</strong> What you write is accepted only when <code>oqf validate</code> accepts it and the conformance cases give the expected prices (section 6).</li>
@@ -67,22 +67,30 @@
   conformance/*.json     the conformance cases
   translations/*.json    optional: translation catalogues, declared by tariff.translations (3.22)
   media/**               optional: images and documents
+  print/**, factory/**   optional modules: printing (Part 3), supplier order forms (Part 4)
 </code></pre>
 <!-- check: manifest -->
 <pre><code class="language-json">{
-  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;oqf&quot;: &quot;0.3&quot;,
   &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;1&quot; },
   &quot;files&quot;: [
     { &quot;path&quot;: &quot;conformance/cases.json&quot;, &quot;sha256&quot;: &quot;0000000000000000000000000000000000000000000000000000000000000000&quot; }
   ]
 }
 </code></pre>
-<p>Never compute the hashes yourself: <code>node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1</code> writes <code>manifest.json</code>. The <code>id</code> and <code>version</code> must be those of <code>tariff.json</code>. What computes in a published version (<code>tariff.json</code> and its included files) is never modified: a correction of it is a new version. For a first trial, <code>oqf validate tariff.json</code> accepts a single document without manifest.</p>
+<p>Never compute the hashes yourself: <code>node ../agent-kit/tools/make_manifest.mjs my-tariff</code> (the <code>agent-kit</code> repository) writes <code>manifest.json</code>, with the <code>id</code> and <code>version</code> of <code>tariff.json</code>. (<code>make-manifest.js</code> of the reader writes a 0.1 manifest.) What computes in a published version (<code>tariff.json</code> and its included files) is never modified: a correction of it is a new version. <code>print/</code>, <code>factory/</code>, media and translation catalogues may change without a new version. For a first trial, <code>oqf validate tariff.json</code> accepts a single document without manifest.</p>
+<p>A package is refused when:</p>
+<ul>
+<li>a file is not listed in <code>manifest.json</code> (files that the system adds, such as names starting with <code>.</code>, are ignored): keep no note or backup there;</li>
+<li>it holds a symbolic link, or a ZIP has two entries with the same path;</li>
+<li>a path is not relative with <code>/</code>, or has <code>..</code>;</li>
+<li>a JSON object has two members with the same name.</li>
+</ul>
 <h2 id="2-the-minimal-complete-skeleton">2. The minimal complete skeleton<a class="anchor" href="#2-the-minimal-complete-skeleton" aria-label="#">#</a></h2>
 <p>This tariff is valid. Every example of section 3 is added to it (they read <code>width</code>, <code>height</code> and the line <code>base</code>). Start from it.</p>
 <!-- check: skeleton -->
 <pre><code class="language-json">{
-  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;oqf&quot;: &quot;0.3&quot;,
   &quot;tariff&quot;: {
     &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;1&quot;, &quot;label&quot;: &quot;Demo shutters&quot;,
     &quot;currency&quot;: &quot;EUR&quot;, &quot;defaultLanguage&quot;: &quot;en&quot;, &quot;defaultDiscountCode&quot;: &quot;std&quot;
@@ -122,8 +130,8 @@
   }
 }
 </code></pre>
-<p>Reading it: required members are <code>oqf</code>, <code>tariff</code> (<code>id</code>, <code>version</code>, <code>currency</code>, <code>defaultLanguage</code>), <code>supplier</code> (<code>id</code>, <code>name</code>) and <code>products</code>. <strong>Every line ends up with a discount code</strong>: here from <code>defaultDiscountCode</code>. The defaults (1200 x 1500) fall on the grid cell for width 1500, height 1500: 155.00.</p>
-<p>The case that proves it (the conformance file is <code>{ &quot;oqf&quot;: &quot;0.1&quot;, &quot;cases&quot;: [ ... ] }</code>):</p>
+<p>Reading it: required members are <code>oqf</code>, <code>tariff</code> (<code>id</code>, <code>version</code>, <code>currency</code>, <code>defaultLanguage</code>), <code>supplier</code> (<code>id</code>, <code>name</code>) and <code>products</code>. <code>currency</code> is the ISO 4217 code of the amounts of the source: take it from the source, never convert; a result carries it. <strong>Every line ends up with a discount code</strong>: here from <code>defaultDiscountCode</code>. The defaults (1200 x 1500) fall on the grid cell for width 1500, height 1500: 155.00.</p>
+<p>The case that proves it (the conformance file is <code>{ &quot;oqf&quot;: &quot;0.3&quot;, &quot;cases&quot;: [ ... ] }</code>):</p>
 <!-- check: case -->
 <pre><code class="language-json">{
   &quot;id&quot;: &quot;defaults&quot;,
@@ -556,7 +564,7 @@
 <!-- check: tariff -->
 <pre><code class="language-json">{ &quot;tariff&quot;: { &quot;defaultLanguage&quot;: &quot;en&quot;, &quot;languages&quot;: [&quot;en&quot;, &quot;nl-BE&quot;], &quot;translations&quot;: { &quot;nl-BE&quot;: &quot;translations/nl-BE.json&quot; } } }
 </code></pre>
-<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.1&quot;, &quot;language&quot;: &quot;nl-BE&quot;, &quot;review&quot;: &quot;machine&quot;,
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.3&quot;, &quot;language&quot;: &quot;nl-BE&quot;, &quot;review&quot;: &quot;machine&quot;,
   &quot;messages&quot;: { &quot;products.shutter.label&quot;: &quot;Rolluik&quot;, &quot;products.shutter.rules.wide.message&quot;: &quot;Breedte {width} mm&quot; } }
 </code></pre>
 <p><strong>Messages with arguments</strong> (rule messages, <code>orderCode</code>) may be ICU MessageFormat: <code>{n, plural, =0 {none} one {# shutter} other {# shutters}}</code>, <code>{c, select, red {…} other {…}}</code>, <code>{w, number}</code>. <code>other</code> is required; the plural rules are those of the language of the text (in French 0 is <code>one</code>). A text without a typed argument keeps the plain <code>{width}</code> reading.</p>
@@ -606,7 +614,7 @@
   &quot;products&quot;: { &quot;spare&quot;: { &quot;label&quot;: &quot;Spare part&quot;, &quot;lines&quot;: [ { &quot;id&quot;: &quot;base&quot;, &quot;kind&quot;: &quot;base&quot;, &quot;price&quot;: &quot;35.00&quot; } ] } }
 }
 </code></pre>
-<p>Tiers by a number are a <code>grid</code> with a <code>floor</code> axis whose first value is 0 (the cell of &quot;none&quot;): above, 220.00 for 1 piece, 110.00 for 2, nothing from 3. Pieces are <code>sum_of(items, if e then quantity else 0)</code>, items are <code>count_of(items, e)</code>. Evaluate with <code>oqf basket &lt;tariff&gt; &lt;basket.json&gt;</code> and test with a case whose <code>input</code> is <code>{ &quot;items&quot;: [ { &quot;product&quot;: &quot;shutter&quot;, &quot;values&quot;: { } } ] }</code> and whose <code>expect</code> has <code>status</code>, <code>itemsTotal</code>, <code>total</code>, <code>lines</code>, <code>messages</code>, <code>items</code>. Amounts are list amounts, before the dealer conditions: a threshold on a net purchase amount is outside 0.1.</p>
+<p>Tiers by a number are a <code>grid</code> with a <code>floor</code> axis whose first value is 0 (the cell of &quot;none&quot;): above, 220.00 for 1 piece, 110.00 for 2, nothing from 3. Pieces are <code>sum_of(items, if e then quantity else 0)</code>, items are <code>count_of(items, e)</code>. Evaluate with <code>oqf basket &lt;tariff&gt; &lt;basket.json&gt;</code> and test with a case whose <code>input</code> is <code>{ &quot;items&quot;: [ { &quot;product&quot;: &quot;shutter&quot;, &quot;values&quot;: { } } ] }</code> and whose <code>expect</code> has <code>status</code>, <code>itemsTotal</code>, <code>total</code>, <code>lines</code>, <code>messages</code>, <code>items</code>. Amounts are list amounts, before the dealer conditions: a threshold on a net purchase amount is outside 0.3.</p>
 <!-- check: tariff error="unknown name 'width'" -->
 <pre><code class="language-json">{ &quot;basketLines&quot;: [ { &quot;id&quot;: &quot;wide&quot;, &quot;when&quot;: &quot;width &gt; 1000&quot;, &quot;price&quot;: &quot;5.00&quot; } ] }
 </code></pre>
@@ -615,7 +623,7 @@
 <p>A promotion on a range, a discount on one colour, a negotiated net price for one dealer, a carriage waived in one country, a code typed at a trade show: these are <strong>not</strong> tariff members and <strong>not</strong> dealer conditions. They go in a separate document, a <strong>supplier agreement</strong>, that acts on the <strong>purchase price</strong> only, in the same pass as the dealer conditions (one rounding). Never change a list price of the tariff for it. An agreement has a header (<code>agreement</code>, <code>supplier</code>, <code>tariff</code>, optional <code>for</code> and <code>activation</code>) and <code>advantages</code>; an advantage has a <code>target</code> (which lines), an <code>effect</code> (exactly one of <code>discount</code>, <code>netPrice</code>, <code>waive</code>, <code>amountOff</code>, <code>message</code>), and optionally a <code>period</code>, a <code>when</code>, a <code>combine</code> (<code>stack</code>, <code>best</code> with a <code>group</code>, <code>exclusive</code>) and a <code>visibility</code> (<code>dealer</code> by default: not shown to the customer).</p>
 <!-- check: agreement -->
 <pre><code class="language-json">{
-  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;oqf&quot;: &quot;0.3&quot;,
   &quot;agreement&quot;: { &quot;id&quot;: &quot;spring-2026&quot;, &quot;version&quot;: &quot;1&quot;, &quot;validFrom&quot;: &quot;2026-03-01&quot;, &quot;validTo&quot;: &quot;2026-05-31&quot; },
   &quot;supplier&quot;: &quot;demo&quot;,
   &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
@@ -633,7 +641,7 @@
 <!-- check: agreement-run -->
 <pre><code class="language-json">{
   &quot;input&quot;: { &quot;product&quot;: &quot;shutter&quot; },
-  &quot;conditions&quot;: { &quot;oqf&quot;: &quot;0.1&quot;, &quot;supplier&quot;: &quot;demo&quot;, &quot;codes&quot;: { &quot;*&quot;: { &quot;discounts&quot;: [&quot;10&quot;], &quot;coefficient&quot;: &quot;2&quot; } } },
+  &quot;conditions&quot;: { &quot;oqf&quot;: &quot;0.3&quot;, &quot;supplier&quot;: &quot;demo&quot;, &quot;codes&quot;: { &quot;*&quot;: { &quot;discounts&quot;: [&quot;10&quot;], &quot;coefficient&quot;: &quot;2&quot; } } },
   &quot;agreements&quot;: [&quot;spring-2026&quot;],
   &quot;context&quot;: { &quot;date&quot;: &quot;2026-04-10&quot; },
   &quot;expect&quot;: { &quot;lines&quot;: { &quot;base&quot;: [&quot;125.55&quot;, &quot;251.10&quot;] }, &quot;purchaseTotal&quot;: &quot;125.55&quot;, &quot;saleTotal&quot;: &quot;251.10&quot; }
@@ -642,7 +650,7 @@
 <p>Do not mix effects, and name only what the tariff has:</p>
 <!-- check: agreement error="exactly one of" -->
 <pre><code class="language-json">{
-  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;oqf&quot;: &quot;0.3&quot;,
   &quot;agreement&quot;: { &quot;id&quot;: &quot;wrong&quot;, &quot;version&quot;: &quot;1&quot; },
   &quot;supplier&quot;: &quot;demo&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
   &quot;advantages&quot;: [ { &quot;id&quot;: &quot;a&quot;, &quot;target&quot;: { &quot;range&quot;: &quot;roller&quot; }, &quot;effect&quot;: { &quot;discount&quot;: [5], &quot;waive&quot;: true } } ]
@@ -650,13 +658,13 @@
 </code></pre>
 <!-- check: agreement error="unknown product 'shutters'" -->
 <pre><code class="language-json">{
-  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;oqf&quot;: &quot;0.3&quot;,
   &quot;agreement&quot;: { &quot;id&quot;: &quot;wrong&quot;, &quot;version&quot;: &quot;1&quot; },
   &quot;supplier&quot;: &quot;demo&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
   &quot;advantages&quot;: [ { &quot;id&quot;: &quot;a&quot;, &quot;target&quot;: { &quot;product&quot;: &quot;shutters&quot; }, &quot;effect&quot;: { &quot;discount&quot;: [5] } } ]
 }
 </code></pre>
-<p>A code typed by the dealer is written in the agreement as a fingerprint, never in clear: <code>&quot;activation&quot;: { &quot;mode&quot;: &quot;code&quot;, &quot;codeSha256&quot;: &quot;&lt;64 hex digits&gt;&quot; }</code>, the SHA-256 of the text <code>&lt;agreement id&gt;:&lt;CODE&gt;</code> in upper case (<code>printf '%s' 'spring-2026:SPRING26' | shasum -a 256</code>). A net price (<code>&quot;netPrice&quot;</code>) is an amount or <code>{ &quot;grid&quot;: &quot;&lt;table of the agreement&gt;&quot;, &quot;at&quot;: [&quot;width&quot;, &quot;height&quot;] }</code> and is best marked <code>&quot;combine&quot;: { &quot;mode&quot;: &quot;exclusive&quot; }</code>. A net line (<code>net: true</code>) only accepts an advantage that names it (<code>target.line</code>). Check with <code>oqf agreement &lt;agreement.json&gt; &lt;tariff.json&gt;</code> and apply with <code>oqf price &lt;tariff.json&gt; &lt;input.json&gt; --conditions &lt;file&gt; --agreement &lt;file&gt; --date YYYY-MM-DD</code>.</p>
+<p>A code typed by the dealer is written in the agreement as a fingerprint, never in clear: <code>&quot;activation&quot;: { &quot;mode&quot;: &quot;code&quot;, &quot;codeSha256&quot;: &quot;&lt;64 hex digits&gt;&quot; }</code>, the SHA-256 of the text <code>&lt;agreement id&gt;:&lt;CODE&gt;</code> in upper case (<code>printf '%s' 'spring-2026:SPRING26' | shasum -a 256</code>). A net price (<code>&quot;netPrice&quot;</code>) is an amount or <code>{ &quot;grid&quot;: &quot;&lt;table of the agreement&gt;&quot;, &quot;at&quot;: [&quot;width&quot;, &quot;height&quot;] }</code> and is best marked <code>&quot;combine&quot;: { &quot;mode&quot;: &quot;exclusive&quot; }</code>. A discount of an agreement is above 0 and at most 100; its optional <code>currency</code> is the tariff's. In dealer conditions, each discount is from 0 to 100 and a <code>coefficient</code> is greater than 0. A net line (<code>net: true</code>) only accepts an advantage that names it (<code>target.line</code>). Check with <code>oqf agreement &lt;agreement.json&gt; &lt;tariff.json&gt;</code> and apply with <code>oqf price &lt;tariff.json&gt; &lt;input.json&gt; --conditions &lt;file&gt; --agreement &lt;file&gt; --date YYYY-MM-DD</code>.</p>
 <h2 id="4-expressions-in-one-page">4. Expressions in one page<a class="anchor" href="#4-expressions-in-one-page" aria-label="#">#</a></h2>
 <p>One small total language: no loop, no assignment, no clock. Used in every member that accepts an expression (<code>visibleWhen</code>, <code>allowedWhen</code>, <code>when</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>default</code>, <code>price</code>, <code>computed</code>, rules...). A JSON <code>true</code>, <code>false</code> or number is a literal; <strong>a string is an expression</strong>. A text literal inside an expression uses single quotes: <code>'radio'</code>.</p>
 <p><strong>Names.</strong> A name is lower-case ASCII letters, digits and <code>_</code> (<code>^[a-z][a-z0-9_]*</code>). It resolves, in this order, to a property (its current value), a computed value, a constant, or <code>quantity</code>. <code>parent.x</code> reads the parent, <code>c.x</code> the first instance of component <code>c</code>, <code>p.k</code> the <code>data</code> entry <code>k</code> of the selected value of choice <code>p</code> (<code>p.code</code>, <code>p.label</code> too), <code>row.col</code> the current row (in <code>valuesFrom</code> only). Reserved words, never usable as names: <code>true false null if then else match in and or not parent row quantity position index</code>. A name that resolves to nothing is a validation error.</p>
@@ -733,7 +741,7 @@ number('12.5') + len('abc')
 <p><strong>9. A line that can have no discount code.</strong></p>
 <!-- check: full error="no discount code" -->
 <pre><code class="language-json">{
-  &quot;oqf&quot;: &quot;0.1&quot;,
+  &quot;oqf&quot;: &quot;0.3&quot;,
   &quot;tariff&quot;: { &quot;id&quot;: &quot;t&quot;, &quot;version&quot;: &quot;1&quot;, &quot;currency&quot;: &quot;EUR&quot;, &quot;defaultLanguage&quot;: &quot;en&quot; },
   &quot;supplier&quot;: { &quot;id&quot;: &quot;s&quot;, &quot;name&quot;: &quot;S&quot; },
   &quot;discountCodes&quot;: [ { &quot;id&quot;: &quot;std&quot;, &quot;label&quot;: &quot;Standard&quot; } ],
@@ -861,7 +869,7 @@ number('12.5') + len('abc')
 <ol>
 <li><strong>Write</strong> the package (<code>my-tariff/tariff.json</code>, <code>my-tariff/conformance/cases.json</code>), then the manifest:</li>
 </ol>
-<pre><code class="language-bash">node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1
+<pre><code class="language-bash">node ../agent-kit/tools/make_manifest.mjs my-tariff
 </code></pre>
 <ol start="2">
 <li><strong>Validate</strong> (a package also runs its cases). Ends with <code>valid (n warning(s))</code> or <code>INVALID</code>, exit code 0 or 1. Fix every error, read every warning.</li>
@@ -890,7 +898,7 @@ wide-high;shutter;1800;2200;260;price list p. 3
 </code></pre>
 <p>Also available: <code>oqf test my-tariff</code> (runs the cases, shows each difference with expected and obtained), <code>oqf verdict my-tariff --json</code>. When a case fails there are three suspects: the tariff (a number copied wrongly, a rule missing), the case (a quantity or a rounding misread), or the sources (they disagree). <strong>Say which one you believe and why; never change a number only because the reader printed another.</strong> When two sources disagree, list both and do not choose.</p>
 <p>The work is finished when <code>oqf verdict</code> prints <code>VERDICT: SUCCESS</code> and you have listed what you left out (what you did not understand, every <code>x-assumption</code>, every limit the sources do not give).</p>
-<p>More: <a href="/guides/ai-assisted-authoring/">the writing guide</a> (sources, method, where cases come from), <a href="/guides/converting-existing-tariffs/">converting an existing tariff</a>, the conversion kit for an autonomous agent (the <code>agent-kit</code> repository), <a href="https://github.com/openquoteformat/spec/blob/main/spec/0.1/en/oqf-0.1.md">the specification</a>. To give the tariff a printed price list (optional module, Part 3 of 0.2): <a href="/guides/print-your-tariff/">print your tariff</a>, <a href="/guides/write-a-print-model/">write a print model</a>.</p>
+<p>More: <a href="/guides/ai-assisted-authoring/">the writing guide</a> (sources, method, where cases come from), <a href="/guides/converting-existing-tariffs/">converting an existing tariff</a>, the conversion kit for an autonomous agent (the <code>agent-kit</code> repository), <a href="/specification/0.3/part-1/">the specification</a>. To give the tariff a printed price list (optional module, Part 3): <a href="/guides/print-your-tariff/">print your tariff</a>, <a href="/guides/write-a-print-model/">write a print model</a>. To give it supplier order forms (optional module, Part 4): <a href="/guides/order-forms/">order forms</a>.</p>
 
 </article>
 </main>

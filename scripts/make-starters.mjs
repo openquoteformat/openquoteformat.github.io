@@ -1,4 +1,4 @@
-// The starter models of the specification (spec/print/0.2/starters), each printed on the roller-shutter example, for the page
+// The starter models of the specification (spec/print/0.3/starters), each printed on the roller-shutter example, for the page
 // /print/starters/:   node scripts/make-starters.mjs
 // Each style is built with `oqf print build` and printed with `oqf print pdf` (Chrome), in English and French. The tariff comes
 // without its own print/ folder, so the model is given as a folder (rights are not enforced: the package declares none).
@@ -13,7 +13,7 @@ import { setPdfMeta } from './site/pdf-meta.mjs';
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(process.env.OQF_ROOT ?? join(SITE, '..'));
 const OQF = join(ROOT, 'tools/reader/bin/oqf.js');
-const STARTERS = join(ROOT, 'spec/print/0.2/starters');
+const STARTERS = join(ROOT, 'spec/print/0.3/starters');
 const OUT = join(SITE, 'print/starters');
 const STYLES = ['classic', 'modern', 'inventive', 'catalogue', 'dense-list'];
 const work = join(tmpdir(), 'oqf-starters');

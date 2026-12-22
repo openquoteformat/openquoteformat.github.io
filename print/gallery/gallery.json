@@ -1,6 +1,6 @@
 {
  "engine": "chrome",
- "generated": "2026-12-18",
+ "generated": "2026-12-22",
  "items": [
   {
    "example": "roller-shutter",
@@ -24,12 +24,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/roller-shutter/price-list-en.pdf",
-   "pdfBytes": 62697,
+   "pdfBytes": 74048,
    "thumb": "/print/gallery/thumb/roller-shutter-price-list-en.webp",
-   "amounts": 67,
+   "amounts": 74,
    "check": {
-    "replayed": 67,
-    "expected": 67,
+    "replayed": 81,
+    "expected": 74,
     "mismatches": 0,
     "missing": 0
    }
@@ -56,12 +56,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/roller-shutter/price-list-fr.pdf",
-   "pdfBytes": 60974,
+   "pdfBytes": 72070,
    "thumb": "/print/gallery/thumb/roller-shutter-price-list-fr.webp",
-   "amounts": 67,
+   "amounts": 74,
    "check": {
-    "replayed": 67,
-    "expected": 67,
+    "replayed": 81,
+    "expected": 74,
     "mismatches": 0,
     "missing": 0
    }
@@ -88,12 +88,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/roller-shutter/product-sheet-en.pdf",
-   "pdfBytes": 59095,
+   "pdfBytes": 64281,
    "thumb": "/print/gallery/thumb/roller-shutter-product-sheet-en.webp",
-   "amounts": 67,
+   "amounts": 74,
    "check": {
-    "replayed": 67,
-    "expected": 67,
+    "replayed": 81,
+    "expected": 74,
     "mismatches": 0,
     "missing": 0
    }
@@ -120,12 +120,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/roller-shutter/product-sheet-fr.pdf",
-   "pdfBytes": 59289,
+   "pdfBytes": 64489,
    "thumb": "/print/gallery/thumb/roller-shutter-product-sheet-fr.webp",
-   "amounts": 67,
+   "amounts": 74,
    "check": {
-    "replayed": 67,
-    "expected": 67,
+    "replayed": 81,
+    "expected": 74,
     "mismatches": 0,
     "missing": 0
    }
@@ -152,12 +152,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/roller-shutter/catalogue-en.pdf",
-   "pdfBytes": 102450,
+   "pdfBytes": 105217,
    "thumb": "/print/gallery/thumb/roller-shutter-catalogue-en.webp",
-   "amounts": 66,
+   "amounts": 73,
    "check": {
-    "replayed": 66,
-    "expected": 66,
+    "replayed": 80,
+    "expected": 73,
     "mismatches": 0,
     "missing": 0
    }
@@ -177,19 +177,19 @@
    "pattern": "catalogue",
    "style": "catalogue",
    "lang": "fr",
-   "pages": 7,
+   "pages": 6,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/roller-shutter/catalogue-fr.pdf",
-   "pdfBytes": 102804,
+   "pdfBytes": 105222,
    "thumb": "/print/gallery/thumb/roller-shutter-catalogue-fr.webp",
-   "amounts": 66,
+   "amounts": 73,
    "check": {
-    "replayed": 66,
-    "expected": 66,
+    "replayed": 80,
+    "expected": 73,
     "mismatches": 0,
     "missing": 0
    }
@@ -216,11 +216,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/window/price-list-en.pdf",
-   "pdfBytes": 56892,
+   "pdfBytes": 62306,
    "thumb": "/print/gallery/thumb/window-price-list-en.webp",
    "amounts": 63,
    "check": {
-    "replayed": 63,
+    "replayed": 73,
     "expected": 63,
     "mismatches": 0,
     "missing": 0
@@ -248,11 +248,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/window/price-list-fr.pdf",
-   "pdfBytes": 58339,
+   "pdfBytes": 63735,
    "thumb": "/print/gallery/thumb/window-price-list-fr.webp",
    "amounts": 63,
    "check": {
-    "replayed": 63,
+    "replayed": 73,
     "expected": 64,
     "mismatches": 0,
     "missing": 0
@@ -280,11 +280,11 @@
     "size": "297x210"
    },
    "pdf": "/print/gallery/pdf/window/product-sheet-en.pdf",
-   "pdfBytes": 55585,
+   "pdfBytes": 59165,
    "thumb": "/print/gallery/thumb/window-product-sheet-en.webp",
    "amounts": 44,
    "check": {
-    "replayed": 44,
+    "replayed": 51,
     "expected": 44,
     "mismatches": 0,
     "missing": 0
@@ -312,11 +312,11 @@
     "size": "297x210"
    },
    "pdf": "/print/gallery/pdf/window/product-sheet-fr.pdf",
-   "pdfBytes": 56695,
+   "pdfBytes": 60271,
    "thumb": "/print/gallery/thumb/window-product-sheet-fr.webp",
    "amounts": 44,
    "check": {
-    "replayed": 44,
+    "replayed": 51,
     "expected": 44,
     "mismatches": 0,
     "missing": 0
@@ -344,11 +344,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/window/catalogue-en.pdf",
-   "pdfBytes": 137343,
+   "pdfBytes": 139546,
    "thumb": "/print/gallery/thumb/window-catalogue-en.webp",
    "amounts": 66,
    "check": {
-    "replayed": 66,
+    "replayed": 76,
     "expected": 66,
     "mismatches": 0,
     "missing": 0
@@ -376,11 +376,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/window/catalogue-fr.pdf",
-   "pdfBytes": 138683,
+   "pdfBytes": 140880,
    "thumb": "/print/gallery/thumb/window-catalogue-fr.webp",
    "amounts": 66,
    "check": {
-    "replayed": 66,
+    "replayed": 76,
     "expected": 67,
     "mismatches": 0,
     "missing": 0
@@ -408,11 +408,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/entrance-door/price-list-en.pdf",
-   "pdfBytes": 44468,
+   "pdfBytes": 50450,
    "thumb": "/print/gallery/thumb/entrance-door-price-list-en.webp",
    "amounts": 22,
    "check": {
-    "replayed": 22,
+    "replayed": 28,
     "expected": 22,
     "mismatches": 0,
     "missing": 0
@@ -440,11 +440,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/entrance-door/price-list-fr.pdf",
-   "pdfBytes": 44704,
+   "pdfBytes": 50645,
    "thumb": "/print/gallery/thumb/entrance-door-price-list-fr.webp",
    "amounts": 22,
    "check": {
-    "replayed": 22,
+    "replayed": 28,
     "expected": 34,
     "mismatches": 0,
     "missing": 0
@@ -472,11 +472,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/entrance-door/product-sheet-en.pdf",
-   "pdfBytes": 31773,
+   "pdfBytes": 34640,
    "thumb": "/print/gallery/thumb/entrance-door-product-sheet-en.webp",
    "amounts": 21,
    "check": {
-    "replayed": 21,
+    "replayed": 25,
     "expected": 21,
     "mismatches": 0,
     "missing": 0
@@ -504,11 +504,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/entrance-door/product-sheet-fr.pdf",
-   "pdfBytes": 32163,
+   "pdfBytes": 35028,
    "thumb": "/print/gallery/thumb/entrance-door-product-sheet-fr.webp",
    "amounts": 21,
    "check": {
-    "replayed": 21,
+    "replayed": 25,
     "expected": 33,
     "mismatches": 0,
     "missing": 0
@@ -536,11 +536,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/entrance-door/catalogue-en.pdf",
-   "pdfBytes": 75405,
+   "pdfBytes": 76551,
    "thumb": "/print/gallery/thumb/entrance-door-catalogue-en.webp",
    "amounts": 22,
    "check": {
-    "replayed": 22,
+    "replayed": 26,
     "expected": 22,
     "mismatches": 0,
     "missing": 0
@@ -568,11 +568,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/entrance-door/catalogue-fr.pdf",
-   "pdfBytes": 76959,
+   "pdfBytes": 78087,
    "thumb": "/print/gallery/thumb/entrance-door-catalogue-fr.webp",
    "amounts": 22,
    "check": {
-    "replayed": 22,
+    "replayed": 26,
     "expected": 35,
     "mismatches": 0,
     "missing": 0
@@ -600,12 +600,12 @@
     "size": "420x297"
    },
    "pdf": "/print/gallery/pdf/pergola/price-list-en.pdf",
-   "pdfBytes": 67122,
+   "pdfBytes": 74846,
    "thumb": "/print/gallery/thumb/pergola-price-list-en.webp",
-   "amounts": 45,
+   "amounts": 46,
    "check": {
-    "replayed": 45,
-    "expected": 45,
+    "replayed": 55,
+    "expected": 46,
     "mismatches": 0,
     "missing": 0
    }
@@ -632,12 +632,12 @@
     "size": "420x297"
    },
    "pdf": "/print/gallery/pdf/pergola/price-list-fr.pdf",
-   "pdfBytes": 67306,
+   "pdfBytes": 75140,
    "thumb": "/print/gallery/thumb/pergola-price-list-fr.webp",
-   "amounts": 45,
+   "amounts": 46,
    "check": {
-    "replayed": 45,
-    "expected": 81,
+    "replayed": 55,
+    "expected": 83,
     "mismatches": 0,
     "missing": 0
    }
@@ -664,12 +664,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/pergola/product-sheet-en.pdf",
-   "pdfBytes": 52138,
+   "pdfBytes": 57899,
    "thumb": "/print/gallery/thumb/pergola-product-sheet-en.webp",
-   "amounts": 44,
+   "amounts": 45,
    "check": {
-    "replayed": 44,
-    "expected": 44,
+    "replayed": 53,
+    "expected": 45,
     "mismatches": 0,
     "missing": 0
    }
@@ -696,12 +696,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/pergola/product-sheet-fr.pdf",
-   "pdfBytes": 52032,
+   "pdfBytes": 58101,
    "thumb": "/print/gallery/thumb/pergola-product-sheet-fr.webp",
-   "amounts": 44,
+   "amounts": 45,
    "check": {
-    "replayed": 44,
-    "expected": 80,
+    "replayed": 53,
+    "expected": 82,
     "mismatches": 0,
     "missing": 0
    }
@@ -728,12 +728,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/pergola/catalogue-en.pdf",
-   "pdfBytes": 114080,
+   "pdfBytes": 114133,
    "thumb": "/print/gallery/thumb/pergola-catalogue-en.webp",
-   "amounts": 46,
+   "amounts": 47,
    "check": {
-    "replayed": 46,
-    "expected": 46,
+    "replayed": 54,
+    "expected": 47,
     "mismatches": 0,
     "missing": 0
    }
@@ -760,12 +760,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/pergola/catalogue-fr.pdf",
-   "pdfBytes": 113283,
+   "pdfBytes": 113209,
    "thumb": "/print/gallery/thumb/pergola-catalogue-fr.webp",
-   "amounts": 46,
+   "amounts": 47,
    "check": {
-    "replayed": 46,
-    "expected": 83,
+    "replayed": 54,
+    "expected": 85,
     "mismatches": 0,
     "missing": 0
    }
@@ -792,12 +792,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bicycle/price-list-en.pdf",
-   "pdfBytes": 51517,
+   "pdfBytes": 58245,
    "thumb": "/print/gallery/thumb/bicycle-price-list-en.webp",
-   "amounts": 30,
+   "amounts": 34,
    "check": {
-    "replayed": 30,
-    "expected": 30,
+    "replayed": 38,
+    "expected": 34,
     "mismatches": 0,
     "missing": 0
    }
@@ -824,12 +824,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bicycle/price-list-fr.pdf",
-   "pdfBytes": 51184,
+   "pdfBytes": 57854,
    "thumb": "/print/gallery/thumb/bicycle-price-list-fr.webp",
-   "amounts": 30,
+   "amounts": 34,
    "check": {
-    "replayed": 30,
-    "expected": 30,
+    "replayed": 38,
+    "expected": 34,
     "mismatches": 0,
     "missing": 0
    }
@@ -856,12 +856,12 @@
     "size": "297x210"
    },
    "pdf": "/print/gallery/pdf/bicycle/product-sheet-en.pdf",
-   "pdfBytes": 64521,
+   "pdfBytes": 69097,
    "thumb": "/print/gallery/thumb/bicycle-product-sheet-en.webp",
-   "amounts": 17,
+   "amounts": 21,
    "check": {
-    "replayed": 17,
-    "expected": 17,
+    "replayed": 25,
+    "expected": 21,
     "mismatches": 0,
     "missing": 0
    }
@@ -888,12 +888,12 @@
     "size": "297x210"
    },
    "pdf": "/print/gallery/pdf/bicycle/product-sheet-fr.pdf",
-   "pdfBytes": 64444,
+   "pdfBytes": 69054,
    "thumb": "/print/gallery/thumb/bicycle-product-sheet-fr.webp",
-   "amounts": 17,
+   "amounts": 21,
    "check": {
-    "replayed": 17,
-    "expected": 17,
+    "replayed": 25,
+    "expected": 21,
     "mismatches": 0,
     "missing": 0
    }
@@ -920,12 +920,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bicycle/catalogue-en.pdf",
-   "pdfBytes": 171301,
+   "pdfBytes": 172961,
    "thumb": "/print/gallery/thumb/bicycle-catalogue-en.webp",
-   "amounts": 26,
+   "amounts": 30,
    "check": {
-    "replayed": 26,
-    "expected": 26,
+    "replayed": 34,
+    "expected": 30,
     "mismatches": 0,
     "missing": 0
    }
@@ -952,12 +952,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bicycle/catalogue-fr.pdf",
-   "pdfBytes": 169024,
+   "pdfBytes": 170851,
    "thumb": "/print/gallery/thumb/bicycle-catalogue-fr.webp",
-   "amounts": 26,
+   "amounts": 30,
    "check": {
-    "replayed": 26,
-    "expected": 26,
+    "replayed": 34,
+    "expected": 30,
     "mismatches": 0,
     "missing": 0
    }
@@ -984,12 +984,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/car/price-list-en.pdf",
-   "pdfBytes": 90042,
+   "pdfBytes": 95492,
    "thumb": "/print/gallery/thumb/car-price-list-en.webp",
-   "amounts": 10,
+   "amounts": 18,
    "check": {
-    "replayed": 10,
-    "expected": 10,
+    "replayed": 21,
+    "expected": 18,
     "mismatches": 0,
     "missing": 0
    }
@@ -1016,12 +1016,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/car/price-list-fr.pdf",
-   "pdfBytes": 90317,
+   "pdfBytes": 95896,
    "thumb": "/print/gallery/thumb/car-price-list-fr.webp",
-   "amounts": 10,
+   "amounts": 18,
    "check": {
-    "replayed": 10,
-    "expected": 14,
+    "replayed": 21,
+    "expected": 25,
     "mismatches": 0,
     "missing": 0
    }
@@ -1048,12 +1048,12 @@
     "size": "297x210"
    },
    "pdf": "/print/gallery/pdf/car/product-sheet-en.pdf",
-   "pdfBytes": 38927,
+   "pdfBytes": 42447,
    "thumb": "/print/gallery/thumb/car-product-sheet-en.webp",
-   "amounts": 9,
+   "amounts": 17,
    "check": {
-    "replayed": 9,
-    "expected": 9,
+    "replayed": 18,
+    "expected": 17,
     "mismatches": 0,
     "missing": 0
    }
@@ -1080,12 +1080,12 @@
     "size": "297x210"
    },
    "pdf": "/print/gallery/pdf/car/product-sheet-fr.pdf",
-   "pdfBytes": 39762,
+   "pdfBytes": 43473,
    "thumb": "/print/gallery/thumb/car-product-sheet-fr.webp",
-   "amounts": 9,
+   "amounts": 17,
    "check": {
-    "replayed": 9,
-    "expected": 13,
+    "replayed": 18,
+    "expected": 24,
     "mismatches": 0,
     "missing": 0
    }
@@ -1112,12 +1112,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/car/catalogue-en.pdf",
-   "pdfBytes": 93486,
+   "pdfBytes": 94074,
    "thumb": "/print/gallery/thumb/car-catalogue-en.webp",
-   "amounts": 6,
+   "amounts": 11,
    "check": {
-    "replayed": 6,
-    "expected": 6,
+    "replayed": 13,
+    "expected": 11,
     "mismatches": 0,
     "missing": 0
    }
@@ -1144,12 +1144,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/car/catalogue-fr.pdf",
-   "pdfBytes": 93981,
+   "pdfBytes": 94777,
    "thumb": "/print/gallery/thumb/car-catalogue-fr.webp",
-   "amounts": 6,
+   "amounts": 11,
    "check": {
-    "replayed": 6,
-    "expected": 10,
+    "replayed": 13,
+    "expected": 20,
     "mismatches": 0,
     "missing": 0
    }
@@ -1176,12 +1176,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/kitchen-cabinet/price-list-en.pdf",
-   "pdfBytes": 183704,
+   "pdfBytes": 189206,
    "thumb": "/print/gallery/thumb/kitchen-cabinet-price-list-en.webp",
-   "amounts": 39,
+   "amounts": 40,
    "check": {
-    "replayed": 39,
-    "expected": 39,
+    "replayed": 55,
+    "expected": 40,
     "mismatches": 0,
     "missing": 0
    }
@@ -1208,12 +1208,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/kitchen-cabinet/price-list-fr.pdf",
-   "pdfBytes": 179720,
+   "pdfBytes": 186645,
    "thumb": "/print/gallery/thumb/kitchen-cabinet-price-list-fr.webp",
-   "amounts": 39,
+   "amounts": 40,
    "check": {
-    "replayed": 39,
-    "expected": 39,
+    "replayed": 55,
+    "expected": 40,
     "mismatches": 0,
     "missing": 0
    }
@@ -1240,12 +1240,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/kitchen-cabinet/product-sheet-en.pdf",
-   "pdfBytes": 53439,
+   "pdfBytes": 56799,
    "thumb": "/print/gallery/thumb/kitchen-cabinet-product-sheet-en.webp",
-   "amounts": 19,
+   "amounts": 20,
    "check": {
-    "replayed": 19,
-    "expected": 19,
+    "replayed": 28,
+    "expected": 20,
     "mismatches": 0,
     "missing": 0
    }
@@ -1272,12 +1272,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/kitchen-cabinet/product-sheet-fr.pdf",
-   "pdfBytes": 53792,
+   "pdfBytes": 57095,
    "thumb": "/print/gallery/thumb/kitchen-cabinet-product-sheet-fr.webp",
-   "amounts": 19,
+   "amounts": 20,
    "check": {
-    "replayed": 19,
-    "expected": 19,
+    "replayed": 28,
+    "expected": 20,
     "mismatches": 0,
     "missing": 0
    }
@@ -1304,12 +1304,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/kitchen-cabinet/catalogue-en.pdf",
-   "pdfBytes": 120297,
+   "pdfBytes": 122041,
    "thumb": "/print/gallery/thumb/kitchen-cabinet-catalogue-en.webp",
-   "amounts": 32,
+   "amounts": 33,
    "check": {
-    "replayed": 32,
-    "expected": 32,
+    "replayed": 43,
+    "expected": 33,
     "mismatches": 0,
     "missing": 0
    }
@@ -1336,12 +1336,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/kitchen-cabinet/catalogue-fr.pdf",
-   "pdfBytes": 122602,
+   "pdfBytes": 124571,
    "thumb": "/print/gallery/thumb/kitchen-cabinet-catalogue-fr.webp",
-   "amounts": 32,
+   "amounts": 33,
    "check": {
-    "replayed": 32,
-    "expected": 32,
+    "replayed": 43,
+    "expected": 33,
     "mismatches": 0,
     "missing": 0
    }
@@ -1368,12 +1368,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bathroom-vanity/price-list-en.pdf",
-   "pdfBytes": 91228,
+   "pdfBytes": 98984,
    "thumb": "/print/gallery/thumb/bathroom-vanity-price-list-en.webp",
-   "amounts": 33,
+   "amounts": 35,
    "check": {
-    "replayed": 33,
-    "expected": 33,
+    "replayed": 43,
+    "expected": 35,
     "mismatches": 0,
     "missing": 0
    }
@@ -1400,12 +1400,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bathroom-vanity/price-list-fr.pdf",
-   "pdfBytes": 91693,
+   "pdfBytes": 99891,
    "thumb": "/print/gallery/thumb/bathroom-vanity-price-list-fr.webp",
-   "amounts": 33,
+   "amounts": 35,
    "check": {
-    "replayed": 33,
-    "expected": 33,
+    "replayed": 43,
+    "expected": 35,
     "mismatches": 0,
     "missing": 0
    }
@@ -1432,12 +1432,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bathroom-vanity/product-sheet-en.pdf",
-   "pdfBytes": 80061,
+   "pdfBytes": 85363,
    "thumb": "/print/gallery/thumb/bathroom-vanity-product-sheet-en.webp",
-   "amounts": 20,
+   "amounts": 22,
    "check": {
-    "replayed": 20,
-    "expected": 20,
+    "replayed": 26,
+    "expected": 22,
     "mismatches": 0,
     "missing": 0
    }
@@ -1464,12 +1464,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bathroom-vanity/product-sheet-fr.pdf",
-   "pdfBytes": 77472,
+   "pdfBytes": 82611,
    "thumb": "/print/gallery/thumb/bathroom-vanity-product-sheet-fr.webp",
-   "amounts": 20,
+   "amounts": 22,
    "check": {
-    "replayed": 20,
-    "expected": 20,
+    "replayed": 26,
+    "expected": 22,
     "mismatches": 0,
     "missing": 0
    }
@@ -1496,12 +1496,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bathroom-vanity/catalogue-en.pdf",
-   "pdfBytes": 283178,
+   "pdfBytes": 284518,
    "thumb": "/print/gallery/thumb/bathroom-vanity-catalogue-en.webp",
-   "amounts": 28,
+   "amounts": 30,
    "check": {
-    "replayed": 28,
-    "expected": 28,
+    "replayed": 36,
+    "expected": 30,
     "mismatches": 0,
     "missing": 0
    }
@@ -1528,12 +1528,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/bathroom-vanity/catalogue-fr.pdf",
-   "pdfBytes": 267256,
+   "pdfBytes": 268825,
    "thumb": "/print/gallery/thumb/bathroom-vanity-catalogue-fr.webp",
-   "amounts": 28,
+   "amounts": 30,
    "check": {
-    "replayed": 28,
-    "expected": 28,
+    "replayed": 36,
+    "expected": 30,
     "mismatches": 0,
     "missing": 0
    }
@@ -1553,19 +1553,19 @@
    "pattern": "dense-list",
    "style": "dense-list",
    "lang": "en",
-   "pages": 3,
+   "pages": 2,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/office-bench/price-list-en.pdf",
-   "pdfBytes": 54679,
+   "pdfBytes": 57674,
    "thumb": "/print/gallery/thumb/office-bench-price-list-en.webp",
-   "amounts": 31,
+   "amounts": 41,
    "check": {
-    "replayed": 31,
-    "expected": 31,
+    "replayed": 51,
+    "expected": 41,
     "mismatches": 0,
     "missing": 0
    }
@@ -1585,19 +1585,19 @@
    "pattern": "dense-list",
    "style": "dense-list",
    "lang": "fr",
-   "pages": 3,
+   "pages": 2,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/office-bench/price-list-fr.pdf",
-   "pdfBytes": 54429,
+   "pdfBytes": 57940,
    "thumb": "/print/gallery/thumb/office-bench-price-list-fr.webp",
-   "amounts": 31,
+   "amounts": 41,
    "check": {
-    "replayed": 31,
-    "expected": 34,
+    "replayed": 51,
+    "expected": 46,
     "mismatches": 0,
     "missing": 0
    }
@@ -1624,12 +1624,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/office-bench/product-sheet-en.pdf",
-   "pdfBytes": 66902,
+   "pdfBytes": 70618,
    "thumb": "/print/gallery/thumb/office-bench-product-sheet-en.webp",
-   "amounts": 18,
+   "amounts": 25,
    "check": {
-    "replayed": 18,
-    "expected": 18,
+    "replayed": 31,
+    "expected": 25,
     "mismatches": 0,
     "missing": 0
    }
@@ -1656,12 +1656,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/office-bench/product-sheet-fr.pdf",
-   "pdfBytes": 66970,
+   "pdfBytes": 70943,
    "thumb": "/print/gallery/thumb/office-bench-product-sheet-fr.webp",
-   "amounts": 18,
+   "amounts": 25,
    "check": {
-    "replayed": 18,
-    "expected": 21,
+    "replayed": 31,
+    "expected": 29,
     "mismatches": 0,
     "missing": 0
    }
@@ -1688,12 +1688,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/office-bench/catalogue-en.pdf",
-   "pdfBytes": 198720,
+   "pdfBytes": 200780,
    "thumb": "/print/gallery/thumb/office-bench-catalogue-en.webp",
-   "amounts": 29,
+   "amounts": 36,
    "check": {
-    "replayed": 29,
-    "expected": 29,
+    "replayed": 43,
+    "expected": 36,
     "mismatches": 0,
     "missing": 0
    }
@@ -1720,12 +1720,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/office-bench/catalogue-fr.pdf",
-   "pdfBytes": 199754,
+   "pdfBytes": 201998,
    "thumb": "/print/gallery/thumb/office-bench-catalogue-fr.webp",
-   "amounts": 29,
+   "amounts": 36,
    "check": {
-    "replayed": 29,
-    "expected": 33,
+    "replayed": 43,
+    "expected": 40,
     "mismatches": 0,
     "missing": 0
    }
@@ -1745,19 +1745,19 @@
    "pattern": "price-list",
    "style": "classic",
    "lang": "en",
-   "pages": 9,
+   "pages": 8,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/fitted-wardrobe/price-list-en.pdf",
-   "pdfBytes": 158067,
+   "pdfBytes": 168403,
    "thumb": "/print/gallery/thumb/fitted-wardrobe-price-list-en.webp",
-   "amounts": 28,
+   "amounts": 40,
    "check": {
-    "replayed": 28,
-    "expected": 28,
+    "replayed": 45,
+    "expected": 40,
     "mismatches": 0,
     "missing": 0
    }
@@ -1777,19 +1777,19 @@
    "pattern": "price-list",
    "style": "classic",
    "lang": "fr",
-   "pages": 9,
+   "pages": 8,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/fitted-wardrobe/price-list-fr.pdf",
-   "pdfBytes": 154657,
+   "pdfBytes": 165128,
    "thumb": "/print/gallery/thumb/fitted-wardrobe-price-list-fr.webp",
-   "amounts": 28,
+   "amounts": 40,
    "check": {
-    "replayed": 28,
-    "expected": 30,
+    "replayed": 45,
+    "expected": 41,
     "mismatches": 0,
     "missing": 0
    }
@@ -1809,19 +1809,19 @@
    "pattern": "product-sheet",
    "style": "inventive",
    "lang": "en",
-   "pages": 3,
+   "pages": 2,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/fitted-wardrobe/product-sheet-en.pdf",
-   "pdfBytes": 221225,
+   "pdfBytes": 235539,
    "thumb": "/print/gallery/thumb/fitted-wardrobe-product-sheet-en.webp",
-   "amounts": 19,
+   "amounts": 26,
    "check": {
-    "replayed": 19,
-    "expected": 19,
+    "replayed": 29,
+    "expected": 26,
     "mismatches": 0,
     "missing": 0
    }
@@ -1841,19 +1841,19 @@
    "pattern": "product-sheet",
    "style": "inventive",
    "lang": "fr",
-   "pages": 3,
+   "pages": 2,
    "paper": {
     "name": "A4",
     "orientation": "portrait",
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/fitted-wardrobe/product-sheet-fr.pdf",
-   "pdfBytes": 211470,
+   "pdfBytes": 227280,
    "thumb": "/print/gallery/thumb/fitted-wardrobe-product-sheet-fr.webp",
-   "amounts": 19,
+   "amounts": 26,
    "check": {
-    "replayed": 19,
-    "expected": 21,
+    "replayed": 29,
+    "expected": 27,
     "mismatches": 0,
     "missing": 0
    }
@@ -1880,12 +1880,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/fitted-wardrobe/catalogue-en.pdf",
-   "pdfBytes": 692448,
+   "pdfBytes": 693240,
    "thumb": "/print/gallery/thumb/fitted-wardrobe-catalogue-en.webp",
-   "amounts": 26,
+   "amounts": 35,
    "check": {
-    "replayed": 26,
-    "expected": 26,
+    "replayed": 39,
+    "expected": 35,
     "mismatches": 0,
     "missing": 0
    }
@@ -1912,12 +1912,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/fitted-wardrobe/catalogue-fr.pdf",
-   "pdfBytes": 631152,
+   "pdfBytes": 631714,
    "thumb": "/print/gallery/thumb/fitted-wardrobe-catalogue-fr.webp",
-   "amounts": 26,
+   "amounts": 35,
    "check": {
-    "replayed": 26,
-    "expected": 29,
+    "replayed": 39,
+    "expected": 36,
     "mismatches": 0,
     "missing": 0
    }
@@ -1944,11 +1944,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/function-tour-en.pdf",
-   "pdfBytes": 63201,
+   "pdfBytes": 70385,
    "thumb": "/print/gallery/thumb/showcase-function-tour-en.webp",
    "amounts": 40,
    "check": {
-    "replayed": 40,
+    "replayed": 42,
     "expected": 40,
     "mismatches": 0,
     "missing": 0
@@ -1976,7 +1976,7 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/order-form-en.pdf",
-   "pdfBytes": 34796,
+   "pdfBytes": 47979,
    "thumb": "/print/gallery/thumb/showcase-order-form-en.webp",
    "amounts": 4,
    "check": {
@@ -2008,11 +2008,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/function-tour-fr.pdf",
-   "pdfBytes": 64138,
+   "pdfBytes": 71344,
    "thumb": "/print/gallery/thumb/showcase-function-tour-fr.webp",
    "amounts": 40,
    "check": {
-    "replayed": 40,
+    "replayed": 42,
     "expected": 40,
     "mismatches": 0,
     "missing": 0
@@ -2040,7 +2040,7 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/order-form-fr.pdf",
-   "pdfBytes": 34356,
+   "pdfBytes": 47523,
    "thumb": "/print/gallery/thumb/showcase-order-form-fr.webp",
    "amounts": 4,
    "check": {
@@ -2072,12 +2072,12 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/price-list-en.pdf",
-   "pdfBytes": 84977,
+   "pdfBytes": 97673,
    "thumb": "/print/gallery/thumb/showcase-price-list-en.webp",
-   "amounts": 546,
+   "amounts": 556,
    "check": {
-    "replayed": 546,
-    "expected": 546,
+    "replayed": 660,
+    "expected": 556,
     "mismatches": 0,
     "missing": 0
    }
@@ -2104,11 +2104,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/price-list-fr.pdf",
-   "pdfBytes": 86257,
+   "pdfBytes": 99281,
    "thumb": "/print/gallery/thumb/showcase-price-list-fr.webp",
-   "amounts": 546,
+   "amounts": 556,
    "check": {
-    "replayed": 546,
+    "replayed": 660,
     "expected": 776,
     "mismatches": 0,
     "missing": 0
@@ -2136,11 +2136,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/product-sheet-en.pdf",
-   "pdfBytes": 97451,
+   "pdfBytes": 103459,
    "thumb": "/print/gallery/thumb/showcase-product-sheet-en.webp",
    "amounts": 109,
    "check": {
-    "replayed": 109,
+    "replayed": 125,
     "expected": 109,
     "mismatches": 0,
     "missing": 0
@@ -2168,11 +2168,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/product-sheet-fr.pdf",
-   "pdfBytes": 98158,
+   "pdfBytes": 104463,
    "thumb": "/print/gallery/thumb/showcase-product-sheet-fr.webp",
    "amounts": 109,
    "check": {
-    "replayed": 109,
+    "replayed": 125,
     "expected": 127,
     "mismatches": 0,
     "missing": 0
@@ -2200,11 +2200,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/catalogue-en.pdf",
-   "pdfBytes": 116201,
+   "pdfBytes": 118369,
    "thumb": "/print/gallery/thumb/showcase-catalogue-en.webp",
    "amounts": 99,
    "check": {
-    "replayed": 99,
+    "replayed": 110,
     "expected": 99,
     "mismatches": 0,
     "missing": 0
@@ -2232,11 +2232,11 @@
     "size": "210x297"
    },
    "pdf": "/print/gallery/pdf/showcase/catalogue-fr.pdf",
-   "pdfBytes": 115334,
+   "pdfBytes": 117471,
    "thumb": "/print/gallery/thumb/showcase-catalogue-fr.webp",
    "amounts": 99,
    "check": {
-    "replayed": 99,
+    "replayed": 110,
     "expected": 119,
     "mismatches": 0,
     "missing": 0

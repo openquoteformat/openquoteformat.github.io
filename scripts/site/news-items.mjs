@@ -7,7 +7,7 @@
 // Examples, suppliers and prices are fictitious.
 
 // What is ready to be announced. Add 'print-gallery' once the PDF files of the print gallery are corrected.
-export const READY = [];
+export const READY = ['print-gallery'];
 
 const guide = (slug) => [`/guides/${slug}/`, `/fr/guides/${slug}/`];
 const page = (path) => [path, `/fr${path}`];
