@@ -36,9 +36,9 @@
 <h1 id="openquote-format-en-une-lecture--le-résumé-pour-un-modèle-dia">OpenQuote Format en une lecture : le résumé pour un modèle d’IA</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief.fr.md">Source sur GitHub</a></p>
 <blockquote>
-<p>Guide, non normatif. English : <a href="/guides/ai-brief/">ai-brief.md</a>. Le texte normatif est <a href="/specification/0.3/part-1/">la spécification</a> ; en cas de différence entre ce résumé et la spécification, la spécification l’emporte.</p>
+<p>Guide, non normatif. English : <a href="/guides/ai-brief/">ai-brief.md</a>. Le texte normatif est <a href="/specification/0.4/part-1/">la spécification</a> ; en cas de différence entre ce résumé et la spécification, la spécification l’emporte.</p>
 </blockquote>
-<p>Ce document est donné à un modèle qui doit <strong>écrire un tarif juste du premier coup</strong>. Il décrit la version 0.3 : tout document écrit dit <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. Il est court exprès. Chaque exemple JSON qu’il contient est vérifié par le lecteur de référence (<code>node guides/tools/check-ai-brief.mjs</code>) : on peut les copier.</p>
+<p>Ce document est donné à un modèle qui doit <strong>écrire un tarif juste du premier coup</strong>. Tout document écrit dit <code>&quot;oqf&quot;: &quot;0.3&quot;</code> (la 0.4, version courante, n’ajoute rien à un tarif : marqué 0.3, il est lu aussi bien par les programmes de la 0.3 que de la 0.4). Il est court exprès. Chaque exemple JSON qu’il contient est vérifié par le lecteur de référence (<code>node guides/tools/check-ai-brief.mjs</code>) : on peut les copier.</p>
 <p>Cinq règles avant tout :</p>
 <ol>
 <li><strong>La preuve décide.</strong> Ce que tu écris n’est accepté que si <code>oqf validate</code> l’accepte et si les cas de conformité donnent les prix attendus (section 6).</li>
@@ -898,12 +898,12 @@ wide-high;shutter;1800;2200;260;price list p. 3
 </code></pre>
 <p>Disponibles aussi : <code>oqf test my-tariff</code> (passe les cas, montre chaque écart avec attendu et obtenu), <code>oqf verdict my-tariff --json</code>. Quand un cas échoue, il y a trois suspects : le tarif (un nombre mal recopié, une règle manquante), le cas (une quantité ou un arrondi mal lus), ou les sources (elles se contredisent). <strong>Dis lequel tu crois et pourquoi ; ne change jamais un nombre seulement parce que le lecteur en a affiché un autre.</strong> Quand deux sources se contredisent, liste les deux et ne choisis pas.</p>
 <p>Le travail est fini quand <code>oqf verdict</code> affiche <code>VERDICT: SUCCESS</code> et que tu as listé ce que tu as laissé de côté (ce que tu n’as pas compris, chaque <code>x-assumption</code>, chaque limite que les sources ne donnent pas).</p>
-<p>Pour aller plus loin : <a href="/fr/guides/ai-assisted-authoring/">le guide d’écriture</a> (sources, méthode, origine des cas), <a href="/fr/guides/converting-existing-tariffs/">convertir un tarif existant</a>, le kit de conversion pour un agent autonome (le dépôt <code>agent-kit</code>), <a href="/fr/specification/0.3/part-1/">la spécification</a>. Pour donner au tarif une liste de prix imprimée (module facultatif, Partie 3) : <a href="/fr/guides/print-your-tariff/">imprimer votre tarif</a>, <a href="/fr/guides/write-a-print-model/">écrire un modèle d’impression</a>. Pour lui donner des bons de commande fournisseur (module facultatif, Partie 4) : <a href="/fr/guides/order-forms/">les bons de commande</a>.</p>
+<p>Pour aller plus loin : <a href="/fr/guides/ai-assisted-authoring/">le guide d’écriture</a> (sources, méthode, origine des cas), <a href="/fr/guides/converting-existing-tariffs/">convertir un tarif existant</a>, le kit de conversion pour un agent autonome (le dépôt <code>agent-kit</code>), <a href="/fr/specification/0.4/part-1/">la spécification</a>. Pour donner au tarif une liste de prix imprimée (module facultatif, Partie 3) : <a href="/fr/guides/print-your-tariff/">imprimer votre tarif</a>, <a href="/fr/guides/write-a-print-model/">écrire un modèle d’impression</a>. Pour lui donner des bons de commande fournisseur (module facultatif, Partie 4) : <a href="/fr/guides/order-forms/">les bons de commande</a>.</p>
 
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
   <ul>
     <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>

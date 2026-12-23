@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>slot · Référence des fonctions · OpenQuote Format</title>
+<meta name="description" content="La valeur d’une case du plan de remplissage, écrite comme un champ de formulaire dont la valeur initiale est celle du plan (partie 4 §8.2).">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/functions/slot/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/slot/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/slot/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/slot/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="slot · Référence des fonctions · OpenQuote Format"><meta property="og:description" content="La valeur d’une case du plan de remplissage, écrite comme un champ de formulaire dont la valeur initiale est celle du plan (partie 4 §8.2)."><meta property="og:url" content="https://openquoteformat.org/fr/functions/slot/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/functions/slot/","url":"https://openquoteformat.org/fr/functions/slot/","name":"slot · Référence des fonctions · OpenQuote Format","description":"La valeur d'une case du plan de remplissage, écrite comme un champ de formulaire dont la valeur initiale est celle du plan (partie 4 §8.2).","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Référence des fonctions","item":"https://openquoteformat.org/fr/functions/"},{"@type":"ListItem","position":3,"name":"slot","item":"https://openquoteformat.org/fr/functions/slot/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/" aria-current="page">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/functions/slot/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/" aria-current="page">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/functions/">← Toutes les fonctions</a></p><h1><code>slot</code></h1><p><code>slot</code> est une balise des gabarits d’impression OpenQuote Format, dans la catégorie « Bons de commande fournisseur (module usine) ». Son alias français est <code>zone</code>.</p><div class="chips"><span class="pill tag">balise</span><span class="pill">Bons de commande fournisseur (module usine)</span><span class="pill">Alias français : zone</span></div>
+<p class="meta-line">Droits : <code>forms.fill</code></p>
+<section id="fn-tag-slot">
+<h2><code>slot</code> <span class="pill tag">balise</span></h2>
+<p>La valeur d’une case du plan de remplissage, écrite comme un champ de formulaire dont la valeur initiale est celle du plan (partie 4 §8.2). Dans <code>rows</code>, elle lit la cellule de la ligne courante ; ailleurs, elle lit <code>common</code>, <code>totals</code> ou, pour un bon de disposition <code>sheet</code>, l’entrée courante. Le champ reste modifiable à la main sauf avec <code>readonly</code>. Une cellule à l’état <code>todo</code> donne un champ vide et surligné, avec sa consigne en <code>title</code> ; une cellule à l’état <code>empty</code> donne un champ vide. Elle demande le droit <code>forms.fill</code>.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{% slot name: …, w: …, h: … %}
+{% zone nom: …, w: …, h: … %}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>nom</code></td><td><code>text</code></td><td>oui</td><td></td><td></td><td>La case du plan (une case déclarée dans <code>mapping.json</code> du bon).</td></tr><tr><td><code>w</code></td><td><code>w</code></td><td><code>number</code></td><td></td><td><code>20</code></td><td></td><td>Largeur en mm.</td></tr><tr><td><code>h</code></td><td><code>h</code></td><td><code>number</code></td><td></td><td><code>7</code></td><td></td><td>Hauteur en mm.</td></tr><tr><td><code>type</code></td><td><code>type</code></td><td><code>list</code></td><td></td><td></td><td>parmi <code>text</code>, <code>number</code>, <code>textarea</code></td><td>Type du champ ; par défaut celui de la case. Une case de type <code>check</code> ou <code>choice</code> se dessine avec <code>tick</code> ou <code>pick</code>.</td></tr><tr><td><code>readonly</code></td><td><code>readonly</code></td><td><code>boolean</code></td><td></td><td><code>false</code></td><td></td><td>Lecture seule. Un champ est modifiable par défaut.</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>name</code></p>
+<p><b>Écrit :</b> Un <code>span</code> comme celui de <code>field</code>, avec <code>data-slot</code> (la case) et <code>data-state</code> (<code>filled</code>, <code>empty</code> ou <code>todo</code>). Le nom du champ est dérivé : <code>&lt;bon&gt;__s&lt;n&gt;__r&lt;m&gt;__&lt;case&gt;</code> pour une entrée (<code>r1</code> pour une fiche), <code>&lt;bon&gt;__s&lt;n&gt;__c__&lt;case&gt;</code> pour <code>common</code> et <code>&lt;bon&gt;__s&lt;n&gt;__t__&lt;case&gt;</code> pour <code>totals</code>. (<code>en ligne</code>) Classes CSS : <code>oqf-field</code>, <code>oqf-anchor</code>, <code>oqf-slot</code>, <code>oqf-slot--todo</code>.</p>
+
+<h3>Exemples</h3>
+<div class="ex" id="ex-tag-slot-slot-filled">
+<h4>Une case que le plan remplit avec un code.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/window">examples/window</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{% slot "glass", w: 12 %}</code></pre></div>
+<div class="cell"><h5>La sortie contient</h5><pre><code class="language-html">oqf-slot
+data-slot="glass"
+data-state="filled"
+value="D1"
+href="oqf-field:window-reno__s1__r1__glass"
+width:12mm</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : slot 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class=&quot;oqf-field oqf-slot&quot; data-slot=&quot;glass&quot; data-state=&quot;filled&quot; data-oqf-field='{&quot;name&quot;:&quot;window-reno__s1__r1__glass&quot;,&quot;type&quot;:&quot;text&quot;,&quot;readonly&quot;:false,&quot;value&quot;:&quot;D1&quot;}' style=&quot;width:12mm;height:7mm&quot;&gt;&lt;input type=&quot;text&quot; name=&quot;window-reno__s1__r1__glass&quot; value=&quot;D1&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:window-reno__s1__r1__glass&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<div class="ex" id="ex-tag-slot-slot-todo">
+<h4>Une case que le plan laisse à compléter : vide, surlignée, avec sa consigne.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/window">examples/window</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{% slot "glass" %}</code></pre></div>
+<div class="cell"><h5>La sortie contient</h5><pre><code class="language-html">oqf-slot--todo
+data-state="todo"
+value=""
+title="glass absent from the table glass_code"</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : slot 2" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class=&quot;oqf-field oqf-slot oqf-slot--todo&quot; data-slot=&quot;glass&quot; data-state=&quot;todo&quot; title=&quot;glass absent from the table glass_code&quot; data-oqf-field='{&quot;name&quot;:&quot;window-reno__s1__r1__glass&quot;,&quot;type&quot;:&quot;text&quot;,&quot;readonly&quot;:false,&quot;value&quot;:&quot;&quot;}' style=&quot;width:20mm;height:7mm&quot;&gt;&lt;input type=&quot;text&quot; name=&quot;window-reno__s1__r1__glass&quot; value=&quot;&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:window-reno__s1__r1__glass&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/specification/0.4/annex-a/#fn-tag-slot">Entrée de l’annexe A</a></p>
+</section>
+<nav class="pagernav"><a href="/fr/functions/field/">← field</a><a href="/fr/functions/tick/">tick →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

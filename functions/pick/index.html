@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pick · Function reference · OpenQuote Format</title>
+<meta name="description" content="One box of a group of choices (a radio button) for a slot of type choice: ticked when the value of the plan is equal to value.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/functions/pick/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/pick/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/pick/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/pick/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="pick · Function reference · OpenQuote Format"><meta property="og:description" content="One box of a group of choices (a radio button) for a slot of type choice: ticked when the value of the plan is equal to value."><meta property="og:url" content="https://openquoteformat.org/functions/pick/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/functions/pick/","url":"https://openquoteformat.org/functions/pick/","name":"pick · Function reference · OpenQuote Format","description":"One box of a group of choices (a radio button) for a slot of type choice: ticked when the value of the plan is equal to value.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Function reference","item":"https://openquoteformat.org/functions/"},{"@type":"ListItem","position":3,"name":"pick","item":"https://openquoteformat.org/functions/pick/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/" aria-current="page">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/functions/pick/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/" aria-current="page">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/functions/">← All functions</a></p><h1><code>pick</code></h1><p><code>pick</code> is a tag of the OpenQuote Format print templates, in the category “Supplier order forms (factory module)”. Its French alias is <code>choix</code>.</p><div class="chips"><span class="pill tag">tag</span><span class="pill">Supplier order forms (factory module)</span><span class="pill">French alias: choix</span></div>
+<p class="meta-line">Rights: <code>forms.fill</code></p>
+<section id="fn-tag-pick">
+<h2><code>pick</code> <span class="pill tag">tag</span></h2>
+<p>One box of a group of choices (a radio button) for a slot of type <code>choice</code>: ticked when the value of the plan is equal to <code>value</code>. All the boxes of a slot form one group (Part 4 §8.4). When the plan has no value, or the cell is in the state <code>todo</code>, no box is ticked and the group is reported. It needs the right <code>forms.fill</code>.</p>
+<h3>How to write it</h3><pre><code class="language-liquid">{% pick slot: …, value: …, image: … %}
+{% choix zone: …, valeur: …, image: … %}</code></pre>
+<h3>Parameters</h3><div class="tbl"><table><thead><tr><th>Parameter</th><th>French alias</th><th>Type</th><th>Required</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody><tr><td><code>slot</code></td><td><code>zone</code></td><td><code>text</code></td><td>yes</td><td></td><td></td><td>The slot of the plan, of type <code>choice</code>.</td></tr><tr><td><code>value</code></td><td><code>valeur</code></td><td><code>text</code></td><td>yes</td><td></td><td></td><td>The value that this box stands for.</td></tr><tr><td><code>image</code></td><td><code>image</code></td><td><code>text</code></td><td></td><td></td><td></td><td>A pictogram of the package (<code>images/</code>) drawn beside the box.</td></tr><tr><td><code>label</code></td><td><code>libelle</code></td><td><code>text</code></td><td></td><td></td><td></td><td>A text written beside the box.</td></tr><tr><td><code>w</code></td><td><code>w</code></td><td><code>number</code></td><td></td><td><code>5</code></td><td></td><td>Side of the box in mm.</td></tr></tbody></table></div>
+<p>Position of unnamed values: 0: <code>slot</code></p>
+<p><b>Writes:</b> A <code>span</code> with a radio field (the anchor of <code>field</code>, type <code>radio</code>, the group being the derived name of the slot), <code>oqf-pick</code>, with <code>data-slot</code>, <code>data-state</code> and <code>data-value</code>; <code>checked</code> when the value of the plan is <code>value</code>. (<code>inline</code>) Classes: <code>oqf-field</code>, <code>oqf-anchor</code>, <code>oqf-pick</code>.</p>
+
+<h3>Examples</h3>
+<div class="ex" id="ex-tag-pick-pick-left">
+<h4>The box <code>left</code> of a group, ticked because the plan says <code>left</code>.<small>Package: <a href="https://github.com/openquoteformat/spec/tree/main/examples/entrance-door">examples/entrance-door</a></small></h4>
+<div class="cols"><div class="cell"><h5>Template</h5><pre><code class="language-liquid">{% pick slot: "hand", value: "left", label: "Left" %}</code></pre></div>
+<div class="cell"><h5>The output contains</h5><pre><code class="language-html">oqf-pick
+data-slot="hand"
+data-value="left"
+type="radio"
+checked
+Left</code></pre></div></div>
+<div class="view"><h5>Rendered</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendered: pick 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class=&quot;oqf-pick oqf-pick--on&quot; data-slot=&quot;hand&quot; data-state=&quot;filled&quot; data-value=&quot;left&quot;&gt;&lt;span class=&quot;oqf-field&quot; data-oqf-field='{&quot;name&quot;:&quot;door-sheet__s1__r1__hand&quot;,&quot;type&quot;:&quot;radio&quot;,&quot;group&quot;:&quot;door-sheet__s1__r1__hand&quot;,&quot;readonly&quot;:false,&quot;value&quot;:&quot;left&quot;,&quot;selected&quot;:&quot;left&quot;}' style=&quot;width:5mm;height:5mm&quot;&gt;&lt;input type=&quot;radio&quot; checked name=&quot;door-sheet__s1__r1__hand&quot; value=&quot;left&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:door-sheet__s1__r1__hand?v=left&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;span class=&quot;oqf-box__label&quot;&gt;Left&lt;/span&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<div class="ex" id="ex-tag-pick-pick-todo">
+<h4>The same box when the plan leaves the choice to make.<small>Package: <a href="https://github.com/openquoteformat/spec/tree/main/examples/entrance-door">examples/entrance-door</a></small></h4>
+<div class="cols"><div class="cell"><h5>Template</h5><pre><code class="language-liquid">{% pick slot: "hand", value: "left" %}</code></pre></div>
+<div class="cell"><h5>The output contains</h5><pre><code class="language-html">oqf-pick
+data-slot="hand"
+data-state="todo"
+type="radio"</code></pre></div></div>
+<div class="view"><h5>Rendered</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendered: pick 2" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class=&quot;oqf-pick oqf-slot--todo&quot; data-slot=&quot;hand&quot; data-state=&quot;todo&quot; title=&quot;hand to confirm&quot; data-value=&quot;left&quot;&gt;&lt;span class=&quot;oqf-field&quot; data-oqf-field='{&quot;name&quot;:&quot;door-sheet__s1__r1__hand&quot;,&quot;type&quot;:&quot;radio&quot;,&quot;group&quot;:&quot;door-sheet__s1__r1__hand&quot;,&quot;readonly&quot;:false,&quot;value&quot;:&quot;left&quot;}' style=&quot;width:5mm;height:5mm&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;door-sheet__s1__r1__hand&quot; value=&quot;left&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:door-sheet__s1__r1__hand?v=left&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/specification/0.4/annex-a/#fn-tag-pick">Annex A entry</a></p>
+</section>
+<nav class="pagernav"><a href="/functions/tick/">← tick</a><a href="/functions/rows/">rows →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>codes · Function reference · OpenQuote Format</title>
+<meta name="description" content="The legend of the codes of a table of factory/tables/ (Part 4 §8.6): one line per code, with its label.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/functions/codes/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/codes/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/codes/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/codes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="codes · Function reference · OpenQuote Format"><meta property="og:description" content="The legend of the codes of a table of factory/tables/ (Part 4 §8.6): one line per code, with its label."><meta property="og:url" content="https://openquoteformat.org/functions/codes/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/functions/codes/","url":"https://openquoteformat.org/functions/codes/","name":"codes · Function reference · OpenQuote Format","description":"The legend of the codes of a table of factory/tables/ (Part 4 §8.6): one line per code, with its label.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Function reference","item":"https://openquoteformat.org/functions/"},{"@type":"ListItem","position":3,"name":"codes","item":"https://openquoteformat.org/functions/codes/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/" aria-current="page">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/functions/codes/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/" aria-current="page">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/functions/">← All functions</a></p><h1><code>codes</code></h1><p><code>codes</code> is a tag of the OpenQuote Format print templates, in the category “Supplier order forms (factory module)”. Its French alias is the same word.</p><div class="chips"><span class="pill tag">tag</span><span class="pill">Supplier order forms (factory module)</span><span class="pill">French alias: codes</span></div>
+<p class="meta-line">Rights: none</p>
+<section id="fn-tag-codes">
+<h2><code>codes</code> <span class="pill tag">tag</span></h2>
+<p>The legend of the codes of a table of <code>factory/tables/</code> (Part 4 §8.6): one line per code, with its label. By default only the codes that the plan writes in the current page are listed (<code>used</code>), in the order of the table. It reads a table of the package, like <code>cell</code> reads <code>data</code>, and writes no amount: it needs no right. A fixed sentence of a table is a text, not an amount.</p>
+<h3>How to write it</h3><pre><code class="language-liquid">{% codes table: …, column: …, label: … %}
+{% codes table: …, column: …, label: … %}</code></pre>
+<h3>Parameters</h3><div class="tbl"><table><thead><tr><th>Parameter</th><th>French alias</th><th>Type</th><th>Required</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>table</code></td><td><code>text</code></td><td>yes</td><td></td><td></td><td>The table (its id in the manifest of the module).</td></tr><tr><td><code>column</code></td><td><code>column</code></td><td><code>text</code></td><td></td><td><code>"code"</code></td><td></td><td>The column of the codes.</td></tr><tr><td><code>label</code></td><td><code>label</code></td><td><code>text</code></td><td></td><td><code>"label"</code></td><td></td><td>The column of the labels.</td></tr><tr><td><code>used</code></td><td><code>utilises</code></td><td><code>boolean</code></td><td></td><td><code>true</code></td><td></td><td>List only the codes that appear in the page (or in the form with <code>scope: &quot;form&quot;</code>).</td></tr><tr><td><code>scope</code></td><td><code>scope</code></td><td><code>list</code></td><td></td><td><code>"page"</code></td><td>one of <code>page</code>, <code>form</code></td><td>The extent searched for the codes used: the current page or the whole form.</td></tr></tbody></table></div>
+<p>Position of unnamed values: 0: <code>table</code></p>
+<p><b>Writes:</b> A <code>div</code> <code>oqf-codes</code> with one <code>div</code> <code>oqf-codes__item</code> per code, holding the code and its label. (<code>block</code>) Classes: <code>oqf-codes</code>, <code>oqf-codes__item</code>.</p>
+
+<h3>Examples</h3>
+<div class="ex" id="ex-tag-codes-codes-used">
+<h4>The legend of the glazing codes written in the page.<small>Package: <a href="https://github.com/openquoteformat/spec/tree/main/examples/window">examples/window</a></small></h4>
+<div class="cols"><div class="cell"><h5>Template</h5><pre><code class="language-liquid">{% codes "glass_code" %}</code></pre></div>
+<div class="cell"><h5>The output contains</h5><pre><code class="language-html">class="oqf-codes"
+oqf-codes__item
+D1</code></pre></div></div>
+<div class="view"><h5>Rendered</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendered: codes 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;oqf-codes&quot;&gt;&lt;div class=&quot;oqf-codes__item&quot;&gt;&lt;b&gt;D1&lt;/b&gt; – Double glazing 4/16/4&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/specification/0.4/annex-a/#fn-tag-codes">Annex A entry</a></p>
+</section>
+<nav class="pagernav"><a href="/functions/rows/">← rows</a><span></span></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

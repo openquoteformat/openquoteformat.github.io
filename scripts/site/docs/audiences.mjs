@@ -69,11 +69,11 @@ ${h2('get', t('What you get', 'Ce que vous obtenez'))}
 ${cards(fr ? [
       ['Un configurateur', 'Les questions, les règles, le prix détaillé ligne par ligne, à partir de votre fichier. Il peut aussi montrer un dessin en 3D pour les produits qui le décrivent.'],
       ['Un tarif imprimé', `Une liste de prix ou une fiche produit peut être tirée du même fichier, après avoir préparé un modèle de mise en page. C’est facultatif. <a href="${own('/print/')}">L’impression</a>.`],
-      ['Des bons de commande (brouillon 0.3)', `Votre bon d’atelier, rempli à partir de la commande, une fois ce bon décrit dans le paquet. Ce qui manque reste vide et surligné. C’est facultatif. <a href="${own('/factory/')}">Le module Usine</a>.`],
+      ['Des bons de commande', `Votre bon d’atelier, rempli à partir de la commande, une fois ce bon décrit dans le paquet. Ce qui manque reste vide et surligné. C’est facultatif. <a href="${own('/factory/')}">Le module Usine</a>.`],
     ] : [
       ['A configurator', 'The questions, the rules, the price line by line, all from your file. It can also show a 3D drawing for the products that describe one.'],
       ['A printed price list', `A price list or a product sheet can be made from the same file, once a page model has been prepared. This is optional. <a href="${own('/print/')}">Printing</a>.`],
-      ['Order forms (draft 0.3)', `Your workshop form, filled from the order, once the form has been described in the package. What is missing stays empty and highlighted. This is optional. <a href="${own('/factory/')}">The Factory module</a>.`],
+      ['Order forms', `Your workshop form, filled from the order, once the form has been described in the package. What is missing stays empty and highlighted. This is optional. <a href="${own('/factory/')}">The Factory module</a>.`],
     ])}
 ${h2('effort', t('What makes a conversion short or long', 'Ce qui rend une conversion courte ou longue'))}
 <p>${t('We give no price and no duration: none is established. The format itself is free. The time spent converting, and what a contractor or an AI assistant may charge, depend on your price list.',
@@ -176,13 +176,13 @@ ${h2('retype', t('Type less', 'Moins ressaisir'))}
 ${list(fr ? [
       'Les prix viennent du fichier du fournisseur : vous ne les ressaisissez pas.',
       'Une commande peut être écrite dans le même format et contrôlée par rapport au tarif.',
-      `Avec le module Usine (brouillon 0.3, facultatif), le bon de commande du fournisseur est rempli à partir de la commande, si le fournisseur l’a décrit dans son paquet. Vous le relisez et complétez les cases vides. <a href="${own('/factory/')}">Le module Usine</a>.`,
-      `Avec l’édition du revendeur (brouillon 0.4, facultative), vous imprimez le tarif du fournisseur avec vos favoris, vos noms, votre logo et vos prix de vente. <a href="${own('/guides/make-your-own-documents/')}">Faire vos propres documents</a>.`,
+      `Avec le module Usine (facultatif), le bon de commande du fournisseur est rempli à partir de la commande, si le fournisseur l’a décrit dans son paquet. Vous le relisez et complétez les cases vides. <a href="${own('/factory/')}">Le module Usine</a>.`,
+      `Avec l’édition du revendeur (facultative), vous imprimez le tarif du fournisseur avec vos favoris, vos noms, votre logo et vos prix de vente. <a href="${own('/guides/make-your-own-documents/')}">Faire vos propres documents</a>.`,
     ] : [
       'The prices come from the supplier’s file: you do not type them again.',
       'An order can be written in the same format and checked against the price list.',
-      `With the Factory module (draft 0.3, optional), the supplier’s order form is filled from the order, if the supplier has described it in its package. You read it over and fill the empty boxes. <a href="${own('/factory/')}">The Factory module</a>.`,
-      `With the dealer edition (draft 0.4, optional), you print the supplier’s price list with your favourites, your names, your logo and your sale prices. <a href="${own('/guides/make-your-own-documents/')}">Make your own documents</a>.`,
+      `With the Factory module (optional), the supplier’s order form is filled from the order, if the supplier has described it in its package. You read it over and fill the empty boxes. <a href="${own('/factory/')}">The Factory module</a>.`,
+      `With the dealer edition (optional), you print the supplier’s price list with your favourites, your names, your logo and your sale prices. <a href="${own('/guides/make-your-own-documents/')}">Make your own documents</a>.`,
     ])}
 ${finish({
       title: t('Try it', 'Essayez'),
@@ -209,12 +209,12 @@ function vendors(L) {
       'Implémentez OpenQuote Format une fois : spécification, lecteur de référence, suite de conformité, licences exactes, limites et point de départ.'),
     main: `<p class="lead2">${t('Instead of one importer per supplier, write one reader: it then reads every price list written in OpenQuote Format, grids, options, rules and products inside products included.',
       'Au lieu d’un importateur par fournisseur, écrivez un lecteur : il lit alors tout tarif écrit en OpenQuote Format, grilles, options, règles et produits dans des produits compris.')}</p>
-${notice(t('The current version, 0.2, is a working draft, and drafts of 0.3 and 0.4 are available. The format may change before 1.0.',
-      'La version courante, 0.2, est un brouillon de travail, et des brouillons 0.3 et 0.4 sont disponibles. Le format peut changer avant la 1.0.'))}
+${notice(t('The current version, 0.4, is a working draft. The format may change before 1.0.',
+      'La version courante, 0.4, est un brouillon de travail. Le format peut changer avant la 1.0.'))}
 ${h2('tools', t('What you can rely on', 'Sur quoi vous appuyer'))}
 ${cards([
       [t('The specification', 'La spécification'), `${t('The English text is normative. It sets the order of evaluation and the rounding, so that two programs reach the same cent. JSON Schemas come with it.', 'Le texte anglais fait foi. Il fixe l’ordre de calcul et les arrondis, pour que deux programmes tombent sur le même centime. Des schémas JSON l’accompagnent.')} ${a(own('/specification/'), t('Read it', 'La lire'))}.`],
-      [t('The reference reader', 'Le lecteur de référence'), `${t('JavaScript (ES modules), no dependency, Node 22 or later, also usable in a browser. It reads versions 0.1, 0.2 and the drafts 0.3 and 0.4, with a command line, <code>oqf</code>.', 'En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1, 0.2 et les brouillons 0.3 et 0.4, avec une ligne de commande, <code>oqf</code>.')} ${a(`${GH}/tools/tree/main/reader`, t('Code', 'Code'))}.`],
+      [t('The reference reader', 'Le lecteur de référence'), `${t('JavaScript (ES modules), no dependency, Node 22 or later, also usable in a browser. It reads versions 0.1 to 0.4, with a command line, <code>oqf</code>.', 'En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1 à 0.4, avec une ligne de commande, <code>oqf</code>.')} ${a(`${GH}/tools/tree/main/reader`, t('Code', 'Code'))}.`],
       [t('The conformance suite', 'La suite de conformité'), `${t('Valid files to accept, faulty files to refuse, and cases with their expected price. Run it on your own reader.', 'Des fichiers valides à accepter, des fichiers fautifs à refuser, et des cas avec leur prix attendu. Lancez-la sur votre propre lecteur.')} ${a(`${GH}/spec/tree/main/conformance`, t('The suite', 'La suite'))}.`],
       [t('The viewer', 'Le visualiseur'), `${t('One HTML page or a React component, to embed or to compare your screens with.', 'Une page HTML autonome ou un composant React, à intégrer ou à comparer avec vos écrans.')} ${a(`${GH}/tools/tree/main/viewer-html`, t('Code', 'Code'))}.`],
     ])}
@@ -240,12 +240,12 @@ ${h2('limits', t('Limits', 'Les limites'))}
 ${list(fr ? [
       'La spécification est un brouillon de travail ; le lecteur de référence vient du même projet qu’elle.',
       'Pas de convertisseur tout prêt depuis ou vers d’autres formats de tarif.',
-      'Hors de la 0.2 : plusieurs fournisseurs dans un paquet, les prix par paliers de quantité d’une ligne, la signature des paquets.',
+      'Hors de la 0.4 : plusieurs fournisseurs dans un paquet, les prix par paliers de quantité d’une ligne, la signature des paquets.',
       'Pas de champ pour un code-barres (GTIN), une classe ETIM ou le conditionnement.',
     ] : [
       'The specification is a working draft; the reference reader comes from the same project.',
       'No ready-made converter from or to other price list formats.',
-      'Not in 0.2: several suppliers in one package, quantity break prices, package signatures.',
+      'Not in 0.4: several suppliers in one package, quantity break prices, package signatures.',
       'No field for a barcode (GTIN), an ETIM class or packaging.',
     ])}
 ${h2('start', t('Where to start', 'Par où commencer'))}

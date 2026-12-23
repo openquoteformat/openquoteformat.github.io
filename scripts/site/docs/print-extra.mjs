@@ -28,8 +28,8 @@ const T = {
   e_h1: ['PDF engine capabilities', 'Capacités des moteurs PDF'],
   e_desc: ['What each PDF engine (Chrome, Gotenberg, Paged.js) does with an OpenQuote Format print document, as tested by the reference implementation.', 'Ce que chaque moteur PDF (Chrome, Gotenberg, Paged.js) sait faire d’un document d’impression OpenQuote Format, testé par l’implémentation de référence.'],
   e_lead: ['The specification does not name a PDF engine: any program that turns HTML and CSS Paged Media into PDF will do (Part 3 §8.6). This table is the result of the tests of the reference implementation. It is generated from the README of the print tool, so it is always the current one.', 'La spécification ne nomme aucun moteur PDF : tout programme qui transforme du HTML et du CSS Paged Media en PDF convient (partie 3, §8.6). Ce tableau est le résultat des tests de l’implémentation de référence. Il est tiré du README de l’outil d’impression : c’est toujours le tableau à jour.'],
-  e_out: ['Not in 0.2', 'Hors de la 0.2'],
-  e_outp: ['The entry page print/index.html and its parameters in the fragment of the address (model, scope, range, product, selection, paper, lang, market, tax) are not part of 0.2. A reference implementation may offer such a page as an informative convenience; 0.2 does not define it (Part 3 §16).', 'La page d’entrée print/index.html et ses paramètres dans le fragment de l’adresse (model, scope, range, product, selection, paper, lang, market, tax) ne font pas partie de la 0.2. Une implémentation de référence peut offrir une telle page comme commodité informative ; la 0.2 ne la définit pas (partie 3, §16).'],
+  e_out: ['Not in the format', 'Hors du format'],
+  e_outp: ['The entry page print/index.html and its parameters in the fragment of the address (model, scope, range, product, selection, paper, lang, market, tax) are not part of the format. A reference implementation may offer such a page as an informative convenience; the format does not define it (Part 3 §16).', 'La page d’entrée print/index.html et ses paramètres dans le fragment de l’adresse (model, scope, range, product, selection, paper, lang, market, tax) ne font pas partie du format. Une implémentation de référence peut offrir une telle page comme commodité informative ; le format ne la définit pas (partie 3, §16).'],
   e_src: ['Source: README of the print tool', 'Source : README de l’outil d’impression'],
   e_back: ['Back to Print', 'Retour à Impression'],
 };
@@ -67,15 +67,15 @@ export function buildPrintExtra() {
         const img = (p, lab) => `<figure><img src="/print/starters/${s}-${L.code}-p${p}.webp" alt="${esc(t('s_alt', L).replace('{s}', STYLES[s][i]).replace('{p}', lab))}" loading="lazy"><figcaption>${esc(lab)}</figcaption></figure>`;
         return `<li class="scard" id="${s}"><h2>${esc(STYLES[s][i])} <code>${s}</code></h2><p>${esc(STYLES[s][2 + i])}</p>
 <div class="spair">${img(1, t('s_cover', L))}${it.pages > 1 ? img(2, t('s_inside', L)) : ''}</div>
-<p class="facts">${it.pages} ${it.pages === 1 ? 'page' : 'pages'} · <a href="/print/starters/${s}-${L.code}.pdf" download>${esc(t('s_pdf', L))} (${Math.round(it.pdfBytes / 1024)} KB)</a> · <a href="${GH}/tree/main/print/0.3/starters/${s}">${esc(t('s_src', L))}</a></p></li>`;
+<p class="facts">${it.pages} ${it.pages === 1 ? 'page' : 'pages'} · <a href="/print/starters/${s}-${L.code}.pdf" download>${esc(t('s_pdf', L))} (${Math.round(it.pdfBytes / 1024)} KB)</a> · <a href="${GH}/tree/main/print/0.4/starters/${s}">${esc(t('s_src', L))}</a></p></li>`;
       }).join('\n');
       const steps = T.s_steps.map((x) => `<li>${esc(x[i])}</li>`).join('');
       const main = `<h1>${esc(t('s_h1', L))}</h1><p class="lead2">${esc(t('s_lead', L))}</p>
 ${NOTICE(t('s_info', L))}
-<p><a class="btn btn-sm" href="${L.base}/specification/0.3/part-3/#${SLUG.s14[i]}">${i ? 'Lire la partie 3, §14' : 'Read Part 3, §14'} →</a> <a class="btn btn-sm" href="${GH}/tree/main/print/0.3/starters">GitHub</a></p>
+<p><a class="btn btn-sm" href="${L.base}/specification/0.4/part-3/#${SLUG.s14[i]}">${i ? 'Lire la partie 3, §14' : 'Read Part 3, §14'} →</a> <a class="btn btn-sm" href="${GH}/tree/main/print/0.4/starters">GitHub</a></p>
 <h2 id="how">${esc(t('s_how', L))}</h2><ol>${steps}</ol><p>${esc(t('s_rights', L))}</p>
-<pre><code>cp -r spec/print/0.3/starters/classic   my-package/print/models/classic
-cp    spec/print/0.3/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
+<pre><code>cp -r spec/print/0.4/starters/classic   my-package/print/models/classic
+cp    spec/print/0.4/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
 <h2 id="layouts">${esc(t('s_layouts_h', L))}</h2><p>${esc(t('s_layouts', L))}</p>
 <ul class="scards">${cards}</ul>
 <p class="meta-line">${esc(t('s_note', L))} ${esc(t('s_lic', L))} <a href="${L.base}/print/">${esc(t('e_back', L))}</a></p>`;

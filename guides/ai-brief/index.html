@@ -36,9 +36,9 @@
 <h1 id="openquote-format-in-one-read-the-brief-for-an-ai-model">OpenQuote Format in one read: the brief for an AI model</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/ai-brief.md">Source on GitHub</a></p>
 <blockquote>
-<p>Guide, not normative. The normative text is <a href="/specification/0.3/part-1/">the specification</a>; where this brief and the specification differ, the specification wins.</p>
+<p>Guide, not normative. The normative text is <a href="/specification/0.4/part-1/">the specification</a>; where this brief and the specification differ, the specification wins.</p>
 </blockquote>
-<p>This document is given to a model that must <strong>write a tariff that is right the first time</strong>. It describes version 0.3: every document you write says <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. It is short on purpose. Every JSON example in it is checked by the reference reader (<code>node guides/tools/check-ai-brief.mjs</code>), so you can copy them.</p>
+<p>This document is given to a model that must <strong>write a tariff that is right the first time</strong>. Every document you write says <code>&quot;oqf&quot;: &quot;0.3&quot;</code> (0.4, the current version, adds nothing to a tariff: marked 0.3, it is read by the programs of 0.3 and of 0.4 alike). It is short on purpose. Every JSON example in it is checked by the reference reader (<code>node guides/tools/check-ai-brief.mjs</code>), so you can copy them.</p>
 <p>Five rules before anything else:</p>
 <ol>
 <li><strong>The proof decides.</strong> What you write is accepted only when <code>oqf validate</code> accepts it and the conformance cases give the expected prices (section 6).</li>
@@ -898,12 +898,12 @@ wide-high;shutter;1800;2200;260;price list p. 3
 </code></pre>
 <p>Also available: <code>oqf test my-tariff</code> (runs the cases, shows each difference with expected and obtained), <code>oqf verdict my-tariff --json</code>. When a case fails there are three suspects: the tariff (a number copied wrongly, a rule missing), the case (a quantity or a rounding misread), or the sources (they disagree). <strong>Say which one you believe and why; never change a number only because the reader printed another.</strong> When two sources disagree, list both and do not choose.</p>
 <p>The work is finished when <code>oqf verdict</code> prints <code>VERDICT: SUCCESS</code> and you have listed what you left out (what you did not understand, every <code>x-assumption</code>, every limit the sources do not give).</p>
-<p>More: <a href="/guides/ai-assisted-authoring/">the writing guide</a> (sources, method, where cases come from), <a href="/guides/converting-existing-tariffs/">converting an existing tariff</a>, the conversion kit for an autonomous agent (the <code>agent-kit</code> repository), <a href="/specification/0.3/part-1/">the specification</a>. To give the tariff a printed price list (optional module, Part 3): <a href="/guides/print-your-tariff/">print your tariff</a>, <a href="/guides/write-a-print-model/">write a print model</a>. To give it supplier order forms (optional module, Part 4): <a href="/guides/order-forms/">order forms</a>.</p>
+<p>More: <a href="/guides/ai-assisted-authoring/">the writing guide</a> (sources, method, where cases come from), <a href="/guides/converting-existing-tariffs/">converting an existing tariff</a>, the conversion kit for an autonomous agent (the <code>agent-kit</code> repository), <a href="/specification/0.4/part-1/">the specification</a>. To give the tariff a printed price list (optional module, Part 3): <a href="/guides/print-your-tariff/">print your tariff</a>, <a href="/guides/write-a-print-model/">write a print model</a>. To give it supplier order forms (optional module, Part 4): <a href="/guides/order-forms/">order forms</a>.</p>
 
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
   <ul>
     <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>

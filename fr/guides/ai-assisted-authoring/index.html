@@ -143,7 +143,7 @@
 <li><strong>Poids et contributions écologiques.</strong> Quand le papier donne des poids (verre en kg/m², profilés en kg/m, un poids par modèle), écrire une mesure <code>weight</code> (<code>KGM</code>). Une contribution écologique est une ligne de type <code>eco</code> avec son <code>scheme</code> (codes dans <code>profiles/vocabulary.json</code>, indicatif), une ligne par éco-organisme ; ne jamais la laisser mêlée à un prix, ne jamais écrire un éco-organisme que le papier ne nomme pas. Une catégorie de TVA imprimée sur le papier est un <code>taxCategory</code> sur la ligne.</li>
 <li><strong>Le visuel vient du profil.</strong> Pour un produit d’un profil connu, écrire <code>visual</code> avec le chemin <code>type</code> et les membres que le profil recommande, reliés aux propriétés et valeurs du tarif. Un membre que le tarif ne peut pas fournir est omis, pas deviné.</li>
 <li><strong>Les gammes forment un arbre.</strong> Familles et sous-familles deviennent des gammes imbriquées ; une gamme contient des produits ou des sous-gammes, jamais les deux.</li>
-<li><strong>Version 0.3.</strong> Tout document dit <code>&quot;oqf&quot;: &quot;0.3&quot;</code>. Chaque fichier du paquet est listé dans <code>manifest.json</code>, sinon le paquet est refusé ; aucun lien symbolique, aucun ZIP avec deux entrées de même chemin, aucun objet JSON avec deux membres de même nom.</li>
+<li><strong>La version.</strong> Tout document dit <code>&quot;oqf&quot;: &quot;0.3&quot;</code> (la 0.4, version courante, n’ajoute rien à un tarif : marqué 0.3, il est lu aussi bien par les programmes de la 0.3 que de la 0.4). Chaque fichier du paquet est listé dans <code>manifest.json</code>, sinon le paquet est refusé ; aucun lien symbolique, aucun ZIP avec deux entrées de même chemin, aucun objet JSON avec deux membres de même nom.</li>
 <li><strong>Argent.</strong> <code>tariff.currency</code> est le code ISO 4217 des montants de la source ; ne convertis jamais. Les remises et coefficients du revendeur restent hors du tarif : dans un document de conditions, une remise va de 0 à 100 et un coefficient est supérieur à 0.</li>
 <li><strong>Versions du tarif.</strong> Une fois publiés, <code>tariff.json</code> et ses fichiers inclus ne sont jamais modifiés : une correction est une nouvelle <code>tariff.version</code>. <code>print/</code>, <code>factory/</code>, les médias et les catalogues de traduction peuvent changer sans nouvelle version.</li>
 </ol>
@@ -195,8 +195,8 @@ node ../tools/reader/bin/oqf.js test path/to/package
 <h2 id="7-instructions-à-donner-à-lassistant">7. Instructions à donner à l’assistant<a class="anchor" href="#7-instructions-à-donner-à-lassistant" aria-label="#">#</a></h2>
 <pre><code>Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.3.
 
-Lis d'abord, en entier : la spécification (spec/0.3/en/oqf-0.3.md), les schémas JSON
-(schemas/0.3/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
+Lis d'abord, en entier : la spécification (spec/0.4/en/oqf-0.4.md), les schémas JSON
+(schemas/0.4/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
 (examples/pergola/).
 
 Sources, par ordre d'autorité :
@@ -256,7 +256,7 @@ ont été imprimés.
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
   <ul>
     <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>

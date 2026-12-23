@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tick · Référence des fonctions · OpenQuote Format</title>
+<meta name="description" content="Une case à cocher pour une case du plan de type check : cochée quand la valeur du plan est true.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/functions/tick/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/tick/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/tick/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/tick/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="tick · Référence des fonctions · OpenQuote Format"><meta property="og:description" content="Une case à cocher pour une case du plan de type check : cochée quand la valeur du plan est true."><meta property="og:url" content="https://openquoteformat.org/fr/functions/tick/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/functions/tick/","url":"https://openquoteformat.org/fr/functions/tick/","name":"tick · Référence des fonctions · OpenQuote Format","description":"Une case à cocher pour une case du plan de type check : cochée quand la valeur du plan est true.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Référence des fonctions","item":"https://openquoteformat.org/fr/functions/"},{"@type":"ListItem","position":3,"name":"tick","item":"https://openquoteformat.org/fr/functions/tick/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/" aria-current="page">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/functions/tick/" hreflang="en" lang="en" data-lang="en" title="English">EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/" aria-current="page">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/fr/functions/">← Toutes les fonctions</a></p><h1><code>tick</code></h1><p><code>tick</code> est une balise des gabarits d’impression OpenQuote Format, dans la catégorie « Bons de commande fournisseur (module usine) ». Son alias français est <code>coche</code>.</p><div class="chips"><span class="pill tag">balise</span><span class="pill">Bons de commande fournisseur (module usine)</span><span class="pill">Alias français : coche</span></div>
+<p class="meta-line">Droits : <code>forms.fill</code></p>
+<section id="fn-tag-tick">
+<h2><code>tick</code> <span class="pill tag">balise</span></h2>
+<p>Une case à cocher pour une case du plan de type <code>check</code> : cochée quand la valeur du plan est <code>true</code>. L’état est dans le plan ; le gabarit n’écrit aucune condition (partie 4 §8.3). Une cellule à l’état <code>todo</code> donne une case décochée et surlignée. Elle demande le droit <code>forms.fill</code>.</p>
+<h3>Comment l’écrire</h3><pre><code class="language-liquid">{% tick slot: …, image: …, label: … %}
+{% coche zone: …, image: …, libelle: … %}</code></pre>
+<h3>Paramètres</h3><div class="tbl"><table><thead><tr><th>Paramètre</th><th>Alias français</th><th>Type</th><th>Obligatoire</th><th>Défaut</th><th>Valeurs</th><th>Rôle</th></tr></thead><tbody><tr><td><code>slot</code></td><td><code>zone</code></td><td><code>text</code></td><td>oui</td><td></td><td></td><td>La case du plan, de type <code>check</code>.</td></tr><tr><td><code>image</code></td><td><code>image</code></td><td><code>text</code></td><td></td><td></td><td></td><td>Un pictogramme du paquet (<code>images/</code>) dessiné à côté de la case.</td></tr><tr><td><code>label</code></td><td><code>libelle</code></td><td><code>text</code></td><td></td><td></td><td></td><td>Un texte écrit à côté de la case.</td></tr><tr><td><code>w</code></td><td><code>w</code></td><td><code>number</code></td><td></td><td><code>5</code></td><td></td><td>Côté de la case en mm.</td></tr></tbody></table></div>
+<p>Position des valeurs sans nom : 0: <code>slot</code></p>
+<p><b>Écrit :</b> Un <code>span</code> avec un champ case à cocher (l’ancre de <code>field</code>, type <code>checkbox</code>), initialement cochée comme le dit le plan, avec <code>data-slot</code> et <code>data-state</code> ; <code>oqf-tick--on</code> quand elle est cochée. Le nom du champ est dérivé comme pour <code>slot</code>. (<code>en ligne</code>) Classes CSS : <code>oqf-field</code>, <code>oqf-anchor</code>, <code>oqf-tick</code>, <code>oqf-tick--on</code>.</p>
+
+<h3>Exemples</h3>
+<div class="ex" id="ex-tag-tick-tick-on">
+<h4>Une case cochée par le plan, avec un libellé.<small>Paquet : <a href="https://github.com/openquoteformat/spec/tree/main/examples/entrance-door">examples/entrance-door</a></small></h4>
+<div class="cols"><div class="cell"><h5>Gabarit</h5><pre><code class="language-liquid">{% tick slot: "has_fanlight", label: "Fanlight" %}</code></pre></div>
+<div class="cell"><h5>La sortie contient</h5><pre><code class="language-html">oqf-tick--on
+data-slot="has_fanlight"
+data-state="filled"
+type="checkbox"
+checked
+href="oqf-field:door-sheet__s1__r1__has_fanlight"
+Fanlight</code></pre></div></div>
+<div class="view"><h5>Rendu</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendu : tick 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;span class=&quot;oqf-tick oqf-tick--on&quot; data-slot=&quot;has_fanlight&quot; data-state=&quot;filled&quot;&gt;&lt;span class=&quot;oqf-field&quot; data-oqf-field='{&quot;name&quot;:&quot;door-sheet__s1__r1__has_fanlight&quot;,&quot;type&quot;:&quot;checkbox&quot;,&quot;readonly&quot;:false,&quot;checked&quot;:true}' style=&quot;width:5mm;height:5mm&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;door-sheet__s1__r1__has_fanlight&quot; value=&quot;&quot; checked&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:door-sheet__s1__r1__has_fanlight&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;span class=&quot;oqf-box__label&quot;&gt;Fanlight&lt;/span&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/fr/specification/0.4/annex-a/#fn-tag-tick">Entrée de l’annexe A</a></p>
+</section>
+<nav class="pagernav"><a href="/fr/functions/slot/">← slot</a><a href="/fr/functions/pick/">pick →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

@@ -34,10 +34,10 @@
 
 <article class="doc">
 <p class="meta-line"><a href="/fr/#who">← À qui ça sert</a></p><h1>Éditeurs : un seul importateur pour les tarifs configurables</h1><p class="lead2">Au lieu d’un importateur par fournisseur, écrivez un lecteur : il lit alors tout tarif écrit en OpenQuote Format, grilles, options, règles et produits dans des produits compris.</p>
-<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>La version courante, 0.2, est un brouillon de travail, et des brouillons 0.3 et 0.4 sont disponibles. Le format peut changer avant la 1.0.</span></p>
+<p class="notice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>La version courante, 0.4, est un brouillon de travail. Le format peut changer avant la 1.0.</span></p>
 <h2 id="tools">Sur quoi vous appuyer</h2>
 <ul class="cards2 four"><li><h3>La spécification</h3><p>Le texte anglais fait foi. Il fixe l’ordre de calcul et les arrondis, pour que deux programmes tombent sur le même centime. Des schémas JSON l’accompagnent. <a href="/fr/specification/">La lire</a>.</p></li>
-<li><h3>Le lecteur de référence</h3><p>En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1, 0.2 et les brouillons 0.3 et 0.4, avec une ligne de commande, <code>oqf</code>. <a href="https://github.com/openquoteformat/tools/tree/main/reader">Code</a>.</p></li>
+<li><h3>Le lecteur de référence</h3><p>En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1 à 0.4, avec une ligne de commande, <code>oqf</code>. <a href="https://github.com/openquoteformat/tools/tree/main/reader">Code</a>.</p></li>
 <li><h3>La suite de conformité</h3><p>Des fichiers valides à accepter, des fichiers fautifs à refuser, et des cas avec leur prix attendu. Lancez-la sur votre propre lecteur. <a href="https://github.com/openquoteformat/spec/tree/main/conformance">La suite</a>.</p></li>
 <li><h3>Le visualiseur</h3><p>Une page HTML autonome ou un composant React, à intégrer ou à comparer avec vos écrans. <a href="https://github.com/openquoteformat/tools/tree/main/viewer-html">Code</a>.</p></li></ul>
 <figure class="docfig"><img src="/assets/screens/test-cases.webp" width="1200" height="516" loading="lazy" decoding="async" alt="L’onglet des cas de test du visualiseur : 93 cas sur 93 réussis"><figcaption>Le visualiseur rejoue les cas de test d’un exemple fictif (interface en anglais).</figcaption></figure>
@@ -52,7 +52,7 @@
 <h2 id="limits">Les limites</h2>
 <ul><li>La spécification est un brouillon de travail ; le lecteur de référence vient du même projet qu’elle.</li>
 <li>Pas de convertisseur tout prêt depuis ou vers d’autres formats de tarif.</li>
-<li>Hors de la 0.2 : plusieurs fournisseurs dans un paquet, les prix par paliers de quantité d’une ligne, la signature des paquets.</li>
+<li>Hors de la 0.4 : plusieurs fournisseurs dans un paquet, les prix par paliers de quantité d’une ligne, la signature des paquets.</li>
 <li>Pas de champ pour un code-barres (GTIN), une classe ETIM ou le conditionnement.</li></ul>
 <h2 id="start">Par où commencer</h2>
 <p>Essayez le lecteur sur un exemple, avec les deux dépôts côte à côte.</p>
@@ -73,7 +73,7 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
   <ul>
     <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>

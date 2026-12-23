@@ -112,7 +112,7 @@ export async function productFacts({ slide, L, ROOT, READER, t, esc, money, pret
   const nCases = casesFile ? json(casesFile).cases.filter((c) => c.input?.product === input.product).length : 0;
   const cases = nCases ? ` ${esc(nCases === 1 ? t('fact_cases_one') : t('fact_cases').replace('{n}', nCases))}` : '';
 
-  const links = [['overview', 'guides/overview'], ['convert', 'guides/converting-existing-tariffs'], ['spec', 'specification/0.2/part-1'], ['print', 'print/gallery']]
+  const links = [['overview', 'guides/overview'], ['convert', 'guides/converting-existing-tariffs'], ['spec', 'specification/0.4/part-1'], ['print', 'print/gallery']]
     .map(([k, path]) => `    <li><a href="${L.base}/${path}/">${esc(t(`fact_l_${k}`))}</a>${L.code === 'fr' ? '\u00a0' : ''}: ${esc(t(`fact_l_${k}_d`))}</li>`).join('\n');
 
   const section = (title, body) => `  <h2>${esc(title)}</h2>\n${body}`;

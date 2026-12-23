@@ -35,31 +35,31 @@
 <article class="doc">
 <h1>Starter models</h1><p class="lead2">Five styles and four page layouts, with no brand and no hand-written amount: every price is asked of the reader. They are CC0: copy them, change them, sell what you make with them. Below, each one printed on the roller-shutter example.</p>
 <p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Informative: Part 3 §14 describes the starters; they are not required by the specification.</span></p>
-<p><a class="btn btn-sm" href="/specification/0.3/part-3/#14-styles-and-themes">Read Part 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.3/starters">GitHub</a></p>
+<p><a class="btn btn-sm" href="/specification/0.4/part-3/#14-styles-and-themes">Read Part 3, §14 →</a> <a class="btn btn-sm" href="https://github.com/openquoteformat/spec/tree/main/print/0.4/starters">GitHub</a></p>
 <h2 id="how">How to copy a starter</h2><ol><li>Copy the folder of a style into print/models/&lt;name&gt;/ of your package (for example print/models/classic/).</li><li>Copy the files layouts/*.liquid into print/shared/layouts/ (only if you call the page layouts), and the rules of layouts/layouts.css into your style sheet.</li><li>List the model in print/manifest.json (path, template &quot;main.liquid&quot;, rights), then seal the files in the package manifest.</li><li>Make it yours: a model of your own with &quot;extends&quot;: &quot;models/classic/settings.json&quot;, its own theme variables (§4.3), its logo, its fonts.</li></ol><p>Rights a starter needs: tariff.read and price.compute.</p>
-<pre><code>cp -r spec/print/0.3/starters/classic   my-package/print/models/classic
-cp    spec/print/0.3/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
+<pre><code>cp -r spec/print/0.4/starters/classic   my-package/print/models/classic
+cp    spec/print/0.4/starters/layouts/*.liquid my-package/print/shared/layouts/</code></pre>
 <h2 id="layouts">The page layouts</h2><p>table-and-photo, two-columns, photo and product-page (Part 3 §6.4). In a Markdown page: [table-and-photo vr_alu37 photo=media/window.svg side=left].</p>
 <ul class="scards"><li class="scard" id="classic"><h2>Classic <code>classic</code></h2><p>A paper price list: serif type, thin rules, close tables.</p>
 <div class="spair"><figure><img width="595" height="842" src="/print/starters/classic-en-p1.webp" alt="Classic starter, cover" loading="lazy"><figcaption>cover</figcaption></figure><figure><img width="595" height="842" src="/print/starters/classic-en-p2.webp" alt="Classic starter, inside page" loading="lazy"><figcaption>inside page</figcaption></figure></div>
-<p class="facts">3 pages · <a href="/print/starters/classic-en.pdf" download>PDF (156 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.3/starters/classic">Source on GitHub</a></p></li>
+<p class="facts">3 pages · <a href="/print/starters/classic-en.pdf" download>PDF (156 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.4/starters/classic">Source on GitHub</a></p></li>
 <li class="scard" id="modern"><h2>Modern <code>modern</code></h2><p>Airy: sans-serif type, frank colours, generous margins.</p>
 <div class="spair"><figure><img width="595" height="842" src="/print/starters/modern-en-p1.webp" alt="Modern starter, cover" loading="lazy"><figcaption>cover</figcaption></figure><figure><img width="595" height="842" src="/print/starters/modern-en-p2.webp" alt="Modern starter, inside page" loading="lazy"><figcaption>inside page</figcaption></figure></div>
-<p class="facts">4 pages · <a href="/print/starters/modern-en.pdf" download>PDF (122 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.3/starters/modern">Source on GitHub</a></p></li>
+<p class="facts">4 pages · <a href="/print/starters/modern-en.pdf" download>PDF (122 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.4/starters/modern">Source on GitHub</a></p></li>
 <li class="scard" id="inventive"><h2>Inventive <code>inventive</code></h2><p>A magazine: visual grids, large pictures, brand colours.</p>
 <div class="spair"><figure><img width="595" height="842" src="/print/starters/inventive-en-p1.webp" alt="Inventive starter, cover" loading="lazy"><figcaption>cover</figcaption></figure><figure><img width="595" height="842" src="/print/starters/inventive-en-p2.webp" alt="Inventive starter, inside page" loading="lazy"><figcaption>inside page</figcaption></figure></div>
-<p class="facts">4 pages · <a href="/print/starters/inventive-en.pdf" download>PDF (126 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.3/starters/inventive">Source on GitHub</a></p></li>
+<p class="facts">4 pages · <a href="/print/starters/inventive-en.pdf" download>PDF (126 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.4/starters/inventive">Source on GitHub</a></p></li>
 <li class="scard" id="catalogue"><h2>Catalogue <code>catalogue</code></h2><p>Commercial: coloured title bands, large images, prices under thumbnails.</p>
 <div class="spair"><figure><img width="595" height="842" src="/print/starters/catalogue-en-p1.webp" alt="Catalogue starter, cover" loading="lazy"><figcaption>cover</figcaption></figure><figure><img width="595" height="842" src="/print/starters/catalogue-en-p2.webp" alt="Catalogue starter, inside page" loading="lazy"><figcaption>inside page</figcaption></figure></div>
-<p class="facts">4 pages · <a href="/print/starters/catalogue-en.pdf" download>PDF (120 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.3/starters/catalogue">Source on GitHub</a></p></li>
+<p class="facts">4 pages · <a href="/print/starters/catalogue-en.pdf" download>PDF (120 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.4/starters/catalogue">Source on GitHub</a></p></li>
 <li class="scard" id="dense-list"><h2>Dense list <code>dense-list</code></h2><p>A long price list in small type: no pictures, tight tables.</p>
 <div class="spair"><figure><img width="595" height="842" src="/print/starters/dense-list-en-p1.webp" alt="Dense list starter, cover" loading="lazy"><figcaption>cover</figcaption></figure><figure><img width="595" height="842" src="/print/starters/dense-list-en-p2.webp" alt="Dense list starter, inside page" loading="lazy"><figcaption>inside page</figcaption></figure></div>
-<p class="facts">2 pages · <a href="/print/starters/dense-list-en.pdf" download>PDF (80 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.3/starters/dense-list">Source on GitHub</a></p></li></ul>
+<p class="facts">2 pages · <a href="/print/starters/dense-list-en.pdf" download>PDF (80 KB)</a> · <a href="https://github.com/openquoteformat/spec/tree/main/print/0.4/starters/dense-list">Source on GitHub</a></p></li></ul>
 <p class="meta-line">These renderings use the generic template of each starter on the roller-shutter tariff, without a brand; your own model will add its logo, fonts and wording. Licence: CC0 (public domain). <a href="/print/">Back to Print</a></p>
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
   <ul>
     <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>

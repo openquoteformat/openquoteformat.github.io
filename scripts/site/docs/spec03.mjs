@@ -8,11 +8,11 @@ import { SPEC_PARTS_03 as PARTS, CHANGES_03, makeRoute } from './routes.mjs';
 import { altMapOf } from './spec.mjs';
 
 const T = {
-  banner: ['WORKING DRAFT 0.3', 'BROUILLON DE TRAVAIL 0.3'],
-  prev02: ['Previous draft: 0.2', 'Brouillon précédent : 0.2'], changes: ['Changes from 0.2', 'Changements depuis la 0.2'],
+  banner: ['0.3 · EARLIER VERSION', '0.3 · VERSION ANTÉRIEURE'], cur04: ['Current version: 0.4', 'Version courante : 0.4'],
+  prev02: ['Previous version: 0.2', 'Version précédente : 0.2'], changes: ['Changes from 0.2', 'Changements depuis la 0.2'],
   h1: ['OpenQuote Format 0.3', 'OpenQuote Format 0.3'],
-  desc: ['OpenQuote Format 0.3 working draft: version 0.2 plus an optional Part 4, Factory: supplier order forms filled from an order, as PDF forms.', 'OpenQuote Format 0.3, brouillon de travail : la 0.2 plus une partie 4 facultative, Usine, pour remplir les bons de commande fournisseur en PDF.'],
-  lead: ['Working draft, not yet published as a version. 0.3 is 0.2 plus one optional module, Part 4, Factory, and corrections: package security, orders of a dealer with restrictions, currency. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Brouillon de travail, pas encore publié comme version. La 0.3 est la 0.2 plus un module facultatif, la partie 4, Usine, et des corrections : sécurité des paquets, commandes d’un revendeur qui a des restrictions, devise. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
+  desc: ['OpenQuote Format 0.3, an earlier version: version 0.2 plus an optional Part 4, Factory: supplier order forms filled from an order, as PDF forms.', 'OpenQuote Format 0.3, version antérieure : la 0.2 plus une partie 4 facultative, Usine, pour remplir les bons de commande fournisseur en PDF.'],
+  lead: ['An earlier version, kept online unchanged; the current version is 0.4. 0.3 is 0.2 plus one optional module, Part 4, Factory, and corrections: package security, orders of a dealer with restrictions, currency. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Une version antérieure, conservée en ligne sans changement ; la version courante est la 0.4. La 0.3 est la 0.2 plus un module facultatif, la partie 4, Usine, et des corrections : sécurité des paquets, commandes d’un revendeur qui a des restrictions, devise. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
   parts_h: ['The parts', 'Les parties'], mirror: ['French mirror', 'Miroir français'],
   beside_h: ['Beside the text', 'À côté du texte'],
   ch_desc: ['What changes between OpenQuote Format 0.2 and 0.3: the optional factory module, package security, orders, schemas, conformance; and what stays the same.', 'Ce qui change entre OpenQuote Format 0.2 et 0.3 : module usine facultatif, sécurité des paquets, commandes, schémas, conformité ; et ce qui ne change pas.'],
@@ -23,6 +23,7 @@ const t = (k, L) => T[k][L.i];
 function banner(L) {
   return `<div class="vbanner"><div class="wrap"><b>OQF ${esc(t('banner', L))}</b>
     <span>${esc(w('v_normative', L))}</span>
+    <a href="${L.base}/specification/0.4/"><b>${esc(t('cur04', L))}</b></a>
     <a href="${L.base}/specification/0.3/changes/">${esc(t('changes', L))}</a>
     <a href="${L.base}/specification/0.2/">${esc(t('prev02', L))}</a></div></div>`;
 }

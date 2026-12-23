@@ -77,7 +77,7 @@ export async function buildTariffGuides() {
     const tariffOf = ({ rows, cols, values = null, lookup = 'ceil', limits = true, at = ['height', 'width'] }) => {
       const dim = (id, label, list) => ({ id, type: 'number', label, unit: 'MMT', min: 400, ...(limits ? { max: list.at(-1) } : {}), required: true });
       return {
-        oqf: '0.2',
+        oqf: '0.4',
         tariff: { id: 'demo_guide', version: '2026.1', label: tr('Demo shutter (fictitious)', 'Volet de démonstration (fictif)'), currency: 'EUR', defaultLanguage: L.code, defaultDiscountCode: 'shutter' },
         supplier: { id: 'demo', name: tr('Demo Shutters (fictitious)', 'Volets Démo (fictif)') },
         discountCodes: [{ id: 'shutter', label: tr('Roller shutters', 'Volets roulants') }],
@@ -115,8 +115,8 @@ export async function buildTariffGuides() {
     const tbl = (label, head, rows) => `<div class="tbl" tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>
 ${rows.map(([first, ...cells]) => `<tr><th scope="row" style="white-space:normal">${esc(first)}</th>${cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n')}</tbody></table></div>`;
     const viewer = `/viewer/#example=roller-shutter&amp;product=vr_alu37&amp;v.width=1200&amp;v.height=1400&amp;v.operation=radio${i ? '&amp;ui=fr&amp;lang=fr' : ''}`;
-    const status = tr('All suppliers and prices here are fictitious. OpenQuote Format 0.2 is a working draft: the format can change before 1.0.',
-      'Fournisseur et prix sont fictifs. OpenQuote Format 0.2 est un brouillon de travail : le format peut changer avant la 1.0.');
+    const status = tr('All suppliers and prices here are fictitious. OpenQuote Format 0.4 is a working draft: the format can change before 1.0.',
+      'Fournisseur et prix sont fictifs. OpenQuote Format 0.4 est un brouillon de travail : le format peut changer avant la 1.0.');
     const reader = tr(`The commands are those of the <a href="${TOOLS}">reference reader</a> (Node 22 or later, nothing to install), run from its folder with the files saved there. The output below is the one obtained when this page was built.`,
       `Les commandes sont celles du <a href="${TOOLS}">lecteur de référence</a>, dont les messages sont en anglais (Node 22 ou plus récent, rien à installer), lancées depuis son dossier où les fichiers sont enregistrés. La sortie ci-dessous est celle obtenue à la construction de cette page.`);
     const tryIt = `<p><a href="${viewer}">${tr(`Configure the example shutter (${size(1200, 1400)}, radio motor)`, `Configurer le volet d’exemple (${size(1200, 1400)}, moteur radio)`)} →</a><br>${tr(
@@ -131,7 +131,7 @@ ${rows.map(([first, ...cells]) => `<tr><th scope="row" style="white-space:normal
       const doc = tariffOf({ rows: 3, cols: 4 });
       const r = price(doc, 1200, 1400, 'radio');
       same('1200 x 1400, radio', [r.status, base(r), r.total], ['ok', '199.00', '388.00']);
-      const cases = { oqf: '0.2', cases: [caseOf('radio-1200x1400', 1200, 1400, 'radio', '388.00'), caseOf('crank-800x1000', 800, 1000, 'crank', '195.00'), caseOf('strap-2000x2000', 2000, 2000, 'strap', '309.00')] };
+      const cases = { oqf: '0.4', cases: [caseOf('radio-1200x1400', 1200, 1400, 'radio', '388.00'), caseOf('crank-800x1000', 800, 1000, 'crank', '195.00'), caseOf('strap-2000x2000', 2000, 2000, 'strap', '309.00')] };
       const good = clean({ 'shutter.json': doc, 'cases.json': cases }, ['shutter.json', 'cases.json']);
       // the same file with one cell typed wrong: what the check says
       const typo = structuredClone(doc); typo.tables.base.values[1][1] = '189.00';
@@ -235,7 +235,7 @@ ${tryIt}`);
       // the complete calculation
       const full = price(doc, 1200, 1400, 'radio');
       same('complete calculation', [base(full), full.total], ['199.00', '388.00']);
-      const cases = { oqf: '0.2', cases: [caseOf('radio-1200x1400', 1200, 1400, 'radio', '388.00')] };
+      const cases = { oqf: '0.4', cases: [caseOf('radio-1200x1400', 1200, 1400, 'radio', '388.00')] };
       const good = clean({ 'grid.json': doc, 'cases.json': cases }, ['grid.json', 'cases.json']);
 
       // the cell is not the price of the item: the full example, where the default operation of a large shutter is a motor
@@ -276,8 +276,8 @@ ${tbl(tr('The three ways of reading an axis', 'Les trois façons de lire un axe'
 <p>${tr(`An empty cell is written <code>null</code>: there is no price. For ${size(3100, 2500)}, the reader blocks the configuration and gives no total. Its message:`,
   `Une case vide s’écrit <code>null</code> : il n’y a pas de prix. Pour ${size(3100, 2500)}, le lecteur bloque la configuration et ne donne pas de total. Son message, en anglais :`)}</p>
 ${code(messages(empty))}
-<p>${tr(`Written 0 instead, the same file would quote ${eur(zeroR.total)}, the radio motor alone, for a shutter that is not made. Better still, add a <a href="${own('/specification/0.2/part-1/')}">rule</a> that says why, in words the customer understands.`,
-  `Écrite 0, la même case donnerait un devis de ${eur(zeroR.total)}, le moteur radio seul, pour un volet qui ne se fabrique pas. Mieux encore : ajoutez une <a href="${own('/specification/0.2/part-1/')}">règle</a> qui dit pourquoi, avec des mots que le client comprend.`)}</p>
+<p>${tr(`Written 0 instead, the same file would quote ${eur(zeroR.total)}, the radio motor alone, for a shutter that is not made. Better still, add a <a href="${own('/specification/0.4/part-1/')}">rule</a> that says why, in words the customer understands.`,
+  `Écrite 0, la même case donnerait un devis de ${eur(zeroR.total)}, le moteur radio seul, pour un volet qui ne se fabrique pas. Mieux encore : ajoutez une <a href="${own('/specification/0.4/part-1/')}">règle</a> qui dit pourquoi, avec des mots que le client comprend.`)}</p>
 <h2 id="beyond">${tr('Beyond the edges', 'Au-delà des bords')}</h2>
 <p>${tr(`After the last size there is no price either: a grid is never extended. Without a maximum on the property, a ${mm(3200)} mm width gives this.`,
   `Après la dernière cote, pas de prix non plus : une grille ne se prolonge jamais. Sans maximum sur la propriété, une largeur de ${mm(3200)} mm donne ceci.`)}</p>
@@ -314,7 +314,7 @@ ${tbl(tr('Reading errors and what they cost', 'Erreurs de lecture et leur coût'
 <ul>
 <li><a href="${own(G1.route)}">${esc(G1.h1[i])}</a>${tr(': the whole file and its check', ' : le fichier entier et son contrôle')}</li>
 <li><a href="${own('/guides/converting-existing-tariffs/')}">${tr('Converting existing price lists', 'Convertir un tarif existant')}</a></li>
-<li><a href="${own('/specification/0.2/part-1/')}">${tr('Specification, part 1', 'Spécification, partie 1')}</a>${tr(': section 7.1 defines the grid', ' : la section 7.1 définit la grille')}</li>
+<li><a href="${own('/specification/0.4/part-1/')}">${tr('Specification, part 1', 'Spécification, partie 1')}</a>${tr(': section 7.1 defines the grid', ' : la section 7.1 définit la grille')}</li>
 </ul>
 ${tryIt}`);
     }

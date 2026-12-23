@@ -3,23 +3,23 @@ import { readFileSync, existsSync, mkdirSync, copyFileSync, readdirSync } from '
 import { join } from 'node:path';
 import { ctx, esc, page, emit, w, plain, techArticle } from './common.mjs';
 import { loadMarkdownIt, renderMarkdown } from './markdown.mjs';
-import { SPEC_PARTS, makeRoute, SPEC_PARTS_03, SPEC_PARTS_04 } from './routes.mjs';
+import { SPEC_PARTS, makeRoute, SPEC_PARTS_04 } from './routes.mjs';
 
 export const PDF = { en: '/specification/0.2/pdf/openquote-format-0.2-en.pdf', fr: '/specification/0.2/pdf/openquote-format-0.2-fr.pdf' };
 const T = {
   spec_h1: ['Specification', 'Spécification'],
-  spec_desc: ['The OpenQuote Format specification in English and French: version 0.2 (current), drafts 0.3 and 0.4, previous versions, JSON Schemas.', 'La spécification OpenQuote Format en français et en anglais : version 0.2 (courante), brouillons 0.3 et 0.4, versions précédentes, schémas JSON.'],
+  spec_desc: ['The OpenQuote Format specification in English and French: version 0.4 (current), PDF, optional modules, earlier versions, JSON Schemas.', 'La spécification OpenQuote Format en français et en anglais : version 0.4 (courante), PDF, modules facultatifs, versions antérieures, schémas JSON.'],
   spec_title: ['Open price list format specification', 'Spécification du format de tarif ouvert'],
   spec_lead: ['OpenQuote Format is specified in parts. Part 1 is the core; the other parts are optional modules a program may ignore. The text is written in English, which is normative, and mirrored in French.', 'OpenQuote Format est spécifié en parties. La partie 1 est le cœur ; les autres parties sont des modules facultatifs qu’un programme peut ignorer. Le texte est écrit en anglais, qui fait foi, et reflété en français.'],
-  cur: ['Current working draft', 'Brouillon de travail courant'], prev: ['Previous version', 'Version précédente'],
+  cur: ['Current version', 'Version courante'], prev: ['Earlier version', 'Version antérieure'], cur04: ['Current version: 0.4', 'Version courante : 0.4'],
   cur_p: ['0.2 is 0.1 plus an optional Part 3, Print, a function reference, and the member modules of the package manifest.', 'La 0.2 est la 0.1 plus une partie 3 facultative, Impression, une référence des fonctions, et le membre modules du manifeste de paquet.'],
   prev_p: ['0.1 stays online, unchanged, on GitHub. Every 0.1 document is valid in 0.2 once its member oqf is changed.', 'La 0.1 reste en ligne, inchangée, sur GitHub. Tout document 0.1 est valide en 0.2 une fois son membre oqf changé.'],
-  next03: ['Working draft', 'Brouillon de travail'], next03_p: ['0.3 is 0.2 plus an optional Part 4, Factory: supplier order forms filled from an order, as PDF forms with real fields. It is a draft; 0.2 stays the current version.', 'La 0.3 est la 0.2 plus une partie 4 facultative, Usine : les bons de commande fournisseur remplis depuis une commande, en PDF à vrais champs. C’est un brouillon ; la 0.2 reste la version courante.'], read03: ['Read the 0.3 draft', 'Lire le brouillon 0.3'],
-  next04_p: ['0.4 is 0.3 plus an optional Part 5, Dealer edition: a dealer prints the price list of a supplier with its own favourites, names, logo and sale prices. It is a draft; 0.2 stays the current version.', 'La 0.4 est la 0.3 plus une partie 5 facultative, Édition du revendeur : un revendeur imprime le tarif d’un fournisseur avec ses favoris, ses noms, son logo et ses prix de vente. C’est un brouillon ; la 0.2 reste la version courante.'], read04: ['Read the 0.4 draft', 'Lire le brouillon 0.4'],
+  next03_p: ['0.3 is 0.2 plus an optional Part 4, Factory: supplier order forms filled from an order, as PDF forms with real fields.', 'La 0.3 est la 0.2 plus une partie 4 facultative, Usine : les bons de commande fournisseur remplis depuis une commande, en PDF à vrais champs.'], read03: ['Read 0.3', 'Lire la 0.3'],
+  next04_p: ['0.4 is a working draft that may still change before 1.0. It is 0.3 plus an optional Part 5, Dealer edition: a dealer prints the price list of a supplier with its own favourites, names, logo and sale prices.', 'La 0.4 est un brouillon de travail, qui peut encore changer avant la 1.0. C’est la 0.3 plus une partie 5 facultative, Édition du revendeur : un revendeur imprime le tarif d’un fournisseur avec ses favoris, ses noms, son logo et ses prix de vente.'], read04: ['Read 0.4', 'Lire la 0.4'], ch04: ['Changes from 0.3', 'Changements depuis la 0.3'],
   read02: ['Read 0.2', 'Lire la 0.2'], read01: ['Read 0.1 on GitHub', 'Lire la 0.1 sur GitHub'], changes: ['Changes from 0.1 to 0.2', 'Changements de la 0.1 à la 0.2'],
   idx_h1: ['OpenQuote Format 0.2', 'OpenQuote Format 0.2'],
-  idx_desc: ['OpenQuote Format 0.2 working draft: Part 0 foundations, Part 1 core, Part 2 order, Part 3 print, Annex A function reference. Read online or download the PDF.', 'OpenQuote Format 0.2, brouillon de travail : fondations, base, commande, impression, référence des fonctions. À lire en ligne ou en PDF.'],
-  idx_lead: ['Working draft. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Brouillon de travail. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
+  idx_desc: ['OpenQuote Format 0.2, an earlier version: Part 0 foundations, Part 1 core, Part 2 order, Part 3 print, Annex A function reference. Read online or download the PDF.', 'OpenQuote Format 0.2, version antérieure : fondations, base, commande, impression, référence des fonctions. À lire en ligne ou en PDF.'],
+  idx_lead: ['An earlier version, kept online unchanged; the current version is 0.4. The English text is normative; the French text mirrors it section by section, with the same numbering.', 'Une version antérieure, conservée en ligne sans changement ; la version courante est la 0.4. Le texte anglais fait foi ; le texte français en est le miroir, section par section, avec la même numérotation.'],
   parts_h: ['The parts', 'Les parties'], pdf_h: ['Download the whole specification', 'Télécharger toute la spécification'],
   pdf_p: ['One PDF with a cover, a contents with page numbers and every part. It is made with the print tool of this project, from the same Markdown files.', 'Un PDF avec une page de garde, un sommaire avec numéros de page et toutes les parties. Il est fabriqué avec l’outil d’impression de ce projet, à partir des mêmes fichiers Markdown.'],
   pdf_en: ['Specification 0.2, English (PDF)', 'Spécification 0.2, anglais (PDF)'], pdf_fr: ['Specification 0.2, French (PDF)', 'Spécification 0.2, français (PDF)'],
@@ -55,11 +55,12 @@ export function altMapOf(a, b) {
 }
 
 export function specBanner(L, { pdf = true } = {}) {
-  return `<div class="vbanner"><div class="wrap"><b>OQF ${esc(t('cur', L).toUpperCase())} 0.2</b>
+  return `<div class="vbanner"><div class="wrap"><b>OQF 0.2 · ${esc(t('prev', L).toUpperCase())}</b>
     <span>${esc(w('v_normative', L))}</span>
+    <a href="${L.base}/specification/0.4/"><b>${esc(t('cur04', L))}</b></a>
     <a href="${L.base}/specification/0.2/changes/">${esc(w('v_changes', L))}</a>
     <a href="https://github.com/openquoteformat/spec/tree/main/spec/0.1">${esc(w('v_prev', L))}</a>
-    ${pdf && ctx.pdfExists?.[L.code] ? `<a class="dl" href="${PDF[L.code]}">${esc(w('v_pdf', L))} (PDF)</a>` : ''}</div></div>`;
+    ${pdf && ctx.pdfExists?.[L.code] ? `<a class="dl" href="${PDF[L.code]}">${esc(w('v_pdf', L))}</a>` : ''}</div></div>`;
 }
 
 function sideToc(L, key, toc) {
@@ -123,15 +124,12 @@ ${pdfs ? `<h2>${esc(t('pdf_h', L))}</h2><p>${esc(t('pdf_p', L))}</p><div class="
     emit(L, '/specification/0.2/', page({ L, route: '/specification/0.2/', nav: 'spec', title: t('idx_h1', L) + ' · ' + w('nav_spec', L), h1: t('idx_h1', L), desc: t('idx_desc', L), banner: specBanner(L), main,
       crumbs: [[w('nav_spec', L), `${L.base}/specification/`]] }));
     // versions page
-    // every part with the version that holds it: those of 0.2 (without the note that reserved Part 4), then the parts that the drafts add
-    const drafts = [['0.3', SPEC_PARTS_03.find((p) => p.key === 'part-4-factory')], ['0.4', SPEC_PARTS_04.find((p) => p.key === 'part-5-edition')]];
-    const partRow = (v, p) => `<tr><th><a href="${L.base}/specification/${v}/${p.key}/">${esc(p.title[L.i])}</a></th><td>${esc(p.sum[L.i])}</td><td>${v === '0.2' ? v : `${L.code === 'en' ? 'draft' : 'brouillon'} ${v}`}</td></tr>`;
-    const versionRows = [...SPEC_PARTS.filter((p) => p.key !== 'part-4-factory').map((p) => partRow('0.2', p)), ...drafts.map(([v, p]) => partRow(v, p))].join('');
+    const versionRows = SPEC_PARTS_04.map((p) => `<tr><th><a href="${L.base}/specification/0.4/${p.key}/">${esc(p.title[L.i])}</a></th><td>${esc(p.sum[L.i])}</td><td><a href="${O.base}/specification/0.4/${p.key}/" hreflang="${O.code}">${O.code.toUpperCase()}</a></td></tr>`).join('');
     const vmain = `<h1>${esc(t('spec_h1', L))}</h1><p class="lead2">${esc(t('spec_lead', L))}</p>
 <ul class="cards2">
-<li class="cur"><h2>0.2 <span class="pill">${esc(t('cur', L))}</span></h2><p>${esc(t('cur_p', L))}</p><div class="btnrow"><a class="btn btn-primary btn-sm" href="${L.base}/specification/0.2/">${esc(t('read02', L))}</a><a class="btn btn-sm" href="${L.base}/specification/0.2/changes/">${esc(t('changes', L))}</a></div></li>
-<li><h2>0.4 <span class="pill">${esc(t('next03', L))}</span></h2><p>${esc(t('next04_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${L.base}/specification/0.4/">${esc(t('read04', L))}</a></div></li>
-<li><h2>0.3 <span class="pill">${esc(t('next03', L))}</span></h2><p>${esc(t('next03_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${L.base}/specification/0.3/">${esc(t('read03', L))}</a></div></li>
+<li class="cur"><h2>0.4 <span class="pill">${esc(t('cur', L))}</span></h2><p>${esc(t('next04_p', L))}</p><div class="btnrow"><a class="btn btn-primary btn-sm" href="${L.base}/specification/0.4/">${esc(t('read04', L))}</a><a class="btn btn-sm" href="${L.base}/specification/0.4/changes/">${esc(t('ch04', L))}</a></div></li>
+<li><h2>0.3 <span class="pill">${esc(t('prev', L))}</span></h2><p>${esc(t('next03_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${L.base}/specification/0.3/">${esc(t('read03', L))}</a></div></li>
+<li><h2>0.2 <span class="pill">${esc(t('prev', L))}</span></h2><p>${esc(t('cur_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${L.base}/specification/0.2/">${esc(t('read02', L))}</a></div></li>
 <li><h2>0.1 <span class="pill">${esc(t('prev', L))}</span></h2><p>${esc(t('prev_p', L))}</p><div class="btnrow"><a class="btn btn-sm" href="${GH}/tree/main/spec/0.1">${esc(t('read01', L))}</a></div></li>
 </ul>
 <h2>${esc(t('parts_h', L))}</h2><div class="tbl"><table><tbody>${versionRows}</tbody></table></div>`;

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rows · Function reference · OpenQuote Format</title>
+<meta name="description" content="The paginated grid of lines (Part 4 §8.5). A block tag: it repeats its content for each entry of the current sheet of the plan, then for each blank line of…">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/functions/rows/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/functions/rows/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/functions/rows/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/functions/rows/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="rows · Function reference · OpenQuote Format"><meta property="og:description" content="The paginated grid of lines (Part 4 §8.5). A block tag: it repeats its content for each entry of the current sheet of the plan, then for each blank line of…"><meta property="og:url" content="https://openquoteformat.org/functions/rows/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/functions/rows/","url":"https://openquoteformat.org/functions/rows/","name":"rows · Function reference · OpenQuote Format","description":"The paginated grid of lines (Part 4 §8.5). A block tag: it repeats its content for each entry of the current sheet of the plan, then for each blank line of…","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Function reference","item":"https://openquoteformat.org/functions/"},{"@type":"ListItem","position":3,"name":"rows","item":"https://openquoteformat.org/functions/rows/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/" aria-current="page">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/functions/rows/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/" aria-current="page">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<p class="meta-line"><a href="/functions/">← All functions</a></p><h1><code>rows</code></h1><p><code>rows</code> is a tag of the OpenQuote Format print templates, in the category “Supplier order forms (factory module)”. Its French alias is <code>lignes</code>.</p><div class="chips"><span class="pill tag">tag</span><span class="pill">Supplier order forms (factory module)</span><span class="pill">French alias: lignes</span></div>
+<p class="meta-line">Rights: none</p>
+<section id="fn-tag-rows">
+<h2><code>rows</code> <span class="pill tag">tag</span></h2>
+<p>The paginated grid of lines (Part 4 §8.5). A block tag: it repeats its content for each entry of the current sheet of the plan, then for each blank line of the sheet (<code>sheet.blank</code>). The number of lines is the one of the plan (<code>entries.perPage</code>): a template never writes it. Inside the block, <code>row.n</code> is the rank of the line in the page from 1, <code>row.blank</code> is true for a blank line, <code>row.units</code> lists the units of the entry and <code>row.class</code> is <code>oqf-row</code>, followed by <code>oqf-row--blank</code> for a blank line; <code>entry</code> is the entry of the line (null for a blank line). It is meaningful for a form of layout <code>table</code> only: for a form of layout <code>sheet</code> it gives the visible error <code>rows-not-table</code>. It needs no right.</p>
+<h3>How to write it</h3><pre><code class="language-liquid">{% rows %}
+{% lignes %}</code></pre>
+<h3>Parameters</h3><p>This function has no parameter.</p>
+
+<p><b>Writes:</b> The content of the block, once per entry and once per blank line; the tag writes no mark-up of its own. (<code>block</code>) Classes: <code>oqf-rows</code>, <code>oqf-row</code>, <code>oqf-row--blank</code>.</p>
+
+<h3>Examples</h3>
+<div class="ex" id="ex-tag-rows-rows-one-and-blank">
+<h4>One entry and one blank line.<small>Package: <a href="https://github.com/openquoteformat/spec/tree/main/examples/window">examples/window</a></small></h4>
+<div class="cols"><div class="cell"><h5>Template</h5><pre><code class="language-liquid">{% rows %}&lt;tr class="{{ row.class }}"&gt;&lt;td&gt;{% slot "mark", w: 30 %}&lt;/td&gt;&lt;/tr&gt;{% endrows %}</code></pre></div>
+<div class="cell"><h5>The output contains</h5><pre><code class="language-html">&lt;tr class="oqf-row"&gt;
+&lt;tr class="oqf-row oqf-row--blank"&gt;
+value="Living room"
+href="oqf-field:window-reno__s1__r1__mark"
+href="oqf-field:window-reno__s1__r2__mark"</code></pre></div></div>
+<div class="view"><h5>Rendered</h5><iframe sandbox="allow-same-origin" loading="lazy" title="Rendered: rows 1" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/print/oqf-print.css&quot;&gt;&lt;style&gt;body{margin:10px 12px;background:#fff;color:#111;font:14px/1.45 system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;tr class=&quot;oqf-row&quot;&gt;&lt;td&gt;&lt;span class=&quot;oqf-field oqf-slot&quot; data-slot=&quot;mark&quot; data-state=&quot;filled&quot; data-oqf-field='{&quot;name&quot;:&quot;window-reno__s1__r1__mark&quot;,&quot;type&quot;:&quot;text&quot;,&quot;readonly&quot;:false,&quot;value&quot;:&quot;Living room&quot;}' style=&quot;width:30mm;height:7mm&quot;&gt;&lt;input type=&quot;text&quot; name=&quot;window-reno__s1__r1__mark&quot; value=&quot;Living room&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:window-reno__s1__r1__mark&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr class=&quot;oqf-row oqf-row--blank&quot;&gt;&lt;td&gt;&lt;span class=&quot;oqf-field oqf-slot&quot; data-slot=&quot;mark&quot; data-state=&quot;blank&quot; data-oqf-field='{&quot;name&quot;:&quot;window-reno__s1__r2__mark&quot;,&quot;type&quot;:&quot;text&quot;,&quot;readonly&quot;:false,&quot;value&quot;:&quot;&quot;}' style=&quot;width:30mm;height:7mm&quot;&gt;&lt;input type=&quot;text&quot; name=&quot;window-reno__s1__r2__mark&quot; value=&quot;&quot;&gt;&lt;a class=&quot;oqf-anchor&quot; href=&quot;oqf-field:window-reno__s1__r2__mark&quot; tabindex=&quot;-1&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/body&gt;&lt;/html&gt;" data-autosize></iframe></div>
+</div>
+<p class="meta-line"><a href="/specification/0.4/annex-a/#fn-tag-rows">Annex A entry</a></p>
+</section>
+<nav class="pagernav"><a href="/functions/pick/">← pick</a><a href="/functions/codes/">codes →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

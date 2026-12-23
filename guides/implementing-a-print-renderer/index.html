@@ -36,7 +36,7 @@
 <h1 id="implementing-a-print-renderer">Implementing a print renderer</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.md">Source on GitHub</a></p>
 <blockquote>
-<p>Guide, not normative. The rules are in <a href="/specification/0.3/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/specification/0.3/annex-a/">function reference</a>.</p>
+<p>Guide, not normative. The rules are in <a href="/specification/0.4/part-3/">Part 3, Print</a> (especially §5, §7, §10 and §13) and in the <a href="/specification/0.4/annex-a/">function reference</a>.</p>
 </blockquote>
 <p>For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an <strong>optional module</strong> (Part 0 §4.5): a reader that ignores <code>print/</code> stays conformant. This guide is a route through what a <strong>print renderer</strong> must do (Part 0 §4.2: it implements Part 3 and Annex A, asks every amount of a reader of level 1, marks every amount, and offers the check).</p>
 <p>You already need a reader of level 1 (<a href="/guides/implementing-a-reader/">implementing a reader</a>). The reference implementation is the folder <code>print/</code> of the <a href="https://github.com/openquoteformat/tools">tools repository</a>: a small JavaScript program.</p>
@@ -68,7 +68,7 @@
 </tr>
 <tr>
 <td>The catalogue of functions</td>
-<td>Annex A, <code>print/0.3/functions.json</code></td>
+<td>Annex A, <code>print/0.4/functions.json</code></td>
 <td>the tags and filters you must provide, with their French aliases</td>
 </tr>
 <tr>
@@ -136,7 +136,7 @@
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
   <ul>
     <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>

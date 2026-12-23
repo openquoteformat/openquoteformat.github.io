@@ -28,7 +28,7 @@ export const W = {
   nav_guides: ['Guides', 'Guides'], nav_viewer: ['Viewer', 'Visualiseur'], nav_label: ['Main', 'Principale'], lang_label: ['Language', 'Langue'],
   skip: ['Skip to content', 'Aller au contenu'],
   crumb_home: ['Home', 'Accueil'],
-  foot_status: ['Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.', 'Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.'],
+  foot_status: ['Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.', 'Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.'],
   foot_spec: ['Specification and examples under', 'Spécification et exemples sous licence'],
   foot_code: ['Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.', 'Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.'],
   foot_contact: ['Contact', 'Contact'],
@@ -36,7 +36,7 @@ export const W = {
   foot_news: ['News', 'Actualités'],
   toc: ['On this page', 'Sur cette page'], parts: ['Parts', 'Parties'],
   prev: ['Previous', 'Précédent'], next: ['Next', 'Suivant'],
-  v_current: ['0.2 · current working draft', '0.2 · brouillon de travail courant'],
+  v_current: ['0.4 · current version', '0.4 · version courante'],
   v_prev: ['Previous version: 0.1 on GitHub', 'Version précédente : 0.1 sur GitHub'],
   v_changes: ['Changes from 0.1', 'Changements depuis la 0.1'],
   v_pdf: ['Download as PDF', 'Télécharger en PDF'],
@@ -62,7 +62,7 @@ export const techArticle = (L, { route, headline, desc, version, date }) => {
 export const urlOf = (L, route) => `${L.base}${route}`;
 
 /**
- * A full page. `route` is the English route ('/specification/0.2/part-3/'); the French page lives at '/fr' + route.
+ * A full page. `route` is the English route ('/specification/0.4/part-3/'); the French page lives at '/fr' + route.
  * @param {object} o  L, route, title, desc, nav ('spec'|'print'|…), main (HTML of the content), toc (HTML of the side column), banner (HTML),
  *                    wide (no side column), altMap (heading id of this page -> id on the other language page), ld (extra JSON-LD nodes),
  *                    head (extra tags), og (image path), scripts ([src]), kind ('article'|'website'), noindex,

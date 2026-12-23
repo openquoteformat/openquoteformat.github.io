@@ -1,4 +1,4 @@
-// Function reference: one page per function, from the catalogue spec/print/0.2/functions.json. Every example is shown with
+// Function reference: one page per function, from the catalogue spec/print/0.4/functions.json. Every example is shown with
 // its template, its expected output, and the output RENDERED by the print library at build time, inserted in a sandboxed
 // preview that uses the print style sheet. The build fails when a function has no example, or when an example does not
 // render to what the catalogue says.
@@ -12,6 +12,7 @@ const CAT = {
   find: ['Finding things in the tariff', 'Retrouver des éléments du tarif'], price: ['Amounts', 'Montants'], format: ['Number and unit formats', 'Formats de nombre et d’unité'],
   explain: ['Explanations and worked examples', 'Explications et exemples chiffrés'], option: ['Options', 'Options'], table: ['Tables', 'Tableaux'], image: ['Images', 'Images'],
   text: ['Small marks and notes', 'Petites marques et notes'], document: ['Document functions (QR code, PDF fields)', 'Fonctions de document (QR code, champs PDF)'],
+  factory: ['Supplier order forms (factory module)', 'Bons de commande fournisseur (module usine)'],
 };
 // what a function returns: a block of HTML or a piece of text (shown translated)
 const RET = { block: ['block', 'bloc'], inline: ['inline', 'en ligne'], text: ['text', 'texte'], object: ['object', 'objet'], boolean: ['boolean', 'booléen'] };
@@ -64,17 +65,18 @@ const PREVIEW_CSS = `body{margin:10px 12px;background:#fff;color:#111;font:14px/
 export async function buildFunctions() {
   const { SITE, ROOT, GH, LANGS } = ctx;
   const problems = [];
-  const cat = JSON.parse(readFileSync(join(ROOT, 'spec/print/0.2/functions.json'), 'utf8'));
-  // the print tool is 0.3: where the 0.3 catalogue has the same example, its expected output is the one of this tool (the 0.2 catalogue stays as published)
-  const next = JSON.parse(readFileSync(join(ROOT, 'spec/print/0.3/functions.json'), 'utf8')).functions;
-  for (const f of cat.functions) for (const ex of f.examples ?? []) {
-    const same = next.find((g) => g.name === f.name && g.kind === f.kind)?.examples?.find((e) => e.id === ex.id && e.template === ex.template);
-    if (same) { ex.output = same.output; ex.outputContains = same.outputContains; }
-  }
+  const cat = JSON.parse(readFileSync(join(ROOT, 'spec/print/0.4/functions.json'), 'utf8'));
   const MarkdownIt = loadMarkdownIt(ROOT);
   const md = new MarkdownIt({ html: false });
   const inline = (s) => md.renderInline(s);
   const printLib = await import(pathToFileURL(join(ROOT, 'tools/print/src/node.js')).href);
+  // the functions of the order forms (Part 4) are those of the factory tool: registered on the same engine, with the tables of the package
+  const factoryTags = await import(pathToFileURL(join(ROOT, 'tools/factory/src/tags.js')).href), { loadFactoryPackage } = await import(pathToFileURL(join(ROOT, 'tools/factory/src/package.js')).href);
+  const withForms = (node, base, lang) => {
+    const tables = existsSync(join(base, 'factory')) ? loadFactoryPackage(base).factory.tables : {}, errors = [];
+    factoryTags.registerTags(node.api, factoryTags.createView(node.api, { tables, locale: lang, defaultLocale: 'en', image: (x) => x, badChar: () => null, errors }));
+    return node;
+  };
   // the style of the preview: the print style sheet of the tool, copied to the site
   mkdirSync(join(SITE, 'print'), { recursive: true });
   copyFileSync(join(ROOT, 'tools/print/shared/oqf-print.css'), join(SITE, 'print', 'oqf-print.css'));
@@ -86,7 +88,7 @@ export async function buildFunctions() {
     const key = pkg + lang;
     if (!opened.has(key)) {
       const base = join(ROOT, 'spec/examples', basename(pkg));
-      opened.set(key, await printLib.open(existsSync(join(base, 'manifest.json')) ? base : join(base, 'tariff.json'), { language: lang }));
+      opened.set(key, withForms(await printLib.open(existsSync(join(base, 'manifest.json')) ? base : join(base, 'tariff.json'), { language: lang }), base, lang));
     }
     return opened.get(key);
   };
@@ -112,7 +114,7 @@ export async function buildFunctions() {
       for (const L of Object.values(LANGS)) {
         try {
           const node = await open(ex.package, L.code);
-          const html = await node.render(ex.template, ex.context ?? {});
+          const html = await node.render(ex.template, f.category === 'factory' ? { row: { n: 1 }, ...ex.context } : ex.context ?? {}); // a form that is a sheet has one row
           if (!html.trim()) problems.push(`function ${f.name}/${ex.id} (${L.code}): empty rendering`);
           if (/oqf-error/.test(html)) problems.push(`function ${f.name}/${ex.id} (${L.code}): the rendering holds an error`);
           const want = ex.output === undefined ? undefined : typeof ex.output === 'string' ? ex.output : ex.output[L.code];
@@ -175,7 +177,7 @@ ${positions.length ? `<p>${esc(t('position', L))}: ${positions.join(', ')}</p>` 
 ${f.short ? `<p><b>${esc(t('short', L))}.</b> ${esc(t('shortp', L))} ${f.short.order.length ? f.short.order.map(code).join(', ') : esc(t('none', L))}.</p>` : ''}
 <h3>${esc(t('examples', L))}</h3>
 ${ex}
-<p class="meta-line"><a href="${L.base}/specification/0.2/annex-a/#${anchor(f)}">${esc(t('annex', L))}</a></p>
+<p class="meta-line"><a href="${L.base}/specification/0.4/annex-a/#${anchor(f)}">${esc(t('annex', L))}</a></p>
 </section>`;
   };
 
@@ -188,7 +190,7 @@ ${ex}
 <p class="meta-line">${esc(t('count', L).replace('{n}', fns.length).replace('{e}', nExamples))}</p>
 <div class="fnidx"><input type="search" id="fnq" placeholder="${esc(t('search', L))}" aria-label="${esc(t('search', L))}"> <button class="pill" type="button" data-kindfilter="">${esc(t('all', L))}</button><button class="pill tag" type="button" data-kindfilter="tag">${esc(KIND.tag[i])}</button><button class="pill filter" type="button" data-kindfilter="filter">${esc(KIND.filter[i])}</button></div>
 ${groups}
-<p class="meta-line"><a href="${L.base}/specification/0.2/annex-a/">${esc(t('annex', L))}</a> · <a href="${L.base}/specification/0.2/part-3/#${L.code === 'fr' ? '5-gabarits' : '5-templates'}">${esc(t('part3', L))}</a> · <a href="${GH}/blob/main/print/0.2/functions.json">functions.json</a></p>`;
+<p class="meta-line"><a href="${L.base}/specification/0.4/annex-a/">${esc(t('annex', L))}</a> · <a href="${L.base}/specification/0.4/part-3/#${L.code === 'fr' ? '5-gabarits' : '5-templates'}">${esc(t('part3', L))}</a> · <a href="${GH}/blob/main/print/0.4/functions.json">functions.json</a></p>`;
     emit(L, '/functions/', page({ L, route: '/functions/', nav: 'functions', title: t('title', L), h1: t('h1', L), desc: t('desc', L), main, kind: 'website' }));
     names.forEach((name, n) => {
       const list = byName.get(name), f0 = list[0];

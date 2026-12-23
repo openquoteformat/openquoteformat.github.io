@@ -12,7 +12,7 @@ const T = {
   title: ['Guides: write and convert a price list', 'Guides : écrire et convertir un tarif'],
   desc: ['Write a price list, convert a paper price list or a spreadsheet, reader program, PDF printing, order forms: all the OpenQuote Format guides.', 'Écrire un tarif, convertir un tarif papier ou un tableur, programme lecteur, impression PDF, bons de commande : tous les guides OpenQuote Format.'],
   lead: ['Not normative: routes through the specification for people who build with it.', 'Non normatifs : des chemins à travers la spécification pour celles et ceux qui construisent avec.'],
-  g_print: ['Print (optional module, 0.2)', 'Impression (module facultatif, 0.2)'], g_factory: ['Factory (optional module, 0.3 working draft)', 'Usine (module facultatif, brouillon 0.3)'], g_edition: ['Dealer edition (optional module, 0.4 working draft)', 'Édition du revendeur (module facultatif, brouillon 0.4)'], g_core: ['The format and the readers', 'Le format et les lecteurs'],
+  g_print: ['Print (optional module)', 'Impression (module facultatif)'], g_factory: ['Factory (optional module)', 'Usine (module facultatif)'], g_edition: ['Dealer edition (optional module)', 'Édition du revendeur (module facultatif)'], g_core: ['The format and the readers', 'Le format et les lecteurs'],
   new: ['new in 0.2', 'nouveau en 0.2'], on_gh: ['Source on GitHub', 'Source sur GitHub'], all: ['All guides', 'Tous les guides'],
 };
 const t = (k, L) => T[k][L.i];

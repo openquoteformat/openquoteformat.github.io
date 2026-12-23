@@ -36,7 +36,7 @@
 <h1 id="écrire-un-moteur-de-rendu-dimpression">Écrire un moteur de rendu d’impression</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/implementing-a-print-renderer.fr.md">Source sur GitHub</a></p>
 <blockquote>
-<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.3/part-3/">partie 3, Impression</a> (surtout §5, §7, §10 et §13) et dans la <a href="/fr/specification/0.3/annex-a/">référence des fonctions</a>.</p>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.4/part-3/">partie 3, Impression</a> (surtout §5, §7, §10 et §13) et dans la <a href="/fr/specification/0.4/annex-a/">référence des fonctions</a>.</p>
 </blockquote>
 <p>Pour un éditeur de logiciel qui veut imprimer des tarifs OpenQuote Format depuis son programme : un outil de devis, un configurateur, une boutique en ligne. L’impression est un <strong>module facultatif</strong> (partie 0 §4.5) : un lecteur qui ignore <code>print/</code> reste conforme. Ce guide est un chemin à travers ce que doit faire un <strong>moteur de rendu d’impression</strong> (partie 0 §4.2 : il met en œuvre la partie 3 et l’annexe A, demande chaque montant à un lecteur de niveau 1, marque chaque montant, et offre le contrôle).</p>
 <p>Il vous faut déjà un lecteur de niveau 1 (<a href="/fr/guides/implementing-a-reader/">écrire un lecteur</a>). L’implémentation de référence est le dossier <code>print/</code> du <a href="https://github.com/openquoteformat/tools">dépôt tools</a> : un petit programme JavaScript.</p>
@@ -68,7 +68,7 @@
 </tr>
 <tr>
 <td>Le catalogue de fonctions</td>
-<td>annexe A, <code>print/0.3/functions.json</code></td>
+<td>annexe A, <code>print/0.4/functions.json</code></td>
 <td>les balises et filtres que vous devez fournir, avec leurs alias français</td>
 </tr>
 <tr>
@@ -136,7 +136,7 @@
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.4, un brouillon de travail. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
   <ul>
     <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>

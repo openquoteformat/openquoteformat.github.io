@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const f = JSON.parse(readFileSync(join(SITE, '../spec/print/0.2/functions.json'), 'utf8')).functions.length;
+const f = JSON.parse(readFileSync(join(SITE, '../spec/print/0.4/functions.json'), 'utf8')).functions.length;
 const g = JSON.parse(readFileSync(join(SITE, 'print/gallery/gallery.json'), 'utf8'));
 const p = (g.items ?? g).length;
 for (const [lang, out] of [['en', 'og-print.png'], ['fr', 'og-print-fr.png']]) {

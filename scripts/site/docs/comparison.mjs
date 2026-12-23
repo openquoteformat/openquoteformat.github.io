@@ -42,7 +42,7 @@ const NEEDS = [
 const ROWS = [
   ['OpenQuote Format', ['Made-to-measure and configurable products', 'Produits sur mesure et configurables'], ['JSON', 'JSON'],
     ['Computed: price grids, prices per m² or per metre, options, rules, products inside products, eco-contribution kept out of the total. Test cases can travel with the price list.', 'Calculé : grilles de prix, prix au m² ou au mètre, options, règles, produits dans des produits, éco-contribution tenue hors du total. Des cas de test peuvent accompagner le tarif.'],
-    ['Text CC BY 4.0; schemas and examples CC0', 'Texte CC BY 4.0 ; schémas et exemples CC0'], ['0.2, working draft, December 2026', '0.2, brouillon de travail, décembre 2026']],
+    ['Text CC BY 4.0; schemas and examples CC0', 'Texte CC BY 4.0 ; schémas et exemples CC0'], ['0.4, working draft, December 2026', '0.4, brouillon de travail, décembre 2026']],
   ['FAB-DIS', ['Building products, between manufacturers and distributors, France', 'Produits du bâtiment, entre fabricants et distributeurs, France'], ['Excel workbook; XLS or JSON download on its platform', 'Classeur Excel ; téléchargement XLS ou JSON sur sa plateforme'],
     ['One price per reference, eco-contribution kept apart, in the 2.3 manual. The full 3.0 manual is sold: not read.', 'Un tarif par référence, éco-contribution à part, dans la notice 2.3. La notice 3.0 complète est payante : non lue.'],
     ['Subscription; property of the FAB-DIS company', 'Abonnement ; propriété de la société FAB-DIS'], ['3.0, 2023', '3.0, 2023']],
@@ -69,7 +69,7 @@ const PLUS = [
   [['A computation spelled out', 'Un calcul écrit en détail'], ['Exact decimals, rounding line by line, order of evaluation: the text sets each step, so that two programs reach the same cent. OCD also sets an order and a rounding rule.', 'Décimaux exacts, arrondi ligne par ligne, ordre de calcul : le texte fixe chaque étape, pour que deux logiciels tombent sur le même centime. OCD fixe lui aussi un ordre et une règle d’arrondi.']],
 ];
 const MINUS = [
-  ['<b>Stability.</b> Version 0.2 is a working draft and can still change. The first versions of BMEcat (1999), IDM (2002) and FAB-DIS (2014) are much older.', '<b>La stabilité.</b> La version 0.2 est un brouillon de travail et peut encore changer. BMEcat (1999), IDM (2002) et FAB-DIS (2014) existent depuis bien plus longtemps.'],
+  ['<b>Stability.</b> Version 0.4 is a working draft and can still change. The first versions of BMEcat (1999), IDM (2002) and FAB-DIS (2014) are much older.', '<b>La stabilité.</b> La version 0.4 est un brouillon de travail et peut encore changer. BMEcat (1999), IDM (2002) et FAB-DIS (2014) existent depuis bien plus longtemps.'],
   ['<b>An installed base.</b> The programs that read it today are those of the project.', '<b>Un parc de logiciels.</b> Les programmes qui le lisent aujourd’hui sont ceux du projet.'],
   ['<b>Catalogue data.</b> There is no field for a barcode (GTIN), an ETIM class or packaging.', '<b>Les données de catalogue.</b> Il n’a pas de champ pour un code-barres (GTIN), une classe ETIM ou le conditionnement.'],
   ['<b>Ready-made converters.</b> The project offers none from or to the formats of this page.', '<b>Des convertisseurs tout prêts.</b> Le projet n’en propose pas depuis ou vers les formats de cette page.'],
@@ -128,7 +128,7 @@ export function buildComparison() {
 <h2 id="brings">${esc(t('plus_h'))}</h2><ul class="cards2">${PLUS.map(([h, p]) => `<li><h3>${esc(h[i])}</h3><p>${esc(p[i])}</p></li>`).join('')}</ul>
 <h2 id="limits">${esc(t('minus_h'))}</h2><ul>${MINUS.map((n) => `<li>${n[i]}</li>`).join('\n')}</ul>
 <h2 id="together">${esc(t('both_h'))}</h2>${BOTH.map((p) => `<p>${esc(p[i])}</p>`).join('\n')}
-<p><a href="${own('/guides/converting-existing-tariffs/')}">${i ? 'Convertir un tarif existant' : 'Converting an existing price list'}</a> · <a href="${own('/guides/overview/')}">${i ? 'Le format en bref' : 'The format in brief'}</a> · <a href="${own('/specification/0.2/part-1/')}">${i ? 'Spécification, partie 1' : 'Specification, part 1'}</a></p>
+<p><a href="${own('/guides/converting-existing-tariffs/')}">${i ? 'Convertir un tarif existant' : 'Converting an existing price list'}</a> · <a href="${own('/guides/overview/')}">${i ? 'Le format en bref' : 'The format in brief'}</a> · <a href="${own('/specification/0.4/part-1/')}">${i ? 'Spécification, partie 1' : 'Specification, part 1'}</a></p>
 <h2 id="formats">${esc(t('each_h'))}</h2>${EACH.map(([name, id, p, src]) => `<h3 id="${id}">${esc(name)}</h3><p>${esc(p[i])}</p><p class="meta-line">${esc(t(src.length > 1 ? 'sources' : 'source'))}${i ? '\u00a0' : ''}: ${src.map(link).join(', ')}.</p>`).join('\n')}
 <h2 id="method">${esc(t('how_h'))}</h2><ul>${HOW.map((n) => `<li>${n[i]}</li>`).join('\n')}</ul>`;
     emit(L, COMPARISON.route, page({ L, route: COMPARISON.route, nav: 'guides', title: t('title'), h1: t('h1'), desc: t('desc'), main, crumbs: [[t('crumb'), own('/guides/')]] }));

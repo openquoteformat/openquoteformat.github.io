@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supplier order forms in PDF · OpenQuote Format</title>
-<meta name="description" content="Factory module (0.3 draft): the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples.">
+<meta name="description" content="Factory module: the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://openquoteformat.org/factory/">
 <link rel="alternate" hreflang="en" href="https://openquoteformat.org/factory/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/factory/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/factory/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
-<meta property="og:title" content="Supplier order forms in PDF · OpenQuote Format"><meta property="og:description" content="Factory module (0.3 draft): the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples."><meta property="og:url" content="https://openquoteformat.org/factory/">
+<meta property="og:title" content="Supplier order forms in PDF · OpenQuote Format"><meta property="og:description" content="Factory module: the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples."><meta property="og:url" content="https://openquoteformat.org/factory/">
 <meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/factory/","url":"https://openquoteformat.org/factory/","name":"Supplier order forms in PDF · OpenQuote Format","description":"Factory module (0.3 draft): the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Factory","item":"https://openquoteformat.org/factory/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/factory/","url":"https://openquoteformat.org/factory/","name":"Supplier order forms in PDF · OpenQuote Format","description":"Factory module: the order forms of a workshop filled from an order, as PDF forms with real fields. Gallery of fictitious examples.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Factory","item":"https://openquoteformat.org/factory/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -34,8 +34,8 @@
 
 <article class="doc">
 <h1>Factory</h1><p class="lead2">A workshop often asks for its own order form, filled in by hand from an order that already says everything. The factory module fills it. From the order and the package it writes a plan, draws the forms as PDF forms with real fields, and checks that the PDF says what the plan says.</p>
-<p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>A working draft of 0.3 and an optional module: a reader that ignores factory/ stays conformant and prices the same way. A form helps the dealer, it does not decide: what the plan cannot say stays empty, highlighted, and every field can be edited. Nothing is sent, and no price is written.</span></p>
-<div class="btnrow"><a class="btn btn-primary" href="#gallery">Gallery of forms</a><a class="btn" href="/specification/0.3/part-4-factory/">Part 4, Factory</a><a class="btn" href="/guides/order-forms/">Guide: fill the order forms</a></div>
+<p class="notice"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>An optional module, since version 0.3: a reader that ignores factory/ stays conformant and prices the same way. A form helps the dealer, it does not decide: what the plan cannot say stays empty, highlighted, and every field can be edited. Nothing is sent, and no price is written.</span></p>
+<div class="btnrow"><a class="btn btn-primary" href="#gallery">Gallery of forms</a><a class="btn" href="/specification/0.4/part-4-factory/">Part 4, Factory</a><a class="btn" href="/guides/order-forms/">Guide: fill the order forms</a></div>
 <h2 id="what">What factory/ is</h2><ul class="cards2"><li><h3>The plan</h3><p>a JSON document, a pure function of the order, the package and the request. It says which forms are needed, which lines each has, what every box holds and where each value comes from.</p></li><li><h3>Forms</h3><p>a table of lines or a sheet for each entry, written as a design (a JSON description, no code) or as a template for a very drawn form. Several forms can serve one order, and an annex can follow a form.</p></li><li><h3>Tables of codes</h3><p>the workshop has its own codes. A table turns the id of a value of the tariff into the code of the workshop, and says what is missing.</p></li><li><h3>Scripts</h3><p>for what a table cannot say: a value that reads other units of the order, or a form that only a rule on several units adds. They run in a sandbox with no clock and no network, and return operations, never a plan.</p></li></ul>
 <h2 id="chain">From the order to the checked PDF</h2><p>The plan is the single source: everything written on a form is first in the plan, and the plan is attached to the PDF. The check replays the plan from the order and the package, reads the fields of the PDF and compares them.</p>
 <pre role="img" aria-label="order, package and request give a plan; the plan gives HTML, then a PDF with fields; the check replays the plan and reads the PDF"><code>order + package + request ──▶ plan ──▶ HTML ──▶ PDF with fields ──▶ check
@@ -125,14 +125,14 @@ node bin/oqf.js factory check ../../spec/examples/entrance-door ../../spec/examp
 <p class="meta-line">These PDF files are made with the factory tool of this project (Chrome engine) from the examples of the specification repository.</p>
 <h2 id="limits">Known limits of this draft</h2><p>The labels of the codes in the example tables are in English only, the door sheet of the entrance-door example is written in English only (its French card shows English text), a form that only a dispatcher adds needs a condition that is never true, and a unit is never split into several lines. The guide lists them. <a href="/guides/order-forms/#7-limits-of-the-examples-and-of-this-draft">Guide: fill the order forms</a></p>
 <h2>Where to go next</h2><ul>
-<li><a href="/specification/0.3/part-4-factory/">Part 4 of the specification (0.3 working draft)</a></li>
+<li><a href="/specification/0.4/part-4-factory/">Part 4 of the specification</a></li>
 <li><a href="/guides/order-forms/">Guide: fill the order forms</a></li>
 <li><a href="https://github.com/openquoteformat/spec/tree/main/examples">The examples, with their factory folders</a></li>
 <li><a href="https://github.com/openquoteformat/spec/tree/main/conformance/0.3/factory">The conformance suite of the factory module</a></li></ul>
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.4, a working draft. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
   <ul>
     <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>

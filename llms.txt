@@ -1,6 +1,6 @@
 # OpenQuote Format (OQF)
 
-> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.2 is the current working draft; it adds an optional print module. Draft 0.4 is the newest: it adds order forms (0.3) and the documents of a dealer. The specification is under CC BY 4.0; schemas, examples and conformance cases are CC0; the reference reader and viewer are free software (AGPL-3.0, or a commercial licence).
+> OpenQuote Format is an open JSON format for configurable product price lists (windows, doors, shutters, awnings, pergolas, gates, furniture, bicycles, cars and any product built to order). One package holds the products, their properties, price grids and formulas, options and option packs, rules, sub-products (components), eco-contributions, translations and the test cases that prove the prices. Any software that reads it must compute the same price to the cent. Version 0.4 is the current version, a working draft; it has three optional modules: print, factory (supplier order forms) and dealer edition (the documents of a dealer). The specification is under CC BY 4.0; schemas, examples and conformance cases are CC0; the reference reader and viewer are free software (AGPL-3.0, or a commercial licence).
 
 The full name is OpenQuote Format, OQF for short. It is not related to other products named "OpenQuote".
 
@@ -13,14 +13,16 @@ Key facts:
 - A `visual` block describes the configured product so a 2D or 3D renderer can draw it.
 - Example suppliers and prices are fictitious.
 
-## Specification 0.2 (current working draft)
+## Specification 0.4 (current version, working draft)
 
-- [Specification 0.2](https://openquoteformat.org/specification/0.2/): all the parts, with PDF downloads in English and French
-- [Part 0, Foundations](https://openquoteformat.org/specification/0.2/part-0/): package, identifiers, numbers and money, conformance classes
-- [Part 1, Core](https://openquoteformat.org/specification/0.2/part-1/): the tariff document, expressions, evaluation, the result, dealer conditions, supplier agreements
-- [Part 2, Order](https://openquoteformat.org/specification/0.2/part-2/): sending a configured product to the supplier
-- [Part 3, Print](https://openquoteformat.org/specification/0.2/part-3/): optional module, templates and checked PDF
-- [JSON Schemas 0.2](https://github.com/openquoteformat/spec/tree/main/schemas/0.2): tariff, cases, result, order, conditions, agreement, translation, manifest
+- [Specification 0.4](https://openquoteformat.org/specification/0.4/): all the parts, with PDF downloads in English and French
+- [Part 0, Foundations](https://openquoteformat.org/specification/0.4/part-0/): package, identifiers, numbers and money, conformance classes
+- [Part 1, Core](https://openquoteformat.org/specification/0.4/part-1/): the tariff document, expressions, evaluation, the result, dealer conditions, supplier agreements
+- [Part 2, Order](https://openquoteformat.org/specification/0.4/part-2/): sending a configured product to the supplier
+- [Part 3, Print](https://openquoteformat.org/specification/0.4/part-3/): optional module, templates and checked PDF
+- [Part 4, Factory](https://openquoteformat.org/specification/0.4/part-4-factory/): optional module, supplier order forms filled from an order
+- [Part 5, Dealer edition](https://openquoteformat.org/specification/0.4/part-5-edition/): optional module, the documents a dealer makes from the price list of a supplier
+- [JSON Schemas 0.4](https://github.com/openquoteformat/spec/tree/main/schemas/0.4): tariff, cases, result, order, conditions, agreement, translation, manifest
 - [Conformance suite](https://github.com/openquoteformat/spec/tree/main/conformance): valid and invalid packages with expected results
 
 ## Guides
@@ -43,7 +45,7 @@ Key facts:
 - [Bicycle](https://github.com/openquoteformat/spec/tree/main/examples/bicycle): nested components (bike → wheel → tyre)
 - [Fitted wardrobe](https://github.com/openquoteformat/spec/tree/main/examples/fitted-wardrobe): bays placed by position, shared blocks
 
-## Print module (0.2)
+## Print module
 
 - [Print overview](https://openquoteformat.org/print/): what print/ is, the chain from the tariff to the checked PDF, the three engines
 - [Print gallery](https://openquoteformat.org/print/gallery/): every example printed with several models, in English and French
@@ -59,7 +61,7 @@ Key facts:
 ## En français
 
 - [Accueil](https://openquoteformat.org/fr/)
-- [Spécification 0.2 en français](https://openquoteformat.org/fr/specification/0.2/) (le texte anglais fait foi)
+- [Spécification 0.4 en français](https://openquoteformat.org/fr/specification/0.4/) (le texte anglais fait foi)
 - [Le format en bref](https://openquoteformat.org/fr/guides/overview/)
 - [Convertir un tarif existant](https://openquoteformat.org/fr/guides/converting-existing-tariffs/)
 - [Comparatif avec les formats existants](https://openquoteformat.org/fr/guides/comparison/)
@@ -69,9 +71,8 @@ Key facts:
 
 ## Optional
 
-- [Factory module (0.3 working draft)](https://openquoteformat.org/factory/): supplier order forms filled from an order, as PDF forms with real fields
-- [Specification 0.3 (working draft)](https://openquoteformat.org/specification/0.3/): 0.2 plus the optional Part 4, Factory
-- [Specification 0.4 (working draft)](https://openquoteformat.org/specification/0.4/): 0.3 plus the optional Part 5, Dealer edition: a dealer prints the price list of a supplier with its own favourites, names, logo and sale prices
+- [Factory module](https://openquoteformat.org/factory/): supplier order forms filled from an order, as PDF forms with real fields
+- Earlier versions, kept online: [0.3](https://openquoteformat.org/specification/0.3/), [0.2](https://openquoteformat.org/specification/0.2/)
 - [Make your own documents](https://openquoteformat.org/guides/make-your-own-documents/): the guide for a dealer
 - [Specification 0.1 (previous version)](https://github.com/openquoteformat/spec/tree/main/spec/0.1)
 - [Patent pledge](https://github.com/openquoteformat/spec/blob/main/PATENTS.md)

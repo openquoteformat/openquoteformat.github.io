@@ -1,7 +1,7 @@
 // Builds the static pages from scripts/site/ (one template, the words in strings.mjs, excerpts in excerpts/):
 //   node scripts/build-pages.mjs
 // Writes index.html, 404.html (English) and fr/index.html, fr/404.html (French), the product, agreement and dealer-condition pages, and the
-// documentation pages (scripts/site/docs/: specification 0.2, print, function reference, guides). The output is committed:
+// documentation pages (scripts/site/docs/: specification 0.4, print, function reference, guides). The output is committed:
 // the site stays plain static files. Run it again after editing anything in scripts/site/ or after make-gallery.mjs.
 import { DC_CASES, DC_EXAMPLE } from './condition-cases.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
@@ -81,8 +81,8 @@ ${strip}
 };
 
 const NEWS = [ // [icon, [title en, fr], [sub en, fr]]
-  ['doc', ['Documents of a dealer (draft 0.4)', 'Documents du revendeur (brouillon 0.4)'], ['Favourites, names, logo and sale prices, from one tariff', 'Favoris, noms, logo et prix de vente, depuis un seul tarif']],
-  ['doc', ['Workshop order forms (draft 0.3)', 'Bons de commande d’atelier (brouillon 0.3)'], ['Filled from the order, as PDF forms', 'Remplis depuis la commande, en PDF à vrais champs']],
+  ['doc', ['Documents of a dealer', 'Documents du revendeur'], ['Favourites, names, logo and sale prices, from one tariff', 'Favoris, noms, logo et prix de vente, depuis un seul tarif']],
+  ['doc', ['Workshop order forms', 'Bons de commande d’atelier'], ['Filled from the order, as PDF forms', 'Remplis depuis la commande, en PDF à vrais champs']],
   ['globe', ['Translations and country codes', 'Traductions et codes pays'], ['ISO language tags such as fr-BE, one catalogue per language', 'Étiquettes de langue ISO comme fr-BE, un catalogue par langue']],
   ['market', ['Markets: hide, block, warn', 'Marchés : masquer, bloquer, avertir'], ['A value or a product can depend on the country', 'Une valeur ou un produit peut dépendre du pays']],
   ['gauge', ['Performances and certifications', 'Performances et certifications'], ['Wind class, Uw, CE and other marks as structured data', 'Classe de vent, Uw, marquage CE et autres labels en données structurées']],
@@ -180,8 +180,8 @@ function jsonld(L) {
       primaryImageOfPage: { '@type': 'ImageObject', contentUrl: `${ORIGIN}/og${L.ogSuffix}.png`, width: 1200, height: 630 }, about: { '@id': `${ORIGIN}/#spec` } },
     { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#viewer`, name: 'OpenQuote Format viewer', url: `${ORIGIN}/viewer/`, description: t('ld_viewer', L),
       applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': org['@id'] } },
-    { '@type': 'TechArticle', '@id': `${ORIGIN}/#spec`, headline: t('ld_spec', L), name: t('ld_spec', L), description: t('ld_spec_desc', L), version: '0.2',
-      url: `${ORIGIN}/specification/0.2/`, inLanguage: ['en', 'fr'], datePublished: '2026-12-18', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
+    { '@type': 'TechArticle', '@id': `${ORIGIN}/#spec`, headline: t('ld_spec', L), name: t('ld_spec', L), description: t('ld_spec_desc', L), version: '0.4',
+      url: `${ORIGIN}/specification/0.4/`, inLanguage: ['en', 'fr'], datePublished: '2026-12-23', license: 'https://creativecommons.org/licenses/by/4.0/', author: { '@id': org['@id'] }, publisher: { '@id': org['@id'] } },
     { '@type': 'Dataset', '@id': `${ORIGIN}/#examples`, name: t('ld_data', L), description: t('ld_data_desc', L), url: `${GH}/tree/main/examples`,
       license: 'https://creativecommons.org/publicdomain/zero/1.0/', isAccessibleForFree: true, creator: { '@id': org['@id'] }, inLanguage: ['en', 'fr', 'de'],
       keywords: ['price list', 'configurable products', 'CPQ', 'JSON', 'tarif', 'menuiserie'],
@@ -784,7 +784,7 @@ for (const L of [LANGS.en, LANGS.fr]) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), withAnalytics(withSizes(dealerConditionsPage(L), SITE)));
 }
-// documentation pages: specification 0.2, print (overview, gallery), function reference, guides (scripts/site/docs/)
+// documentation pages: specification 0.4, print (overview, gallery), function reference, guides (scripts/site/docs/)
 const DOCS = await buildDocs({ SITE, ROOT, ORIGIN, GH, HEAD_ICONS, withAnalytics, LANGS });
 writeFileSync(join(SITE, 'index.html'), withAnalytics(render(LANGS.en)));
 writeFileSync(join(SITE, 'fr', 'index.html'), withAnalytics(render(LANGS.fr)));
