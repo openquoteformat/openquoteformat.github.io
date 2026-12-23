@@ -16,7 +16,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="OpenQuote Format : publiez le tarif une fois, tous les logiciels le calculent pareil">
-<meta property="og:description" content="Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur, aperçu 3D et module d’impression inclus. Version de travail 0.2.">
+<meta property="og:description" content="Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur et aperçu 3D inclus. Brouillon de travail, avec impression, bons de commande et documents du revendeur.">
 <meta property="og:url" content="https://openquoteformat.org/fr/">
 <meta property="og:image" content="https://openquoteformat.org/og-fr.png">
 <meta property="og:image:type" content="image/png">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="OpenQuote Format : une pergola cotée et un cartouche indiquant 93 cas de conformité sur 93 réussis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenQuote Format : publiez le tarif une fois, tous les logiciels le calculent pareil">
-<meta name="twitter:description" content="Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur, aperçu 3D et module d’impression inclus. Version de travail 0.2.">
+<meta name="twitter:description" content="Un format JSON ouvert pour les tarifs de produits configurables, avec les cas de test dedans. Visualiseur, lecteur et aperçu 3D inclus. Brouillon de travail, avec impression, bons de commande et documents du revendeur.">
 <meta name="twitter:image" content="https://openquoteformat.org/og-fr.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
@@ -98,7 +98,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="badge"><i aria-hidden="true"></i>OQF · 0.2, version de travail · avec le module d’impression</p>
+      <p class="badge"><i aria-hidden="true"></i><a href="/fr/specification/0.4/" style="color:inherit;text-decoration:none">OQF · brouillon 0.4 : les documents du revendeur</a></p>
       <h1>Publiez le tarif une fois. <em>Tous</em> les logiciels calculent le même prix.</h1>
       <p class="lead">OpenQuote Format (OQF) est un format JSON ouvert pour les tarifs fournisseurs de produits configurables : grilles largeur × hauteur, options, règles, éco-contributions, traductions. Les cas de test voyagent avec le tarif : chaque logiciel de devis, configurateur ou CPQ peut prouver qu’il retrouve le prix au centime près.</p>
       <div class="btns">
@@ -126,7 +126,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 <section id="print-home" class="band">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow"><span class="new-badge">0.2</span>Nouveau : le module d’impression</p>
+      <p class="eyebrow"><span class="new-badge">0.2</span>Le module d’impression</p>
       <h2>Imprimez la liste de prix, la fiche produit, le catalogue</h2>
       <p class="sub">La version 0.2 ajoute un module d’impression facultatif : mises en page classique, moderne, inventive, catalogue ou dense, en français et en anglais, en PDF. Chaque prix imprimé est demandé au lecteur, puis rejoué par un contrôle. 39 fonctions, chacune documentée avec ses exemples rendus.</p>
     </div>
@@ -264,6 +264,8 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       <h2>Ce que font aujourd’hui le format et les outils</h2>
     </div>
     <ul class="news">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Documents du revendeur (brouillon 0.4)</b><span>Favoris, noms, logo et prix de vente, depuis un seul tarif</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Bons de commande d’atelier (brouillon 0.3)</b><span>Remplis depuis la commande, en PDF à vrais champs</span></div></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><div><b>Traductions et codes pays</b><span>Étiquettes de langue ISO comme fr-BE, un catalogue par langue</span></div></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-market"/></svg><div><b>Marchés : masquer, bloquer, avertir</b><span>Une valeur ou un produit peut dépendre du pays</span></div></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><div><b>Performances et certifications</b><span>Classe de vent, Uw, marquage CE et autres labels en données structurées</span></div></li>
@@ -723,7 +725,7 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
       <article class="card"><h3>render-3d</h3><p>Le moteur d’aperçu 3D : modèles procéduraux de menuiseries et de produits d’extérieur, dessinés depuis le <code>visual</code> d’un article configuré.</p><a class="more" href="https://github.com/openquoteformat/render-3d">openquoteformat/render-3d</a><div class="lic">AGPL-3.0 ou licence commerciale</div></article>
     </div>
     <div class="two">
-      <div><h3>Promesse d’implémentation</h3><p>Chacun peut implémenter la spécification (lecteurs, écrivains, convertisseurs, validateurs ; code fermé ou ouvert) gratuitement, et le mainteneur ne fera valoir aucun droit contre les implémentations conformes. Le nom et le label de conformité restent contrôlés : servez-vous-en pour dire « lit OpenQuote Format 0.1 », pas pour suggérer un parrainage. Voir <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
+      <div><h3>Promesse d’implémentation</h3><p>Chacun peut implémenter la spécification (lecteurs, écrivains, convertisseurs, validateurs ; code fermé ou ouvert) gratuitement, et le mainteneur ne fera valoir aucun droit contre les implémentations conformes. Le nom et le label de conformité restent contrôlés : servez-vous-en pour dire « lit OpenQuote Format », pas pour suggérer un parrainage. Voir <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
         <p>La norme est rédigée en anglais, seule version de référence. Lisez-la ici : <a href="/fr/specification/0.2/part-1/">OQF 0.2</a></p></div>
       <div><h3>Licences du code</h3><p>Les outils, le kit d’agent et le moteur 3D sont en double licence : AGPL-3.0 seule, ou licence commerciale pour les organisations qui veulent utiliser le code dans des produits ou services fermés. L’usage personnel et les petits projets open source restent libres sous AGPL.</p><p>Questions, retours, licence commerciale : <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
     </div>
@@ -733,11 +735,11 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version de travail 0.2, avec un module d’impression facultatif. Le format peut encore changer avant la 1.0.</div>
+    <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.2. Dernier brouillon : 0.4. Le format peut encore changer avant la 1.0.</div>
     <ul>
       <li>Texte de la spécification : <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
       <li>Outils, kit d’agent, moteur 3D : AGPL-3.0 ou commerciale</li>
-      <li><a href="/fr/specification/0.2/">Spécification 0.2</a> · <a href="/fr/print/gallery/">Impression</a> · <a href="/fr/functions/">Fonctions</a> · <a href="/fr/guides/">Guides</a></li>
+      <li><a href="/fr/specification/0.2/">Spécification 0.2</a> · <a href="/fr/specification/0.4/">Brouillon 0.4</a> · <a href="/fr/print/gallery/">Impression</a> · <a href="/fr/functions/">Fonctions</a> · <a href="/fr/guides/">Guides</a></li>
       <li><a href="/fr/news/">Actualités</a></li>
       <li><a href="/fr/accords/">Accords particuliers</a></li>
       <li><a href="/fr/conditions/">Conditions du revendeur</a></li>

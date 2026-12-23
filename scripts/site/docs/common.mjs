@@ -28,7 +28,7 @@ export const W = {
   nav_guides: ['Guides', 'Guides'], nav_viewer: ['Viewer', 'Visualiseur'], nav_label: ['Main', 'Principale'], lang_label: ['Language', 'Langue'],
   skip: ['Skip to content', 'Aller au contenu'],
   crumb_home: ['Home', 'Accueil'],
-  foot_status: ['Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.', 'Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.'],
+  foot_status: ['Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.', 'Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.'],
   foot_spec: ['Specification and examples under', 'Spécification et exemples sous licence'],
   foot_code: ['Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.', 'Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.'],
   foot_contact: ['Contact', 'Contact'],

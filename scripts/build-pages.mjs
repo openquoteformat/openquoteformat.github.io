@@ -81,6 +81,8 @@ ${strip}
 };
 
 const NEWS = [ // [icon, [title en, fr], [sub en, fr]]
+  ['doc', ['Documents of a dealer (draft 0.4)', 'Documents du revendeur (brouillon 0.4)'], ['Favourites, names, logo and sale prices, from one tariff', 'Favoris, noms, logo et prix de vente, depuis un seul tarif']],
+  ['doc', ['Workshop order forms (draft 0.3)', 'Bons de commande d’atelier (brouillon 0.3)'], ['Filled from the order, as PDF forms', 'Remplis depuis la commande, en PDF à vrais champs']],
   ['globe', ['Translations and country codes', 'Traductions et codes pays'], ['ISO language tags such as fr-BE, one catalogue per language', 'Étiquettes de langue ISO comme fr-BE, un catalogue par langue']],
   ['market', ['Markets: hide, block, warn', 'Marchés : masquer, bloquer, avertir'], ['A value or a product can depend on the country', 'Une valeur ou un produit peut dépendre du pays']],
   ['gauge', ['Performances and certifications', 'Performances et certifications'], ['Wind class, Uw, CE and other marks as structured data', 'Classe de vent, Uw, marquage CE et autres labels en données structurées']],
@@ -332,7 +334,7 @@ ${HEAD_ICONS}
 ${siteHeader(L, (M) => agrPath(M))}
 <main class="wrap prod agr" id="main">
   <nav class="crumbs" aria-label="breadcrumb"><a href="${L.base}/">OpenQuote Format</a> › <span>${esc(a.h1[i])}</span></nav>
-  <p class="eyebrow">${L.code === 'fr' ? 'Format 0.1' : 'Format 0.1'}</p>
+  <p class="eyebrow">${L.code === 'fr' ? 'Depuis la version 0.1' : 'Since version 0.1'}</p>
   <h1>${esc(a.h1[i])}</h1>
   <p class="plead">${esc(a.lead[i])}</p>
   <h2>${esc(a.forH[i])}</h2>
@@ -690,7 +692,7 @@ ${HEAD_ICONS}
 ${siteHeader(L, (M) => dcPath(M))}
 <main class="wrap prod agr dc" id="main">
   <nav class="crumbs" aria-label="breadcrumb"><a href="${L.base}/">OpenQuote Format</a> › <span>${esc(d.h1[i])}</span></nav>
-  <p class="eyebrow">Format 0.1</p>
+  <p class="eyebrow">${L.code === 'fr' ? 'Depuis la version 0.1' : 'Since version 0.1'}</p>
   <h1>${esc(d.h1[i])}</h1>
   <p class="plead">${esc(d.lead[i])}</p>
   <p class="notice">${INFO_ICON}<span>${esc(d.note[i])}</span></p>

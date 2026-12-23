@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:title" content="OpenQuote Format: publish the price list once, every software prices it the same">
-<meta property="og:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.2 working draft, with an optional print module.">
+<meta property="og:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. Working draft, with optional modules: printing, order forms, documents of a dealer.">
 <meta property="og:url" content="https://openquoteformat.org/">
 <meta property="og:image" content="https://openquoteformat.org/og.png">
 <meta property="og:image:type" content="image/png">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="OpenQuote Format: a pergola with its dimensions and a title block reading 93 of 93 conformance cases pass">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenQuote Format: publish the price list once, every software prices it the same">
-<meta name="twitter:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. 0.2 working draft, with an optional print module.">
+<meta name="twitter:description" content="An open JSON format for configurable product price lists, with the test cases inside. Viewer, reader and 3D preview included. Working draft, with optional modules: printing, order forms, documents of a dealer.">
 <meta name="twitter:image" content="https://openquoteformat.org/og.png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt">
@@ -98,7 +98,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="badge"><i aria-hidden="true"></i>OQF · 0.2 working draft · with the print module</p>
+      <p class="badge"><i aria-hidden="true"></i><a href="/specification/0.4/" style="color:inherit;text-decoration:none">OQF · draft 0.4: the documents of a dealer</a></p>
       <h1>Publish the price list once. <em>Every</em> software computes the same price.</h1>
       <p class="lead">OpenQuote Format (OQF) is an open JSON format for the supplier price lists of configurable products: width × height grids, options, rules, eco-contributions, translations. The test cases travel with the price list, so any quoting software, configurator or CPQ can prove it gets the price to the cent.</p>
       <div class="btns">
@@ -126,7 +126,7 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
 <section id="print-home" class="band">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow"><span class="new-badge">0.2</span>New: the print module</p>
+      <p class="eyebrow"><span class="new-badge">0.2</span>The print module</p>
       <h2>Print the price list, the product sheet, the catalogue</h2>
       <p class="sub">Version 0.2 adds an optional print module: classic, modern, inventive, catalogue or dense layouts, in English and French, as PDF. Every printed price is asked of the reader, then replayed by a check. 39 functions, each documented with its rendered examples.</p>
     </div>
@@ -264,6 +264,8 @@ if(want&&want!==page)location.replace((want==='fr'?'/fr/':'/')+location.search+l
       <h2>What the format and the tools do today</h2>
     </div>
     <ul class="news">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Documents of a dealer (draft 0.4)</b><span>Favourites, names, logo and sale prices, from one tariff</span></div></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><b>Workshop order forms (draft 0.3)</b><span>Filled from the order, as PDF forms</span></div></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><div><b>Translations and country codes</b><span>ISO language tags such as fr-BE, one catalogue per language</span></div></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-market"/></svg><div><b>Markets: hide, block, warn</b><span>A value or a product can depend on the country</span></div></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><div><b>Performances and certifications</b><span>Wind class, Uw, CE and other marks as structured data</span></div></li>
@@ -723,7 +725,7 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
       <article class="card"><h3>render-3d</h3><p>The 3D preview engine: procedural models of joinery and outdoor products, drawn from the <code>visual</code> of a configured item.</p><a class="more" href="https://github.com/openquoteformat/render-3d">openquoteformat/render-3d</a><div class="lic">AGPL-3.0 or commercial licence</div></article>
     </div>
     <div class="two">
-      <div><h3>Implementation promise</h3><p>Anyone may implement the specification (readers, writers, converters, validators; closed or open source) free of charge, and the maintainer will not assert any rights against conforming implementations. The name and the conformance label remain controlled: use them to say “reads OpenQuote Format 0.1”, not to imply endorsement. See <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
+      <div><h3>Implementation promise</h3><p>Anyone may implement the specification (readers, writers, converters, validators; closed or open source) free of charge, and the maintainer will not assert any rights against conforming implementations. The name and the conformance label remain controlled: use them to say “reads OpenQuote Format”, not to imply endorsement. See <a href="https://github.com/openquoteformat/spec/blob/main/PATENTS.md">PATENTS.md</a>.</p>
         <p>The specification is written in English, the only normative version. Read it here: <a href="/specification/0.2/part-1/">OQF 0.2</a></p></div>
       <div><h3>Licences for the code</h3><p>The tools, the agent kit and the 3D engine are dual-licensed: AGPL-3.0-only, or a commercial licence for organisations that want to use the code in closed-source products or services. Personal use and small open-source projects stay free under the AGPL.</p><p>Questions, feedback, commercial licence: <a href="mailto:openquoteformat@gmail.com">openquoteformat@gmail.com</a></p></div>
     </div>
@@ -733,11 +735,11 @@ node bin/oqf.js test ../../spec/examples/pergola/tariff.json ../../spec/examples
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2, with an optional print module. The format may still change before 1.0.</div>
+    <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.2. Newest draft: 0.4. The format may still change before 1.0.</div>
     <ul>
       <li>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
       <li>Tools, agent kit, 3D engine: AGPL-3.0 or commercial</li>
-      <li><a href="/specification/0.2/">Specification 0.2</a> · <a href="/print/gallery/">Print</a> · <a href="/functions/">Functions</a> · <a href="/guides/">Guides</a></li>
+      <li><a href="/specification/0.2/">Specification 0.2</a> · <a href="/specification/0.4/">Draft 0.4</a> · <a href="/print/gallery/">Print</a> · <a href="/functions/">Functions</a> · <a href="/guides/">Guides</a></li>
       <li><a href="/news/">News</a></li>
       <li><a href="/agreements/">Supplier agreements</a></li>
       <li><a href="/dealer-conditions/">Dealer conditions</a></li>

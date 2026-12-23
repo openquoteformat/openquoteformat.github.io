@@ -26,12 +26,12 @@
       <a href="/fr/guides/" aria-current="page">Guides</a>
       <a href="/viewer/">Visualiseur</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
-      <span class="lang" role="group" aria-label="Langue"><a href="/guides/overview/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"ce-que-contient-un-tarif":"what-a-tariff-contains","options-et-produits-dans-des-produits":"options-and-products-inside-products","comment-le-prix-se-calcule":"how-the-price-is-calculated","au-delà-du-prix":"beyond-the-price","ce-qui-est-garanti":"what-is-guaranteed","ce-qui-existe-aujourdhui":"what-exists-today","imprimer-facultatif-à-partir-de-la-02":"printing-optional-from-02","ce-qui-ny-est-pas-encore":"what-is-not-there-yet"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/overview/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"ce-que-contient-un-tarif":"what-a-tariff-contains","options-et-produits-dans-des-produits":"options-and-products-inside-products","comment-le-prix-se-calcule":"how-the-price-is-calculated","au-delà-du-prix":"beyond-the-price","ce-qui-est-garanti":"what-is-guaranteed","ce-qui-existe-aujourdhui":"what-exists-today","imprimer-facultatif-à-partir-de-la-02":"printing-optional-from-02","bons-de-commande-et-documents-du-revendeur-facultatif-brouillons-03-et-04":"order-forms-and-documents-of-a-dealer-optional-drafts-03-and-04","ce-qui-ny-est-pas-encore":"what-is-not-there-yet"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
   </nav>
 </div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
 
 <main class="wrap docs" id="main">
-<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#ce-que-contient-un-tarif">Ce que contient un tarif</a></li><li><a href="#options-et-produits-dans-des-produits">Options et produits dans des produits</a></li><li><a href="#comment-le-prix-se-calcule">Comment le prix se calcule</a></li><li><a href="#au-delà-du-prix">Au-delà du prix</a></li><li><a href="#ce-qui-est-garanti">Ce qui est garanti</a></li><li><a href="#ce-qui-existe-aujourdhui">Ce qui existe aujourd’hui</a></li><li><a href="#imprimer-facultatif-à-partir-de-la-02">Imprimer (facultatif, à partir de la 0.2)</a></li><li><a href="#ce-qui-ny-est-pas-encore">Ce qui n’y est pas encore</a></li></ul></details></aside>
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#ce-que-contient-un-tarif">Ce que contient un tarif</a></li><li><a href="#options-et-produits-dans-des-produits">Options et produits dans des produits</a></li><li><a href="#comment-le-prix-se-calcule">Comment le prix se calcule</a></li><li><a href="#au-delà-du-prix">Au-delà du prix</a></li><li><a href="#ce-qui-est-garanti">Ce qui est garanti</a></li><li><a href="#ce-qui-existe-aujourdhui">Ce qui existe aujourd’hui</a></li><li><a href="#imprimer-facultatif-à-partir-de-la-02">Imprimer (facultatif, à partir de la 0.2)</a></li><li><a href="#bons-de-commande-et-documents-du-revendeur-facultatif-brouillons-03-et-04">Bons de commande et documents du revendeur (facultatif, brouillons 0.3 et 0.4)</a></li><li><a href="#ce-qui-ny-est-pas-encore">Ce qui n’y est pas encore</a></li></ul></details></aside>
 <article class="doc">
 <h1 id="le-format-en-bref-brouillon-de-travail-02">Le format en bref (brouillon de travail 0.2)</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/overview.fr.md">Source sur GitHub</a></p>
@@ -161,27 +161,27 @@
 <tr>
 <td>Exemple volet roulant</td>
 <td><a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></td>
-<td>8 cas calculés à la main</td>
+<td>9 cas calculés à la main</td>
 </tr>
 <tr>
 <td>Exemple pergola avec stores</td>
 <td><a href="https://github.com/openquoteformat/spec/tree/main/examples/pergola">examples/pergola</a></td>
-<td>8 cas calculés à la main</td>
+<td>9 cas calculés à la main</td>
 </tr>
 <tr>
 <td>Exemple vélo, trois niveaux</td>
 <td><a href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">examples/bicycle</a></td>
-<td>4 cas calculés à la main</td>
+<td>5 cas calculés à la main</td>
 </tr>
 <tr>
 <td>Lecteur de référence</td>
-<td><code>reference/reader/</code></td>
+<td>le dossier <code>reader/</code> du dépôt <code>tools</code></td>
 <td>valide, calcule, rejoue les cas ; tous les cas calculés à la main des exemples et de la suite de conformité passent</td>
 </tr>
 </tbody>
 </table></div>
 <p>Pour essayer :</p>
-<pre><code class="language-bash">cd reference/reader &amp;&amp; node bin/oqf.js test ../../examples/pergola/tariff.json ../../examples/pergola/cases.json
+<pre><code class="language-bash">node ../tools/reader/bin/oqf.js test examples/pergola/tariff.json examples/pergola/cases.json
 </code></pre>
 <h2 id="imprimer-facultatif-à-partir-de-la-02">Imprimer (facultatif, à partir de la 0.2)<a class="anchor" href="#imprimer-facultatif-à-partir-de-la-02" aria-label="#">#</a></h2>
 <p>Un paquet peut porter un dossier <code>print/</code> qui dit comment son tarif s’imprime : listes de prix, fiches produit, catalogues, en HTML et en PDF. Le tarif ne porte rien pour l’impression, et un prix imprimé n’est jamais copié : chaque montant est demandé à un lecteur quand le document est fait, et marqué pour qu’un contrôle puisse le redemander.</p>
@@ -189,13 +189,19 @@
 <p>Une liste de prix illustrative de l’exemple des volets roulants, en deux styles :</p>
 <p><img width="794" height="1123" src="/specification/0.2/assets/render-classic-fr.png" alt="" loading="lazy"></p>
 <p>Lire la <a href="/fr/specification/0.2/part-3/">partie 3</a> (commencer par les §1, §2 et §7), puis la <a href="/fr/specification/0.2/annex-a/">référence des fonctions</a>. Un lecteur qui ignore <code>print/</code> reste conforme.</p>
+<h2 id="bons-de-commande-et-documents-du-revendeur-facultatif-brouillons-03-et-04">Bons de commande et documents du revendeur (facultatif, brouillons 0.3 et 0.4)<a class="anchor" href="#bons-de-commande-et-documents-du-revendeur-facultatif-brouillons-03-et-04" aria-label="#">#</a></h2>
+<p>Deux brouillons ajoutent chacun un module facultatif, et ne changent rien au calcul d’un prix :</p>
+<ul>
+<li><strong>Usine</strong> (<a href="/fr/specification/0.3/part-4-factory/">partie 4</a>, brouillon 0.3) : le bon de commande du fournisseur, rempli depuis une commande, en PDF à vrais champs. Guide : <a href="/fr/guides/order-forms/">bons de commande</a>.</li>
+<li><strong>Édition du revendeur</strong> (<a href="/fr/specification/0.4/part-5-edition/">partie 5</a>, brouillon 0.4) : un revendeur imprime le tarif d’un fournisseur avec ses favoris, ses noms, son logo et ses prix de vente, sans toucher au tarif. Guide : <a href="/fr/guides/make-your-own-documents/">faire vos propres documents</a>.</li>
+</ul>
 <h2 id="ce-qui-ny-est-pas-encore">Ce qui n’y est pas encore<a class="anchor" href="#ce-qui-ny-est-pas-encore" aria-label="#">#</a></h2>
-<p>Voir le §16 de la <a href="/fr/specification/0.2/part-3/">Partie 3</a> pour l’impression, et la <a href="/fr/specification/0.2/part-4-factory/">note sur la 0.3 (Factory)</a> ; pour le noyau, le §16 de la <a href="/fr/specification/0.2/part-1/">spécification</a>.</p>
+<p>Voir le §16 de la <a href="/fr/specification/0.4/part-3/">partie 3</a> pour l’impression, le §13 de la <a href="/fr/specification/0.4/part-5-edition/">partie 5</a> pour les documents du revendeur ; pour le noyau, le §16 de la <a href="/fr/specification/0.2/part-1/">spécification</a>.</p>
 
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Version courante : 0.2. Dernier brouillon : 0.4. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
   <ul>
     <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>

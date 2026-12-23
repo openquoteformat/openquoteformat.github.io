@@ -177,10 +177,12 @@ ${list(fr ? [
       'Les prix viennent du fichier du fournisseur : vous ne les ressaisissez pas.',
       'Une commande peut être écrite dans le même format et contrôlée par rapport au tarif.',
       `Avec le module Usine (brouillon 0.3, facultatif), le bon de commande du fournisseur est rempli à partir de la commande, si le fournisseur l’a décrit dans son paquet. Vous le relisez et complétez les cases vides. <a href="${own('/factory/')}">Le module Usine</a>.`,
+      `Avec l’édition du revendeur (brouillon 0.4, facultative), vous imprimez le tarif du fournisseur avec vos favoris, vos noms, votre logo et vos prix de vente. <a href="${own('/guides/make-your-own-documents/')}">Faire vos propres documents</a>.`,
     ] : [
       'The prices come from the supplier’s file: you do not type them again.',
       'An order can be written in the same format and checked against the price list.',
       `With the Factory module (draft 0.3, optional), the supplier’s order form is filled from the order, if the supplier has described it in its package. You read it over and fill the empty boxes. <a href="${own('/factory/')}">The Factory module</a>.`,
+      `With the dealer edition (draft 0.4, optional), you print the supplier’s price list with your favourites, your names, your logo and your sale prices. <a href="${own('/guides/make-your-own-documents/')}">Make your own documents</a>.`,
     ])}
 ${finish({
       title: t('Try it', 'Essayez'),
@@ -212,7 +214,7 @@ ${notice(t('The current version, 0.2, is a working draft, and drafts of 0.3 and 
 ${h2('tools', t('What you can rely on', 'Sur quoi vous appuyer'))}
 ${cards([
       [t('The specification', 'La spécification'), `${t('The English text is normative. It sets the order of evaluation and the rounding, so that two programs reach the same cent. JSON Schemas come with it.', 'Le texte anglais fait foi. Il fixe l’ordre de calcul et les arrondis, pour que deux programmes tombent sur le même centime. Des schémas JSON l’accompagnent.')} ${a(own('/specification/'), t('Read it', 'La lire'))}.`],
-      [t('The reference reader', 'Le lecteur de référence'), `${t('JavaScript (ES modules), no dependency, Node 22 or later, also usable in a browser. It reads versions 0.1, 0.2 and the draft 0.3, with a command line, <code>oqf</code>.', 'En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1, 0.2 et le brouillon 0.3, avec une ligne de commande, <code>oqf</code>.')} ${a(`${GH}/tools/tree/main/reader`, t('Code', 'Code'))}.`],
+      [t('The reference reader', 'Le lecteur de référence'), `${t('JavaScript (ES modules), no dependency, Node 22 or later, also usable in a browser. It reads versions 0.1, 0.2 and the drafts 0.3 and 0.4, with a command line, <code>oqf</code>.', 'En JavaScript (modules ES), sans dépendance, Node 22 ou plus récent, utilisable aussi dans un navigateur. Il lit les versions 0.1, 0.2 et les brouillons 0.3 et 0.4, avec une ligne de commande, <code>oqf</code>.')} ${a(`${GH}/tools/tree/main/reader`, t('Code', 'Code'))}.`],
       [t('The conformance suite', 'La suite de conformité'), `${t('Valid files to accept, faulty files to refuse, and cases with their expected price. Run it on your own reader.', 'Des fichiers valides à accepter, des fichiers fautifs à refuser, et des cas avec leur prix attendu. Lancez-la sur votre propre lecteur.')} ${a(`${GH}/spec/tree/main/conformance`, t('The suite', 'La suite'))}.`],
       [t('The viewer', 'Le visualiseur'), `${t('One HTML page or a React component, to embed or to compare your screens with.', 'Une page HTML autonome ou un composant React, à intégrer ou à comparer avec vos écrans.')} ${a(`${GH}/tools/tree/main/viewer-html`, t('Code', 'Code'))}.`],
     ])}

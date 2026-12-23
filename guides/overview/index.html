@@ -26,12 +26,12 @@
       <a href="/guides/" aria-current="page">Guides</a>
       <a href="/viewer/">Viewer</a>
       <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
-      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/overview/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"what-a-tariff-contains":"ce-que-contient-un-tarif","options-and-products-inside-products":"options-et-produits-dans-des-produits","how-the-price-is-calculated":"comment-le-prix-se-calcule","beyond-the-price":"au-delà-du-prix","what-is-guaranteed":"ce-qui-est-garanti","what-exists-today":"ce-qui-existe-aujourdhui","printing-optional-from-02":"imprimer-facultatif-à-partir-de-la-02","what-is-not-there-yet":"ce-qui-ny-est-pas-encore"}'>FR</a></span>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/overview/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"what-a-tariff-contains":"ce-que-contient-un-tarif","options-and-products-inside-products":"options-et-produits-dans-des-produits","how-the-price-is-calculated":"comment-le-prix-se-calcule","beyond-the-price":"au-delà-du-prix","what-is-guaranteed":"ce-qui-est-garanti","what-exists-today":"ce-qui-existe-aujourdhui","printing-optional-from-02":"imprimer-facultatif-à-partir-de-la-02","order-forms-and-documents-of-a-dealer-optional-drafts-03-and-04":"bons-de-commande-et-documents-du-revendeur-facultatif-brouillons-03-et-04","what-is-not-there-yet":"ce-qui-ny-est-pas-encore"}'>FR</a></span>
   </nav>
 </div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
 
 <main class="wrap docs" id="main">
-<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#what-a-tariff-contains">What a tariff contains</a></li><li><a href="#options-and-products-inside-products">Options and products inside products</a></li><li><a href="#how-the-price-is-calculated">How the price is calculated</a></li><li><a href="#beyond-the-price">Beyond the price</a></li><li><a href="#what-is-guaranteed">What is guaranteed</a></li><li><a href="#what-exists-today">What exists today</a></li><li><a href="#printing-optional-from-02">Printing (optional, from 0.2)</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ul></details></aside>
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#what-a-tariff-contains">What a tariff contains</a></li><li><a href="#options-and-products-inside-products">Options and products inside products</a></li><li><a href="#how-the-price-is-calculated">How the price is calculated</a></li><li><a href="#beyond-the-price">Beyond the price</a></li><li><a href="#what-is-guaranteed">What is guaranteed</a></li><li><a href="#what-exists-today">What exists today</a></li><li><a href="#printing-optional-from-02">Printing (optional, from 0.2)</a></li><li><a href="#order-forms-and-documents-of-a-dealer-optional-drafts-03-and-04">Order forms and documents of a dealer (optional, drafts 0.3 and 0.4)</a></li><li><a href="#what-is-not-there-yet">What is not there yet</a></li></ul></details></aside>
 <article class="doc">
 <h1 id="the-format-in-brief-working-draft-02">The format in brief (working draft 0.2)</h1>
 <p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/overview.md">Source on GitHub</a></p>
@@ -161,17 +161,17 @@
 <tr>
 <td>Roller shutter example</td>
 <td><a href="https://github.com/openquoteformat/spec/tree/main/examples/roller-shutter">examples/roller-shutter</a></td>
-<td>8 cases computed by hand</td>
+<td>9 cases computed by hand</td>
 </tr>
 <tr>
 <td>Pergola with screens example</td>
 <td><a href="https://github.com/openquoteformat/spec/tree/main/examples/pergola">examples/pergola</a></td>
-<td>8 cases computed by hand</td>
+<td>9 cases computed by hand</td>
 </tr>
 <tr>
 <td>Bicycle example, three levels</td>
 <td><a href="https://github.com/openquoteformat/spec/tree/main/examples/bicycle">examples/bicycle</a></td>
-<td>4 cases computed by hand</td>
+<td>5 cases computed by hand</td>
 </tr>
 <tr>
 <td>Reference reader</td>
@@ -189,13 +189,19 @@
 <p>An illustrative price list of the roller-shutter example, in two styles:</p>
 <p><img width="794" height="1123" src="/specification/0.2/assets/render-classic.png" alt="" loading="lazy"></p>
 <p>Read <a href="/specification/0.2/part-3/">Part 3</a> (start with §1, §2 and §7), then the <a href="/specification/0.2/annex-a/">function reference</a>. A reader that ignores <code>print/</code> stays conformant.</p>
+<h2 id="order-forms-and-documents-of-a-dealer-optional-drafts-03-and-04">Order forms and documents of a dealer (optional, drafts 0.3 and 0.4)<a class="anchor" href="#order-forms-and-documents-of-a-dealer-optional-drafts-03-and-04" aria-label="#">#</a></h2>
+<p>Two drafts add an optional module each, and change nothing in the way a price is computed:</p>
+<ul>
+<li><strong>Factory</strong> (<a href="/specification/0.3/part-4-factory/">Part 4</a>, draft 0.3): the order form of the supplier, filled from an order, as a PDF with real fields. Guide: <a href="/guides/order-forms/">order forms</a>.</li>
+<li><strong>Dealer edition</strong> (<a href="/specification/0.4/part-5-edition/">Part 5</a>, draft 0.4): a dealer prints the tariff of a supplier with its favourites, its names, its logo and its sale prices, without touching the tariff. Guide: <a href="/guides/make-your-own-documents/">make your own documents</a>.</li>
+</ul>
 <h2 id="what-is-not-there-yet">What is not there yet<a class="anchor" href="#what-is-not-there-yet" aria-label="#">#</a></h2>
-<p>See §16 of <a href="/specification/0.2/part-3/">Part 3</a> for print, and the <a href="/specification/0.2/part-4-factory/">note on 0.3 (Factory)</a>; for the core, §16 of the <a href="/specification/0.2/part-1/">specification</a>.</p>
+<p>See §16 of <a href="/specification/0.4/part-3/">Part 3</a> for print, §13 of <a href="/specification/0.4/part-5-edition/">Part 5</a> for the documents of a dealer; for the core, §16 of the <a href="/specification/0.2/part-1/">specification</a>.</p>
 
 </article>
 </main>
 <footer class="docs-foot"><div class="wrap">
-  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Current version: 0.2. Newest draft: 0.4. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
   <ul>
     <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
     <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
