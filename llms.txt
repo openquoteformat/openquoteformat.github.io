@@ -71,5 +71,7 @@ Key facts:
 
 - [Factory module (0.3 working draft)](https://openquoteformat.org/factory/): supplier order forms filled from an order, as PDF forms with real fields
 - [Specification 0.3 (working draft)](https://openquoteformat.org/specification/0.3/): 0.2 plus the optional Part 4, Factory
+- [Specification 0.4 (working draft)](https://openquoteformat.org/specification/0.4/): 0.3 plus the optional Part 5, Dealer edition: a dealer prints the price list of a supplier with its own favourites, names, logo and sale prices
+- [Make your own documents](https://openquoteformat.org/guides/make-your-own-documents/): the guide for a dealer
 - [Specification 0.1 (previous version)](https://github.com/openquoteformat/spec/tree/main/spec/0.1)
 - [Patent pledge](https://github.com/openquoteformat/spec/blob/main/PATENTS.md)

@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.4 — Part 4: Factory</title>
+<meta name="description" content="Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/specification/0.4/part-4-factory/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.4/part-4-factory/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.4/part-4-factory/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.4/part-4-factory/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenQuote Format 0.4 — Part 4: Factory"><meta property="og:description" content="Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check."><meta property="og:url" content="https://openquoteformat.org/specification/0.4/part-4-factory/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.4/part-4-factory/","url":"https://openquoteformat.org/specification/0.4/part-4-factory/","name":"OpenQuote Format 0.4 — Part 4: Factory","description":"Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.4","item":"https://openquoteformat.org/specification/0.4/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.4 — Part 4: Factory (working draft)","item":"https://openquoteformat.org/specification/0.4/part-4-factory/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.4/part-4-factory/#article","url":"https://openquoteformat.org/specification/0.4/part-4-factory/","mainEntityOfPage":"https://openquoteformat.org/specification/0.4/part-4-factory/","headline":"OpenQuote Format 0.4 — Part 4: Factory (working draft)","description":"Supplier order forms filled from an order: the folder factory/, slots, correspondence tables, plan, scripts, PDF forms with real fields, and the check.","inLanguage":"en","version":"0.4","datePublished":"2026-12-22","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/" aria-current="page">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.4/part-4-factory/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-scope-and-principles":"1-portée-et-principes","11-what-this-part-defines":"11-ce-que-définit-cette-partie","12-principles":"12-principes","13-terms-of-this-part":"13-termes-de-cette-partie","14-a-complete-small-example":"14-un-petit-exemple-complet","2-the-factory-folder":"2-le-dossier-factory","21-layout":"21-arborescence","22-files-and-hashes":"22-fichiers-et-empreintes","23-paths-resources-and-the-network":"23-chemins-ressources-et-réseau","24-links-with-print":"24-liens-avec-print","3-the-factory-manifest":"3-le-manifeste-dusine","31-members":"31-membres","32-forms":"32-les-bons","33-units-and-which-forms-serve-them":"33-unités-et-quels-bons-les-servent","34-the-entries-rule":"34-la-règle-des-entrées","35-paper":"35-papier","36-rights":"36-droits","4-the-slots-mappingjson":"4-les-zones--mappingjson","41-members-of-a-slot":"41-membres-dune-zone","42-sources":"42-sources","5-correspondence-tables":"5-tables-de-correspondance","51-format":"51-format","52-use-absence-and-completeness":"52-emploi-absence-et-complétude","53-what-a-script-keeps":"53-ce-que-le-script-garde","6-the-plan":"6-le-plan","61-role":"61-rôle","62-shape":"62-forme","63-cells-and-origins":"63-cellules-et-origines","64-pagination-and-order":"64-pagination-et-ordre","65-request":"65-demande","66-canonical-form-and-hash":"66-forme-canonique-et-empreinte","67-an-example":"67-un-exemple","7-the-dispatcher-and-the-scripts":"7-le-répartiteur-et-les-scripts","71-roles-and-declaration":"71-rôles-et-déclaration","72-input":"72-entrée","73-output-operations-not-a-plan":"73-sortie--des-opérations-pas-un-plan","74-the-sandbox-and-failure":"74-le-bac-à-sable-et-léchec","75-the-planning-in-order":"75-la-planification-dans-lordre","76-libraries":"76-bibliothèques","8-form-templates":"8-gabarits-de-bons","81-what-a-form-template-receives":"81-ce-que-reçoit-un-gabarit-de-bon","82-slot":"82-slot","83-tick":"83-tick","84-pick":"84-pick","85-rows":"85-rows","86-codes":"86-codes","87-functions-of-part-3-that-a-form-may-use":"87-fonctions-de-la-partie-3-quun-bon-peut-employer","88-the-field-to-specify-no-extra-function":"88-le-champ--à-préciser---pas-de-fonction-de-plus","9-design-or-template":"9-description-ou-gabarit","91-what-the-renderer-writes-from-a-design":"91-ce-que-le-moteur-de-rendu-écrit-dune-description","92-designjson":"92-designjson","93-the-layout-model":"93-le-modèle-de-mise-en-page","10-rendering":"10-rendu","101-what-is-drawn":"101-ce-qui-est-dessiné","102-names-of-the-pdf-fields":"102-noms-des-champs-pdf","103-pages-and-papers":"103-pages-et-papiers","104-the-plan-attached-to-the-pdf":"104-le-plan-joint-au-pdf","11-the-check":"11-le-contrôle","111-what-is-checked":"111-ce-qui-est-vérifié","112-the-report":"112-le-rapport","113-verdict":"113-verdict","12-rules-of-the-factory-module":"12-règles-du-module-dusine","13-not-in-04":"13-hors-de-la-04"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/" aria-current="page">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF WORKING DRAFT 0.4</b>
+    <span>The English text is normative; the French text is its mirror.</span>
+    <a href="/specification/0.4/changes/">Changes from 0.3</a>
+    <a href="/specification/0.3/">Previous draft: 0.3</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts" aria-label="Parts"><a href="/specification/0.4/part-0/">Part 0 · Foundations</a><a href="/specification/0.4/part-1/">Part 1 · Core</a><a href="/specification/0.4/part-2/">Part 2 · Order</a><a href="/specification/0.4/part-3/">Part 3 · Print (optional module)</a><a href="/specification/0.4/part-4-factory/" aria-current="page">Part 4 · Factory (optional module)</a><a href="/specification/0.4/part-5-edition/">Part 5 · Dealer edition (optional module)</a><a href="/specification/0.4/annex-a/">Annex A · Function reference</a></nav><ul><li><a href="#1-scope-and-principles" data-lvl="2">1. Scope and principles</a></li><li><a href="#11-what-this-part-defines" data-lvl="3" class="sub">1.1 What this part defines</a></li><li><a href="#12-principles" data-lvl="3" class="sub">1.2 Principles</a></li><li><a href="#13-terms-of-this-part" data-lvl="3" class="sub">1.3 Terms of this part</a></li><li><a href="#14-a-complete-small-example" data-lvl="3" class="sub">1.4 A complete small example</a></li><li><a href="#2-the-factory-folder" data-lvl="2">2. The factory/ folder</a></li><li><a href="#21-layout" data-lvl="3" class="sub">2.1 Layout</a></li><li><a href="#22-files-and-hashes" data-lvl="3" class="sub">2.2 Files and hashes</a></li><li><a href="#23-paths-resources-and-the-network" data-lvl="3" class="sub">2.3 Paths, resources and the network</a></li><li><a href="#24-links-with-print" data-lvl="3" class="sub">2.4 Links with print/</a></li><li><a href="#3-the-factory-manifest" data-lvl="2">3. The factory manifest</a></li><li><a href="#31-members" data-lvl="3" class="sub">3.1 Members</a></li><li><a href="#32-forms" data-lvl="3" class="sub">3.2 Forms</a></li><li><a href="#33-units-and-which-forms-serve-them" data-lvl="3" class="sub">3.3 Units, and which forms serve them</a></li><li><a href="#34-the-entries-rule" data-lvl="3" class="sub">3.4 The entries rule</a></li><li><a href="#35-paper" data-lvl="3" class="sub">3.5 Paper</a></li><li><a href="#36-rights" data-lvl="3" class="sub">3.6 Rights</a></li><li><a href="#4-the-slots-mappingjson" data-lvl="2">4. The slots: mapping.json</a></li><li><a href="#41-members-of-a-slot" data-lvl="3" class="sub">4.1 Members of a slot</a></li><li><a href="#42-sources" data-lvl="3" class="sub">4.2 Sources</a></li><li><a href="#5-correspondence-tables" data-lvl="2">5. Correspondence tables</a></li><li><a href="#51-format" data-lvl="3" class="sub">5.1 Format</a></li><li><a href="#52-use-absence-and-completeness" data-lvl="3" class="sub">5.2 Use, absence and completeness</a></li><li><a href="#53-what-a-script-keeps" data-lvl="3" class="sub">5.3 What a script keeps</a></li><li><a href="#6-the-plan" data-lvl="2">6. The plan</a></li><li><a href="#61-role" data-lvl="3" class="sub">6.1 Role</a></li><li><a href="#62-shape" data-lvl="3" class="sub">6.2 Shape</a></li><li><a href="#63-cells-and-origins" data-lvl="3" class="sub">6.3 Cells and origins</a></li><li><a href="#64-pagination-and-order" data-lvl="3" class="sub">6.4 Pagination and order</a></li><li><a href="#65-request" data-lvl="3" class="sub">6.5 Request</a></li><li><a href="#66-canonical-form-and-hash" data-lvl="3" class="sub">6.6 Canonical form and hash</a></li><li><a href="#67-an-example" data-lvl="3" class="sub">6.7 An example</a></li><li><a href="#7-the-dispatcher-and-the-scripts" data-lvl="2">7. The dispatcher and the scripts</a></li><li><a href="#71-roles-and-declaration" data-lvl="3" class="sub">7.1 Roles and declaration</a></li><li><a href="#72-input" data-lvl="3" class="sub">7.2 Input</a></li><li><a href="#73-output-operations-not-a-plan" data-lvl="3" class="sub">7.3 Output: operations, not a plan</a></li><li><a href="#74-the-sandbox-and-failure" data-lvl="3" class="sub">7.4 The sandbox, and failure</a></li><li><a href="#75-the-planning-in-order" data-lvl="3" class="sub">7.5 The planning, in order</a></li><li><a href="#76-libraries" data-lvl="3" class="sub">7.6 Libraries</a></li><li><a href="#8-form-templates" data-lvl="2">8. Form templates</a></li><li><a href="#81-what-a-form-template-receives" data-lvl="3" class="sub">8.1 What a form template receives</a></li><li><a href="#82-slot" data-lvl="3" class="sub">8.2 slot</a></li><li><a href="#83-tick" data-lvl="3" class="sub">8.3 tick</a></li><li><a href="#84-pick" data-lvl="3" class="sub">8.4 pick</a></li><li><a href="#85-rows" data-lvl="3" class="sub">8.5 rows</a></li><li><a href="#86-codes" data-lvl="3" class="sub">8.6 codes</a></li><li><a href="#87-functions-of-part-3-that-a-form-may-use" data-lvl="3" class="sub">8.7 Functions of Part 3 that a form may use</a></li><li><a href="#88-the-field-to-specify-no-extra-function" data-lvl="3" class="sub">8.8 The field &quot;to specify&quot;: no extra function</a></li><li><a href="#9-design-or-template" data-lvl="2">9. Design or template</a></li><li><a href="#91-what-the-renderer-writes-from-a-design" data-lvl="3" class="sub">9.1 What the renderer writes from a design</a></li><li><a href="#92-designjson" data-lvl="3" class="sub">9.2 design.json</a></li><li><a href="#93-the-layout-model" data-lvl="3" class="sub">9.3 The layout model</a></li><li><a href="#10-rendering" data-lvl="2">10. Rendering</a></li><li><a href="#101-what-is-drawn" data-lvl="3" class="sub">10.1 What is drawn</a></li><li><a href="#102-names-of-the-pdf-fields" data-lvl="3" class="sub">10.2 Names of the PDF fields</a></li><li><a href="#103-pages-and-papers" data-lvl="3" class="sub">10.3 Pages and papers</a></li><li><a href="#104-the-plan-attached-to-the-pdf" data-lvl="3" class="sub">10.4 The plan attached to the PDF</a></li><li><a href="#11-the-check" data-lvl="2">11. The check</a></li><li><a href="#111-what-is-checked" data-lvl="3" class="sub">11.1 What is checked</a></li><li><a href="#112-the-report" data-lvl="3" class="sub">11.2 The report</a></li><li><a href="#113-verdict" data-lvl="3" class="sub">11.3 Verdict</a></li><li><a href="#12-rules-of-the-factory-module" data-lvl="2">12. Rules of the factory module</a></li><li><a href="#13-not-in-04" data-lvl="2">13. Not in 0.4</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-04--part-4-factory-working-draft">OpenQuote Format 0.4 — Part 4: Factory (working draft)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.4/en/part-4-factory.md">Source on GitHub</a></p>
+<p>Status: <strong>working draft 0.4</strong>. This file is normative, in English. Its French mirror is <a href="/fr/specification/0.4/part-4-factory/">part-4-factory.fr.md</a>; where they differ, this file wins.</p>
+<p>Part 4 is an <strong>optional module</strong>. It says how a package gives the <strong>supplier order forms</strong> that a workshop or a manufacturer asks for beside the dealer's order: the forms a dealer fills in for each supplier, today by hand, from an order that already says everything. A <strong>plan</strong> says, for an order and a package, which forms are needed, which lines each form has and what every box must hold; the forms are then drawn as HTML and as PDF forms with real fields. A reader of Part 1 does not need this part, ignores it, and stays conformant (Part 0 §4.5). The key words MUST, MUST NOT, SHOULD, MAY are to be read as in RFC 2119.</p>
+<p>The module rests on one idea: <strong>a form helps the dealer, it does not decide</strong>. The tariff carries nothing for the workshop; the order stays valid or not by Part 1 and Part 2 §4; the plan pre-fills what the order says, leaves empty and <strong>reports</strong> what it cannot say, and the dealer corrects by hand. Nothing is sent anywhere, and no amount is written.</p>
+<p>Contents: 1 Scope and principles · 2 The <code>factory/</code> folder · 3 The factory manifest · 4 The slots: <code>mapping.json</code> · 5 Correspondence tables · 6 The plan · 7 The dispatcher and the scripts · 8 Form templates · 9 Design or template · 10 Rendering · 11 The check · 12 Rules of the factory module · 13 Not in 0.4 · Annex A Function reference (category <em>Form templates</em>)</p>
+<hr>
+<h2 id="1-scope-and-principles">1. Scope and principles<a class="anchor" href="#1-scope-and-principles" aria-label="#">#</a></h2>
+<h3 id="11-what-this-part-defines">1.1 What this part defines<a class="anchor" href="#11-what-this-part-defines" aria-label="#">#</a></h3>
+<ul>
+<li>the folder <code>factory/</code> of a package and its files (§2);</li>
+<li>its manifest <code>factory/manifest.json</code>, the forms and the rules that choose them (§3);</li>
+<li>the slots of a form and where each value comes from (§4), and the correspondence tables (§5);</li>
+<li>the <strong>plan</strong>: the document that says what each form must show (§6);</li>
+<li>the dispatcher and the scripts, for what tables and expressions cannot say (§7);</li>
+<li>the template functions of the forms, and the declarative description <code>design.json</code> (§8, §9);</li>
+<li>the rendering of the plan as HTML and as PDF forms (§10);</li>
+<li>the check that proves a PDF says what the plan says (§11).</li>
+</ul>
+<p>The names, the parameters and the HTML written by the template functions of this part are in Annex A, category <em>Form templates</em>, which is generated from the catalogue <code>print/0.4/functions.json</code> and is normative.</p>
+<p>It does not define a PDF engine (Part 3 §8.6), and it does not define how a program shows the order to the dealer.</p>
+<h3 id="12-principles">1.2 Principles<a class="anchor" href="#12-principles" aria-label="#">#</a></h3>
+<ol>
+<li><strong>Separation.</strong> A tariff document MUST NOT carry the factory module under its own names: a member <code>factory</code>, or a member whose name begins with <code>x-factory</code>, at the root of the tariff is refused (rule F3). <code>factory/</code> points at the products of the tariff by their ids, never the other way round, and nothing in <code>factory/</code> takes part in a price (rule F13).</li>
+<li><strong>The reader ignores <code>factory/</code>.</strong> A package with no <code>factory/</code>, or with one that a reader does not know, is priced exactly the same way. A module MUST NOT change the result of an evaluation (Part 0 §4.5).</li>
+<li><strong>The plan is the single source.</strong> The path is <em>order and package → plan → HTML → PDF</em>. Everything written on a form is first in the plan; a template draws the plan and computes nothing, and tests nothing on the order.</li>
+<li><strong>Help, not decide.</strong> Nothing blocks. A value that the plan cannot give is left empty and <strong>reported</strong>; every field stays editable by hand. The form does not say whether an order is valid: that stays with the tariff and with Part 2 §4. Nothing is sent: this part has no network right (§3.6).</li>
+<li><strong>Determinism.</strong> The same program, given the same order, the same package and the same request, gives the same plan, byte for byte; two programs give <strong>equivalent</strong> plans, the same in their comparable form (§6.6).</li>
+<li><strong>No amount.</strong> A form carries no price and no total of prices, and no right to compute one exists in this module (rule F10).</li>
+<li><strong>Two stages, one portable.</strong> The <strong>planner</strong> (order to plan) is pure JavaScript-like logic with no PDF library and no DOM, so that it runs in a browser as well as on a server; the <strong>renderer</strong> (plan to HTML, then to PDF with fields) is the chain of Part 3 (§10).</li>
+</ol>
+<h3 id="13-terms-of-this-part">1.3 Terms of this part<a class="anchor" href="#13-terms-of-this-part" aria-label="#">#</a></h3>
+<p><strong>factory module</strong> — the folder <code>factory/</code> of a package and the programs that make forms from it. <strong>form</strong> — one supplier order form, a document of one or more pages with its own slots and its own line rule. <strong>slot</strong> — a named box of a form (<code>customer</code>, <code>width</code>, <code>glass</code>); the same word is used for the box in the plan and for its field in the PDF. <strong>unit</strong> — the thing a form serves: an ordered item or an instance of one of its components (§3.3). <strong>entry</strong> — what one line of a table, or one sheet, stands for: a unit, or several identical units merged (§3.4). <strong>cell</strong> — the content of one slot for one entry: a value, a state and an origin (§6.3). <strong>plan</strong> — the document of §6. <strong>request</strong> — what the caller gives besides the order and the package: the language, the date, the number of documents (§6.5). <strong>dispatcher</strong> — the script that adds or removes forms for units (§7). <strong>factory planner</strong>, <strong>factory renderer</strong> — the two classes of program of Part 0 §4.2.</p>
+<h3 id="14-a-complete-small-example">1.4 A complete small example<a class="anchor" href="#14-a-complete-small-example" aria-label="#">#</a></h3>
+<p>A package that carries the tariff <code>demo_windows</code> and a factory module with three forms: a table for windows, a sheet for entrance doors, and an annex of the door sheet for doors that have a fanlight.</p>
+<pre><code>demo_windows/
+  manifest.json                 lists every file below, factory/ included, with its hash
+  tariff.json
+  factory/
+    manifest.json
+    tables/ colour_code.json  glass_code.json  lock_code.json
+    forms/
+      window-reno/   mapping.json  design.json
+      door-sheet/    mapping.json  design.json
+      door-fanlight/ mapping.json  main.liquid
+    shared/  components/door-sketch.liquid
+    images/  hand-left.svg  hand-right.svg
+</code></pre>
+<p>An excerpt of <code>manifest.json</code> of the package (the list <code>files</code> shows five of the files only):</p>
+<!-- check: package-manifest -->
+<pre><code class="language-json">{
+  &quot;oqf&quot;: &quot;0.4&quot;,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_windows&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;modules&quot;: [&quot;factory&quot;],
+  &quot;files&quot;: [
+    { &quot;path&quot;: &quot;tariff.json&quot;, &quot;sha256&quot;: &quot;c5b8dd82d201776e84ae7d2ad882f8c113b810a21c17356734f1d59a5f949ba3&quot; },
+    { &quot;path&quot;: &quot;factory/manifest.json&quot;, &quot;sha256&quot;: &quot;87b1f1d08b816bbea87fa026af1e8b1652f84a3c2cf9cb2e2a2b44bc08a26207&quot; },
+    { &quot;path&quot;: &quot;factory/forms/window-reno/mapping.json&quot;, &quot;sha256&quot;: &quot;9570cc287b4a60b6bea8cddab0d2712cbd4385515b4f330ca833939766abca90&quot; },
+    { &quot;path&quot;: &quot;factory/forms/window-reno/design.json&quot;, &quot;sha256&quot;: &quot;d9f7ee2cb1d443adbc1a3e3297ec7a7c82f1826f62b1dfed4a2235df7ed9bdf1&quot; },
+    { &quot;path&quot;: &quot;factory/tables/glass_code.json&quot;, &quot;sha256&quot;: &quot;a920b8fec6e4671e654c3979e00a38a543660260681c9a6de74d9b101a98267c&quot; }
+  ]
+}
+</code></pre>
+<p><code>factory/manifest.json</code> (the files of the three forms are written in the same way and are not all shown):</p>
+<!-- check: manifest name="full" -->
+<pre><code class="language-json">{
+  &quot;factory&quot;: &quot;0.4&quot;,
+  &quot;id&quot;: &quot;demo-windows-factory&quot;,
+  &quot;name&quot;: { &quot;en&quot;: &quot;Workshop forms: windows and doors&quot;, &quot;fr&quot;: &quot;Bons d'atelier : fenêtres et portes&quot; },
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;defaultLocale&quot;: &quot;en&quot;,
+  &quot;locales&quot;: [&quot;en&quot;, &quot;fr&quot;],
+  &quot;target&quot;: { &quot;tariff&quot;: &quot;demo_windows&quot;, &quot;versions&quot;: &quot;&gt;=2026.1 &lt;2027&quot; },
+  &quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot;, &quot;margin&quot;: &quot;10mm&quot; },
+  &quot;uses&quot;: { &quot;print&quot;: [&quot;fonts/inter-latin-400-normal.woff2&quot;, &quot;shared/theme.css&quot;] },
+  &quot;tables&quot;: [
+    { &quot;id&quot;: &quot;colour_code&quot;, &quot;path&quot;: &quot;tables/colour_code.json&quot; },
+    { &quot;id&quot;: &quot;glass_code&quot;, &quot;path&quot;: &quot;tables/glass_code.json&quot; },
+    { &quot;id&quot;: &quot;lock_code&quot;, &quot;path&quot;: &quot;tables/lock_code.json&quot; }
+  ],
+  &quot;forms&quot;: [
+    { &quot;id&quot;: &quot;window-reno&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Windows, renovation order form&quot; }, &quot;layout&quot;: &quot;table&quot;,
+      &quot;serves&quot;: { &quot;products&quot;: [&quot;win_pvc_reno_1v&quot;, &quot;win_pvc_reno_2v&quot;] },
+      &quot;path&quot;: &quot;forms/window-reno/&quot;, &quot;design&quot;: &quot;design.json&quot;, &quot;mapping&quot;: &quot;mapping.json&quot;,
+      &quot;page&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;landscape&quot; },
+      &quot;entries&quot;: { &quot;mode&quot;: &quot;merge-identical&quot;, &quot;perPage&quot;: 12, &quot;blank&quot;: &quot;fill&quot; },
+      &quot;rights&quot;: [&quot;forms.fill&quot;] },
+    { &quot;id&quot;: &quot;door-sheet&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Entrance door sheet&quot; }, &quot;layout&quot;: &quot;sheet&quot;,
+      &quot;serves&quot;: { &quot;ranges&quot;: [&quot;doors&quot;], &quot;level&quot;: &quot;item&quot; },
+      &quot;path&quot;: &quot;forms/door-sheet/&quot;, &quot;design&quot;: &quot;design.json&quot;, &quot;mapping&quot;: &quot;mapping.json&quot;,
+      &quot;entries&quot;: { &quot;mode&quot;: &quot;per-unit&quot; },
+      &quot;rights&quot;: [&quot;forms.fill&quot;] },
+    { &quot;id&quot;: &quot;door-fanlight&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Fanlight annex&quot; }, &quot;layout&quot;: &quot;sheet&quot;,
+      &quot;follows&quot;: &quot;door-sheet&quot;, &quot;when&quot;: &quot;fanlight != 'none'&quot;,
+      &quot;path&quot;: &quot;forms/door-fanlight/&quot;, &quot;template&quot;: &quot;main.liquid&quot;, &quot;mapping&quot;: &quot;mapping.json&quot;,
+      &quot;entries&quot;: { &quot;mode&quot;: &quot;per-unit&quot; },
+      &quot;rights&quot;: [&quot;forms.fill&quot;] }
+  ],
+  &quot;output&quot;: { &quot;documents&quot;: &quot;one&quot; },
+  &quot;rights&quot;: [&quot;forms.fill&quot;]
+}
+</code></pre>
+<p>The manifest of the package lists <code>factory</code> in <code>modules</code> (Part 1 §1.1).</p>
+<hr>
+<h2 id="2-the-factory-folder">2. The <code>factory/</code> folder<a class="anchor" href="#2-the-factory-folder" aria-label="#">#</a></h2>
+<h3 id="21-layout">2.1 Layout<a class="anchor" href="#21-layout" aria-label="#">#</a></h3>
+<pre><code>factory/
+  manifest.json              required: the factory manifest (§3)
+  forms/&lt;id&gt;/                one folder per form
+    mapping.json             the slots and their sources (§4)
+    design.json              the description of the form (§9), OR
+    main.liquid              the template of the form (§8)
+    settings.json            optional: the settings of Part 3 §4.1 (theme, css, footer, logo, show, layout)
+    style.css                optional
+    preview.png              optional
+  tables/*.json              correspondence tables (§5)
+  scripts/*.js               the dispatcher and the form scripts (§7), one self-contained file each
+  libs/                      libraries declared in `libs` (§7.6)
+  shared/                    layouts, components and theme of the module (Part 3 §5.2)
+  data/*.json                fixed texts (legends, instructions), read as `data.&lt;name&gt;` (Part 3 §5.5)
+  images/  fonts/            pictograms and fonts of the module
+  locales/&lt;tag&gt;/             variants by language, with the same paths (Part 3 §6.6)
+</code></pre>
+<p>The member <code>paper</code> of Part 3 §4.1 does not apply to a form and is ignored: the paper of a form is given by §3.5.</p>
+<p>As for <code>print/</code> (Part 3 §2.1), a reader finds a form by its <code>path</code> in the manifest and never by walking the folders.</p>
+<h3 id="22-files-and-hashes">2.2 Files and hashes<a class="anchor" href="#22-files-and-hashes" aria-label="#">#</a></h3>
+<p>The files of <code>factory/</code> are files of the package like the others: each is listed in <code>files</code> of the package manifest (Part 1 §1.1) with its SHA-256, and a reader MUST reject the package if one hash does not match. A file of <code>factory/</code> missing from that list makes the package invalid, and so does a <code>factory/</code> that <code>modules</code> does not list (rule F1). Consequence, wanted: a change to a form, a table or a script is a new version of the package. It is not a new <code>tariff.version</code>, and an order that carries <code>tariff.contentSha256</code> still passes (Part 2 §2).</p>
+<h3 id="23-paths-resources-and-the-network">2.3 Paths, resources and the network<a class="anchor" href="#23-paths-resources-and-the-network" aria-label="#">#</a></h3>
+<p>Every path of the manifest, of the forms and of the scripts is relative to <code>factory/</code>, MUST NOT start with <code>/</code> and MUST NOT contain <code>..</code>. Nothing is loaded from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative (<code>//</code>) address in a resource, a library, a style, a font or a script (rule F2). A script of <code>factory/scripts/</code> has no means to reach the network (§7.4). A <strong>script of a page</strong> (a <code>script</code> element or an event attribute in the HTML written from a template) is allowed, and the renderer cuts the network while it renders, as Part 3 §2.3 says: a request that it blocks is listed in <code>resources.remote</code> of the report and fails the check (rule F2).</p>
+<h3 id="24-links-with-print">2.4 Links with <code>print/</code><a class="anchor" href="#24-links-with-print" aria-label="#">#</a></h3>
+<p><code>factory/</code> has its own manifest, its own forms and its own folder, and it <strong>reuses</strong> from Part 3 what both modules share: the template language (Part 3 §5), the CSS contract (Part 3 §4.3), the settings schema, the functions of Annex A, and the chain HTML to PDF to fields (Part 3 §8, §11.3). It is not a model of <code>print/</code>, because a print model is chosen by the user, a form is chosen by the <strong>order</strong>, several forms serve one order, and a form has line rules. A package with no <code>print/</code> has a complete <code>factory/</code>.</p>
+<p><code>uses.print</code> lists files of <code>print/</code> (fonts, <code>shared/theme.css</code>, images, libraries) that the templates of <code>factory/</code> MAY read, in read-only, without copying them. Each path MUST be a file of <code>print/</code> and <code>print</code> MUST be in <code>modules</code> (rule F1). The link goes from <code>factory/</code> to <code>print/</code>, never the other way round.</p>
+<p>A name given to <code>layout</code> or <code>render</code> in a form is looked up, as in Part 3 §5.4, in the folder of the form, then in <code>factory/shared/</code>, then in the folders of the <code>.liquid</code> files of <code>uses.print</code>, in that order, and nowhere else. The lookup is made <strong>for each form</strong>: a file of the folder of one form is never found by another form of the same document, so two forms may each have a partial of the same name. A design (§9) looks up the name of a <code>render</code> block in the same way. Of <code>print/</code>, a renderer reads only the files that <code>uses.print</code> lists, which are files of the package with their hash; it adds the style sheets of the list to the document in the order of the list, a relative <code>url()</code> of such a sheet MUST name another file of the list (a font, an image), and an image of the list is addressed <code>print/&lt;path&gt;</code> where a form names an image. A renderer MUST NOT supply a template under a name the package can use.</p>
+<hr>
+<h2 id="3-the-factory-manifest">3. The factory manifest<a class="anchor" href="#3-the-factory-manifest" aria-label="#">#</a></h2>
+<p><code>factory/manifest.json</code> describes the module: which forms it holds, which products they serve, which tables and scripts they use. It is validated by <code>schemas/0.4/factory-manifest.schema.json</code>. It is detected by its member <code>factory</code>, which no print manifest has.</p>
+<h3 id="31-members">3.1 Members<a class="anchor" href="#31-members" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>factory</code></td>
+<td>yes</td>
+<td>the version of this part: <code>&quot;0.4&quot;</code> (<code>&quot;0.3&quot;</code> is still accepted)</td>
+</tr>
+<tr>
+<td><code>id</code>, <code>name</code>, <code>version</code></td>
+<td>yes</td>
+<td>identity of the module (as Part 3 §3.1); <code>id</code> has no two <code>_</code> in a row</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>a text by language</td>
+</tr>
+<tr>
+<td><code>defaultLocale</code>, <code>locales</code></td>
+<td><code>defaultLocale</code> yes</td>
+<td>the languages of the texts of the forms</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>yes</td>
+<td><code>{ &quot;tariff&quot;: id, &quot;versions&quot;?: range, &quot;sha256&quot;?: hash }</code> as Part 3 §3.1; <code>tariff</code> MUST be the <code>tariff.id</code> of the package; <code>sha256</code> is the SHA-256 of the bytes of <code>tariff.json</code> (never of <code>manifest.json</code>), to tie the module to one exact version (rule F4)</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>no</td>
+<td>the default paper of the forms (§3.5): <code>size</code>, <code>orientation</code>, <code>margin</code>; there is no <code>formats</code> and no <code>named</code>, the paper of a form is fixed</td>
+</tr>
+<tr>
+<td><code>uses</code></td>
+<td>no</td>
+<td><code>{ &quot;print&quot;: [paths] }</code>, files of <code>print/</code> that the templates MAY read (§2.4)</td>
+</tr>
+<tr>
+<td><code>tables</code></td>
+<td>if a form uses a table</td>
+<td>an <strong>explicit</strong> list of <code>{ &quot;id&quot;, &quot;path&quot; }</code> (§5)</td>
+</tr>
+<tr>
+<td><code>forms</code></td>
+<td>yes</td>
+<td>the forms (§3.2), at least one, an <strong>explicit and ordered</strong> list: the order of the list is the order of the forms in the document</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>no</td>
+<td><code>{ &quot;documents&quot;: &quot;one&quot; | &quot;per-form&quot; }</code>: one PDF for the whole set (default) or one per form; the request MAY change it (§6.5)</td>
+</tr>
+<tr>
+<td><code>scripts</code></td>
+<td>no</td>
+<td>the dispatcher and the form scripts (§7.1)</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>no</td>
+<td>the rights the module needs, from the closed list of §3.6</td>
+</tr>
+<tr>
+<td><code>libs</code></td>
+<td>no</td>
+<td>the libraries of the module (§7.6, Part 3 §12)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any other member MUST be named <code>x-...</code> and is ignored (Part 0 §4.4). The names <code>writers</code> and <code>send</code> are <strong>reserved</strong> (§13): a manifest that uses them is refused.</p>
+<h3 id="32-forms">3.2 Forms<a class="anchor" href="#32-forms" aria-label="#">#</a></h3>
+<p>An entry of <code>forms</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>the id of the form, unique, with no two <code>_</code> in a row</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>yes</td>
+<td>a text by language</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>yes</td>
+<td><code>table</code> (a table of lines, paginated) or <code>sheet</code> (one sheet for each entry)</td>
+</tr>
+<tr>
+<td><code>serves</code></td>
+<td>unless <code>follows</code></td>
+<td><code>{ &quot;products&quot;?: [ids], &quot;ranges&quot;?: [ids], &quot;level&quot;?: &quot;item&quot; | &quot;instance&quot; | &quot;any&quot; }</code>, at least one of <code>products</code> and <code>ranges</code>: the units this form serves (§3.3); <code>level</code> is <code>any</code> by default</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>no</td>
+<td>a condition: an expression of Part 1 §8, as text, on the values chosen for the unit (§3.3)</td>
+</tr>
+<tr>
+<td><code>follows</code></td>
+<td>instead of <code>serves</code></td>
+<td>the id of another form: this form is an <strong>annex</strong> of that form (§3.3)</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>yes</td>
+<td>the folder of the form, relative to <code>factory/</code>, ending with <code>/</code></td>
+</tr>
+<tr>
+<td><code>mapping</code></td>
+<td>yes</td>
+<td>the file of the slots, relative to <code>path</code> (§4)</td>
+</tr>
+<tr>
+<td><code>design</code> or <code>template</code></td>
+<td>exactly one</td>
+<td><code>design</code>: the description of the form, a JSON file from which the HTML is written (§9); <code>template</code>: a template of the language of Part 3 §5, for a very drawn form (§8). Never both (rule F4)</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>no</td>
+<td>the settings file (Part 3 §4.1), <code>settings.json</code> by default</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>no</td>
+<td>the paper of this form (§3.5)</td>
+</tr>
+<tr>
+<td><code>entries</code></td>
+<td>yes</td>
+<td>the rule of the lines or of the sheets (§3.4)</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>no</td>
+<td>the rights of the form, among those of the module (§3.6)</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>no</td>
+<td>an image</td>
+</tr>
+</tbody>
+</table></div>
+<p>A form is chosen by the order, not by the user. The word <code>group</code> is reserved (§13) and refused in 0.3.</p>
+<h3 id="33-units-and-which-forms-serve-them">3.3 Units, and which forms serve them<a class="anchor" href="#33-units-and-which-forms-serve-them" aria-label="#">#</a></h3>
+<p><strong>Units.</strong> A form is not chosen for the items of the order but for <strong>units</strong>: an ordered item (<code>items[]</code>, Part 2 §2) and, recursively, each instance of each of its components (<code>result.components[].instances[]</code>, Part 1 §12). A unit has a <strong>path</strong>: <code>1</code> is the item of line 1, <code>1/left_screen/0</code> is the first instance of the component <code>left_screen</code> of that item. This is what lets a motor or a glass be served by its own form. <code>level</code> restricts: <code>item</code> for root units only, <code>instance</code> for instances only, <code>any</code>.</p>
+<p><strong>The expression scope of a unit.</strong> <code>when</code>, <code>expr</code> and <code>check</code> (§4.2) are expressions of Part 1 §8 read in the scope of the <strong>unit</strong>: the properties of the unit by their id (the value of <code>result.properties</code>, <code>null</code> when the property is not visible), <code>quantity</code>, <code>market</code>, <code>parent.x</code>, <code>c.x</code> (the first instance of the component <code>c</code>), and <code>item.product</code>, <code>item.range</code>, <code>item.mark</code>, <code>item.line</code>, <code>item.quantity</code> (<code>item</code> is a reserved word of Part 1 §2.1). There are no computed values, no constants and no tables of the tariff: a form reads what the order already contains, and <strong>no evaluation and no price</strong> is needed. <code>item.range</code> is the id of the first range, in the order of the document, that lists the product in its <code>products</code> (<code>null</code> if none does). An instance has the <code>line</code> and the <code>mark</code> of its ordered item; its <code>product</code>, <code>quantity</code>, <code>market</code> and <code>orderCode</code> are those of its own result. A name that resolves in no product served by the form is a validation error (rule F5).</p>
+<p><strong>Selection.</strong> For each form, in the order of the manifest, the planner keeps the units that match <code>serves</code> (product or range) and <code>level</code>, then those for which <code>when</code> is true. The product comes first: the choice between new-build and renovation is nearly always a choice of product, so a form per product family needs no condition. <code>when</code> only refines inside a served product (an option, a type of glazing).</p>
+<p><strong>Annexes.</strong> An <strong>annex</strong> is a form like the others (mapping, template or design, entries, paper) that carries <code>follows</code> instead of <code>serves</code>. Its units are those of the followed form for which <code>when</code> is true; with no unit there is no annex and no page. Its pages come after the last page of the form it follows, in the order of <code>forms[]</code> of the plan (§6.2, §10.3): an annex is never interleaved with the pages of the form it follows. An annex MAY have its own paper (an A3 plan) and MAY itself be followed; a chain has no loop (rule F4).</p>
+<!-- check: form -->
+<pre><code class="language-json">{ &quot;id&quot;: &quot;door-fanlight&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Fanlight annex&quot; }, &quot;layout&quot;: &quot;sheet&quot;,
+  &quot;follows&quot;: &quot;door-sheet&quot;, &quot;when&quot;: &quot;fanlight != 'none'&quot;,
+  &quot;path&quot;: &quot;forms/door-fanlight/&quot;, &quot;template&quot;: &quot;main.liquid&quot;, &quot;mapping&quot;: &quot;mapping.json&quot;,
+  &quot;entries&quot;: { &quot;mode&quot;: &quot;per-unit&quot; } }
+</code></pre>
+<p><strong>A form that only a dispatcher adds.</strong> A form that no unit should reach on its own (a special sheet that only a dispatcher decides to add, §7.3) declares <code>&quot;when&quot;: &quot;false&quot;</code>: the selection never chooses it, and only the operation <code>add-form</code> of the dispatcher puts units on it.</p>
+<p><strong>A component is served by its own product's form</strong> (a motor by the motor form, not by the form of its parent); a parent form that wants to show a component reads <code>c.x</code>. Two forms that serve the same unit both serve it: a roller shutter, its motor and its glass give three forms.</p>
+<p><strong>Unserved.</strong> A unit served by no form is <strong>listed</strong> in <code>unserved</code> of the plan and never lost, and never blocks (§6.2): the dealer decides. The check shows it (§11.1).</p>
+<h3 id="34-the-entries-rule">3.4 The entries rule<a class="anchor" href="#34-the-entries-rule" aria-label="#">#</a></h3>
+<p><code>entries</code> says what one line (<code>table</code>) or one sheet (<code>sheet</code>) stands for, form by form:</p>
+<pre><code>&quot;entries&quot;: { &quot;mode&quot;: &quot;merge-identical&quot;, &quot;perPage&quot;: 12, &quot;blank&quot;: &quot;fill&quot; }
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>per-unit</code>: one entry for each unit, with the quantity of the unit; <code>per-piece</code>: one entry for each piece (a unit of quantity 3 gives three entries of quantity 1; its slots are evaluated with <code>quantity</code> and <code>item.quantity</code> equal to 1); <code>merge-identical</code>: units that differ by no identity slot are <strong>merged into one entry</strong> whose quantity is the sum. Default <code>per-unit</code></td>
+</tr>
+<tr>
+<td><code>perPage</code></td>
+<td><code>table</code> only, required: the number of lines of a page; beyond it, the next pages (§6.4). Forbidden for a <code>sheet</code></td>
+</tr>
+<tr>
+<td><code>blank</code></td>
+<td><code>table</code> only: <code>fill</code> (default) completes the last page with blank lines to fill in by hand; <code>none</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Identity.</strong> Each slot of a form has a <code>merge</code> in <code>mapping.json</code> (§4.1): <code>identity</code> (the default: two units merge only if the values are equal), <code>join</code> (the values are joined with <code>, </code>, for the mark), <code>sum</code> (the quantities add up), <code>first</code> and <code>ignore</code> (outside the identity: the first is kept). Two units merge if <strong>all their <code>identity</code> cells are equal</strong> (the cells of the <code>identity</code> slots that are not <code>unused</code>). Two cells are equal when they have the same <code>state</code> and, for <code>filled</code> and <code>empty</code>, the same <code>value</code>; so a cell to complete (<code>todo</code>) never equals a filled cell. Two <code>todo</code> cells are equal only if they <strong>wait for the same thing</strong>: the same <code>reason</code> and the same <code>origin</code> (compared as JSON), leaving aside the <code>unit</code> that the origin names; for an origin of kind <code>script</code>, also leaving aside <code>op</code>, but adding the text that the script asked for (the <code>hint</code> of its <code>todo</code> operation). Two windows whose glazing is unknown in the table, one <code>dg_a</code> and one <code>dg_b</code>, stay on two lines. The identity is the one of the cells <strong>printed on the form</strong>: two items that differ only by a property that does not appear on the form are indistinguishable for the workshop and merge. The order of the entries is the order of the <code>line</code> of the order, then the rank of the instance; a merged entry takes the place of its first unit. The cells of a merged entry keep the origin of the cell of that first unit (for <code>join</code> and <code>sum</code>, which combine the <code>filled</code> cells only, of the first unit whose cell is <code>filled</code>); for an origin of kind <code>item</code>, <code>units</code> lists every unit of the entry and, for <code>join</code>, <code>sum</code> and <code>first</code>, <code>merge</code> names the rule (§6.3).</p>
+<p>The number of lines is written once, in <code>perPage</code>: a template or a design never writes it (rule F12).</p>
+<h3 id="35-paper">3.5 Paper<a class="anchor" href="#35-paper" aria-label="#">#</a></h3>
+<p><code>page</code> has the members of Part 3 §3.3 (<code>size</code>, <code>orientation</code>, <code>margin</code>) and the paper of a form is <strong>fixed</strong>: a supplier's form is not printed in another format by choice of the user. Each of the three members is taken, <strong>member by member</strong>, from the first of these that gives it: the <code>page</code> of the form, the <code>paper</code> of its design (§9.2), the <code>page</code> of the module; then A4, <code>portrait</code> and a margin of 10 mm. A form whose <code>page</code> says only <code>{ &quot;orientation&quot;: &quot;landscape&quot; }</code>, in a module whose <code>page</code> says <code>A3</code>, is printed on A3 landscape. The template writes it in its CSS (<code>@page { size: A4 landscape }</code>), never in the parameters of the PDF engine (Part 3 §8.2). The plan carries the paper token of each form (Part 3 §8.1) and the check compares it with the PDF (§11.1).</p>
+<h3 id="36-rights">3.6 Rights<a class="anchor" href="#36-rights" aria-label="#">#</a></h3>
+<p><code>rights</code> is a <strong>closed</strong> list, declared by the module (the union), by each form and by each script, with the same rule as Part 3 §3.4: a form or a script has only the rights it declares, and each is among those of the module.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Right</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order.read</code></td>
+<td>reading the order and the units (a script), the variables <code>order</code> and <code>plan</code> of a template</td>
+</tr>
+<tr>
+<td><code>tariff.read</code></td>
+<td>reading the tariff without prices: products and labels (a script, a template)</td>
+</tr>
+<tr>
+<td><code>plan.route</code></td>
+<td>the operations <code>add-form</code> and <code>drop-form</code> (the dispatcher only)</td>
+</tr>
+<tr>
+<td><code>plan.fill</code></td>
+<td>the operations <code>set</code> and <code>todo</code> in its own form (a form script)</td>
+</tr>
+<tr>
+<td><code>forms.fill</code></td>
+<td>writing form fields in the PDF (<code>slot</code>, <code>tick</code>, <code>pick</code>, <code>field</code>)</td>
+</tr>
+<tr>
+<td><code>pdf.script</code></td>
+<td>calculations in the PDF (<code>calc</code> of <code>field</code>, Part 3 §11.3); not available in PDF/A (Part 3 §11.4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is <strong>no network right, no right to write a file and no right to compute a price</strong>: nothing is sent, because there is no right to send; and a renderer cuts the network while it renders (§2.3). A renderer MUST refuse a template that calls a function whose rights are not all declared by its form (rule F7).</p>
+<hr>
+<h2 id="4-the-slots-mappingjson">4. The slots: <code>mapping.json</code><a class="anchor" href="#4-the-slots-mappingjson" aria-label="#">#</a></h2>
+<p>The file <code>mapping</code> of a form declares its <strong>slots</strong> and the <strong>source</strong> of each one. This is the declarative part, which a form editor can write without code. It is validated by <code>schemas/0.4/factory-mapping.schema.json</code>. The order of the slots changes nothing on a form; it is only the order in which the cells to complete are listed in <code>todo[]</code> (§6.2).</p>
+<!-- check: mapping name="window-reno" -->
+<pre><code class="language-json">{
+  &quot;form&quot;: &quot;window-reno&quot;,
+  &quot;slots&quot;: {
+    &quot;customer&quot;: { &quot;scope&quot;: &quot;order&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Customer&quot; }, &quot;from&quot;: { &quot;order&quot;: &quot;dealer.name&quot; } },
+    &quot;ref&quot;: { &quot;scope&quot;: &quot;order&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Reference&quot; }, &quot;from&quot;: { &quot;order&quot;: &quot;order.reference&quot; } },
+    &quot;mark&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Mark&quot; }, &quot;from&quot;: { &quot;item&quot;: &quot;mark&quot; }, &quot;merge&quot;: &quot;join&quot; },
+    &quot;qty&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Qty&quot; }, &quot;from&quot;: { &quot;item&quot;: &quot;quantity&quot; }, &quot;merge&quot;: &quot;sum&quot; },
+    &quot;width&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;value&quot;: &quot;width&quot; } },
+    &quot;height&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;value&quot;: &quot;height&quot; } },
+    &quot;colour&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;table&quot;: &quot;colour_code&quot;, &quot;key&quot;: &quot;colour&quot;, &quot;column&quot;: &quot;code&quot; }, &quot;onMiss&quot;: &quot;todo&quot; },
+    &quot;glass&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;table&quot;: &quot;glass_code&quot;, &quot;key&quot;: &quot;glass&quot;, &quot;column&quot;: &quot;code&quot; }, &quot;onMiss&quot;: &quot;todo&quot; },
+    &quot;ral&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;todo&quot;: &quot;RAL to specify&quot; }, &quot;when&quot;: &quot;colour == 'special'&quot; },
+    &quot;qty_total&quot;: { &quot;scope&quot;: &quot;total&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;sum&quot;: &quot;qty&quot; } }
+  }
+}
+</code></pre>
+<h3 id="41-members-of-a-slot">4.1 Members of a slot<a class="anchor" href="#41-members-of-a-slot" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td>yes</td>
+<td><code>order</code>: a header slot, the same on every page of the form; <code>entry</code>: one cell for each entry; <code>total</code>: a total over the entries</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td><code>text</code>, <code>number</code>, <code>check</code> (a tick box, true or false) or <code>choice</code> (a group of boxes of which one is chosen)</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>no</td>
+<td>a text by language</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>yes</td>
+<td>the source (§4.2), exactly one</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>no</td>
+<td><code>identity</code> (default), <code>join</code>, <code>sum</code>, <code>first</code>, <code>ignore</code> (§3.4)</td>
+</tr>
+<tr>
+<td><code>when</code></td>
+<td>no</td>
+<td>an expression: the slot is filled only if it is true, else it is <code>empty</code></td>
+</tr>
+<tr>
+<td><code>onMiss</code></td>
+<td>no</td>
+<td>what to do when a table has no row (§5.2): <code>todo</code> (default), <code>empty</code>, <code>error</code>, <code>raw</code></td>
+</tr>
+<tr>
+<td><code>unused</code></td>
+<td>no</td>
+<td><code>true</code> when the form declares the slot without drawing it (rule F12)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A slot of scope <code>order</code> reads only <code>order</code>, <code>const</code> or <code>todo</code> sources (it is the same on every page of the form), and a slot of scope <code>total</code> has only a <code>sum</code> or <code>count</code> source, which no other scope may use; the schema checks both. A slot id is a lower-case word with single <code>_</code> (no two in a row): the name of the PDF field is derived from it (§10.2).</p>
+<h3 id="42-sources">4.2 Sources<a class="anchor" href="#42-sources" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Value</th>
+<th>State obtained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{ &quot;order&quot;: &quot;&lt;path&gt;&quot; }</code></td>
+<td>a member of the order, among the paths listed below</td>
+<td><code>filled</code>, or <code>empty</code> if absent</td>
+</tr>
+<tr>
+<td><code>{ &quot;item&quot;: &quot;mark&quot; | &quot;quantity&quot; | &quot;line&quot; | &quot;product&quot; | &quot;orderCode&quot; }</code></td>
+<td>a field of the item of the unit</td>
+<td>idem</td>
+</tr>
+<tr>
+<td><code>{ &quot;value&quot;: &quot;&lt;property&gt;&quot;, &quot;as&quot;?: &quot;id&quot; | &quot;label&quot; }</code></td>
+<td>the value chosen (<code>as: id</code>, the default) or its label in the language of the request</td>
+<td><code>filled</code>, or <code>empty</code> if the property is not visible or has no value</td>
+</tr>
+<tr>
+<td><code>{ &quot;table&quot;: id, &quot;key&quot;: name or list of names, &quot;column&quot;?: name }</code></td>
+<td>a column of a table (§5)</td>
+<td><code>filled</code>; with no row: by <code>onMiss</code></td>
+</tr>
+<tr>
+<td><code>{ &quot;expr&quot;: &quot;&lt;expression&gt;&quot; }</code></td>
+<td>an expression of Part 1 §8 on the unit (<code>width - 10</code>)</td>
+<td><code>filled</code>, or <code>empty</code> (<code>expr-null</code>) if it gives <code>null</code></td>
+</tr>
+<tr>
+<td><code>{ &quot;check&quot;: &quot;&lt;expression&gt;&quot; }</code></td>
+<td>a boolean, for a tick box</td>
+<td><code>filled</code> with <code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><code>{ &quot;const&quot;: &quot;&lt;text&gt;&quot; }</code></td>
+<td>a fixed text of the form</td>
+<td><code>filled</code></td>
+</tr>
+<tr>
+<td><code>{ &quot;todo&quot;: &quot;&lt;instruction&gt;&quot; }</code></td>
+<td>nothing: a field &quot;to specify&quot;</td>
+<td><code>todo</code> (<code>empty</code> if <code>when</code> is false)</td>
+</tr>
+<tr>
+<td><code>{ &quot;sum&quot; | &quot;count&quot;: &quot;&lt;slot&gt;&quot;, &quot;over&quot;?: &quot;form&quot; | &quot;sheet&quot; }</code></td>
+<td>a total over the entries; <code>scope</code> MUST be <code>total</code></td>
+<td><code>filled</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A numeric value is written in the plan as a decimal string in its shortest form (<code>&quot;1200&quot;</code>, <code>&quot;0.5&quot;</code>), with no exponent, no thousands separator and a <code>.</code> as separator; a sum is exact (Part 1 §2.2). A slot of type <code>check</code> has a <code>check</code> source and no other, and a slot of type <code>choice</code> has a <code>value</code> source; a validator refuses any other source (rule F4).</p>
+<p>The <code>path</code> of an <code>order</code> source is one of a <strong>closed list</strong>, so that no amount of the order can reach a form (rule F10):</p>
+<ul>
+<li><code>order.id</code>, <code>order.date</code>, <code>order.reference</code>, <code>order.requestedDelivery</code>, <code>order.comment</code>, <code>order.market</code>;</li>
+<li><code>supplier.id</code>, <code>tariff.id</code>, <code>tariff.version</code>;</li>
+<li><code>dealer.id</code>, <code>dealer.name</code>, <code>dealer.account</code>, <code>dealer.contact.name</code>, <code>dealer.contact.email</code>, <code>dealer.contact.phone</code>;</li>
+<li><code>delivery.name</code>, <code>delivery.address.lines</code>, <code>delivery.address.postalCode</code>, <code>delivery.address.city</code>, <code>delivery.address.country</code>, <code>delivery.contact.name</code>, <code>delivery.contact.email</code>, <code>delivery.contact.phone</code>, <code>delivery.instructions</code>;</li>
+<li>an extension member <code>order.x-…</code>, <code>dealer.x-…</code> or <code>delivery.x-…</code> (one name of letters, digits, <code>_</code> and <code>-</code> after the dot), when the order carries it.</li>
+</ul>
+<p>The schema and <code>validate</code> refuse any other path (rule F10). A list of texts (<code>delivery.address.lines</code>) is written joined with <code>, </code>; a member that is an object gives no value.</p>
+<p>Another slot of the same form, a door sheet:</p>
+<!-- check: mapping name="door-sheet" -->
+<pre><code class="language-json">{
+  &quot;form&quot;: &quot;door-sheet&quot;,
+  &quot;slots&quot;: {
+    &quot;ref&quot;: { &quot;scope&quot;: &quot;order&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;order&quot;: &quot;order.reference&quot; } },
+    &quot;mark&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;item&quot;: &quot;mark&quot; } },
+    &quot;qty&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;item&quot;: &quot;quantity&quot; } },
+    &quot;width&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;value&quot;: &quot;width&quot; } },
+    &quot;width_fab&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;number&quot;, &quot;from&quot;: { &quot;expr&quot;: &quot;width - 10&quot; } },
+    &quot;hand&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;from&quot;: { &quot;value&quot;: &quot;hand&quot; } },
+    &quot;has_fanlight&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;check&quot;, &quot;from&quot;: { &quot;check&quot;: &quot;fanlight == 'yes'&quot; } },
+    &quot;lock&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;table&quot;: &quot;lock_code&quot;, &quot;key&quot;: [&quot;lock&quot;], &quot;column&quot;: &quot;code&quot; } },
+    &quot;barrel_ref&quot;: { &quot;scope&quot;: &quot;entry&quot;, &quot;type&quot;: &quot;text&quot;, &quot;from&quot;: { &quot;todo&quot;: &quot;Barrel reference to specify&quot; } }
+  }
+}
+</code></pre>
+<hr>
+<h2 id="5-correspondence-tables">5. Correspondence tables<a class="anchor" href="#5-correspondence-tables" aria-label="#">#</a></h2>
+<h3 id="51-format">5.1 Format<a class="anchor" href="#51-format" aria-label="#">#</a></h3>
+<p>A table of <code>factory/tables/</code> is a <code>rows</code> table of Part 1 §7.2 with three extensions that exist here only. It is declarative: a person or a spreadsheet tool edits it without writing code. It is validated by <code>schemas/0.4/factory-table.schema.json</code>, and it is declared in <code>tables</code> of the manifest.</p>
+<!-- check: table name="glass_code" -->
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;rows&quot;,
+  &quot;id&quot;: &quot;glass_code&quot;,
+  &quot;label&quot;: { &quot;en&quot;: &quot;Glazing codes&quot; },
+  &quot;columns&quot;: [
+    { &quot;id&quot;: &quot;glass&quot;, &quot;type&quot;: &quot;text&quot; },
+    { &quot;id&quot;: &quot;code&quot;, &quot;type&quot;: &quot;text&quot; },
+    { &quot;id&quot;: &quot;label&quot;, &quot;type&quot;: &quot;text&quot; }
+  ],
+  &quot;key&quot;: [&quot;glass&quot;],
+  &quot;rows&quot;: [
+    [&quot;dg_4_16_4&quot;, &quot;D1&quot;, &quot;Double glazing 4/16/4&quot;],
+    [&quot;dg_4_16_4s&quot;, &quot;D2&quot;, &quot;Double glazing 4/16/4, low emissivity&quot;],
+    [&quot;tg_4_12_4_12_4&quot;, &quot;T1&quot;, &quot;Triple glazing&quot;]
+  ]
+}
+</code></pre>
+<ol>
+<li><strong><code>key</code> is a list</strong>, so that the key can be composite: <code>[&quot;lock&quot;, &quot;door_type&quot;]</code>.</li>
+<li><strong>A key cell MAY be <code>&quot;*&quot;</code></strong> (any value). The rows are tried <strong>in order</strong> and the first that fits wins: the special case is written before the general one. A key cell <code>null</code> matches a property with no value.</li>
+<li><strong>A numeric key column MAY carry <code>&quot;lookup&quot;: &quot;ceil&quot; | &quot;floor&quot; | &quot;exact&quot;</code></strong> (default <code>exact</code>) as an axis of a grid does (Part 1 §7.1): a table of ranges is a table like the others.</li>
+</ol>
+<!-- check: table name="composite" -->
+<pre><code class="language-json">{ &quot;type&quot;: &quot;rows&quot;, &quot;id&quot;: &quot;pack_code&quot;,
+  &quot;columns&quot;: [ { &quot;id&quot;: &quot;lock&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;door_type&quot;, &quot;type&quot;: &quot;text&quot; }, { &quot;id&quot;: &quot;code&quot;, &quot;type&quot;: &quot;text&quot; } ],
+  &quot;key&quot;: [&quot;lock&quot;, &quot;door_type&quot;],
+  &quot;rows&quot;: [ [&quot;multi_5&quot;, &quot;*&quot;, &quot;S5&quot;], [&quot;multi_3&quot;, &quot;single&quot;, &quot;S3&quot;], [&quot;multi_3&quot;, &quot;*&quot;, &quot;S3D&quot;] ] }
+</code></pre>
+<!-- check: table name="ranges" -->
+<pre><code class="language-json">{ &quot;type&quot;: &quot;rows&quot;, &quot;id&quot;: &quot;width_class&quot;,
+  &quot;columns&quot;: [ { &quot;id&quot;: &quot;width&quot;, &quot;type&quot;: &quot;number&quot;, &quot;lookup&quot;: &quot;ceil&quot; }, { &quot;id&quot;: &quot;size&quot;, &quot;type&quot;: &quot;text&quot; } ],
+  &quot;key&quot;: [&quot;width&quot;],
+  &quot;rows&quot;: [ [1000, &quot;S&quot;], [1500, &quot;M&quot;], [2500, &quot;L&quot;] ] }
+</code></pre>
+<p><strong>Keys are value ids of the tariff</strong> (<code>white_9016</code>), never labels: a label changes with the language, an id does not (Part 1 §2.1, §2.3).</p>
+<h3 id="52-use-absence-and-completeness">5.2 Use, absence and completeness<a class="anchor" href="#52-use-absence-and-completeness" aria-label="#">#</a></h3>
+<ul>
+<li>A source <code>{ &quot;table&quot;, &quot;key&quot;, &quot;column&quot; }</code> reads the properties named in <code>key</code> <strong>of the unit</strong>, in the order of the key columns of the table, and gives the column <code>column</code> (default <code>code</code>) of the first row that fits.</li>
+<li><strong>No row</strong>: <code>onMiss</code>. <code>todo</code> (default) leaves the slot empty and reported (<code>reason: table-miss</code>, in <code>todo</code> of the plan); <code>empty</code> leaves it empty and not reported; <code>raw</code> writes the id of the value (with a composite key, the ids of the key values joined with <code>/</code>, a <code>null</code> as an empty text), with an origin <code>choice</code> naming the first property of <code>key</code> and its value id; when there is no value to write, that is when the value of that first property is <code>null</code>, the cell is <code>empty</code> with <code>reason: no-value</code>, as for a source <code>value</code> with no value; <code>error</code> is a visible error that makes the check fail (§11.1).</li>
+<li><strong>Static completeness</strong> (rule F6). The tariff is in the package, so a validator can read the possible values of each property a form serves. For each table slot it lists the values with no row (<code>uncovered</code>) and the rows that aim at a value that no longer exists (<code>stale</code>). A <code>stale</code> row is a <strong>violation</strong>: a value renamed in the tariff breaks the table. <code>uncovered</code> values are only reported: at use the cell will be <code>todo</code>, and the authors see them.</li>
+</ul>
+<h3 id="53-what-a-script-keeps">5.3 What a script keeps<a class="anchor" href="#53-what-a-script-keeps" aria-label="#">#</a></h3>
+<p>A table does not cover: (1) a value that depends on <strong>several properties in a non-tabular way</strong> (a code that changes when an area exceeds a threshold and an option is present); (2) a value that depends on <strong>other units</strong> (the total number of leaves of an order carried on a sheet); (3) a <strong>routing</strong> that <code>serves</code> and <code>when</code> cannot say; (4) the <strong>splitting</strong> of one unit into several entries (a two-leaf door on two lines), which is not offered (§13). The rule of design: what a table or an expression can say MUST be said that way; a script is not a way around a table. A validator cannot impose it, but the effect of a script is always visible in the plan (§6.3, §6.2).</p>
+<hr>
+<h2 id="6-the-plan">6. The plan<a class="anchor" href="#6-the-plan" aria-label="#">#</a></h2>
+<h3 id="61-role">6.1 Role<a class="anchor" href="#61-role" aria-label="#">#</a></h3>
+<p>The <strong>plan</strong> is a JSON document that says, without drawing anything, which forms are kept for which units, how many pages, which lines, the value of each slot and <strong>where each value comes from</strong>. It is the contract between the planner and any renderer. It depends on no PDF library and no layout; a template reads it, and nothing else.</p>
+<p>The plan is a pure function of three inputs: <strong><code>plan = f(order, package, request)</code></strong>. The plan copies the request, so that replaying it needs exactly these three inputs. It is validated by <code>schemas/0.4/factory-plan.schema.json</code>. A plan is for <strong>one order</strong>; a link between orders is outside the format.</p>
+<h3 id="62-shape">6.2 Shape<a class="anchor" href="#62-shape" aria-label="#">#</a></h3>
+<pre><code>plan
+  factory            &quot;0.4&quot;
+  order              { id, sha256 }              sha256 of the order in canonical form (§6.6)
+  package            { tariff { id, version, sha256? }, factory { id, version } }
+  request            { locale, generatedOn?, documents }
+  forms[]            the forms kept, in the order of the manifest (an annex after its form)
+    form             the id of the form
+    layout           &quot;table&quot; | &quot;sheet&quot;
+    paper            a paper token (Part 3 §8.1)
+    units[]          the paths of the units served
+    selected         { serves?, when?, follows? }: why this form
+    slots            { &lt;slot&gt;: { type, scope, label? } }: the catalogue of the slots (copy of mapping.json)
+    common           { &lt;slot&gt;: CELL }            the slots of scope &quot;order&quot; (the same on every page)
+    sheets[]
+      n, of          the rank of the page IN THIS FORM and the number of pages of this form
+      entries[]      { units[], cells { &lt;slot&gt;: CELL } }
+      blank          the number of blank lines to add (table, last page)
+      totals         { &lt;slot&gt;: CELL }            the slots of scope &quot;total&quot;
+  documents[]        { id, forms[] }             how the forms are grouped in files
+  unserved[]         { unit, product, reason }   reason: no-form | not-selected
+  todo[]             { form, unit?, slot, hint?, reason }   the flat list of the cells to complete
+  scripts[]          { script, ops, rejected[], log[], failed? }
+  summary            { forms, sheets, entries, cells, todo, unserved }
+</code></pre>
+<p><code>unserved</code> gives <code>no-form</code> when no form serves the product, and <code>not-selected</code> when a form serves it and its <code>when</code> is false. <code>summary.cells</code> counts the cells of <code>common</code>, of <code>entries</code> and of <code>totals</code>. <code>scripts</code> is <code>[]</code> when the module has none; <code>ops</code> is the number of operations the script returned and <code>failed</code> is present when the script failed (§7.4).</p>
+<p><strong>What fills each member.</strong> Two planners agree only if they fill these members the same way, since all but those of §6.6 are compared.</p>
+<ul>
+<li><code>order.id</code> is <code>order.id</code> of the order document. <code>package.tariff.id</code> and <code>version</code> are those of the tariff; <code>package.tariff.sha256</code> is the SHA-256, in lower-case hexadecimal, of the bytes of the <code>manifest.json</code> of the package (the hash of Part 2 §2, not that of <code>target.sha256</code>, §3.1). A planner that reads a package from its files MUST write it. <code>package.factory.id</code> and <code>version</code> are those of <code>factory/manifest.json</code>.</li>
+<li><code>request</code> holds <code>locale</code> (by default <code>defaultLocale</code> of the module) and <code>documents</code> (by default <code>output.documents</code>, else <code>one</code>), and <code>generatedOn</code> only when it was given.</li>
+<li><strong>Order of the units</strong>, used everywhere below: by <code>line</code> of the order; each item is followed by its instances, depth first, in the order of <code>result.components[]</code> and of their <code>instances[]</code>.</li>
+<li><code>forms[]</code> holds the forms that have at least one unit. Each form that is not an annex comes in the order of the manifest, followed at once by its annexes, in the order of the manifest, each followed by its own. An annex whose followed form is not in the plan is not in the plan. <code>units[]</code> is in the order of the units, without repetition.</li>
+<li><code>slots</code> lists every slot of the mapping, <code>unused</code> ones included. <code>common</code> has a cell for every slot of scope <code>order</code>, and every entry a cell for every slot of scope <code>entry</code>. <code>totals</code> has the cells of the totals that the page carries (§6.4); the member is absent when there is none. <code>blank</code> is always present, 0 for a <code>sheet</code>.</li>
+<li><code>documents[]</code>: with <code>documents: one</code>, a single document whose <code>id</code> is <code>all</code> and whose <code>forms</code> are the ids of <code>forms[]</code>, in the same order (no document when there is no form); with <code>per-form</code>, one document for each entry of <code>forms[]</code>, in the same order, whose <code>id</code> is the id of the form.</li>
+<li><code>unserved[]</code> is in the order of the units. The <code>reason</code> is <code>not-selected</code> when a form that is not an annex serves the unit (<code>serves</code> and <code>level</code>) and its <code>when</code> is false for it, <code>no-form</code> in every other case.</li>
+<li><code>todo[]</code> has one entry for each cell whose <code>state</code> is <code>todo</code>: form by form in the order of <code>forms[]</code>; in a form, first the cells of <code>common</code>, then page by page and entry by entry; among the cells of <code>common</code> or of one entry, in the order of the slots in <code>mapping.json</code>. A cell of <code>common</code> is listed once and has no <code>unit</code>; the <code>unit</code> of a cell of an entry is the first of its <code>units</code>. <code>form</code>, <code>slot</code> and <code>reason</code> are those of the cell.</li>
+<li><code>scripts[]</code> has one entry for each script that the planner ran or could not run: the dispatcher first, then the form scripts of the forms that have units, in the order of <code>forms</code> in the manifest (not that of the plan). <code>ops</code> is 0 when the script failed. <code>rejected[]</code> is in the order of the operations, <code>op</code> being the rank of the operation from 0, as in an origin <code>script</code>. When several reasons apply to an operation, the first of these is given: a name that is not an operation (<code>wrong-type</code>), <code>no-right</code>, <code>outside-form</code>, a badly formed operation (<code>wrong-type</code>), <code>unknown-target</code>, a value of the wrong type (<code>wrong-type</code>).</li>
+<li><code>summary</code>: <code>forms</code>, <code>sheets</code> (the pages of all forms) and <code>entries</code> count those of <code>forms[]</code>; <code>todo</code> and <code>unserved</code> are the lengths of the two lists.</li>
+</ul>
+<h3 id="63-cells-and-origins">6.3 Cells and origins<a class="anchor" href="#63-cells-and-origins" aria-label="#">#</a></h3>
+<p>A <strong>cell</strong> is:</p>
+<pre><code>CELL = { &quot;state&quot;: &quot;filled&quot; | &quot;empty&quot; | &quot;todo&quot;,
+         &quot;value&quot;: text | boolean | null,
+         &quot;origin&quot;: ORIGIN,
+         &quot;reason&quot;: &quot;no-value&quot; | &quot;table-miss&quot; | &quot;source-todo&quot; | &quot;script-flag&quot; | &quot;expr-null&quot;,   // empty or todo only
+         &quot;hint&quot;: text,                                                                       // todo only
+         &quot;error&quot;: &quot;table-miss&quot; | &quot;expr-error&quot; }                                              // a visible error only
+</code></pre>
+<ul>
+<li><code>filled</code>: the source gives the value. A cell of a <code>check</code> slot has <code>true</code> or <code>false</code>; every other value is text (a number is a decimal string).</li>
+<li><code>empty</code>: the source has no value and that is normal (an option that was not chosen): the field stays empty and is <strong>not reported</strong>.</li>
+<li><code>todo</code>: a person must complete it: the field stays empty and is <strong>reported</strong> in <code>todo[]</code>, in the PDF (highlight) and in the report.</li>
+</ul>
+<p>The <strong>origins</strong> are a closed list. <code>origin.kind</code> is one of:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Members</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order</code></td>
+<td><code>path</code> in the order (<code>dealer.name</code>)</td>
+<td>a header</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td><code>field</code> (<code>mark</code>, <code>quantity</code>, <code>line</code>, <code>product</code>, <code>orderCode</code>), <code>units</code>, <code>merge</code>?</td>
+<td>a mark, a quantity</td>
+</tr>
+<tr>
+<td><code>choice</code></td>
+<td><code>unit</code>, <code>property</code>, <code>valueId</code> (the value chosen, as in <code>result.properties</code>), <code>test</code>? (the expression of a <code>check</code>)</td>
+<td>a value copied, a box ticked</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>table</code>, <code>key</code> (an object of the keys), <code>column</code>, <code>unit</code>, <code>row</code>?</td>
+<td>a code taken from a table</td>
+</tr>
+<tr>
+<td><code>calc</code></td>
+<td><code>expr</code>, <code>inputs</code> (the values read), <code>unit</code></td>
+<td>a calculation</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td><code>aggregate</code> (<code>sum</code>, <code>count</code>), <code>slot</code>, <code>over</code></td>
+<td>a total</td>
+</tr>
+<tr>
+<td><code>const</code></td>
+<td>none</td>
+<td>a fixed text of the form</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td><code>script</code> (the id), <code>op</code> (the rank of the operation), <code>why</code></td>
+<td>set by a script</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>none</td>
+<td><code>empty</code> and <code>todo</code> with no source</td>
+</tr>
+</tbody>
+</table></div>
+<p>A box is a cell of a slot of type <code>check</code> whose <code>value</code> is <code>true</code> or <code>false</code>: <code>true</code> only when the expression of its <code>check</code> source gives <code>true</code>. Its origin is <code>choice</code> or <code>calc</code>, by this rule. Take the names that the expression reads and keep those that are <strong>properties of the unit itself</strong> (an id of <code>result.properties</code> of the unit; <code>quantity</code>, <code>market</code>, <code>item.…</code>, <code>parent.…</code> and the names of components are not). If exactly <strong>one</strong> property is kept, however many times it is read, and its value is not <code>null</code>, the origin is <code>choice</code>: <code>unit</code>, <code>property</code>, <code>valueId</code> (its value) and <code>test</code> (the expression). Otherwise (no property, several, or a value <code>null</code>) the origin is <code>calc</code>: <code>expr</code>, <code>inputs</code>, <code>unit</code>. An <code>expr</code> source always gives <code>calc</code>.</p>
+<p>The <code>reason</code> and <code>origin</code> of a cell that is not <code>filled</code> are: a <code>when</code> that is not true, <code>no-value</code> with <code>none</code> (a <code>when</code> that cannot be evaluated: <code>expr-null</code> with <code>none</code> and <code>error: expr-error</code>); a source <code>order</code>, <code>item</code> or <code>value</code> with no value, <code>no-value</code> with <code>none</code>; an expression that gives <code>null</code> or cannot be evaluated, <code>expr-null</code> with <code>calc</code> (and <code>error: expr-error</code> in the second case); a table with no row, or with a row whose column is empty, <code>table-miss</code> with <code>table</code>; a <code>todo</code> source, <code>source-todo</code> with <code>none</code>; a script <code>todo</code> operation, <code>script-flag</code> with <code>script</code>. A group of choices is a cell of a slot of type <code>choice</code> whose <code>value</code> is the value kept: the template draws N boxes and ticks the one that is equal (<code>pick</code>, §8.4).</p>
+<p><strong>Values and members.</strong> <code>value</code> and every member of <code>origin</code> are compared, so they are written this way:</p>
+<ul>
+<li>a text by language (<code>const</code>, <code>todo</code>, the label of <code>as: label</code>) is resolved as a label of Part 1 §2.3 in <code>request.locale</code>, the <code>defaultLocale</code> of the module standing for the default language of a text of the module;</li>
+<li><code>sum</code> adds the <code>filled</code> cells of the slot that are numbers, and <code>count</code> counts the <code>filled</code> cells, a box only when <code>true</code>; a total takes no <code>when</code>;</li>
+<li>in a merged entry, when a <code>join</code> or a <code>sum</code> has no <code>filled</code> cell, or a <code>sum</code> meets a value that is not a number, the cell is that of the first unit, without <code>merge</code>;</li>
+<li>in an origin <code>table</code>, <code>key</code> gives each name of the key with the value of the property as in <code>result.properties</code> (a number stays a number), <code>null</code> when there is none;</li>
+<li><code>expr</code> of an origin <code>calc</code> and <code>test</code> of an origin <code>choice</code> are the expression as the mapping writes it; <code>valueId</code> is the value as text (a number as a decimal string).</li>
+</ul>
+<h3 id="64-pagination-and-order">6.4 Pagination and order<a class="anchor" href="#64-pagination-and-order" aria-label="#">#</a></h3>
+<ul>
+<li><code>table</code>: the entries are ordered as §3.4 says and cut by <code>perPage</code>. The page <code>n</code> of <code>of</code> starts at 1 <strong>for each form</strong> (it is the page number of the form, not of the whole PDF). The header cells (<code>common</code>) are repeated on every page. The totals are those of the last page (<code>over: form</code>), or of each page (<code>over: sheet</code>).</li>
+<li><code>sheet</code>: one sheet, that is one page, for each entry; <code>of</code> is the number of sheets of the form. A sheet is one page of the PDF: a sheet that does not fit its paper is a visible error of the check (§11.1).</li>
+<li><code>blank</code>: on the last page of a <code>table</code> with <code>blank: fill</code>, <code>perPage</code> minus the number of entries of the page lines; on the other pages 0. The blank lines are <strong>not written one by one</strong> in the plan, only their number: the renderer makes blank, editable fields.</li>
+<li>With 13 distinct entries and <code>perPage: 12</code> the plan holds two <code>sheets</code>: the second has the 13th entry and <code>blank: 11</code>. Several forms are merged into one PDF, and the PDF fields of every page stay unique (§10.2).</li>
+</ul>
+<h3 id="65-request">6.5 Request<a class="anchor" href="#65-request" aria-label="#">#</a></h3>
+<p><code>locale</code> (the language of the forms, among <code>locales</code>), <code>generatedOn</code> (an ISO date, optional: the only way to get a date into a form, otherwise <code>order.date</code>), <code>documents</code> (<code>one</code> or <code>per-form</code>, by default that of <code>output</code>). <code>options</code> is reserved. These values go into the plan and into its hash; a planner never adds the time by itself.</p>
+<h3 id="66-canonical-form-and-hash">6.6 Canonical form and hash<a class="anchor" href="#66-canonical-form-and-hash" aria-label="#">#</a></h3>
+<p>A plan is written in canonical JSON (RFC 8785). Its <code>sha256</code> is the SHA-256, in lower-case hexadecimal, of its canonical form as UTF-8; the plan does not carry its own hash, the report does (§11.2). The <code>sha256</code> of the order is that of the canonical form of the order document in the same way.</p>
+<p><strong>Comparable form.</strong> The hash identifies a file: it proves that two files are the same, not that two programs agree. Two plans are <strong>equivalent</strong> when their comparable forms have the same canonical JSON. The <strong>comparable form</strong> of a plan is the plan without these members, which are texts for a person or details of diagnosis, and only these, at these places:</p>
+<ul>
+<li><code>selected</code> of each entry of <code>forms[]</code>;</li>
+<li><code>label</code> of each slot of <code>forms[].slots</code>;</li>
+<li><code>hint</code> of every cell (<code>common</code>, <code>sheets[].entries[].cells</code>, <code>sheets[].totals</code>) and of every entry of <code>todo[]</code>;</li>
+<li><code>inputs</code> and <code>row</code> of the <code>origin</code> of every cell;</li>
+<li><code>log</code> of each entry of <code>scripts[]</code>.</li>
+</ul>
+<p>Everything else is compared, among it, for every cell, <code>state</code>, <code>value</code>, <code>reason</code>, <code>error</code> and <code>origin</code>. A member of the same name elsewhere (a property <code>hint</code> in the <code>key</code> of a table origin) is compared.</p>
+<p>The same program gives, for the same inputs, the same plan byte for byte. Two conforming planners give equivalent plans.</p>
+<h3 id="67-an-example">6.7 An example<a class="anchor" href="#67-an-example" aria-label="#">#</a></h3>
+<p>The order has four items: three windows (lines 1 to 3, product <code>win_pvc_reno_2v</code>, 1200 × 1400, white; the first two have the glass <code>dg_4_16_4</code>, the third <code>dg_acoustic_44_2</code>, which the table <code>glass_code</code> does not know) and an entrance door (line 4, <code>door_entry_alu</code>, 900 × 2150, left hand, multi-point lock, fanlight). Units 1 and 2 are identical on every identity slot: they are <strong>merged</strong> into one entry of quantity 2, with the marks joined. Unit 3 has a glass that is not in the table: its cell is <code>todo</code>. The door is served by <code>door-sheet</code>, and, since <code>fanlight != 'none'</code>, by its annex.</p>
+<!-- check: plan -->
+<pre><code class="language-json">{
+  &quot;factory&quot;: &quot;0.4&quot;,
+  &quot;order&quot;: { &quot;id&quot;: &quot;D-2026-00417&quot;, &quot;sha256&quot;: &quot;0b03499fc87c53619f779db2ae7738325490b8decf7e2ce716b7d062dc41a218&quot; },
+  &quot;package&quot;: {
+    &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_windows&quot;, &quot;version&quot;: &quot;2026.1&quot;, &quot;sha256&quot;: &quot;3ccdda7a1b2e49ac89fa9d73c2b12a0e1de2444f9089c74a7491dd7613ea0aea&quot; },
+    &quot;factory&quot;: { &quot;id&quot;: &quot;demo-windows-factory&quot;, &quot;version&quot;: &quot;1.0.0&quot; }
+  },
+  &quot;request&quot;: { &quot;locale&quot;: &quot;en&quot;, &quot;generatedOn&quot;: &quot;2026-12-18&quot;, &quot;documents&quot;: &quot;one&quot; },
+  &quot;forms&quot;: [
+    { &quot;form&quot;: &quot;window-reno&quot;, &quot;layout&quot;: &quot;table&quot;, &quot;paper&quot;: &quot;A4-landscape&quot;,
+      &quot;units&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;],
+      &quot;selected&quot;: { &quot;serves&quot;: &quot;product win_pvc_reno_2v&quot; },
+      &quot;slots&quot;: {
+        &quot;customer&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;order&quot; }, &quot;ref&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;order&quot; },
+        &quot;mark&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;qty&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;width&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;height&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;colour&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;glass&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;ral&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;qty_total&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;total&quot; }
+      },
+      &quot;common&quot;: {
+        &quot;customer&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Northern Shutters&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;order&quot;, &quot;path&quot;: &quot;dealer.name&quot; } },
+        &quot;ref&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Smith site&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;order&quot;, &quot;path&quot;: &quot;order.reference&quot; } }
+      },
+      &quot;sheets&quot;: [
+        { &quot;n&quot;: 1, &quot;of&quot;: 1, &quot;blank&quot;: 10,
+          &quot;entries&quot;: [
+            { &quot;units&quot;: [&quot;1&quot;, &quot;2&quot;],
+              &quot;cells&quot;: {
+                &quot;mark&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Living room, Bedroom 1&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;item&quot;, &quot;field&quot;: &quot;mark&quot;, &quot;units&quot;: [&quot;1&quot;, &quot;2&quot;], &quot;merge&quot;: &quot;join&quot; } },
+                &quot;qty&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;2&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;item&quot;, &quot;field&quot;: &quot;quantity&quot;, &quot;units&quot;: [&quot;1&quot;, &quot;2&quot;], &quot;merge&quot;: &quot;sum&quot; } },
+                &quot;width&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;1200&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;1&quot;, &quot;property&quot;: &quot;width&quot;, &quot;valueId&quot;: &quot;1200&quot; } },
+                &quot;height&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;1400&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;1&quot;, &quot;property&quot;: &quot;height&quot;, &quot;valueId&quot;: &quot;1400&quot; } },
+                &quot;colour&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;B&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;table&quot;, &quot;table&quot;: &quot;colour_code&quot;, &quot;key&quot;: { &quot;colour&quot;: &quot;white_9016&quot; }, &quot;column&quot;: &quot;code&quot;, &quot;unit&quot;: &quot;1&quot; } },
+                &quot;glass&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;D1&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;table&quot;, &quot;table&quot;: &quot;glass_code&quot;, &quot;key&quot;: { &quot;glass&quot;: &quot;dg_4_16_4&quot; }, &quot;column&quot;: &quot;code&quot;, &quot;unit&quot;: &quot;1&quot; } },
+                &quot;ral&quot;: { &quot;state&quot;: &quot;empty&quot;, &quot;value&quot;: null, &quot;reason&quot;: &quot;no-value&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;none&quot; } }
+              } },
+            { &quot;units&quot;: [&quot;3&quot;],
+              &quot;cells&quot;: {
+                &quot;mark&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Office&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;item&quot;, &quot;field&quot;: &quot;mark&quot;, &quot;units&quot;: [&quot;3&quot;] } },
+                &quot;qty&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;1&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;item&quot;, &quot;field&quot;: &quot;quantity&quot;, &quot;units&quot;: [&quot;3&quot;] } },
+                &quot;width&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;1200&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;3&quot;, &quot;property&quot;: &quot;width&quot;, &quot;valueId&quot;: &quot;1200&quot; } },
+                &quot;height&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;1400&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;3&quot;, &quot;property&quot;: &quot;height&quot;, &quot;valueId&quot;: &quot;1400&quot; } },
+                &quot;colour&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;B&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;table&quot;, &quot;table&quot;: &quot;colour_code&quot;, &quot;key&quot;: { &quot;colour&quot;: &quot;white_9016&quot; }, &quot;column&quot;: &quot;code&quot;, &quot;unit&quot;: &quot;3&quot; } },
+                &quot;glass&quot;: { &quot;state&quot;: &quot;todo&quot;, &quot;value&quot;: null, &quot;reason&quot;: &quot;table-miss&quot;, &quot;hint&quot;: &quot;glass dg_acoustic_44_2 is not in the table glass_code&quot;,
+                           &quot;origin&quot;: { &quot;kind&quot;: &quot;table&quot;, &quot;table&quot;: &quot;glass_code&quot;, &quot;key&quot;: { &quot;glass&quot;: &quot;dg_acoustic_44_2&quot; }, &quot;column&quot;: &quot;code&quot;, &quot;unit&quot;: &quot;3&quot; } },
+                &quot;ral&quot;: { &quot;state&quot;: &quot;empty&quot;, &quot;value&quot;: null, &quot;reason&quot;: &quot;no-value&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;none&quot; } }
+              } }
+          ],
+          &quot;totals&quot;: { &quot;qty_total&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;3&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;total&quot;, &quot;aggregate&quot;: &quot;sum&quot;, &quot;slot&quot;: &quot;qty&quot;, &quot;over&quot;: &quot;form&quot; } } } }
+      ] },
+    { &quot;form&quot;: &quot;door-sheet&quot;, &quot;layout&quot;: &quot;sheet&quot;, &quot;paper&quot;: &quot;A4-portrait&quot;,
+      &quot;units&quot;: [&quot;4&quot;],
+      &quot;selected&quot;: { &quot;serves&quot;: &quot;range doors&quot; },
+      &quot;slots&quot;: {
+        &quot;ref&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;order&quot; },
+        &quot;mark&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;qty&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;width&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;width_fab&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;hand&quot;: { &quot;type&quot;: &quot;choice&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;has_fanlight&quot;: { &quot;type&quot;: &quot;check&quot;, &quot;scope&quot;: &quot;entry&quot; },
+        &quot;lock&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; }, &quot;barrel_ref&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;entry&quot; }
+      },
+      &quot;common&quot;: {
+        &quot;ref&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Smith site&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;order&quot;, &quot;path&quot;: &quot;order.reference&quot; } }
+      },
+      &quot;sheets&quot;: [
+        { &quot;n&quot;: 1, &quot;of&quot;: 1, &quot;blank&quot;: 0,
+          &quot;entries&quot;: [
+            { &quot;units&quot;: [&quot;4&quot;],
+              &quot;cells&quot;: {
+                &quot;mark&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Entrance&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;item&quot;, &quot;field&quot;: &quot;mark&quot;, &quot;units&quot;: [&quot;4&quot;] } },
+                &quot;qty&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;1&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;item&quot;, &quot;field&quot;: &quot;quantity&quot;, &quot;units&quot;: [&quot;4&quot;] } },
+                &quot;width&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;900&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;property&quot;: &quot;width&quot;, &quot;valueId&quot;: &quot;900&quot; } },
+                &quot;width_fab&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;890&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;calc&quot;, &quot;expr&quot;: &quot;width - 10&quot;, &quot;inputs&quot;: { &quot;width&quot;: 900 }, &quot;unit&quot;: &quot;4&quot; } },
+                &quot;hand&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;left&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;property&quot;: &quot;hand&quot;, &quot;valueId&quot;: &quot;left&quot; } },
+                &quot;has_fanlight&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: true, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;property&quot;: &quot;fanlight&quot;, &quot;valueId&quot;: &quot;yes&quot;, &quot;test&quot;: &quot;fanlight == 'yes'&quot; } },
+                &quot;lock&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;S5&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;table&quot;, &quot;table&quot;: &quot;lock_code&quot;, &quot;key&quot;: { &quot;lock&quot;: &quot;multi_5&quot; }, &quot;column&quot;: &quot;code&quot;, &quot;unit&quot;: &quot;4&quot; } },
+                &quot;barrel_ref&quot;: { &quot;state&quot;: &quot;todo&quot;, &quot;value&quot;: null, &quot;reason&quot;: &quot;source-todo&quot;, &quot;hint&quot;: &quot;Barrel reference to specify&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;none&quot; } }
+              } }
+          ] }
+      ] },
+    { &quot;form&quot;: &quot;door-fanlight&quot;, &quot;layout&quot;: &quot;sheet&quot;, &quot;paper&quot;: &quot;A4-portrait&quot;,
+      &quot;units&quot;: [&quot;4&quot;],
+      &quot;selected&quot;: { &quot;follows&quot;: &quot;door-sheet&quot;, &quot;when&quot;: &quot;fanlight != 'none'&quot; },
+      &quot;slots&quot;: {
+        &quot;ref&quot;: { &quot;type&quot;: &quot;text&quot;, &quot;scope&quot;: &quot;order&quot; },
+        &quot;fl_height&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;scope&quot;: &quot;entry&quot; }
+      },
+      &quot;common&quot;: {
+        &quot;ref&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;Smith site&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;order&quot;, &quot;path&quot;: &quot;order.reference&quot; } }
+      },
+      &quot;sheets&quot;: [
+        { &quot;n&quot;: 1, &quot;of&quot;: 1, &quot;blank&quot;: 0,
+          &quot;entries&quot;: [
+            { &quot;units&quot;: [&quot;4&quot;],
+              &quot;cells&quot;: {
+                &quot;fl_height&quot;: { &quot;state&quot;: &quot;filled&quot;, &quot;value&quot;: &quot;400&quot;, &quot;origin&quot;: { &quot;kind&quot;: &quot;choice&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;property&quot;: &quot;fanlight_height&quot;, &quot;valueId&quot;: &quot;400&quot; } }
+              } }
+          ] }
+      ] }
+  ],
+  &quot;documents&quot;: [ { &quot;id&quot;: &quot;all&quot;, &quot;forms&quot;: [&quot;window-reno&quot;, &quot;door-sheet&quot;, &quot;door-fanlight&quot;] } ],
+  &quot;unserved&quot;: [],
+  &quot;todo&quot;: [
+    { &quot;form&quot;: &quot;window-reno&quot;, &quot;unit&quot;: &quot;3&quot;, &quot;slot&quot;: &quot;glass&quot;, &quot;reason&quot;: &quot;table-miss&quot;, &quot;hint&quot;: &quot;glass dg_acoustic_44_2 is not in the table glass_code&quot; },
+    { &quot;form&quot;: &quot;door-sheet&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;slot&quot;: &quot;barrel_ref&quot;, &quot;reason&quot;: &quot;source-todo&quot;, &quot;hint&quot;: &quot;Barrel reference to specify&quot; }
+  ],
+  &quot;scripts&quot;: [],
+  &quot;summary&quot;: { &quot;forms&quot;: 3, &quot;sheets&quot;: 3, &quot;entries&quot;: 4, &quot;cells&quot;: 28, &quot;todo&quot;: 2, &quot;unserved&quot;: 0 }
+}
+</code></pre>
+<p>The renderer draws <code>hand</code> as two radio boxes of which <code>left</code> is ticked (<code>pick</code>), <code>has_fanlight</code> as a ticked box (<code>tick</code>), and <code>barrel_ref</code> as an empty, highlighted, editable field.</p>
+<hr>
+<h2 id="7-the-dispatcher-and-the-scripts">7. The dispatcher and the scripts<a class="anchor" href="#7-the-dispatcher-and-the-scripts" aria-label="#">#</a></h2>
+<h3 id="71-roles-and-declaration">7.1 Roles and declaration<a class="anchor" href="#71-roles-and-declaration" aria-label="#">#</a></h3>
+<p><code>scripts</code> of the manifest declares each script: <code>id</code>, <code>role</code>, <code>path</code> (a file of <code>factory/scripts/</code>), <code>rights</code> (§3.6) and, for a form script, <code>form</code>. There are two roles: <code>dispatcher</code> (at most one in the module) and <code>form</code> (at most one for each form). The role <code>item</code> is reserved (§13). The dispatcher decides <strong>which forms</strong> serve which units, beyond the declarations of the manifest; a form script sets values and signals <strong>in its form only</strong>.</p>
+<!-- check: scripts -->
+<pre><code class="language-json">[
+  { &quot;id&quot;: &quot;dispatcher&quot;, &quot;role&quot;: &quot;dispatcher&quot;, &quot;path&quot;: &quot;scripts/dispatch.js&quot;, &quot;rights&quot;: [&quot;order.read&quot;, &quot;tariff.read&quot;, &quot;plan.route&quot;] },
+  { &quot;id&quot;: &quot;door_fill&quot;, &quot;role&quot;: &quot;form&quot;, &quot;form&quot;: &quot;door-sheet&quot;, &quot;path&quot;: &quot;scripts/door.js&quot;, &quot;rights&quot;: [&quot;order.read&quot;, &quot;plan.fill&quot;] }
+]
+</code></pre>
+<p>A script is an ECMAScript 2022 module with <strong>one default export</strong>: <code>export default function (input, api) { … return { ops, log? } }</code>. It has no <code>import</code>: a library is incorporated in the file (<code>libs</code>, §7.6). It is synchronous. What a table or an expression can say MUST NOT be said by a script (§5.3).</p>
+<h3 id="72-input">7.2 Input<a class="anchor" href="#72-input" aria-label="#">#</a></h3>
+<p>Everything is passed <strong>deeply frozen</strong> (writing is an error):</p>
+<pre><code>input = {
+  factory:  &quot;0.4&quot;,
+  role:     &quot;dispatcher&quot; | &quot;form&quot;,
+  form?:    the id of the form                   (role form)
+  request:  { locale, generatedOn?, documents },
+  order:    the order without amounts (below)    (read only; needs order.read)
+  units:    [ { path, product, range, line, mark, quantity, parent?: path,
+                values:  { &lt;property&gt;: value | null },     // result.properties[].value, null if not visible
+                visible: { &lt;property&gt;: boolean } } ],
+  tariff:   the object `tariff` of Part 3 §5.5: id, version, label, ranges, products, without prices   (needs tariff.read)
+  plan:     the plan as it stands (forms, entries, cells), read only
+}
+api = {
+  table(id, keyObject, column?) -&gt; value | null      // the rule of §5.2, without onMiss
+  expr(text, unitPath)          -&gt; value | null      // an expression of Part 1 §8 in the scope of the unit (§3.3)
+  label(productId | &quot;prop.valueId&quot;, locale?) -&gt; text | null
+}
+</code></pre>
+<p>The <strong>order without amounts</strong> is the order document (Part 2 §2) without these members: <code>basket</code>, <code>purchaseTotal</code> and <code>agreements</code> at its root; and <code>lines</code>, <code>unitTotal</code>, <code>total</code>, <code>eco</code> and <code>steps</code> in the <code>result</code> of every item and, recursively, of every instance of every component. Every other member is given as it is. A script therefore gets no price, and it is not a means to compute one (rule F10).</p>
+<h3 id="73-output-operations-not-a-plan">7.3 Output: operations, not a plan<a class="anchor" href="#73-output-operations-not-a-plan" aria-label="#">#</a></h3>
+<pre><code>output = { ops: [ OP … ], log?: [ text … ] }      log: at most 100 lines of 1 000 characters, put in the report
+OP = { op: &quot;add-form&quot;,  form, units: [paths], why }       // right plan.route
+   | { op: &quot;drop-form&quot;, form, units?: [paths], why }      // right plan.route
+   | { op: &quot;set&quot;,  form, unit, slot, value, why }         // right plan.fill: state filled, origin { kind: &quot;script&quot;, script, op, why }
+   | { op: &quot;todo&quot;, form, unit?, slot, hint, why }         // right plan.fill
+</code></pre>
+<p>The operations are applied <strong>in order</strong>. An operation outside the rights of the script, outside its form (a form script touches only its own form), aimed at a slot, a form or a unit that does not exist, or carrying a value of the wrong type, is <strong>rejected</strong>: it does not change the plan, it is listed in <code>rejected</code> of <code>plan.scripts[]</code> with its reason (<code>no-right</code>, <code>outside-form</code>, <code>unknown-target</code>, <code>wrong-type</code>) and it makes the check fail (rule F8). The <code>hint</code> of a <code>todo</code> operation and the <code>why</code> of every operation are texts of 1 to 200 characters (the schema checks it). A script cannot delete a slot, change the line rule, or write HTML or a file path: its only hold on the document is the plan.</p>
+<!-- check: script-output name="dispatch" -->
+<pre><code class="language-json">{ &quot;ops&quot;: [ { &quot;op&quot;: &quot;add-form&quot;, &quot;form&quot;: &quot;shutter-box&quot;, &quot;units&quot;: [&quot;2&quot;], &quot;why&quot;: &quot;box is not integrated&quot; } ],
+  &quot;log&quot;: [&quot;unit 2: box is not integrated&quot;] }
+</code></pre>
+<!-- check: script-output name="fill" -->
+<pre><code class="language-json">{ &quot;ops&quot;: [
+    { &quot;op&quot;: &quot;set&quot;, &quot;form&quot;: &quot;door-sheet&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;slot&quot;: &quot;barrel_ref&quot;, &quot;value&quot;: &quot;CYL-30/35&quot;, &quot;why&quot;: &quot;barrel length from the door thickness&quot; },
+    { &quot;op&quot;: &quot;todo&quot;, &quot;form&quot;: &quot;door-sheet&quot;, &quot;unit&quot;: &quot;4&quot;, &quot;slot&quot;: &quot;lock&quot;, &quot;hint&quot;: &quot;Lock to confirm with the customer&quot;, &quot;why&quot;: &quot;lock not in the order&quot; }
+  ] }
+</code></pre>
+<p>A dispatcher (fictitious):</p>
+<pre><code class="language-js">// scripts/dispatch.js: adds the form &quot;shutter-box&quot; to every shutter whose box is not integrated
+export default function dispatch(input) {
+  const ops = [];
+  for (const u of input.units) {
+    if (u.product === &quot;shutter_roller&quot; &amp;&amp; u.values.box !== &quot;integrated&quot;) {
+      ops.push({ op: &quot;add-form&quot;, form: &quot;shutter-box&quot;, units: [u.path], why: &quot;box is not integrated&quot; });
+    }
+  }
+  return { ops };
+}
+</code></pre>
+<h3 id="74-the-sandbox-and-failure">7.4 The sandbox, and failure<a class="anchor" href="#74-the-sandbox-and-failure" aria-label="#">#</a></h3>
+<p>A script runs in a realm that gives it only its arguments and the following.</p>
+<ul>
+<li><strong>Present</strong>: the standard language (<code>Object</code>, <code>Array</code>, <code>Map</code>, <code>Set</code>, <code>JSON</code>, <code>Math</code> <strong>without <code>random</code></strong>, <code>String</code>, <code>Number</code>, <code>BigInt</code>, <code>RegExp</code>).</li>
+<li><strong>Absent, or raising an error</strong>: <code>Date</code> (including <code>new Date()</code> with no argument), <code>Math.random</code>, <code>performance</code>, <code>crypto</code>, <code>Intl</code>, <code>toLocaleString</code>, <code>localeCompare</code> (their result depends on the host), <code>eval</code>, <code>Function</code>, <code>import()</code>, <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, <code>importScripts</code>, <code>setTimeout</code>, <code>setInterval</code>, <code>queueMicrotask</code>, <code>process</code>, <code>require</code>, and any access to the DOM, to the file system or to the environment variables.</li>
+<li><strong>Limits</strong> (recommended; a renderer MAY raise them): 5 s of time, 64 MiB of memory, 10 000 operations, 1 MiB of output, the depth of the stack of the engine.</li>
+<li><strong>Determinism</strong>: the same <code>input</code> and <code>api</code> give the same <code>output</code> on every renderer. The iteration order of objects is the order of insertion, sorts are stable. There is no date of the day: a form that must carry one reads <code>request.generatedOn</code>.</li>
+</ul>
+<p>This part defines the <strong>observable effects</strong>, not the mechanism. Informative: a JavaScript interpreter compiled to WebAssembly, embedded in the browser and on the server, gives the same realm in both places and makes determinism checkable; a Worker with a policy that forbids the network suits the browser, an isolated process with no network the server, <strong>provided</strong> that the globals above are removed.</p>
+<p>A script that fails (an exception, a limit exceeded, a forbidden global) leaves the declarative plan as it was, adds <code>failed</code> (<code>script-failed</code>, <code>script-timeout</code>, <code>script-limit</code> or <code>script-forbidden</code>) to its entry of <code>scripts[]</code>, and is a visible error that makes the check fail (§11.1). The plan and the cells it did not touch remain usable.</p>
+<h3 id="75-the-planning-in-order">7.5 The planning, in order<a class="anchor" href="#75-the-planning-in-order" aria-label="#">#</a></h3>
+<p>The planner is plain computation with no DOM and no PDF: it runs unchanged in a browser, in Node and in an embedded interpreter, and its input and output are JSON. The order of the steps is part of the contract:</p>
+<ol>
+<li><strong>Verify</strong> the order against the package: the same <code>tariff.id</code> and <code>version</code>, and the hashes as rule F11 says; apply the checks of Part 2 §4 (the reader of level 1 is always available, because the tariff is in the package). An order that Part 2 §4 refuses is refused here too, not corrected.</li>
+<li><strong>Build the units</strong> (the items and, recursively, the instances).</li>
+<li><strong>Select</strong>: for each form in the order of the manifest, the units that match <code>serves</code> and <code>level</code>, then <code>when</code>; then the annexes (<code>follows</code>).</li>
+<li><strong>Dispatcher</strong> (<code>plan.route</code>), if there is one.</li>
+<li><strong>Build one entry for each unit</strong> and evaluate the slots (§4, tables and expressions).</li>
+<li><strong>Form scripts</strong> (<code>plan.fill</code>), in the order of the forms.</li>
+<li><strong>Group</strong> according to <code>entries.mode</code> (split <code>per-piece</code>, merge <code>merge-identical</code>).</li>
+<li><strong>Totals and pagination</strong>: <code>blank</code>, <code>n</code> and <code>of</code>, <code>documents</code>.</li>
+<li><strong>Write</strong> the plan in canonical form (§6.6).</li>
+</ol>
+<h3 id="76-libraries">7.6 Libraries<a class="anchor" href="#76-libraries" aria-label="#">#</a></h3>
+<p><code>libs</code> (as Part 3 §12) declares the libraries that a script incorporates or that a template uses (a QR code, a template engine): a file of the package, with its <code>sha256</code>, never a URL. A renderer MAY use its own PDF library to place the fields: it is not in the package, because it is part of the engine and not of the content (Part 3 §8.6).</p>
+<hr>
+<h2 id="8-form-templates">8. Form templates<a class="anchor" href="#8-form-templates" aria-label="#">#</a></h2>
+<p>A form that has <code>template</code> is written in the template language of Part 3 §5 (LiquidJS restricted as Part 3 §5.1 says; the errors of Part 3 §5.6). The functions of this part complete Annex A (category <em>Form templates</em>, A.5.10). They read <strong>the plan</strong>: none reads the order or evaluates a condition (principle 3). The CSS contract of Part 3 §4.3 gets these classes: <code>oqf-slot</code>, <code>oqf-slot--todo</code>, <code>oqf-tick</code>, <code>oqf-tick--on</code>, <code>oqf-pick</code>, <code>oqf-rows</code>, <code>oqf-row</code>, <code>oqf-row--blank</code>, <code>oqf-codes</code>, <code>oqf-codes__item</code>.</p>
+<h3 id="81-what-a-form-template-receives">8.1 What a form template receives<a class="anchor" href="#81-what-a-form-template-receives" aria-label="#">#</a></h3>
+<p>The variables of Part 3 §5.5 apply, with these differences. A form carries <strong>no amount</strong>, so <code>market</code>, <code>tax</code> and <code>report</code> (which give the market, the VAT shown and the errors of a price document) do not exist here, nor <code>price</code> and <code>matrix</code>, nor the variables that name a model or a choice (<code>model</code>, <code>scope</code>, <code>range</code>, <code>product</code>, <code>selection</code>, <code>page</code>, <code>meta</code>). A form receives <code>settings</code> (its own settings, Part 3 §4), <code>theme</code>, <code>show</code>, <code>footer</code>, <code>logo</code> and <code>format</code> (members of its settings), <code>lang</code> and <code>locale</code> (the language of the request), <code>paper</code> (the paper of the form, §3.5: <code>w</code>, <code>h</code> and <code>margin</code> in mm, and <code>css</code>) and <code>data</code> (the files <code>factory/data/*.json</code>, by name without extension). Then:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form</code></td>
+<td>the entry of the form in the plan (<code>form.form</code>, <code>form.layout</code>, <code>form.slots</code>, …)</td>
+</tr>
+<tr>
+<td><code>sheet</code></td>
+<td>the current page: <code>sheet.n</code>, <code>sheet.of</code>, <code>sheet.blank</code>, <code>sheet.entries</code></td>
+</tr>
+<tr>
+<td><code>entry</code></td>
+<td>the current entry (for <code>layout: sheet</code>; inside <code>rows</code>, the entry of the line, null for a blank line)</td>
+</tr>
+<tr>
+<td><code>common</code>, <code>totals</code></td>
+<td>the cells of the header and of the totals of the current page</td>
+</tr>
+<tr>
+<td><code>plan</code>, <code>order</code></td>
+<td>the whole plan, and the order without amounts (§7.2) (right <code>order.read</code>)</td>
+</tr>
+<tr>
+<td><code>tariff</code></td>
+<td>the object <code>tariff</code> of Part 3 §5.5, which carries no amount (right <code>tariff.read</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A variable of the last two rows exists <strong>only</strong> for a form that declares the right (§3.6): without it the name is undefined in the template and reads as empty. The rights are those of the form, not those of another form of the same document.</p>
+<h3 id="82-slot">8.2 <code>slot</code><a class="anchor" href="#82-slot" aria-label="#">#</a></h3>
+<p><code>slot</code> (French alias <code>zone</code>, right <code>forms.fill</code>) writes the value of a slot as <strong>a form field</strong> whose initial value is the one in the plan. Inside <code>rows</code> it is the cell of the current line; elsewhere it is <code>common</code>, <code>totals</code> or, for a <code>sheet</code>, the current entry. A field is <strong>editable by default</strong>: the form helps, it does not finalize. Its parameters are <code>name</code> (alias <code>nom</code>, the slot, first value), <code>w</code> and <code>h</code> in mm (20 and 7 by default), <code>type</code> (<code>text</code>, <code>number</code>, <code>textarea</code>; by default the type of the slot) and <code>readonly</code>.</p>
+<p>It writes the <code>span</code> of <code>field</code> (Part 3 §11.3) with <code>data-oqf-field</code> holding the <strong>derived name</strong> (§10.2), <code>data-slot</code> and <code>data-state</code>. A cell <code>todo</code> gives an empty field with the class <code>oqf-slot--todo</code> (a highlight that prints, set by <code>--oqf-todo-bg</code>) and a <code>title</code> holding the hint; a cell <code>empty</code> gives an empty field with no highlight.</p>
+<pre><code class="language-liquid">&lt;td&gt;{% slot &quot;glass&quot; w: 12 %}&lt;/td&gt;
+</code></pre>
+<h3 id="83-tick">8.3 <code>tick</code><a class="anchor" href="#83-tick" aria-label="#">#</a></h3>
+<p><code>tick</code> (French alias <code>coche</code>, right <code>forms.fill</code>) writes a tick box for a slot of type <code>check</code>: ticked when the value of the plan is <code>true</code>. The state is in the plan; the template writes no condition. Parameters: <code>slot</code> (alias <code>zone</code>, first value), <code>image</code> (a pictogram of the package, <code>images/</code>, drawn beside it), <code>label</code> (alias <code>libelle</code>, a text beside it) and <code>w</code> (the side in mm, 5 by default). It writes a <code>span</code> <code>oqf-tick</code> (and <code>oqf-tick--on</code> when ticked) with the anchor of a field of type <code>checkbox</code> whose initial state is the one of the plan; a <code>todo</code> gives a box that is not ticked and highlighted.</p>
+<h3 id="84-pick">8.4 <code>pick</code><a class="anchor" href="#84-pick" aria-label="#">#</a></h3>
+<p><code>pick</code> (French alias <code>choix</code>, right <code>forms.fill</code>) writes one box of a <strong>group</strong> for a slot of type <code>choice</code>: ticked when the value of the plan is equal to <code>value</code>. Parameters: <code>slot</code> (alias <code>zone</code>), <code>value</code> (alias <code>valeur</code>, required), and <code>image</code>, <code>label</code>, <code>w</code> as for <code>tick</code>. It writes a <code>span</code> <code>oqf-pick</code> with the anchor of a field of type <code>radio</code>, one group for each slot of the plan (the derived name, §10.2), ticked when <code>slot == value</code>. With no value in the plan, or a <code>todo</code>, no box is ticked and the group is reported.</p>
+<pre><code class="language-liquid">{% pick slot: &quot;hand&quot;, value: &quot;left&quot;,  image: &quot;images/hand-left.svg&quot; %}
+{% pick slot: &quot;hand&quot;, value: &quot;right&quot;, image: &quot;images/hand-right.svg&quot; %}
+</code></pre>
+<h3 id="85-rows">8.5 <code>rows</code><a class="anchor" href="#85-rows" aria-label="#">#</a></h3>
+<p><code>rows</code> (French alias <code>lignes</code>, no right) is the <strong>paginated grid of lines</strong>, a block tag. It repeats its content for each entry of <code>sheet.entries</code>, then for each of the <code>sheet.blank</code> blank lines. The number of lines is the one of the plan (<code>entries.perPage</code>): the template never writes it (rule F12). Inside the block, <code>row.n</code> is the rank of the line in the page from 1, <code>row.blank</code> is true for a blank line, <code>row.units</code> lists the units of the entry, <code>row.class</code> is <code>oqf-row</code> (followed by <code>oqf-row--blank</code> for a blank line) and <code>entry</code> is the entry of the line. It has meaning only for <code>layout: table</code>: for a <code>sheet</code>, it is the visible error <code>rows-not-table</code>.</p>
+<pre><code class="language-liquid">&lt;table class=&quot;oqf-rows&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Mark&lt;/th&gt;&lt;th&gt;Qty&lt;/th&gt;&lt;th&gt;W&lt;/th&gt;&lt;th&gt;H&lt;/th&gt;&lt;th&gt;Colour&lt;/th&gt;&lt;th&gt;Glass&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+  {% rows %}
+    &lt;tr class=&quot;{{ row.class }}&quot;&gt;&lt;td&gt;{% slot &quot;mark&quot; w: 30 %}&lt;/td&gt;&lt;td&gt;{% slot &quot;qty&quot; w: 10 %}&lt;/td&gt;
+        &lt;td&gt;{% slot &quot;width&quot; w: 14 %}&lt;/td&gt;&lt;td&gt;{% slot &quot;height&quot; w: 14 %}&lt;/td&gt;
+        &lt;td&gt;{% slot &quot;colour&quot; w: 10 %}&lt;/td&gt;&lt;td&gt;{% slot &quot;glass&quot; w: 10 %}&lt;/td&gt;&lt;/tr&gt;
+  {% endrows %}
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Page {{ sheet.n }} / {{ sheet.of }}&lt;/p&gt;
+</code></pre>
+<p>The header row of the table is repeated on every page by the rules of Part 3 §8.4, and a line is never cut.</p>
+<h3 id="86-codes">8.6 <code>codes</code><a class="anchor" href="#86-codes" aria-label="#">#</a></h3>
+<p><code>codes</code> (French alias <code>codes</code>, no right) writes the <strong>legend of the codes</strong> of a table: a list of code and label. Parameters: <code>table</code> (the first value), <code>column</code> and <code>label</code> (the two columns shown, <code>code</code> and <code>label</code> by default), <code>used</code> (alias <code>utilises</code>: list only the codes that appear in the page, true by default) and <code>scope</code> (<code>page</code> or <code>form</code>, for the codes used). It reads a table of the package, as <code>cell</code> reads <code>data</code> (Part 3 §7.5), and writes a <code>div.oqf-codes</code> with one <code>div.oqf-codes__item</code> for each code: the code in bold, an en dash and the label (the legend of a design, §9.3 point 5, is written in the same way). A label that is a sentence of the form is a fixed text of the table, not an amount (rule F10).</p>
+<h3 id="87-functions-of-part-3-that-a-form-may-use">8.7 Functions of Part 3 that a form may use<a class="anchor" href="#87-functions-of-part-3-that-a-form-may-use" aria-label="#">#</a></h3>
+<p><code>field</code>, <code>img</code>, <code>image</code>, <code>qrcode</code>, <code>product</code>, <code>article</code>, <code>label</code>, <code>exists</code> (the right <code>tariff.read</code> for the filters that read the tariff), <code>banner</code>, <code>legend</code>, <code>dot</code>, <code>new</code>, <code>noteref</code>, <code>star</code>, <code>arrow</code>. <strong>Forbidden</strong>: <code>price</code>, <code>from</code>, <code>option</code>, <code>options</code>, <code>grid</code>, <code>matrix</code>, <code>example</code>, <code>explain</code>, <code>swatch</code>, <code>amount</code>, <code>minimum</code>, <code>surcharge</code>, <code>euros</code>, <code>per_m2</code>, <code>per_lm</code>, <code>cell</code>, <code>price_text</code>, <code>manual</code>: they need the right <code>price.compute</code> or write an amount, which this module does not have (the visible error <code>function-not-allowed</code>, rule F10).</p>
+<h3 id="88-the-field-to-specify-no-extra-function">8.8 The field &quot;to specify&quot;: no extra function<a class="anchor" href="#88-the-field-to-specify-no-extra-function" aria-label="#">#</a></h3>
+<p>A field left empty and reported is a <code>slot</code> in the state <code>todo</code>, provided the slot is <strong>declared</strong> in <code>mapping.json</code> with <code>{ &quot;todo&quot;: &quot;instruction&quot; }</code>. This is deliberate: a function <code>todo</code> written in a template would create a field that is not in the plan, so invisible to the check and to the list of cells to complete. A free field with no origin (a &quot;remarks&quot; field) remains possible with <code>field</code> (right <code>forms.fill</code>); it is counted in <code>free_fields</code> of the report, not in the plan.</p>
+<hr>
+<h2 id="9-design-or-template">9. Design or template<a class="anchor" href="#9-design-or-template" aria-label="#">#</a></h2>
+<p>A form has <strong>exactly one</strong> of two ways to be written (rule F4). The first is for most forms, the second for the very drawn ones.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>design</code> (default)</th>
+<th><code>template</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>a JSON description of the form from which the HTML is written</td>
+<td>an HTML and Liquid template (§8)</td>
+</tr>
+<tr>
+<td>Who writes it</td>
+<td>someone who is not a developer, with a form editor</td>
+<td>someone who writes code</td>
+</tr>
+<tr>
+<td>Fits</td>
+<td>tables of lines and regular sheets</td>
+<td>a form drawn to the millimetre, a free layout</td>
+</tr>
+<tr>
+<td>Tested</td>
+<td>by the description: the validator checks that every slot of the plan is drawn, with no rendering (rule F12)</td>
+<td>by the HTML produced</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>There is no Markdown in the forms of 0.3.</strong> A fixed text (conditions, instructions, a remark at the foot of the page) is <strong>plain text by language</strong>, in <code>notes</code> of the design, in <code>data/*.json</code> or in a template; there is no pipeline of five steps for three lines of conditions, and no collision of underscores with the names of fields or with the codes of a table. Part 3 is unchanged: Markdown and its short syntax stay valid and optional there.</p>
+<h3 id="91-what-the-renderer-writes-from-a-design">9.1 What the renderer writes from a design<a class="anchor" href="#91-what-the-renderer-writes-from-a-design" aria-label="#">#</a></h3>
+<p>The HTML written from a <code>design</code> uses only the classes of the contract (<code>oqf-rows</code>, <code>oqf-row</code>, <code>oqf-slot</code>, <code>oqf-tick</code>, <code>oqf-pick</code>, <code>oqf-codes</code>, …) and the functions of §8: it is what a person would write by hand with <code>template</code>. The HTML is a pure function of the description and of the plan, and every value goes from the plan to an attribute by <strong>one escaping</strong>, written once in the program.</p>
+<h3 id="92-designjson">9.2 <code>design.json</code><a class="anchor" href="#92-designjson" aria-label="#">#</a></h3>
+<p>It is validated by <code>schemas/0.4/factory-design.schema.json</code>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>design</code></td>
+<td>yes</td>
+<td><code>&quot;0.4&quot;</code></td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td>yes</td>
+<td>the id of the form</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>no</td>
+<td>the title of the form, a text by language</td>
+</tr>
+<tr>
+<td><code>paper</code></td>
+<td>no</td>
+<td>the paper of the form when the manifest does not say (§3.5): <code>size</code>, <code>orientation</code>, <code>margin</code></td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>no</td>
+<td><code>{ &quot;fontSize&quot;?, &quot;ruleWidth&quot;?, &quot;gap&quot;?, &quot;titleSize&quot;?, &quot;titleHeight&quot;?, &quot;lineHeight&quot;? }</code>: font size in points (default 7), rule width in points (0.3), gap in mm between blocks, rows and sections (2), size of the form title in points (10, bold), height of the title line in mm (5), line height factor (1.3); for the whole form (§9.3)</td>
+</tr>
+<tr>
+<td><code>header</code></td>
+<td>no</td>
+<td>the <strong>rows of blocks</strong> above the table or the body (§9.3)</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>for a <code>table</code></td>
+<td>the columns of the table (below), in the order drawn</td>
+</tr>
+<tr>
+<td><code>rowHeight</code></td>
+<td>no, <code>table</code> only</td>
+<td>the height of one line in mm, default 6</td>
+</tr>
+<tr>
+<td><code>headerHeight</code></td>
+<td>no, <code>table</code> only</td>
+<td>the height of the column headings in mm, derived when absent (§9.3)</td>
+</tr>
+<tr>
+<td><code>groups</code></td>
+<td>no, <code>table</code> only</td>
+<td>grouped headings: <code>[ { &quot;title&quot;, &quot;from&quot;, &quot;to&quot; } ]</code>, <code>from</code> and <code>to</code> being the slots of the first and of the last column of the group, which are consecutive</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>for a <code>sheet</code></td>
+<td>the rows of blocks of the sheet (§9.3)</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>no</td>
+<td>rows of blocks below the table or the body, after the legends</td>
+</tr>
+<tr>
+<td><code>legend</code></td>
+<td>no</td>
+<td>an <strong>array</strong> of legend blocks, each <code>{ &quot;codes&quot;: table, &quot;title&quot;?, &quot;column&quot;?, &quot;label&quot;?, &quot;used&quot;?, &quot;scope&quot;?, &quot;columns&quot;? }</code>, each written by <code>codes</code> (§8.6); <code>columns</code> is the number of columns it is set in, default 1</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>no</td>
+<td>a fixed plain text by language, the last thing on the page, over the whole usable width; one line for each line of the text (separated by <code>\n</code>), with no automatic wrapping (§9.3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>column</strong> is <code>{ &quot;slot&quot;, &quot;w&quot;, &quot;n&quot;?, &quot;title&quot;?, &quot;vertical&quot;?, &quot;values&quot;?, &quot;image&quot;?, &quot;fontSize&quot;? }</code>:</p>
+<ul>
+<li><code>slot</code>: the slot of the plan that fills the cells of the column; <code>w</code>: the width in mm;</li>
+<li><code>n</code>: the <strong>number of the column</strong>, drawn under its title, centred, in the heading;</li>
+<li><code>title</code>: the heading; <code>vertical</code>: <code>true</code> reads the title from the bottom to the top (default <code>false</code>, horizontal);</li>
+<li><code>image</code>: a pictogram drawn in the heading, above the title;</li>
+<li><code>values</code>, for a slot of type <code>choice</code> only: the list of boxes of the column, each <code>{ &quot;value&quot;, &quot;label&quot;?, &quot;image&quot;? }</code>. The column of width <code>w</code> is cut into as many equal sub-columns as there are values; the heading of each sub-column shows the <code>label</code> of the value (or its <code>image</code>, or both), vertical when <code>vertical</code> is true; each cell holds one radio box per sub-column, all of one group named by the slot, ticked for the value that the plan holds (as <code>pick</code>, §8.4). A slot of type <code>check</code> as a column with no <code>values</code> is a column of one tick box (<code>tick</code>, §8.3);</li>
+<li><code>fontSize</code>: overrides <code>style.fontSize</code> for this column.</li>
+</ul>
+<p>A <strong>block</strong> is exactly one of the following; every block MAY carry <code>w</code> (mm), <code>h</code> (mm) and <code>fontSize</code>:</p>
+<ul>
+<li><code>{ &quot;slot&quot;, &quot;caption&quot;?, &quot;w&quot;?, &quot;h&quot;? }</code>: a slot written as a field, with a caption (a short line of text at the top left of the block, the field below it filling the rest of the block);</li>
+<li><code>{ &quot;text&quot;, &quot;w&quot;?, &quot;h&quot;? }</code>: a fixed text, plain, wrapped inside the block;</li>
+<li><code>{ &quot;ticks&quot;: [ { &quot;slot&quot;, &quot;label&quot;?, &quot;image&quot;?, &quot;w&quot;? } ], &quot;title&quot;? }</code>: a group of <strong>tick boxes</strong>. Each item is one box for a slot of type <code>check</code>, drawn as a box of 4 mm, then its <code>image</code> (a pictogram of the package, 5 mm high), then its <code>label</code>; the items follow one another from left to right, each in a cell of its own <code>w</code> (mm), or, for the items without <code>w</code>, an equal share of the width that is left in the block. <code>title</code>, if present, is a line of text above the items, at the top left of the block;</li>
+<li><code>{ &quot;pick&quot;: slot, &quot;values&quot;: [ { &quot;value&quot;, &quot;label&quot;?, &quot;image&quot;? } ], &quot;title&quot;? }</code>: a group of <strong>choices</strong> for a slot of type <code>choice</code>: one radio box for each value, laid out as the items of <code>ticks</code> (box, pictogram, label), the box ticked being the one whose <code>value</code> equals the value in the plan;</li>
+<li><code>{ &quot;render&quot;: name, &quot;h&quot; }</code>: a component of <code>factory/shared/</code> written in the template language, for what the description cannot say (a sketch, a plan); it is drawn in a rectangle <code>w</code> × <code>h</code> and <code>h</code> is required.</li>
+</ul>
+<p>A <code>table</code> form has <code>columns</code> and a <code>sheet</code> form has <code>body</code>, never both and never neither (rule F12). Every slot named exists in <code>mapping.json</code> with a type that fits its block, and is drawn at most once. A slot that is declared and not drawn carries <code>&quot;unused&quot;: true</code>; otherwise it is a warning, not a violation (rule F12), and it gets no field in the PDF.</p>
+<!-- check: design name="window-reno" -->
+<pre><code class="language-json">{
+  &quot;design&quot;: &quot;0.4&quot;,
+  &quot;form&quot;: &quot;window-reno&quot;,
+  &quot;title&quot;: { &quot;en&quot;: &quot;Order form, renovation windows&quot; },
+  &quot;paper&quot;: { &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;landscape&quot;, &quot;margin&quot;: &quot;10mm&quot; },
+  &quot;style&quot;: { &quot;fontSize&quot;: 7, &quot;ruleWidth&quot;: 0.3 },
+  &quot;header&quot;: [
+    [ { &quot;slot&quot;: &quot;customer&quot;, &quot;caption&quot;: &quot;Customer&quot;, &quot;w&quot;: 90, &quot;h&quot;: 9 },
+      { &quot;slot&quot;: &quot;ref&quot;, &quot;caption&quot;: &quot;Reference&quot;, &quot;w&quot;: 60, &quot;h&quot;: 9 },
+      { &quot;text&quot;: &quot;Renovation windows: order form&quot;, &quot;h&quot;: 9 } ]
+  ],
+  &quot;rowHeight&quot;: 7,
+  &quot;headerHeight&quot;: 30,
+  &quot;columns&quot;: [
+    { &quot;slot&quot;: &quot;mark&quot;, &quot;n&quot;: 1, &quot;title&quot;: &quot;Mark&quot;, &quot;w&quot;: 50 },
+    { &quot;slot&quot;: &quot;qty&quot;, &quot;n&quot;: 2, &quot;title&quot;: &quot;Quantity&quot;, &quot;w&quot;: 12, &quot;vertical&quot;: true },
+    { &quot;slot&quot;: &quot;width&quot;, &quot;n&quot;: 3, &quot;title&quot;: &quot;Width&quot;, &quot;w&quot;: 16, &quot;vertical&quot;: true },
+    { &quot;slot&quot;: &quot;height&quot;, &quot;n&quot;: 4, &quot;title&quot;: &quot;Height&quot;, &quot;w&quot;: 16, &quot;vertical&quot;: true },
+    { &quot;slot&quot;: &quot;colour&quot;, &quot;n&quot;: 5, &quot;title&quot;: &quot;Colour&quot;, &quot;w&quot;: 16 },
+    { &quot;slot&quot;: &quot;glass&quot;, &quot;n&quot;: 6, &quot;title&quot;: &quot;Glass&quot;, &quot;w&quot;: 16 },
+    { &quot;slot&quot;: &quot;ral&quot;, &quot;n&quot;: 7, &quot;title&quot;: &quot;RAL&quot;, &quot;w&quot;: 24 }
+  ],
+  &quot;groups&quot;: [ { &quot;title&quot;: &quot;Dimensions (mm)&quot;, &quot;from&quot;: &quot;width&quot;, &quot;to&quot;: &quot;height&quot; } ],
+  &quot;legend&quot;: [
+    { &quot;codes&quot;: &quot;colour_code&quot;, &quot;title&quot;: &quot;Colour codes&quot;, &quot;columns&quot;: 2 },
+    { &quot;codes&quot;: &quot;glass_code&quot;, &quot;title&quot;: &quot;Glazing codes&quot;, &quot;columns&quot;: 2 }
+  ],
+  &quot;footer&quot;: [ [ { &quot;slot&quot;: &quot;qty_total&quot;, &quot;caption&quot;: &quot;Total quantity&quot;, &quot;w&quot;: 40, &quot;h&quot;: 9 } ] ],
+  &quot;notes&quot;: { &quot;en&quot;: &quot;Fixed conditions text, plain text.&quot; }
+}
+</code></pre>
+<!-- check: design name="door-sheet" -->
+<pre><code class="language-json">{
+  &quot;design&quot;: &quot;0.4&quot;,
+  &quot;form&quot;: &quot;door-sheet&quot;,
+  &quot;title&quot;: { &quot;en&quot;: &quot;Entrance door sheet&quot; },
+  &quot;style&quot;: { &quot;fontSize&quot;: 8 },
+  &quot;header&quot;: [ [ { &quot;slot&quot;: &quot;ref&quot;, &quot;caption&quot;: &quot;Reference&quot;, &quot;w&quot;: 80, &quot;h&quot;: 9 }, { &quot;text&quot;: &quot;Entrance door sheet&quot;, &quot;h&quot;: 9 } ] ],
+  &quot;body&quot;: [
+    [ { &quot;slot&quot;: &quot;mark&quot;, &quot;caption&quot;: &quot;Mark&quot;, &quot;w&quot;: 60 }, { &quot;slot&quot;: &quot;qty&quot;, &quot;caption&quot;: &quot;Quantity&quot;, &quot;w&quot;: 20 },
+      { &quot;slot&quot;: &quot;width&quot;, &quot;caption&quot;: &quot;Width (mm)&quot;, &quot;w&quot;: 30 }, { &quot;slot&quot;: &quot;width_fab&quot;, &quot;caption&quot;: &quot;Manufacturing width (mm)&quot; } ],
+    [ { &quot;pick&quot;: &quot;hand&quot;, &quot;title&quot;: &quot;Hand&quot;, &quot;w&quot;: 90,
+        &quot;values&quot;: [ { &quot;value&quot;: &quot;left&quot;, &quot;label&quot;: &quot;Left&quot;, &quot;image&quot;: &quot;images/hand-left.svg&quot; },
+                    { &quot;value&quot;: &quot;right&quot;, &quot;label&quot;: &quot;Right&quot;, &quot;image&quot;: &quot;images/hand-right.svg&quot; } ] },
+      { &quot;ticks&quot;: [ { &quot;slot&quot;: &quot;has_fanlight&quot;, &quot;label&quot;: &quot;Fanlight&quot; } ], &quot;title&quot;: &quot;Options&quot; } ],
+    [ { &quot;slot&quot;: &quot;lock&quot;, &quot;caption&quot;: &quot;Lock&quot;, &quot;w&quot;: 40 }, { &quot;slot&quot;: &quot;barrel_ref&quot;, &quot;caption&quot;: &quot;Barrel reference&quot; } ],
+    { &quot;render&quot;: &quot;components/door-sketch&quot;, &quot;h&quot;: 60 }
+  ],
+  &quot;legend&quot;: [ { &quot;codes&quot;: &quot;lock_code&quot; } ]
+}
+</code></pre>
+<h3 id="93-the-layout-model">9.3 The layout model<a class="anchor" href="#93-the-layout-model" aria-label="#">#</a></h3>
+<p>Two renderers MUST draw the same form from the same description and the same plan: positions and sizes come from the rules below, never from the renderer's taste. Everything is in millimetres, except the font size and the rule width, which are in points (1 pt = 0.3528 mm).</p>
+<ol>
+<li>
+<p><strong>The page.</strong> The <strong>usable area</strong> is the paper of the form (§3.5) minus the margins (<code>margin</code>, 10 mm by default on each side). It is drawn from top to bottom in this order: the title (if any), the rows of <code>header</code>, then for a <code>table</code> the table (headings, then the lines), for a <code>sheet</code> the rows of <code>body</code>, then the <code>legend</code>, then the rows of <code>footer</code>, then <code>notes</code>.</p>
+</li>
+<li>
+<p><strong>Rows of blocks.</strong> An item of <code>header</code>, <code>body</code> or <code>footer</code> is either one block, a row of its own, or an array of blocks, a row in which the blocks stand side by side from left to right, separated by the gap (<code>style.gap</code>, 2 mm). A block with a <code>w</code> has that width; the blocks without <code>w</code> of a row share equally the width that the others and the gaps leave. A row whose blocks all have a <code>w</code> is <strong>left-aligned</strong> and is not stretched; the same holds for a table narrower than the usable width. The height of a row is the largest <code>h</code> of its blocks; a block without <code>h</code> has the default of its kind: 8 for a slot, 5 for a text, 6 for <code>ticks</code> and <code>pick</code>; <code>render</code> has none and requires <code>h</code>. Every block is drawn as a rectangle <code>w</code> × row height with a border of the rule width, and the rows follow each other separated by the gap. The same gap separates the sections of point 1 (title, header, table or body, each legend, footer, notes); inside the table there is none.</p>
+</li>
+<li>
+<p><strong>Overflow.</strong> The sum of the <code>w</code> of a row of blocks plus its gaps, and the sum of the <code>w</code> of the <code>columns</code>, MUST NOT exceed the usable width; and the total height of the page (title, rows, table with <code>perPage</code> lines, legends, notes, and the gaps) MUST NOT exceed the usable height. Otherwise the description is wrong: a validator reports the error <code>design-overflow</code>, and a renderer refuses it instead of cutting or shrinking it. The schema cannot check this, because it needs the paper.</p>
+</li>
+<li>
+<p><strong>The table.</strong> The heading of the columns has the height <code>headerHeight</code>; when it is absent it is derived: 7 mm if no title is vertical, else 26 mm; plus 4 mm if a column has <code>n</code>; plus 5 mm if the form has <code>groups</code>. Grouped headings are drawn on the top line of the heading, each over the columns from <code>from</code> to <code>to</code> (which MUST be consecutive and MUST NOT overlap another group); a column of no group takes the whole height. The title of a column is drawn centred in the width of the column, the number <code>n</code> centred under the title. A column that has <code>values</code> (a column of choices drawn as several boxes) has its title, if any, on a first line of one line height across the whole width of the column, closed by a rule; under that line stand the sub-columns, one for each value, of equal width, each with the label of its value (vertical when the column is <code>vertical</code>), in the rest of the height of the heading. The page holds the <code>perPage</code> lines of the form, blank lines included (§3.4, §6.4), each <code>rowHeight</code> high (6 mm by default), bordered by rules; the number of lines never comes from the height.</p>
+</li>
+<li>
+<p><strong>The legend.</strong> Each <code>legend</code> is drawn after the table or the body and before the <code>footer</code>, separated from what precedes by the gap, over the whole usable width: its optional <code>title</code> on a first line (bold, one line height), then the codes (<code>code</code> in bold, an en dash, the label in regular weight), one per line, filled by column (top to bottom, then the next column) in <code>columns</code> columns of equal width separated by twice the gap (4 mm). A <strong>line height</strong> is the font size times <code>style.lineHeight</code> (1.3), converted to mm. Each column holds as many codes as the longest column needs: the codes are shared as evenly as possible, the first columns taking the extra one; the height of the legend is its title line plus that number of lines. A legend that has no code to list (for <code>used</code>, no code of its table appears in the page) is <strong>not drawn</strong>: it takes no height and no gap. The overflow check (point 3) takes the <strong>worst case</strong>, a legend that lists every code of its table, so that no page overflows because of the codes it happens to use.</p>
+</li>
+<li>
+<p><strong>The title and the notes.</strong> The <code>title</code> of the form (in the language of the request) is the first thing on the page: one line of <code>style.titleSize</code> points (10, bold), <code>style.titleHeight</code> mm high (5), left-aligned. <code>notes</code> has the font size of the form and the line height above; its lines are the lines of the text split at each <code>\n</code>, with no automatic wrapping, so its height is the number of lines times the line height; a line that is wider than the usable width is a <code>design-overflow</code>.</p>
+</li>
+<li>
+<p><strong>Type.</strong> The font size is <code>style.fontSize</code> (7 pt by default) and the rule width <code>style.ruleWidth</code> (0.3 pt by default); a column or a block MAY override the font size with <code>fontSize</code>, and nothing else is overridden. The font family and the colours come from the settings of the form (Part 3 §4.1). The captions, titles and legends are in the font size of their block, never smaller than 4 pt.</p>
+</li>
+<li>
+<p><strong>The page marker.</strong> A form drawn from a design carries the marker <code>Page n / of</code>, where <code>n</code> and <code>of</code> are those of the sheet (§6.4), at the bottom right of the usable area, flush with its right and bottom edges, in 6 pt (not <code>style.fontSize</code>) and grey. It is outside the layout flow: it takes no height and is not part of the overflow check. The word is <code>Page</code> in every language. A template writes its own with <code>sheet.n</code> and <code>sheet.of</code> (§8.1).</p>
+</li>
+</ol>
+<p>The errors of this section are visible errors of the check (§11.1, step 9): <code>design-overflow</code>, and the shape errors of rule F12.</p>
+<hr>
+<hr>
+<h2 id="10-rendering">10. Rendering<a class="anchor" href="#10-rendering" aria-label="#">#</a></h2>
+<p>The renderer reads the plan, writes the HTML (from the design of §9 or from the template of §8, with the same restricted template language and the same rules as Part 3 §5, a static or a client rendering giving the same HTML, Part 3 §10.2), then makes the PDF and its fields as Part 3 §8 and §11.3 say.</p>
+<h3 id="101-what-is-drawn">10.1 What is drawn<a class="anchor" href="#101-what-is-drawn" aria-label="#">#</a></h3>
+<p>Everything on the form is in the plan: the renderer writes no value that the plan does not hold. A form that contains an amount is refused (rule F10). The fields of the PDF are drawn <strong>plain</strong>: no frame and no background of their own, so that the printed rules and the highlight of a cell to complete show through; the size of the text is the one of its block or column. A program that has no PDF engine shows the plan, the HTML preview with its input fields (visible and editable <code>&lt;input&gt;</code> elements, Annex A <code>field</code>) and the paper print (<code>@page</code>); that is the <strong>planner</strong> class of Part 0 §4.2.</p>
+<h3 id="102-names-of-the-pdf-fields">10.2 Names of the PDF fields<a class="anchor" href="#102-names-of-the-pdf-fields" aria-label="#">#</a></h3>
+<p>Every cell of the plan has a field whose name is <strong>derived</strong>: <code>&lt;form&gt;__s&lt;n&gt;__r&lt;m&gt;__&lt;slot&gt;</code> for a cell of an entry (<code>s</code> the page of the form, <code>r</code> the line in the page from 1, blank lines included; <code>r1</code> for a <code>sheet</code>), <code>&lt;form&gt;__s&lt;n&gt;__c__&lt;slot&gt;</code> for a cell of <code>common</code> and <code>&lt;form&gt;__s&lt;n&gt;__t__&lt;slot&gt;</code> for a cell of <code>totals</code>. The characters are letters, digits, <code>_</code> and <code>-</code>, as for <code>field</code>. The name is stable, unique in the whole PDF whatever the number of forms and of pages (a form id and a slot id have no two <code>_</code> in a row, so the separators are unambiguous), and it stays unique when PDFs of several forms are merged: the fields of every page are kept. A group of choices is a group of radio boxes sharing the derived name of its slot.</p>
+<h3 id="103-pages-and-papers">10.3 Pages and papers<a class="anchor" href="#103-pages-and-papers" aria-label="#">#</a></h3>
+<p>The PDF has one page for each <code>sheet</code> of the plan, in the order of <code>forms[]</code> and <code>documents[]</code>, and the size of each page is the <code>paper</code> of its form (§3.5). <code>documents</code> groups the forms in files (<code>one</code>, or <code>per-form</code>).</p>
+<h3 id="104-the-plan-attached-to-the-pdf">10.4 The plan attached to the PDF<a class="anchor" href="#104-the-plan-attached-to-the-pdf" aria-label="#">#</a></h3>
+<p>By default the renderer <strong>attaches the plan</strong> to the PDF, as a file <code>oqf-plan.json</code>, and writes its hash in the properties of the PDF; an option turns this off. The PDF can then be replayed (&quot;where does this <code>D1</code> come from?&quot;) and prepares other outputs. The plan holds nothing that the PDF does not already show: the dealer's name and reference, and the content of the forms.</p>
+<p>There is <strong>no summary page</strong> of the cells to complete in the PDF: the list <code>todo</code> is in the plan and in the report, and an interface shows it. A PDF is not an official form of the supplier with an added page.</p>
+<hr>
+<h2 id="11-the-check">11. The check<a class="anchor" href="#11-the-check" aria-label="#">#</a></h2>
+<p>A planner and a renderer offer the check; a document that fails it MUST NOT be presented as a result of this module. Steps 1 to 5 work on the plan alone (a browser included); steps 6 to 9 need the HTML and the PDF.</p>
+<h3 id="111-what-is-checked">11.1 What is checked<a class="anchor" href="#111-what-is-checked" aria-label="#">#</a></h3>
+<ol>
+<li><strong>Order.</strong> It matches its schema and the <code>tariff.id</code>, <code>version</code> and hashes of the package (rule F11), and passes Part 2 §4.</li>
+<li><strong>Replay of the plan.</strong> The plan is <strong>recomputed</strong> from <code>(order, package, request)</code>; its comparable form (§6.6) MUST equal that of the plan under check (rule F9). The check does not compare <code>planHash</code>. Each script is run twice and the two outputs MUST be equal.</li>
+<li><strong>Replay of the origins.</strong> Each <code>filled</code> cell is rebuilt from its <code>origin</code>: the <code>valueId</code> is the one of <code>result.properties</code> of the unit, the row of the table exists for that key, the expression of a <code>calc</code> origin, evaluated again in the scope of the unit (§3.3), gives the value (<code>inputs</code> is there for a person and is not compared), and the operations of a script are within its rights. The replay of a merged slot recomputes the cell of each unit over <code>entry.units</code> and applies again the <code>merge</code> of the slot.</li>
+<li><strong>Coverage and conservation.</strong> Every unit is served by at least one form or is listed in <code>unserved</code>; the sum of the <code>qty</code> of a form that has a <code>qty</code> slot equals the sum of the quantities of its units (no piece lost or doubled by a merge); every <code>follows</code> has a followed form.</li>
+<li><strong>Signals.</strong> The count of the <code>todo</code>, of the <code>unserved</code> and of the cells <code>empty</code> because of an <code>expr-null</code>. They are <strong>signals</strong>: they do not make the check fail.</li>
+<li><strong>Pages.</strong> The number of pages of the PDF is the number of <code>sheets</code>, and the size of each page is the <code>paper</code> of its form.</li>
+<li><strong>Fields in the PDF.</strong> The fields of the PDF are read: every cell of the plan has its field (derived name, §10.2) and its initial value; every tick box has the state of the plan; every <code>todo</code> is empty; no field is missing and none is left with no cell (apart from <code>free_fields</code>).</li>
+<li><strong>Hashes and resources.</strong> The files of <code>factory/</code> are those of the package manifest (rule F1), the libraries have their hashes, and nothing is loaded from outside (rule F2).</li>
+<li><strong>Errors.</strong> The count of the visible errors is zero: <code>onMiss: error</code>, a failed script, a rejected operation, a forbidden function, an unknown slot name.</li>
+</ol>
+<h3 id="112-the-report">11.2 The report<a class="anchor" href="#112-the-report" aria-label="#">#</a></h3>
+<!-- check: none reason="the report is informative, as the report of Part 3 §13.2: no schema" -->
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;order&quot;: { &quot;id&quot;: &quot;D-2026-00417&quot;, &quot;sha256&quot;: &quot;0b03499fc87c53619f779db2ae7738325490b8decf7e2ce716b7d062dc41a218&quot; },
+  &quot;package&quot;: { &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_windows&quot;, &quot;version&quot;: &quot;2026.1&quot; }, &quot;factory&quot;: { &quot;id&quot;: &quot;demo-windows-factory&quot;, &quot;version&quot;: &quot;1.0.0&quot; } },
+  &quot;plan&quot;: { &quot;sha256&quot;: &quot;b3a94a6c0c1f8e4d17d9d2c71b6e5a0a45fd3b7d12e0e6a7b0a9d45c1b0e5f21&quot;, &quot;replayed&quot;: true, &quot;differences&quot;: [] },
+  &quot;origins&quot;: { &quot;checked&quot;: 24, &quot;mismatches&quot;: [] },
+  &quot;coverage&quot;: { &quot;units&quot;: 4, &quot;served&quot;: 4, &quot;unserved&quot;: [], &quot;lost&quot;: [], &quot;quantities&quot;: { &quot;mismatches&quot;: [] } },
+  &quot;signals&quot;: { &quot;todo&quot;: [ { &quot;form&quot;: &quot;window-reno&quot;, &quot;unit&quot;: &quot;3&quot;, &quot;slot&quot;: &quot;glass&quot;, &quot;reason&quot;: &quot;table-miss&quot; } ], &quot;empty_expr_null&quot;: 0 },
+  &quot;scripts&quot;: [],
+  &quot;pages&quot;: { &quot;count&quot;: 3, &quot;sizes&quot;: [&quot;297x210&quot;, &quot;210x297&quot;, &quot;210x297&quot;], &quot;mismatch&quot;: [] },
+  &quot;pdf&quot;: { &quot;checked&quot;: true, &quot;absent&quot;: [], &quot;unmatched&quot;: [], &quot;fields_expected&quot;: 98, &quot;missing&quot;: [], &quot;different&quot;: [], &quot;orphans&quot;: [], &quot;free_fields&quot;: 0 },
+  &quot;hashes&quot;: { &quot;checked&quot;: 31, &quot;bad&quot;: [] },
+  &quot;resources&quot;: { &quot;remote&quot;: [], &quot;rendered&quot;: true },
+  &quot;errors&quot;: [],
+  &quot;validation&quot;: { &quot;violations&quot;: [], &quot;warnings&quot;: [], &quot;uncovered&quot;: [], &quot;stale&quot;: [] },
+  &quot;violations&quot;: []
+}
+</code></pre>
+<p><code>resources.rendered</code> is <code>true</code> when the HTML of every document was loaded with the network cut; when it is <code>false</code>, the network was not checked by a rendering (the static rules of §12 still apply), and a program MUST say so beside the verdict.</p>
+<p><code>fields_expected</code> counts the fields of the cells of the plan and those of the blank lines. <code>pdf.checked</code> is <code>true</code> when a PDF was read; <code>pdf.absent</code> lists the documents of the plan that have no PDF, and <code>pdf.unmatched</code> the PDFs that are the PDF of no document. <code>coverage.lost</code> lists the units that no form serves and that <code>unserved</code> does not list (and an annex whose followed form is not in the plan). <code>validation</code> is the report of the static rules F1 to F14 on the package (the same as <code>oqf factory validate</code>: <code>violations</code>, <code>warnings</code>, and the <code>uncovered</code> and <code>stale</code> rows of the tables). <code>violations</code> gathers the failures that carry a rule number (and the absent or unmatched PDFs, with no rule), each with its place in the report, so that a program can list them without walking the report.</p>
+<h3 id="113-verdict">11.3 Verdict<a class="anchor" href="#113-verdict" aria-label="#">#</a></h3>
+<p>The check <strong>passes</strong> (<code>ok</code> is <code>true</code>) when <code>plan.differences</code>, <code>origins.mismatches</code>, <code>coverage.quantities.mismatches</code>, <code>coverage.lost</code>, <code>scripts[].rejected</code>, <code>pages.mismatch</code>, <code>pdf.absent</code>, <code>pdf.unmatched</code>, <code>pdf.missing</code>, <code>pdf.different</code>, <code>pdf.orphans</code>, <code>hashes.bad</code>, <code>resources.remote</code>, <code>errors</code> and <code>validation.violations</code> are empty. <code>signals.todo</code> and <code>coverage.unserved</code> do <strong>not</strong> count in the verdict: they are <strong>alerts for a person, not defects of the document</strong>. A program SHOULD show the verdict and the list of signals side by side, and SHOULD fail with a non-zero exit code when <code>ok</code> is false.</p>
+<hr>
+<h2 id="12-rules-of-the-factory-module">12. Rules of the factory module<a class="anchor" href="#12-rules-of-the-factory-module" aria-label="#">#</a></h2>
+<p>A package that carries <code>factory/</code> conforms to this part when the documents of <code>factory/</code> match their schemas (<code>factory-manifest</code>, <code>factory-mapping</code>, <code>factory-table</code>, <code>factory-design</code>, <code>factory-plan</code> and <code>factory-script-output</code>, in <code>schemas/0.4/</code>) and these rules hold. A validator MUST report a violation with the number of the rule. The rules of Part 1 §15 and of Part 3 §15 do not change.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Every file of <code>factory/</code> is listed in <code>files</code> of the package manifest, with its hash; <code>modules</code> contains <code>factory</code>, and also <code>print</code> when <code>uses.print</code> is not empty; every path of <code>uses.print</code> is a file of <code>print/</code> (§2.2, §2.4)</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>No resource, library, style, font or script is addressed from outside the package: no <code>http:</code>, <code>https:</code>, <code>ftp:</code>, <code>file:</code> or protocol-relative address; a path contains no <code>..</code> and does not start with <code>/</code>; a renderer cuts the network while it renders, and a request that it blocks breaks this rule (§2.3, Part 3 §2.3)</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>The tariff document carries nothing for the workshop: no member <code>factory</code>, no member whose name begins with <code>x-factory</code> at the root (§1.2)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>The manifest is valid: unique form ids, a known <code>layout</code>, exactly one of <code>template</code> and <code>design</code>, a known <code>entries.mode</code>, <code>perPage</code> present if and only if <code>layout</code> is <code>table</code>, <code>serves</code> present if and only if there is no <code>follows</code>, <code>follows</code> aims at an existing form and has no loop, at most one <code>dispatcher</code> and at most one <code>form</code> script for each form, <code>target.tariff</code> is the <code>tariff.id</code> of the package, the version of the tariff is in <code>target.versions</code>, <code>target.sha256</code>, when given, is the SHA-256 of <code>tariff.json</code>, and a slot of type <code>check</code> has a <code>check</code> source (§3, §4.2)</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Every id of <code>serves.products</code> and <code>serves.ranges</code> exists in the tariff; every name of an expression (<code>when</code>, <code>expr</code>, <code>check</code>, <code>key</code> of a table) resolves in at least one product served, otherwise it is <code>null</code> at use (as Part 1 §8.4); every product of the tariff is served by at least one form <strong>or</strong> listed in <code>x-unserved</code> of the manifest (a warning, not a violation) (§3.3)</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Every table cited exists; its key columns exist; every <code>column</code> asked exists; every key cell that is not <code>*</code> is the id of a value of a property served (a <code>stale</code> row is a violation); the values with no row are only reported (<code>uncovered</code>) (§5.2)</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Every function of a template and every operation of a script has its right in the <code>rights</code> of its form or of its script, and these are in the <code>rights</code> of the module; <code>plan.route</code> is given to the dispatcher only; a form script has <code>plan.fill</code> only, on its own form (§3.6)</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>A script uses no forbidden global (§7.4; static analysis as far as it goes, controlled execution otherwise); every rejected operation and every failed script counts as an error (§7.3, §7.4)</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>The plan is a pure function of <code>(order, package, request)</code>: no script and no renderer reads the time, a random number, the machine or the network; the replay gives an equivalent plan, and the same program the same bytes (§6.6, §7.4)</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>No template, <code>mapping.json</code>, table, design or script contains an amount (a number followed by a currency symbol or code, as P1) or writes one in its output (as P9); no price function (§8.7); an <code>order</code> source reads only the paths of §4.2; the order given to a script or a template carries no amount (§7.2)</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>The order given to the module is for the tariff of the package: the same <code>tariff.id</code> and <code>tariff.version</code>, and the hashes of Part 2 §4: when the order carries <code>tariff.contentSha256</code> (Part 2 §2), it decides, and a different <code>tariff.sha256</code> is only information; otherwise <code>tariff.sha256</code>, when present, is the SHA-256 of <code>manifest.json</code>. Else the order is refused, not corrected</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>The line rule is written once: a template writes no number of lines per page and uses <code>rows</code>; a design has <code>columns</code> if and only if the form is a <code>table</code>, and <code>body</code> if and only if it is a <code>sheet</code>; a slot cited by a template or a design (<code>slot</code>, <code>tick</code>, <code>pick</code>) is declared in <code>mapping.json</code> of the form, with a type that fits, and a slot declared is used or carries <code>&quot;unused&quot;: true</code> (a warning otherwise) (§3.4, §9.2)</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>No module changes the result of an evaluation (Part 0 §4.5): <code>factory/</code> is never read to compute a price, and the plan does not modify the order</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>Nothing is sent: no file of <code>factory/</code> declares a right, a function or a script that reaches the network, and no request leaves the machine while a renderer renders; the output is a file that a person keeps, prints or sends themselves (§2.3, §3.6, §7.4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rules that a schema can check (F2 for <code>libs</code> and paths, F3, F4 in part, F12 for the design) have their wrong documents in the list of <code>schemas/0.4/check.mjs</code>. The conformance cases of the module are in <code>conformance/0.3/factory/</code>: <code>valid/</code> for conforming packages and <code>invalid/</code> for packages that break one rule each (<code>rule-F1-…</code>, and so on), as for the print suite (<code>conformance/0.2/print/</code>, completed by <code>conformance/0.3/print/</code>). Complete example packages, each with a <code>factory/</code> folder, are <code>examples/window/</code> and <code>examples/entrance-door/</code>.</p>
+<hr>
+<h2 id="13-not-in-04">13. Not in 0.4<a class="anchor" href="#13-not-in-04" aria-label="#">#</a></h2>
+<p>Left for later versions, without being promised. The design leaves the doors open:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>In 0.4</th>
+<th>What is kept possible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sending</strong> the order to the manufacturer's site</td>
+<td>nothing is sent; there is no network right (§3.6, F14)</td>
+<td>a sending would be an <strong>output of the plan</strong> driven by a person, never a right of a script. The name <code>send</code> is <strong>reserved</strong> in the manifest and is refused</td>
+</tr>
+<tr>
+<td><strong>A manufacturer's own file format</strong></td>
+<td>only the PDF is defined</td>
+<td>the slots have stable names and types: a <code>writer</code> that takes the plan and a table from slot to column. The name <code>writers</code> is <strong>reserved</strong> and is refused; the plan alone as JSON is already a document</td>
+</tr>
+<tr>
+<td><strong>A script for each element</strong> (each product or option)</td>
+<td>only <code>dispatcher</code> and <code>form</code></td>
+<td>the role <code>item</code> is <strong>reserved</strong> in <code>scripts</code> and is refused; the contract of §7 extends to it with the same <code>ops</code></td>
+</tr>
+<tr>
+<td><strong>Groups of alternative forms</strong></td>
+<td><code>serves</code> by product is the normal case; <code>when</code> refines</td>
+<td>the member <code>group</code> of a form is <strong>reserved</strong> and is refused; with no group, <strong>every</strong> form that fits serves the unit</td>
+</tr>
+<tr>
+<td><strong>A price on a form</strong> (a total, a declared value)</td>
+<td>forbidden (F10)</td>
+<td>an origin <code>order-amount</code> that reads <code>items[].result</code>, already checked by Part 2 §4: a new right, to discuss</td>
+</tr>
+<tr>
+<td><strong>Splitting a unit into several entries</strong> (two leaves, two lines)</td>
+<td>no operation <code>add-entry</code></td>
+<td>a two-level <code>entries</code>, or an operation <code>split</code>; nothing in the plan forces one entry for each unit (<code>entries[].units</code> is a list)</td>
+</tr>
+<tr>
+<td><strong>The user chooses the line rule</strong> at generation</td>
+<td>fixed in the manifest, for each form</td>
+<td><code>entries.modes</code> and <code>request.entries.&lt;form&gt;</code>; the plan already records the request</td>
+</tr>
+<tr>
+<td><strong>A strict mode</strong> (an unserved unit blocks)</td>
+<td>an unserved unit is an alert</td>
+<td><code>request.strict</code></td>
+</tr>
+<tr>
+<td><strong>Reading back a PDF</strong> that a person retouched</td>
+<td>the fields are read for the check only</td>
+<td>the derived names are stable and the plan travels with the PDF (§10.4); a later tool could reload the values</td>
+</tr>
+<tr>
+<td><strong>Several orders in one PDF</strong></td>
+<td>one plan, one order</td>
+<td>a list of plans, outside the format</td>
+</tr>
+<tr>
+<td><strong>A summary page of the cells to complete</strong> in the PDF</td>
+<td>no (§10.4)</td>
+<td>an optional separate rendering of the plan</td>
+</tr>
+<tr>
+<td><strong>Markdown in a form</strong>, other table formats than JSON (CSV, spreadsheet)</td>
+<td>no Markdown (§9); the tables are JSON (a program converts a CSV, which is not in the package)</td>
+<td>a text value of <code>notes</code> rendered by Markdown <strong>alone</strong>, with no template around it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The function reference of the category <em>Form templates</em> is Annex A.</p>
+<nav class="pagernav" aria-label="Parts"><a href="/specification/0.4/part-3/">← Part 3 · Print (optional module)</a><a href="/specification/0.4/part-5-edition/">Part 5 · Dealer edition (optional module) →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

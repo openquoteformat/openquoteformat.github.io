@@ -12,12 +12,12 @@ const T = {
   title: ['Guides: write and convert a price list', 'Guides : écrire et convertir un tarif'],
   desc: ['Write a price list, convert a paper price list or a spreadsheet, reader program, PDF printing, order forms: all the OpenQuote Format guides.', 'Écrire un tarif, convertir un tarif papier ou un tableur, programme lecteur, impression PDF, bons de commande : tous les guides OpenQuote Format.'],
   lead: ['Not normative: routes through the specification for people who build with it.', 'Non normatifs : des chemins à travers la spécification pour celles et ceux qui construisent avec.'],
-  g_print: ['Print (optional module, 0.2)', 'Impression (module facultatif, 0.2)'], g_factory: ['Factory (optional module, 0.3 working draft)', 'Usine (module facultatif, brouillon 0.3)'], g_core: ['The format and the readers', 'Le format et les lecteurs'],
+  g_print: ['Print (optional module, 0.2)', 'Impression (module facultatif, 0.2)'], g_factory: ['Factory (optional module, 0.3 working draft)', 'Usine (module facultatif, brouillon 0.3)'], g_edition: ['Dealer edition (optional module, 0.4 working draft)', 'Édition du revendeur (module facultatif, brouillon 0.4)'], g_core: ['The format and the readers', 'Le format et les lecteurs'],
   new: ['new in 0.2', 'nouveau en 0.2'], on_gh: ['Source on GitHub', 'Source sur GitHub'], all: ['All guides', 'Tous les guides'],
 };
 const t = (k, L) => T[k][L.i];
 const card = (L, route, title, desc) => `<li><h3><a href="${L.base}${route}">${esc(title)}</a></h3><p>${esc(desc)}</p></li>`;
-const SETS = [['g_print', ['print-your-tariff', 'write-a-print-model', 'implementing-a-print-renderer']], ['g_factory', ['order-forms']], ['g_core', ['overview', 'implementing-a-reader', 'converting-existing-tariffs', 'ai-assisted-authoring', 'ai-brief']]];
+const SETS = [['g_print', ['print-your-tariff', 'write-a-print-model', 'implementing-a-print-renderer']], ['g_factory', ['order-forms']], ['g_edition', ['make-your-own-documents']], ['g_core', ['overview', 'implementing-a-reader', 'converting-existing-tariffs', 'ai-assisted-authoring', 'ai-brief']]];
 // what search results show for each guide (also the text of its card): written here, because the first paragraph of a guide is too long for that.
 // `title` only when it differs from the heading of the guide.
 const META = {
@@ -37,6 +37,8 @@ const META = {
     desc: ['Build a price list or catalogue model for OpenQuote Format step by step, with the fictitious roller shutter example.', 'Construire pas à pas un modèle de liste de prix ou de catalogue pour OpenQuote Format, avec l’exemple fictif des volets roulants.'] },
   'implementing-a-print-renderer': {
     desc: ['For software publishers: print OpenQuote Format price lists from a quoting tool, a configurator or a web shop.', 'Pour les éditeurs : imprimer des tarifs OpenQuote Format depuis un outil de devis, un configurateur ou une boutique en ligne.'] },
+  'make-your-own-documents': { title: ['Print a supplier price list as a dealer', 'Imprimer le tarif d’un fournisseur'],
+    desc: ['For dealers: print the price list of a supplier with your favourites, your product names, your logo and your sale prices, from one settings file.', 'Pour les revendeurs : imprimer le tarif d’un fournisseur avec vos favoris, vos noms de produits, votre logo et vos prix de vente, depuis un seul fichier.'] },
   'order-forms': {
     desc: ['Fill the order forms of a workshop from an order: write the form, link the fields, check, produce the PDF.', 'Remplir automatiquement les bons de commande d’un atelier à partir d’une commande : écrire le bon, relier les champs, contrôler, produire le PDF.'] },
 };

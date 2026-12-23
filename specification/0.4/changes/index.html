@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.4 — Changes from 0.3</title>
+<meta name="description" content="What changes between OpenQuote Format 0.3 and 0.4: the optional dealer edition, the settings file, the white label, schemas, conformance; and what stays the same.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/specification/0.4/changes/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.4/changes/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.4/changes/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.4/changes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenQuote Format 0.4 — Changes from 0.3"><meta property="og:description" content="What changes between OpenQuote Format 0.3 and 0.4: the optional dealer edition, the settings file, the white label, schemas, conformance; and what stays the same."><meta property="og:url" content="https://openquoteformat.org/specification/0.4/changes/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/specification/0.4/changes/","url":"https://openquoteformat.org/specification/0.4/changes/","name":"OpenQuote Format 0.4 — Changes from 0.3","description":"What changes between OpenQuote Format 0.3 and 0.4: the optional dealer edition, the settings file, the white label, schemas, conformance; and what stays the same.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Specification","item":"https://openquoteformat.org/specification/"},{"@type":"ListItem","position":3,"name":"0.4","item":"https://openquoteformat.org/specification/0.4/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.4 — Changes from 0.3 (working draft)","item":"https://openquoteformat.org/specification/0.4/changes/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/specification/0.4/changes/#article","url":"https://openquoteformat.org/specification/0.4/changes/","mainEntityOfPage":"https://openquoteformat.org/specification/0.4/changes/","headline":"OpenQuote Format 0.4 — Changes from 0.3 (working draft)","description":"What changes between OpenQuote Format 0.3 and 0.4: the optional dealer edition, the settings file, the white label, schemas, conformance; and what stays the same.","inLanguage":"en","version":"0.4","datePublished":"2026-12-22","image":"https://openquoteformat.org/og.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/" aria-current="page">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/specification/0.4/changes/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-summary":"1-résumé","2-added":"2-ajouté","3-changed":"3-changé","4-unchanged":"4-inchangé","5-for-suppliers":"5-pour-les-fournisseurs","6-for-implementers":"6-pour-les-développeurs"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/" aria-current="page">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF WORKING DRAFT 0.4</b>
+    <span>The English text is normative; the French text is its mirror.</span>
+    <a href="/specification/0.4/changes/">Changes from 0.3</a>
+    <a href="/specification/0.3/">Previous draft: 0.3</a></div></div>
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1 id="openquote-format-04--changes-from-03-working-draft">OpenQuote Format 0.4 — Changes from 0.3 (working draft)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.4/en/changes-0.3-0.4.md">Source on GitHub</a></p>
+<p>Status: <strong>working draft 0.4</strong>. This file is informative; Part 0 §6 is the normative list. Its French mirror is <a href="/fr/specification/0.4/changes/">changes-0.3-0.4.fr.md</a>. The changes from 0.2 to 0.3 are in <a href="/specification/0.3/changes/">changes-0.2-0.3.md</a>.</p>
+<p>Contents: 1 Summary · 2 Added · 3 Changed · 4 Unchanged · 5 For suppliers · 6 For implementers</p>
+<hr>
+<h2 id="1-summary">1. Summary<a class="anchor" href="#1-summary" aria-label="#">#</a></h2>
+<p>0.4 is 0.3 plus one optional module, <strong>Part 5 (Dealer edition)</strong>: a dealer makes its own documents from the tariff of a supplier, with its favourites, its names, its logo and its sale prices, without touching the package. No price changes.</p>
+<h2 id="2-added">2. Added<a class="anchor" href="#2-added" aria-label="#">#</a></h2>
+<ul>
+<li><strong>Part 5 (Dealer edition)</strong>: the edition (marks, names, signature, print choices), the dealer settings file, the package given to somebody, and rules E1 to E12.</li>
+<li><strong>One class of program</strong> (Part 0 §4.2): the <strong>edition renderer</strong>. <strong>Two classes of document</strong> (Part 0 §4.1): the edition and the dealer settings file; and the given package.</li>
+<li><strong><code>whiteLabel</code></strong> (<code>forbidden</code>, <code>allowed</code>, <code>required</code>), optional, in <code>supplier</code> of a tariff (Part 1 §3) and in the dealer conditions of the layer <code>supplier</code> (Part 1 §13): whether a dealer may take the name of the supplier out of its documents (Part 5 §5.2). Absent, it is blocked until the dealer declares the agreement of the supplier.</li>
+<li><strong>Options of a print model</strong> (Part 3 §4.1, Part 5 §7): <code>options</code>, <code>optionGroups</code> and <code>presets</code> in the settings of a model, declared like variables.</li>
+<li><strong>Sale prices in a document</strong> (Part 5 §9.3), and the variables <code>options</code>, <code>brand</code>, <code>company</code> and <code>source</code> of a template (Part 3 §5.5).</li>
+<li>The schemas <code>edition.schema.json</code> and <code>dealer-settings.schema.json</code>, and the cases of <code>conformance/0.4/</code>.</li>
+</ul>
+<h2 id="3-changed">3. Changed<a class="anchor" href="#3-changed" aria-label="#">#</a></h2>
+<ul>
+<li>Part 0 §4.5 and Part 1 §1.1: <code>edition</code> is a module like <code>print</code> and <code>factory</code>, with the folder <code>edition/</code>.</li>
+<li>Paths and version strings: the text is in <code>spec/0.4/</code>, Part 1 is <code>oqf-0.4.md</code>, the schemas are in <code>schemas/0.4/</code>, the function catalogue is <code>print/0.4/functions.json</code>; the schemas accept <code>&quot;oqf&quot;: &quot;0.1&quot;</code>, <code>&quot;0.2&quot;</code>, <code>&quot;0.3&quot;</code> and <code>&quot;0.4&quot;</code>, and a print or factory module of an earlier version.</li>
+</ul>
+<h2 id="4-unchanged">4. Unchanged<a class="anchor" href="#4-unchanged" aria-label="#">#</a></h2>
+<p>The expressions, the evaluation and its amounts, the order, the factory module, supplier agreements, the functions of Annex A and the conformance cases of 0.1 to 0.3.</p>
+<h2 id="5-for-suppliers">5. For suppliers<a class="anchor" href="#5-for-suppliers" aria-label="#">#</a></h2>
+<p>Nothing to do: a tariff of 0.1, 0.2 or 0.3 can be printed by a dealer as it is. A supplier that wants to decide on the use of its name writes <code>whiteLabel</code> in the next version of its tariff, or in the conditions of one dealer.</p>
+<h2 id="6-for-implementers">6. For implementers<a class="anchor" href="#6-for-implementers" aria-label="#">#</a></h2>
+<ul>
+<li>A reader of 0.4 reads <code>0.1</code> to <code>0.4</code>, and refuses <code>0.5</code>. A program of 0.3 refuses a document marked <code>&quot;oqf&quot;: &quot;0.4&quot;</code>.</li>
+<li>A given package keeps the <code>oqf</code> of its manifest and of its tariff: a reader of 0.3 prices a given package whose manifest and tariff are of 0.3 or earlier, since it ignores a module it does not know.</li>
+<li>A reader that ignores Part 5 stays conforming. A reader that reads a tariff of 0.4 accepts <code>supplier.whiteLabel</code> and MAY ignore it.</li>
+</ul>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

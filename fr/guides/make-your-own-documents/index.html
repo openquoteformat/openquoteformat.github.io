@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imprimer le tarif d’un fournisseur · OpenQuote Format</title>
+<meta name="description" content="Pour les revendeurs : imprimer le tarif d’un fournisseur avec vos favoris, vos noms de produits, votre logo et vos prix de vente, depuis un seul fichier.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/guides/make-your-own-documents/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/make-your-own-documents/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/make-your-own-documents/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/make-your-own-documents/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Imprimer le tarif d’un fournisseur · OpenQuote Format"><meta property="og:description" content="Pour les revendeurs : imprimer le tarif d’un fournisseur avec vos favoris, vos noms de produits, votre logo et vos prix de vente, depuis un seul fichier."><meta property="og:url" content="https://openquoteformat.org/fr/guides/make-your-own-documents/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/guides/make-your-own-documents/","url":"https://openquoteformat.org/fr/guides/make-your-own-documents/","name":"Imprimer le tarif d’un fournisseur · OpenQuote Format","description":"Pour les revendeurs : imprimer le tarif d’un fournisseur avec vos favoris, vos noms de produits, votre logo et vos prix de vente, depuis un seul fichier.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/fr/guides/"},{"@type":"ListItem","position":3,"name":"Faire vos propres documents avec le tarif d'un fournisseur","item":"https://openquoteformat.org/fr/guides/make-your-own-documents/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/guides/make-your-own-documents/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-le-principe":"1-how-it-works","2-voir-un-exemple":"2-see-it-work","3-écrire-votre-fichier":"3-write-your-file","4-choisir-ce-qui-simprime":"4-choose-what-is-printed","5-choisir-qui-signe":"5-choose-who-signs","6-plusieurs-langues":"6-several-languages","7-quand-le-tarif-change":"7-when-the-tariff-changes","8-un-réseau-et-ses-agences":"8-a-network-and-its-branches","9-ce-que-loutil-peut-dire":"9-what-the-tool-may-say"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/" aria-current="page">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts"><a href="/fr/guides/">Tous les guides</a></nav><ul><li><a href="#1-le-principe">1. Le principe</a></li><li><a href="#2-voir-un-exemple">2. Voir un exemple</a></li><li><a href="#3-écrire-votre-fichier">3. Écrire votre fichier</a></li><li><a href="#4-choisir-ce-qui-simprime">4. Choisir ce qui s’imprime</a></li><li><a href="#5-choisir-qui-signe">5. Choisir qui signe</a></li><li><a href="#6-plusieurs-langues">6. Plusieurs langues</a></li><li><a href="#7-quand-le-tarif-change">7. Quand le tarif change</a></li><li><a href="#8-un-réseau-et-ses-agences">8. Un réseau et ses agences</a></li><li><a href="#9-ce-que-loutil-peut-dire">9. Ce que l’outil peut dire</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="faire-vos-propres-documents-avec-le-tarif-dun-fournisseur">Faire vos propres documents avec le tarif d’un fournisseur</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/make-your-own-documents.fr.md">Source sur GitHub</a></p>
+<blockquote>
+<p>English : <a href="/guides/make-your-own-documents/">make-your-own-documents.md</a></p>
+</blockquote>
+<blockquote>
+<p>Guide, non normatif. Les règles sont dans la <a href="/fr/specification/0.4/part-5-edition/">partie 5, Édition du revendeur</a> (brouillon de travail 0.4).</p>
+</blockquote>
+<p>Pour un <strong>revendeur</strong> qui a le tarif OpenQuote Format d’un fournisseur et veut sa propre liste de prix : ses favoris, ses noms, son logo, ses prix de vente. Les fournisseurs et les réseaux trouveront ce qui les concerne aux sections 5 et 8.</p>
+<h2 id="1-le-principe">1. Le principe<a class="anchor" href="#1-le-principe" aria-label="#">#</a></h2>
+<p>Vous ne modifiez jamais le tarif. Vous écrivez vos choix dans <strong>un seul fichier à côté</strong>, <code>dealer-settings.json</code>, et l’outil les applique. Quand le fournisseur publie le tarif suivant, vous redonnez le même fichier.</p>
+<pre><code>tarif du fournisseur ───┐
+                        ├──▶ build ──▶ HTML ──▶ pdf ──▶ PDF ──▶ check
+dealer-settings.json ───┘
+</code></pre>
+<p>Ce fichier contient vos remises. <strong>Gardez-le pour vous</strong> : donnez vos documents, pas ce fichier.</p>
+<h2 id="2-voir-un-exemple">2. Voir un exemple<a class="anchor" href="#2-voir-un-exemple" aria-label="#">#</a></h2>
+<p>Installez les outils comme dans <a href="/fr/guides/print-your-tariff/">Imprimer votre tarif</a>, section 2. L’exemple <a href="https://github.com/openquoteformat/spec/tree/main/examples/dealer-edition">dealer-edition</a> fait trois documents avec un seul tarif. Depuis <code>tools/reader</code> :</p>
+<pre><code>node bin/oqf.js print build ../../spec/examples/showcase --settings ../../spec/examples/dealer-edition/both.json --language fr --out /tmp/deux
+node bin/oqf.js print pdf   /tmp/deux --out /tmp/deux/document.pdf
+node bin/oqf.js print check ../../spec/examples/showcase /tmp/deux --pdf /tmp/deux/document.pdf --settings ../../spec/examples/dealer-edition/both.json --language fr
+</code></pre>
+<p><code>check: OK</code> veut dire que chaque prix imprimé est le prix de vente que donne le lecteur. Recommencez avec <code>supplier.json</code> et <code>white-label.json</code>, ou avec <code>--language en</code> pour <code>build</code> et pour <code>check</code>.</p>
+<h2 id="3-écrire-votre-fichier">3. Écrire votre fichier<a class="anchor" href="#3-écrire-votre-fichier" aria-label="#">#</a></h2>
+<p>La visionneuse (<code>tools/viewer-html</code>) écrit les favoris et les noms à votre place : ouvrez le tarif, marquez des produits avec l’étoile, ouvrez <strong>Mes réglages</strong>, enregistrez. Complétez ensuite le fichier avec votre société et vos conditions :</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;,
+  &quot;company&quot;: { &quot;name&quot;: &quot;Harbour Home&quot;, &quot;address&quot;: &quot;4 Quay Street\nAB1 2CD Exampleton&quot;, &quot;phone&quot;: &quot;+44 20 7946 0000&quot;,
+               &quot;legal&quot;: [ { &quot;label&quot;: { &quot;en&quot;: &quot;Company number&quot;, &quot;fr&quot;: &quot;Numéro d’entreprise&quot; }, &quot;value&quot;: &quot;00000000&quot; } ] },
+  &quot;conditions&quot;: { &quot;demo&quot;: [ { &quot;oqf&quot;: &quot;0.4&quot;, &quot;layer&quot;: &quot;dealer&quot;, &quot;supplier&quot;: &quot;demo&quot;,
+                              &quot;codes&quot;: { &quot;*&quot;: { &quot;discounts&quot;: [&quot;40&quot;, &quot;5&quot;], &quot;coefficient&quot;: &quot;2.1&quot; } } } ] },
+  &quot;editions&quot;: { &quot;demo_shutters&quot;: { &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+      &quot;marks&quot;: [ { &quot;target&quot;: { &quot;product&quot;: &quot;vr_alu37&quot; }, &quot;uses&quot;: [&quot;favorite&quot;] } ],
+      &quot;names&quot;: { &quot;en&quot;: { &quot;products.vr_alu37.label&quot;: &quot;Comfort shutter 37&quot; },
+                 &quot;fr&quot;: { &quot;products.vr_alu37.label&quot;: &quot;Volet Confort 37&quot; } },
+      &quot;identity&quot;: { &quot;signature&quot;: &quot;both&quot; },
+      &quot;print&quot;: { &quot;content&quot;: &quot;favorites&quot;, &quot;prices&quot;: &quot;sale&quot;, &quot;language&quot;: &quot;fr&quot; } } } }
+</code></pre>
+<ul>
+<li><code>conditions</code> est rangé par fournisseur (<code>supplier.id</code> du tarif), <code>editions</code> par tarif (<code>tariff.id</code>). Un seul fichier sert pour tous vos fournisseurs.</li>
+<li>Le logo est écrit dans le fichier, dans <code>company.logo</code>, sous forme d’adresse <code>data:</code> en base64. Sur macOS ou Linux : <code>echo &quot;data:image/png;base64,$(base64 &lt; logo.png | tr -d '\n')&quot;</code>. 600 pixels de large suffisent.</li>
+<li>Sans conditions pour le fournisseur, l’outil imprime les prix catalogue, et le document le dit.</li>
+</ul>
+<h2 id="4-choisir-ce-qui-simprime">4. Choisir ce qui s’imprime<a class="anchor" href="#4-choisir-ce-qui-simprime" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Vous voulez</th>
+<th>Écrivez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tout</td>
+<td><code>&quot;content&quot;: &quot;all&quot;</code></td>
+</tr>
+<tr>
+<td>vos favoris</td>
+<td><code>&quot;content&quot;: &quot;favorites&quot;</code>, et des marques avec l’usage <code>favorite</code></td>
+</tr>
+<tr>
+<td>une sélection pour ce document</td>
+<td><code>&quot;content&quot;: &quot;marked&quot;</code>, et des marques avec l’usage <code>print</code></td>
+</tr>
+<tr>
+<td>une gamme entière</td>
+<td>une marque dont la cible est <code>{ &quot;range&quot;: &quot;renovation&quot; }</code></td>
+</tr>
+<tr>
+<td>une option ou une valeur laissée de côté</td>
+<td>une marque avec <code>{ &quot;property&quot;: &quot;operation&quot;, &quot;value&quot;: [&quot;solar&quot;] }</code> et l’usage <code>omit</code>. Le document dit qu’elle existe</td>
+</tr>
+<tr>
+<td>aucun prix</td>
+<td><code>&quot;prices&quot;: &quot;none&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Un frais que le fournisseur ne facture qu’à vous (une palette renforcée, par exemple) n’a pas de prix de vente : l’outil le laisse de côté et vous le dit.</p>
+<p>Le modèle a aussi des options : page de garde, sommaire, coupures de page, titre, présentation, conditions. Elles vont dans <code>print.options</code>, et les textes par langue dans <code>print.texts</code>. La liste est dans <code>tools/print/models/dealer/settings.json</code>.</p>
+<h2 id="5-choisir-qui-signe">5. Choisir qui signe<a class="anchor" href="#5-choisir-qui-signe" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>signature</code></th>
+<th>Le document porte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>both</code></td>
+<td>votre nom et celui du fournisseur</td>
+</tr>
+<tr>
+<td><code>supplier</code></td>
+<td>le fournisseur seul</td>
+</tr>
+<tr>
+<td><code>dealer</code></td>
+<td>vous seul (marque blanche)</td>
+</tr>
+<tr>
+<td><code>neutral</code></td>
+<td>personne</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dealer</code> et <code>neutral</code> retirent le fournisseur : <strong>il vous faut son accord</strong>. Un fournisseur peut écrire sa décision dans son tarif ou dans vos conditions (<code>whiteLabel</code> : <code>forbidden</code>, <code>allowed</code> ou <code>required</code>). S’il n’a rien dit, vous déclarez avoir son accord, en votre nom :</p>
+<pre><code class="language-json">&quot;identity&quot;: { &quot;signature&quot;: &quot;dealer&quot;, &quot;declaration&quot;: { &quot;date&quot;: &quot;2026-12-22&quot;, &quot;company&quot;: &quot;Harbour Home&quot; } }
+</code></pre>
+<p>Sans ce droit, l’outil garde les deux noms et le dit. Renommez aussi le tarif (<code>tariff.label</code>) : son titre contient souvent le nom du fournisseur. Le contrôle cherche ce qui reste de ce nom dans le texte ; il ne sait pas lire une image, regardez donc les images vous-même.</p>
+<h2 id="6-plusieurs-langues">6. Plusieurs langues<a class="anchor" href="#6-plusieurs-langues" aria-label="#">#</a></h2>
+<p>Donnez chaque nom dans chaque langue de vos documents. Un nom donné dans une seule langue sert aussi dans les autres : un produit garde une seule identité. <code>--language</code> choisit la langue d’un document sans changer le fichier.</p>
+<h2 id="7-quand-le-tarif-change">7. Quand le tarif change<a class="anchor" href="#7-quand-le-tarif-change" aria-label="#">#</a></h2>
+<p>Redonnez le même fichier avec le nouveau tarif. La visionneuse vous dit quels produits sont nouveaux et quels produits marqués ont disparu ; vos marques et vos noms pour ceux-ci sont gardés, au cas où ils reviendraient. Réimprimez : chaque page porte la version et une référence du tarif dont elle vient.</p>
+<h2 id="8-un-réseau-et-ses-agences">8. Un réseau et ses agences<a class="anchor" href="#8-un-réseau-et-ses-agences" aria-label="#">#</a></h2>
+<p>Un réseau donne son apparence et laisse chaque agence signer. Il écrit une édition avec son logo (<code>identity.network</code>), ses couleurs (<code>print.colors</code>) et ce qu’il fixe (<code>locked</code>), sans société ni déclaration, et la met dans le paquet sous le nom <code>edition/edition.json</code> (partie 5 §8.2). Chaque agence ouvre le paquet avec son propre fichier de paramètres.</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;identity&quot;: { &quot;network&quot;: { &quot;name&quot;: &quot;Horizon Network&quot; } },
+  &quot;print&quot;: { &quot;colors&quot;: { &quot;primary&quot;: &quot;#1f5a43&quot;, &quot;secondary&quot;: &quot;#b8862b&quot; } },
+  &quot;locked&quot;: [&quot;identity.network&quot;, &quot;print.colors&quot;] }
+</code></pre>
+<p>Un paquet que vous donnez ne contient jamais de conditions, d’accords ni de fichier de paramètres (règle E7).</p>
+<h2 id="9-ce-que-loutil-peut-dire">9. Ce que l’outil peut dire<a class="anchor" href="#9-ce-que-loutil-peut-dire" aria-label="#">#</a></h2>
+<p>L’outil écrit ses messages en anglais.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the signature &quot;dealer&quot; is blocked</td>
+<td>obtenir l’accord du fournisseur, puis ajouter la déclaration, avec le nom exact de votre société</td>
+</tr>
+<tr>
+<td>no sale conditions for this supplier</td>
+<td>ajouter <code>conditions</code> sous le <code>supplier.id</code> du tarif</td>
+</tr>
+<tr>
+<td>nothing is left to print</td>
+<td>marquer des produits, ou choisir <code>&quot;content&quot;: &quot;all&quot;</code></td>
+</tr>
+<tr>
+<td>not printed, a charge to the dealer</td>
+<td>rien : c’est pour vous, pas pour votre client</td>
+</tr>
+<tr>
+<td>une couleur en devient une autre (« becomes »)</td>
+<td>rien, ou choisir une couleur plus foncée : le texte devait rester lisible</td>
+</tr>
+<tr>
+<td><code>names_left</code> dans le rapport</td>
+<td>un nom du fournisseur reste : renommer le texte qui le contient</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ensuite : <a href="/fr/guides/print-your-tariff/">Imprimer votre tarif</a> pour le verdict du contrôle, <a href="/fr/guides/write-a-print-model/">Écrire un modèle d’impression</a> pour une mise en page à vous.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

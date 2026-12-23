@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { ctx, init, esc } from './common.mjs';
 import { buildSpec, PDF } from './spec.mjs';
 import { buildSpec03 } from './spec03.mjs';
+import { buildSpec04 } from './spec04.mjs';
 import { buildFactory } from './factory.mjs';
 import { buildFunctions } from './functions.mjs';
 import { buildPrint, loadGallery } from './print.mjs';
@@ -40,6 +41,7 @@ export async function buildDocs(base) {
   };
   const sp = buildSpec();    problems.push(...sp.problems);
   const s3 = buildSpec03();  problems.push(...s3.problems);
+  const s4 = buildSpec04();  problems.push(...s4.problems);
   const gu = buildGuides();  problems.push(...gu.problems);
   buildComparison();         // the comparison with the other formats, listed on the guides page
   await buildTariffGuides(); // spreadsheet to file, and price grid: computed by the reader, listed on the guides page

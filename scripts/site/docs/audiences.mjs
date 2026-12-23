@@ -207,8 +207,8 @@ function vendors(L) {
       'Implémentez OpenQuote Format une fois : spécification, lecteur de référence, suite de conformité, licences exactes, limites et point de départ.'),
     main: `<p class="lead2">${t('Instead of one importer per supplier, write one reader: it then reads every price list written in OpenQuote Format, grids, options, rules and products inside products included.',
       'Au lieu d’un importateur par fournisseur, écrivez un lecteur : il lit alors tout tarif écrit en OpenQuote Format, grilles, options, règles et produits dans des produits compris.')}</p>
-${notice(t('The current version, 0.2, is a working draft, and a draft of 0.3 is available. The format may change before 1.0.',
-      'La version courante, 0.2, est un brouillon de travail, et un brouillon 0.3 est disponible. Le format peut changer avant la 1.0.'))}
+${notice(t('The current version, 0.2, is a working draft, and drafts of 0.3 and 0.4 are available. The format may change before 1.0.',
+      'La version courante, 0.2, est un brouillon de travail, et des brouillons 0.3 et 0.4 sont disponibles. Le format peut changer avant la 1.0.'))}
 ${h2('tools', t('What you can rely on', 'Sur quoi vous appuyer'))}
 ${cards([
       [t('The specification', 'La spécification'), `${t('The English text is normative. It sets the order of evaluation and the rounding, so that two programs reach the same cent. JSON Schemas come with it.', 'Le texte anglais fait foi. Il fixe l’ordre de calcul et les arrondis, pour que deux programmes tombent sur le même centime. Des schémas JSON l’accompagnent.')} ${a(own('/specification/'), t('Read it', 'La lire'))}.`],

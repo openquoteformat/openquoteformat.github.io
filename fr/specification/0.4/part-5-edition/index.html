@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.4 : partie 5, l’édition du revendeur</title>
+<meta name="description" content="Les documents d’un revendeur faits avec le tarif d’un fournisseur : favoris, noms, signature, fichier de réglages, prix de vente, marque blanche, contrôle.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.4/part-5-edition/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.4/part-5-edition/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.4/part-5-edition/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.4/part-5-edition/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="OpenQuote Format 0.4 : partie 5, l’édition du revendeur"><meta property="og:description" content="Les documents d’un revendeur faits avec le tarif d’un fournisseur : favoris, noms, signature, fichier de réglages, prix de vente, marque blanche, contrôle."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.4/part-5-edition/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.4/part-5-edition/","url":"https://openquoteformat.org/fr/specification/0.4/part-5-edition/","name":"OpenQuote Format 0.4 : partie 5, l'édition du revendeur","description":"Les documents d’un revendeur faits avec le tarif d’un fournisseur : favoris, noms, signature, fichier de réglages, prix de vente, marque blanche, contrôle.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.4","item":"https://openquoteformat.org/fr/specification/0.4/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.4 : partie 5, l'édition du revendeur (brouillon de travail)","item":"https://openquoteformat.org/fr/specification/0.4/part-5-edition/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/fr/specification/0.4/part-5-edition/#article","url":"https://openquoteformat.org/fr/specification/0.4/part-5-edition/","mainEntityOfPage":"https://openquoteformat.org/fr/specification/0.4/part-5-edition/","headline":"OpenQuote Format 0.4 : partie 5, l'édition du revendeur (brouillon de travail)","description":"Les documents d’un revendeur faits avec le tarif d’un fournisseur : favoris, noms, signature, fichier de réglages, prix de vente, marque blanche, contrôle.","inLanguage":"fr","version":"0.4","datePublished":"2026-12-22","image":"https://openquoteformat.org/og-fr.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/specification/0.4/part-5-edition/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-portée-et-principes":"1-scope-and-principles","11-ce-que-cette-partie-définit":"11-what-this-part-defines","12-principes":"12-principles","13-termes-de-cette-partie":"13-terms-of-this-part","14-un-petit-exemple":"14-a-small-example","2-les-deux-documents":"2-the-two-documents","3-lédition":"3-the-edition","31-membres":"31-members","32-marques":"32-marks","33-print":"33-print","4-les-noms":"4-names","41-forme":"41-shape","42-le-texte-montré":"42-which-text-is-shown","43-où-les-noms-servent":"43-where-names-are-used","5-qui-signe":"5-who-signs","51-la-signature":"51-the-signature","52-le-droit-de-retirer-le-fournisseur":"52-the-right-to-take-the-supplier-out","53-ce-quun-document-sans-le-fournisseur-ne-montre-pas":"53-what-a-document-without-the-supplier-does-not-show","54-le-réseau":"54-the-network","6-le-fichier-de-paramètres-du-revendeur":"6-the-dealer-settings-file","61-company":"61-company","62-où-le-fichier-est-gardé":"62-where-the-file-is-kept","7-les-options-dun-modèle-dimpression":"7-options-of-a-print-model","8-donner-un-paquet":"8-giving-a-package","81-deux-copies":"81-two-copies","82-le-module-edition":"82-the-module-edition","83-choix-figés":"83-locked-choices","9-faire-le-document":"9-making-the-document","91-de-lédition-à-la-page":"91-from-the-edition-to-the-page","92-ce-quun-gabarit-reçoit":"92-what-a-template-receives","93-quels-prix":"93-which-prices","94-ce-que-dit-chaque-page":"94-what-every-page-says","95-couleurs":"95-colours","96-isolement":"96-isolation","97-autres-sorties":"97-other-outputs","10-le-contrôle":"10-the-check","101-montants":"101-amounts","102-ce-qui-reste-dun-nom":"102-what-remains-of-a-name","103-verdict":"103-verdict","11-une-nouvelle-version-du-tarif":"11-a-new-version-of-the-tariff","12-règles-du-module-dédition":"12-rules-of-the-edition-module","13-hors-de-la-04":"13-not-in-04"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL 0.4</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/specification/0.4/changes/">Changements depuis la 0.3</a>
+    <a href="/fr/specification/0.3/">Brouillon précédent : 0.3</a></div></div>
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><nav class="parts" aria-label="Parties"><a href="/fr/specification/0.4/part-0/">Partie 0 · Fondations</a><a href="/fr/specification/0.4/part-1/">Partie 1 · Base</a><a href="/fr/specification/0.4/part-2/">Partie 2 · Commande</a><a href="/fr/specification/0.4/part-3/">Partie 3 · Impression (module facultatif)</a><a href="/fr/specification/0.4/part-4-factory/">Partie 4 · Usine (module facultatif)</a><a href="/fr/specification/0.4/part-5-edition/" aria-current="page">Partie 5 · Édition du revendeur (module facultatif)</a><a href="/fr/specification/0.4/annex-a/">Annexe A · Référence des fonctions</a></nav><ul><li><a href="#1-portée-et-principes" data-lvl="2">1. Portée et principes</a></li><li><a href="#11-ce-que-cette-partie-définit" data-lvl="3" class="sub">1.1 Ce que cette partie définit</a></li><li><a href="#12-principes" data-lvl="3" class="sub">1.2 Principes</a></li><li><a href="#13-termes-de-cette-partie" data-lvl="3" class="sub">1.3 Termes de cette partie</a></li><li><a href="#14-un-petit-exemple" data-lvl="3" class="sub">1.4 Un petit exemple</a></li><li><a href="#2-les-deux-documents" data-lvl="2">2. Les deux documents</a></li><li><a href="#3-lédition" data-lvl="2">3. L’édition</a></li><li><a href="#31-membres" data-lvl="3" class="sub">3.1 Membres</a></li><li><a href="#32-marques" data-lvl="3" class="sub">3.2 Marques</a></li><li><a href="#33-print" data-lvl="3" class="sub">3.3 print</a></li><li><a href="#4-les-noms" data-lvl="2">4. Les noms</a></li><li><a href="#41-forme" data-lvl="3" class="sub">4.1 Forme</a></li><li><a href="#42-le-texte-montré" data-lvl="3" class="sub">4.2 Le texte montré</a></li><li><a href="#43-où-les-noms-servent" data-lvl="3" class="sub">4.3 Où les noms servent</a></li><li><a href="#5-qui-signe" data-lvl="2">5. Qui signe</a></li><li><a href="#51-la-signature" data-lvl="3" class="sub">5.1 La signature</a></li><li><a href="#52-le-droit-de-retirer-le-fournisseur" data-lvl="3" class="sub">5.2 Le droit de retirer le fournisseur</a></li><li><a href="#53-ce-quun-document-sans-le-fournisseur-ne-montre-pas" data-lvl="3" class="sub">5.3 Ce qu’un document sans le fournisseur ne montre pas</a></li><li><a href="#54-le-réseau" data-lvl="3" class="sub">5.4 Le réseau</a></li><li><a href="#6-le-fichier-de-paramètres-du-revendeur" data-lvl="2">6. Le fichier de paramètres du revendeur</a></li><li><a href="#61-company" data-lvl="3" class="sub">6.1 company</a></li><li><a href="#62-où-le-fichier-est-gardé" data-lvl="3" class="sub">6.2 Où le fichier est gardé</a></li><li><a href="#7-les-options-dun-modèle-dimpression" data-lvl="2">7. Les options d’un modèle d’impression</a></li><li><a href="#8-donner-un-paquet" data-lvl="2">8. Donner un paquet</a></li><li><a href="#81-deux-copies" data-lvl="3" class="sub">8.1 Deux copies</a></li><li><a href="#82-le-module-edition" data-lvl="3" class="sub">8.2 Le module edition</a></li><li><a href="#83-choix-figés" data-lvl="3" class="sub">8.3 Choix figés</a></li><li><a href="#9-faire-le-document" data-lvl="2">9. Faire le document</a></li><li><a href="#91-de-lédition-à-la-page" data-lvl="3" class="sub">9.1 De l’édition à la page</a></li><li><a href="#92-ce-quun-gabarit-reçoit" data-lvl="3" class="sub">9.2 Ce qu’un gabarit reçoit</a></li><li><a href="#93-quels-prix" data-lvl="3" class="sub">9.3 Quels prix</a></li><li><a href="#94-ce-que-dit-chaque-page" data-lvl="3" class="sub">9.4 Ce que dit chaque page</a></li><li><a href="#95-couleurs" data-lvl="3" class="sub">9.5 Couleurs</a></li><li><a href="#96-isolement" data-lvl="3" class="sub">9.6 Isolement</a></li><li><a href="#97-autres-sorties" data-lvl="3" class="sub">9.7 Autres sorties</a></li><li><a href="#10-le-contrôle" data-lvl="2">10. Le contrôle</a></li><li><a href="#101-montants" data-lvl="3" class="sub">10.1 Montants</a></li><li><a href="#102-ce-qui-reste-dun-nom" data-lvl="3" class="sub">10.2 Ce qui reste d’un nom</a></li><li><a href="#103-verdict" data-lvl="3" class="sub">10.3 Verdict</a></li><li><a href="#11-une-nouvelle-version-du-tarif" data-lvl="2">11. Une nouvelle version du tarif</a></li><li><a href="#12-règles-du-module-dédition" data-lvl="2">12. Règles du module d’édition</a></li><li><a href="#13-hors-de-la-04" data-lvl="2">13. Hors de la 0.4</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="openquote-format-04--partie-5-lédition-du-revendeur-brouillon-de-travail">OpenQuote Format 0.4 : partie 5, l’édition du revendeur (brouillon de travail)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.4/fr/part-5-edition.fr.md">Source sur GitHub</a></p>
+<p>Statut : <strong>brouillon de travail 0.4</strong>. Miroir français de <a href="/specification/0.4/part-5-edition/">part-5-edition.md</a>, section par section ; le texte anglais est le seul normatif et prévaut en cas de différence.</p>
+<p>La partie 5 est un <strong>module facultatif</strong>. Elle dit comment un revendeur fait ses propres documents et son propre catalogue à partir du tarif d’un fournisseur : ce qu’il met en avant, ce qu’il imprime, sous quels noms, avec le logo de qui et à quels prix. Un lecteur de la partie 1 n’en a pas besoin, l’ignore et reste conforme (partie 0 §4.5). Les mots DOIT, NE DOIT PAS, DEVRAIT, PEUT se lisent comme dans la RFC 2119.</p>
+<p>Le module repose sur une idée : <strong>le revendeur écrit à côté du tarif, jamais dedans</strong>. Le paquet du fournisseur reste tel qu’il a été publié ; ce que le revendeur décide est dans un document à lui, l’édition, qui se réapplique quand la version suivante du tarif arrive.</p>
+<p>Sommaire : 1 Portée et principes · 2 Les deux documents · 3 L’édition · 4 Les noms · 5 Qui signe · 6 Le fichier de paramètres du revendeur · 7 Les options d’un modèle d’impression · 8 Donner un paquet · 9 Faire le document · 10 Le contrôle · 11 Une nouvelle version du tarif · 12 Règles du module d’édition · 13 Hors de la 0.4</p>
+<hr>
+<h2 id="1-portée-et-principes">1. Portée et principes<a class="anchor" href="#1-portée-et-principes" aria-label="#">#</a></h2>
+<h3 id="11-ce-que-cette-partie-définit">1.1 Ce que cette partie définit<a class="anchor" href="#11-ce-que-cette-partie-définit" aria-label="#">#</a></h3>
+<ul>
+<li>l'<strong>édition</strong>, les choix d’un revendeur pour un tarif (§3), et les noms qu’elle donne (§4) ;</li>
+<li>qui signe un document, et le droit d’en retirer le nom du fournisseur (§5) ;</li>
+<li>le <strong>fichier de paramètres du revendeur</strong>, le seul fichier où il garde tout (§6) ;</li>
+<li>les <strong>options</strong> qu’un modèle d’impression offre à son utilisateur (§7) ;</li>
+<li>le paquet qu’un revendeur donne à quelqu’un (§8) ;</li>
+<li>ce qu’un programme fait pour faire un document à partir d’une édition (§9), pour le contrôler (§10) et pour suivre les versions du tarif (§11).</li>
+</ul>
+<p>Elle ne définit ni écran, ni éditeur, ni mise en page, ni format de fichier autre que JSON.</p>
+<h3 id="12-principes">1.2 Principes<a class="anchor" href="#12-principes" aria-label="#">#</a></h3>
+<ol>
+<li><strong>Aucun prix ne change.</strong> Une édition ne change jamais un calcul (partie 1 §11) ni un montant du tarif. Elle choisit les montants que l’on montre.</li>
+<li><strong>Une édition n’interdit rien.</strong> Pour retirer un produit ou une option de ce qui peut être chiffré, il y a les restrictions (partie 1 §13.3). Un élément qu’une restriction masque ne s’imprime pas, quoi que dise l’édition.</li>
+<li><strong>Un prix d’achat n’est jamais montré.</strong> Aucun document et aucun paquet donné ne contient de prix d’achat, de remise ni de coefficient (§8, §9.3).</li>
+<li><strong>Un seul nom partout.</strong> Un nom donné par le revendeur sert dans le catalogue, le configurateur, le devis et les documents. Les identifiants et les commandes gardent ceux du fournisseur (§4.3).</li>
+<li><strong>Plusieurs langues dès le départ.</strong> Tout texte écrit par un revendeur peut avoir une valeur par langue.</li>
+<li><strong>Un document dit d’où il vient.</strong> La version du tarif, sa période, la date d’impression et une référence sont sur chaque page (§9.4).</li>
+<li><strong>Ouvert, pas verrouillé.</strong> Les documents sont du JSON lisible. Ce que cette partie appelle bloqué, interdit ou figé engage un programme conforme ; ce n’est pas une protection technique.</li>
+</ol>
+<h3 id="13-termes-de-cette-partie">1.3 Termes de cette partie<a class="anchor" href="#13-termes-de-cette-partie" aria-label="#">#</a></h3>
+<p><strong>édition</strong> : le document du §3. <strong>fichier de paramètres du revendeur</strong> : le document du §6. <strong>marque</strong> : une entrée de <code>marks</code>, une cible et ses usages (§3.2). <strong>signature</strong> : le nom et le logo que porte un document (§5). <strong>marque blanche</strong> : une signature sans le fournisseur. <strong>document neutre</strong> : un document sans le fournisseur et sans le revendeur. <strong>réseau</strong> : l’enseigne sous laquelle travaillent plusieurs revendeurs. <strong>option d’un modèle</strong> : un choix qu’un modèle d’impression offre à son utilisateur (§7) ; ce n’est pas une option d’un produit. <strong>moteur d’édition</strong> : un moteur de rendu d’impression qui met en œuvre cette partie (partie 0 §4.2). <strong>paquet donné</strong> : un paquet avec une édition dedans, fait par un revendeur pour quelqu’un d’autre (§8).</p>
+<h3 id="14-un-petit-exemple">1.4 Un petit exemple<a class="anchor" href="#14-un-petit-exemple" aria-label="#">#</a></h3>
+<p>Un revendeur vend un volet d’un fournisseur sous un nom à lui, et imprime ses favoris à ses prix de vente :</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;,
+  &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot;, &quot;version&quot;: &quot;2026.1&quot; },
+  &quot;marks&quot;: [ { &quot;target&quot;: { &quot;product&quot;: &quot;vr_alu37&quot; }, &quot;uses&quot;: [&quot;favorite&quot;] } ],
+  &quot;names&quot;: { &quot;en&quot;: { &quot;products.vr_alu37.label&quot;: &quot;Comfort shutter 37&quot; } },
+  &quot;identity&quot;: { &quot;signature&quot;: &quot;both&quot; },
+  &quot;print&quot;: { &quot;content&quot;: &quot;favorites&quot;, &quot;prices&quot;: &quot;sale&quot; } }
+</code></pre>
+<p>Le tarif n’est pas touché. Un calcul donne les mêmes montants avec et sans ce fichier.</p>
+<hr>
+<h2 id="2-les-deux-documents">2. Les deux documents<a class="anchor" href="#2-les-deux-documents" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Contient</th>
+<th>Qui le lit</th>
+<th>Schéma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Édition</td>
+<td>les choix pour <strong>un</strong> tarif</td>
+<td>le revendeur ; celui qui la reçoit dans un paquet donné (§8)</td>
+<td><code>schemas/0.4/edition.schema.json</code></td>
+</tr>
+<tr>
+<td>Fichier de paramètres du revendeur</td>
+<td>la société, les conditions du revendeur, les habitudes, et <strong>toutes</strong> les éditions</td>
+<td>le revendeur seul : il contient des remises</td>
+<td><code>schemas/0.4/dealer-settings.schema.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Les deux sont en JSON, en UTF-8, et portent <code>oqf</code>. Un programme DOIT refuser en entier un document dont il n’accepte pas <code>oqf</code>, et NE DOIT PAS en lire une partie (partie 0 §5). Il DOIT garder les membres d’extension (<code>x-…</code>) qu’il ne connaît pas et les réécrire quand il enregistre le document : un autre programme peut en avoir besoin.</p>
+<p><strong>Images.</strong> Une image de ces documents (un logo) est écrite dedans, comme une adresse <code>data:</code> en base64, de type PNG, JPEG, WebP ou SVG. Ce n’est jamais un chemin ni une adresse du réseau. Un programme qui écrit le fichier DEVRAIT d’abord réduire une grande image ; 600 pixels de large suffisent pour un logo.</p>
+<hr>
+<h2 id="3-lédition">3. L’édition<a class="anchor" href="#3-lédition" aria-label="#">#</a></h2>
+<h3 id="31-membres">3.1 Membres<a class="anchor" href="#31-membres" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oqf</code></td>
+<td><code>&quot;0.4&quot;</code></td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>tariff</code></td>
+<td>le tarif auquel l’édition est destinée : <code>id</code> ; et <code>version</code>, <code>contentSha256</code> (partie 2 §2) et <code>products</code>, tels qu’ils étaient quand le revendeur l’a regardé pour la dernière fois (§11)</td>
+<td><code>id</code> oui</td>
+</tr>
+<tr>
+<td><code>marks</code></td>
+<td>ce que le revendeur met en avant, imprime ou écarte (§3.2)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>names</code></td>
+<td>les noms donnés par le revendeur (§4)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>identity</code></td>
+<td>qui signe (§5)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>print</code></td>
+<td>les choix pour les documents (§3.3)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>locked</code></td>
+<td>ce qu’un programme ne propose plus de changer (§8.3)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>company</code></td>
+<td>l’identité du revendeur (§6.1), <strong>seulement</strong> dans un paquet donné (§8)</td>
+<td>non</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une édition n’a aucun membre pour un prix, une remise ou un coefficient, et un programme NE DOIT PAS en ajouter, même comme membre d’extension (règle E2).</p>
+<h3 id="32-marques">3.2 Marques<a class="anchor" href="#32-marques" aria-label="#">#</a></h3>
+<p>Une <strong>marque</strong> a une cible, <code>target</code>, et ses usages, <code>uses</code>. La cible a la forme et le sens de la cible d’une restriction (partie 1 §13.3) : des produits, une option de produits, ou une valeur d’une option.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Usage</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>favorite</code></td>
+<td>montré en premier, ou dans une liste à part, par un programme qui laisse choisir ; imprimé quand <code>print.content</code> vaut <code>favorites</code></td>
+</tr>
+<tr>
+<td><code>print</code></td>
+<td>imprimé quand <code>print.content</code> vaut <code>marked</code></td>
+</tr>
+<tr>
+<td><code>omit</code></td>
+<td>écarté des documents, quoi que dise <code>print.content</code></td>
+</tr>
+<tr>
+<td><code>x-…</code></td>
+<td>un usage propre à un programme ; les autres l’ignorent</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;marks&quot;: [
+    { &quot;target&quot;: { &quot;product&quot;: &quot;vr_alu37&quot; }, &quot;uses&quot;: [&quot;favorite&quot;, &quot;print&quot;] },
+    { &quot;target&quot;: { &quot;range&quot;: &quot;renovation&quot; }, &quot;uses&quot;: [&quot;print&quot;] },
+    { &quot;target&quot;: { &quot;property&quot;: &quot;operation&quot;, &quot;value&quot;: [&quot;solar&quot;] }, &quot;uses&quot;: [&quot;omit&quot;] } ] }
+</code></pre>
+<ul>
+<li><code>favorite</code> et <code>print</code> sont indépendants : un produit peut être l’un sans l’autre.</li>
+<li>Une marque sur une gamme atteint les produits de la gamme et des gammes en dessous.</li>
+<li><code>favorite</code> et <code>print</code> sur une option ou une valeur ne choisissent pas de produits : ils ordonnent seulement ce qu’un programme montre. Un document imprime toutes les options d’un produit qu’il imprime, sauf celles qui ont <code>omit</code>.</li>
+<li><strong>Une option écartée est nommée.</strong> Un document qui écarte une option ou une valeur à cause de <code>omit</code> DOIT dire que d’autres options existent et les nommer (règle E5). Un prix imprimé « à partir de », ou une phrase sur ce qu’un prix de base ne comprend pas (partie 3 §7.3.1), ne change pas parce qu’une option est écartée.</li>
+<li>Une cible qui ne désigne rien dans le tarif n’est pas une erreur de l’édition : le programme la garde et le signale (§11).</li>
+</ul>
+<h3 id="33-print">3.3 <code>print</code><a class="anchor" href="#33-print" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+<th>Défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td>l’identifiant d’un modèle d’impression : un de ceux du paquet (partie 3 §3.2), sinon un de ceux du programme</td>
+<td>le modèle par défaut du programme, fait pour les éditions</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>la langue du document, un code de langue parmi ceux du tarif</td>
+<td>la langue par défaut du tarif</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>all</code>, <code>favorites</code> (les produits marqués <code>favorite</code>) ou <code>marked</code> (ceux marqués <code>print</code>)</td>
+<td><code>all</code></td>
+</tr>
+<tr>
+<td><code>prices</code></td>
+<td><code>sale</code>, <code>list</code> ou <code>none</code> (§9.3)</td>
+<td><code>sale</code></td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>les valeurs des options du modèle, par identifiant (§7)</td>
+<td>celles du modèle</td>
+</tr>
+<tr>
+<td><code>texts</code></td>
+<td>par code de langue, les valeurs des options de type <code>text</code> et <code>paragraph</code> dans cette langue. Le texte employé est celui de la langue du document ou d’une de ses formes courtes (<code>fr</code> pour <code>fr-BE</code>) ; sinon la valeur de <code>options</code> ; sinon le premier que donne la liste de recherche de la partie 1 §2.3</td>
+<td>aucun</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td><code>primary</code> et <code>secondary</code>, écrites <code>#rrggbb</code> en minuscules (§9.5)</td>
+<td>celles du modèle</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une option que le modèle n’a pas est gardée et n’est pas employée : le revendeur peut revenir à un autre modèle. Un document où il ne reste rien à imprimer est une erreur que le programme montre, jamais un document vide.</p>
+<p>Le choix de quelques pages au moment d’imprimer (« 1-3, 8 ») est un choix de ce moment ; il n’est pas écrit dans l’édition.</p>
+<hr>
+<h2 id="4-les-noms">4. Les noms<a class="anchor" href="#4-les-noms" aria-label="#">#</a></h2>
+<h3 id="41-forme">4.1 Forme<a class="anchor" href="#41-forme" aria-label="#">#</a></h3>
+<p><code>names</code> associe à un code de langue des textes par clé. Les clés sont celles des catalogues de traduction (partie 1 §2.8) : <code>tariff.label</code>, <code>ranges.&lt;gamme&gt;.label</code>, <code>products.&lt;p&gt;.label</code>, <code>products.&lt;p&gt;.properties.&lt;id&gt;.values.&lt;valeur&gt;.label</code> et les autres.</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;names&quot;: { &quot;en&quot;: { &quot;tariff.label&quot;: &quot;Comfort collection&quot;, &quot;products.vr_alu37.label&quot;: &quot;Comfort shutter 37&quot; },
+             &quot;fr&quot;: { &quot;products.vr_alu37.label&quot;: &quot;Volet Confort 37&quot; } } }
+</code></pre>
+<p><code>names.&lt;code&gt;</code> est donc le membre <code>messages</code> d’un catalogue, et se contrôle comme lui : une clé qui ne suit pas la grammaire est une erreur, une clé qui ne désigne rien dans le tarif donne un avertissement.</p>
+<h3 id="42-le-texte-montré">4.2 Le texte montré<a class="anchor" href="#42-le-texte-montré" aria-label="#">#</a></h3>
+<p>Pour une clé et une langue, un programme construit la liste de recherche de la partie 1 §2.3 et l’applique <strong>d’abord aux noms du revendeur</strong>, seuls. Si le revendeur a un texte pour la clé dans une langue quelconque, c’est un de ses textes qui est montré ; ce n’est que s’il n’en a aucun que les textes du tarif et de ses catalogues servent.</p>
+<p>Cela diffère d’une couche de catalogues (partie 1 §2.8), où un texte du fournisseur dans la bonne langue l’emporte sur un texte du revendeur dans une autre. La raison : un produit renommé en français et montré en allemand sous le nom du fournisseur dirait le contraire de ce que le revendeur a décidé. Un programme DEVRAIT dire au revendeur quels noms n’ont pas de texte dans une langue de ses documents.</p>
+<h3 id="43-où-les-noms-servent">4.3 Où les noms servent<a class="anchor" href="#43-où-les-noms-servent" aria-label="#">#</a></h3>
+<ul>
+<li>Un programme qui applique une édition DOIT employer ses noms partout où une personne les lit : listes, configurateur, messages, devis, documents (règle E6).</li>
+<li>Un nom ne change ni identifiant, ni code, ni expression, ni montant. <code>p.label</code> ne lit que le tarif (partie 1 §8.4).</li>
+<li>Une <strong>commande</strong> et un <strong>plan de remplissage</strong> portent les identifiants et les textes du fournisseur (parties 2 et 4). Un programme qui applique une édition DOIT calculer sans ses noms pour écrire une commande.</li>
+<li>Les textes des certifications, des performances et des marquages de conformité (partie 1 §4.5, §4.6) NE DOIVENT PAS être renommés : un nom du revendeur pour une de ces clés est refusé avec un message.</li>
+</ul>
+<hr>
+<h2 id="5-qui-signe">5. Qui signe<a class="anchor" href="#5-qui-signe" aria-label="#">#</a></h2>
+<h3 id="51-la-signature">5.1 La signature<a class="anchor" href="#51-la-signature" aria-label="#">#</a></h3>
+<p><code>identity.signature</code> dit de qui un document porte le nom, le logo et les coordonnées :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Fournisseur</th>
+<th>Revendeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>both</code></td>
+<td>montré</td>
+<td>montré</td>
+</tr>
+<tr>
+<td><code>supplier</code></td>
+<td>montré</td>
+<td>non montré</td>
+</tr>
+<tr>
+<td><code>dealer</code> (marque blanche)</td>
+<td><strong>non montré</strong></td>
+<td>montré</td>
+</tr>
+<tr>
+<td><code>neutral</code> (neutre)</td>
+<td><strong>non montré</strong></td>
+<td>non montré</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>both</code> est la valeur quand <code>signature</code> est absent. Quand le fournisseur est montré, son logo l’est aussi si le modèle en a un, sinon si le tarif en a un : le premier média de <code>supplier.media</code> dont le rôle est <code>icon</code> (partie 1 §2.4) ; une option du modèle (§7) PEUT cacher le logo et garder le nom.</p>
+<h3 id="52-le-droit-de-retirer-le-fournisseur">5.2 Le droit de retirer le fournisseur<a class="anchor" href="#52-le-droit-de-retirer-le-fournisseur" aria-label="#">#</a></h3>
+<p><code>dealer</code> et <code>neutral</code> demandent un droit. Il se décide dans cet ordre, la première réponse l’emporte :</p>
+<ol>
+<li>le membre <code>whiteLabel</code> des conditions du revendeur de la couche <code>supplier</code> en vigueur à la date d’impression (partie 1 §13) : la décision du fournisseur pour ce revendeur. Quand plusieurs de ces documents le portent, le dernier donné décide ;</li>
+<li>le membre <code>supplier.whiteLabel</code> du tarif (partie 1 §3) : sa décision pour tous les revendeurs ;</li>
+<li>la <strong>déclaration</strong> du revendeur, <code>identity.declaration</code> : <code>{ &quot;date&quot;, &quot;company&quot; }</code>. Elle ne compte que si <code>company</code> est le nom de la société qui signe (§6.1), et n’est pas vide ;</li>
+<li>rien : le droit est <strong>bloqué</strong>.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>whiteLabel</code></th>
+<th>Droit</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>absent, sans déclaration</td>
+<td>bloqué</td>
+<td><code>both</code> ou <code>supplier</code> seulement, tant que le revendeur n’a pas déclaré l’accord du fournisseur</td>
+</tr>
+<tr>
+<td>absent, avec une déclaration</td>
+<td>déclaré</td>
+<td>les quatre valeurs</td>
+</tr>
+<tr>
+<td><code>forbidden</code></td>
+<td>interdit</td>
+<td><code>both</code> ou <code>supplier</code> seulement, même avec une déclaration</td>
+</tr>
+<tr>
+<td><code>allowed</code></td>
+<td>possible</td>
+<td>les quatre valeurs ; <code>both</code> reste le point de départ</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>obligatoire</td>
+<td><code>dealer</code> ou <code>neutral</code> seulement</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Quand le droit ne permet pas la signature demandée, le programme DOIT employer <code>both</code> (ou <code>dealer</code> quand le droit est <code>required</code>), et DOIT le dire à l’utilisateur (règle E3). Quand l’édition ne demande aucune signature, il n’y a rien à dire : <code>both</code> s’applique, ou <code>dealer</code> quand le droit est <code>required</code>. Il ne refuse jamais d’ouvrir l’édition pour cette raison, et ne fait jamais ce changement en silence.</li>
+<li>Un programme NE DOIT PAS écrire une déclaration de lui-même, ni la présenter comme déjà faite : une personne la coche, et le programme note la date.</li>
+<li>Un document de conditions dont la couche n’est pas <code>supplier</code> NE DOIT PAS porter <code>whiteLabel</code> : personne ne s’accorde ce droit à soi-même.</li>
+<li>La déclaration est une affirmation du revendeur, pas une preuve. Cette spécification ne se prononce pas sur le contrat entre un fournisseur et son revendeur, ni sur les devoirs de celui qui vend un produit sous son propre nom ; pour certains produits, la loi donne au vendeur les devoirs du fabricant.</li>
+</ul>
+<p>Les cas de <code>conformance/0.4/signature.json</code> couvrent cette table.</p>
+<h3 id="53-ce-quun-document-sans-le-fournisseur-ne-montre-pas">5.3 Ce qu’un document sans le fournisseur ne montre pas<a class="anchor" href="#53-ce-quun-document-sans-le-fournisseur-ne-montre-pas" aria-label="#">#</a></h3>
+<p>Avec <code>dealer</code> ou <code>neutral</code>, un document NE DOIT PAS montrer le nom, le logo, l’adresse, le numéro de téléphone, l’adresse électronique et le site du fournisseur (<code>supplier</code> du tarif), ni dans ses pages, ni dans son titre, ses propriétés ou son nom de fichier. Les certifications et les marquages de conformité qui nomment le fournisseur font exception : un programme NE DOIT PAS les retirer en silence ; il les garde et le dit, ou il écarte tout le tableau où ils sont et le dit.</p>
+<p>Avec <code>neutral</code>, le nom, le logo et les coordonnées du revendeur et de son réseau ne sont pas montrés non plus.</p>
+<p>Le contrôle du §10.2 cherche ce qui reste.</p>
+<h3 id="54-le-réseau">5.4 Le réseau<a class="anchor" href="#54-le-réseau" aria-label="#">#</a></h3>
+<p><code>identity.network</code> est l’enseigne sous laquelle travaille le revendeur : <code>name</code>, <code>logo</code> (l’un des deux au moins) et <code>show</code> (un booléen, <code>true</code> quand il est absent). Avec <code>both</code> ou <code>dealer</code>, un réseau montré prend la place du logo du revendeur : son logo et son nom viennent en premier, puis le nom et les coordonnées du revendeur. Le fournisseur est montré ou non comme le dit le §5.1. Avec <code>supplier</code> et <code>neutral</code>, le réseau n’est pas montré.</p>
+<p>Le réseau est dans l’édition et non dans la société : un réseau le donne à ses revendeurs avec ses couleurs, figé (§8.3), et chaque revendeur garde sa propre société.</p>
+<hr>
+<h2 id="6-le-fichier-de-paramètres-du-revendeur">6. Le fichier de paramètres du revendeur<a class="anchor" href="#6-le-fichier-de-paramètres-du-revendeur" aria-label="#">#</a></h2>
+<p>Un revendeur a <strong>un seul</strong> fichier pour tous ses tarifs. Il contient des remises : il est privé, et un programme DOIT le dire là où il permet de l’enregistrer.</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;,
+  &quot;company&quot;: { &quot;name&quot;: &quot;Northern Shutters&quot;, &quot;address&quot;: &quot;12 Workshop Street\nAB1 2CD Exampleton&quot;,
+               &quot;phone&quot;: &quot;+44 20 7946 0000&quot;, &quot;legal&quot;: [ { &quot;label&quot;: &quot;Company number&quot;, &quot;value&quot;: &quot;00000000&quot; } ] },
+  &quot;conditions&quot;: { &quot;demo&quot;: [ { &quot;oqf&quot;: &quot;0.4&quot;, &quot;layer&quot;: &quot;dealer&quot;, &quot;supplier&quot;: &quot;demo&quot;,
+                              &quot;codes&quot;: { &quot;*&quot;: { &quot;discounts&quot;: [&quot;40&quot;, &quot;5&quot;], &quot;coefficient&quot;: &quot;2.1&quot; } } } ] },
+  &quot;defaults&quot;: { &quot;identity&quot;: { &quot;signature&quot;: &quot;both&quot; }, &quot;print&quot;: { &quot;prices&quot;: &quot;sale&quot; } },
+  &quot;editions&quot;: { &quot;demo_shutters&quot;: { &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; } } } }
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>company</code></td>
+<td>le revendeur (§6.1)</td>
+</tr>
+<tr>
+<td><code>conditions</code></td>
+<td>par identifiant de fournisseur, une liste de documents de conditions, appliqués en couches (partie 1 §13.4)</td>
+</tr>
+<tr>
+<td><code>defaults</code></td>
+<td><code>identity</code> et <code>print</code> pour un tarif ouvert pour la première fois. Une déclaration n’est jamais prise dans <code>defaults</code> : elle se fait tarif par tarif</td>
+</tr>
+<tr>
+<td><code>editions</code></td>
+<td>par identifiant de tarif, son édition. La clé DOIT être le <code>tariff.id</code> de l’édition</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="61-company">6.1 <code>company</code><a class="anchor" href="#61-company" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>le nom de la société</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>activity</code></td>
+<td>ce qu’elle fait, un libellé (partie 1 §2.3)</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td>l’adresse postale, avec des retours à la ligne</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>phone</code>, <code>email</code>, <code>website</code></td>
+<td>contact</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>legal</code></td>
+<td>ce que la loi demande d’imprimer : une liste de <code>{ &quot;label&quot;?, &quot;value&quot; }</code> (numéro d’immatriculation, numéro de TVA, forme juridique) ; <code>label</code> est un libellé (partie 1 §2.3), <code>value</code> est un texte</td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>logo</code></td>
+<td>le logo (§2)</td>
+<td>non</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un programme qui ouvre des documents pour son utilisateur PEUT donner la société, les conditions et l’édition à un moteur d’édition au lieu d’un fichier. Les règles de cette partie valent de la même façon.</p>
+<h3 id="62-où-le-fichier-est-gardé">6.2 Où le fichier est gardé<a class="anchor" href="#62-où-le-fichier-est-gardé" aria-label="#">#</a></h3>
+<p>C’est l’affaire du programme : un dossier choisi par l’utilisateur, la mémoire d’un navigateur, un compte. Un programme qui le garde dans un endroit qui peut être effacé, comme la mémoire d’un navigateur, DEVRAIT proposer de l’enregistrer dans un fichier.</p>
+<hr>
+<h2 id="7-les-options-dun-modèle-dimpression">7. Les options d’un modèle d’impression<a class="anchor" href="#7-les-options-dun-modèle-dimpression" aria-label="#">#</a></h2>
+<p>Un modèle d’impression (partie 3 §3.2) PEUT déclarer ce que son utilisateur peut changer, comme des variables. Un programme construit son formulaire à partir de la déclaration : une nouvelle option ne demande aucun changement du programme. La déclaration est dans le <code>settings.json</code> du modèle (partie 3 §4.1), dans trois membres de plus :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>options</code></td>
+<td>la liste des options</td>
+</tr>
+<tr>
+<td><code>optionGroups</code></td>
+<td>les titres sous lesquels elles sont montrées : <code>[{ &quot;id&quot;, &quot;label&quot; }]</code></td>
+</tr>
+<tr>
+<td><code>presets</code></td>
+<td>des points de départ : <code>[{ &quot;id&quot;, &quot;label&quot;, &quot;help&quot;?, &quot;values&quot; }]</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{ &quot;options&quot;: [
+    { &quot;id&quot;: &quot;contents&quot;, &quot;type&quot;: &quot;boolean&quot;, &quot;label&quot;: &quot;Table of contents&quot;, &quot;default&quot;: true, &quot;group&quot;: &quot;content&quot; },
+    { &quot;id&quot;: &quot;density&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: { &quot;en&quot;: &quot;Density&quot;, &quot;fr&quot;: &quot;Densité&quot; }, &quot;default&quot;: &quot;normal&quot;,
+      &quot;values&quot;: [ { &quot;id&quot;: &quot;normal&quot;, &quot;label&quot;: &quot;Normal&quot; }, { &quot;id&quot;: &quot;compact&quot;, &quot;label&quot;: &quot;Compact&quot; } ] },
+    { &quot;id&quot;: &quot;watermark&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;Watermark&quot;, &quot;example&quot;: &quot;Internal use&quot;,
+      &quot;visibleWhen&quot;: { &quot;density&quot;: [&quot;normal&quot;] } } ],
+  &quot;optionGroups&quot;: [ { &quot;id&quot;: &quot;content&quot;, &quot;label&quot;: &quot;Content&quot; } ],
+  &quot;presets&quot;: [ { &quot;id&quot;: &quot;counter&quot;, &quot;label&quot;: &quot;For the counter&quot;, &quot;values&quot;: { &quot;density&quot;: &quot;compact&quot;, &quot;contents&quot;: false } } ] }
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Membre d’une option</th>
+<th>Sens</th>
+<th>Obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>un identifiant ; un gabarit lit la valeur sous <code>options.&lt;id&gt;</code></td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>boolean</code>, <code>choice</code>, <code>text</code> (une ligne) ou <code>paragraph</code></td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>label</code>, <code>help</code>, <code>example</code></td>
+<td>des libellés (partie 1 §2.3)</td>
+<td><code>label</code> oui</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>la valeur quand l’édition n’en donne pas ; vide quand il est absent, pour un texte</td>
+<td>oui pour <code>boolean</code> et <code>choice</code></td>
+</tr>
+<tr>
+<td><code>values</code></td>
+<td>les choix, <code>[{ &quot;id&quot;, &quot;label&quot; }]</code></td>
+<td>pour <code>choice</code></td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>l’identifiant d’une entrée de <code>optionGroups</code></td>
+<td>non</td>
+</tr>
+<tr>
+<td><code>visibleWhen</code></td>
+<td>l’option ne sert que si chaque option nommée a une des valeurs listées</td>
+<td>non</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Une option que <code>visibleWhen</code> rend sans objet a sa valeur par défaut, quoi que dise l’édition ; la valeur de l’édition est gardée.</li>
+<li>Une valeur que la déclaration ne permet pas n’est pas employée, le défaut l’est, et le programme le dit.</li>
+<li><code>default</code> DOIT être permis par la déclaration ; <code>visibleWhen</code>, <code>group</code> et <code>presets</code> DOIVENT nommer ce qui existe ; une boucle dans <code>visibleWhen</code> est une erreur.</li>
+<li>Un point de départ ne donne que des valeurs : l’appliquer ne change ni les marques, ni les noms, ni la société, ni les textes du revendeur.</li>
+<li><code>options</code> ne donne jamais un montant, et un texte du revendeur est écrit comme du texte, jamais comme du HTML ni comme un gabarit (règle E10).</li>
+</ul>
+<hr>
+<h2 id="8-donner-un-paquet">8. Donner un paquet<a class="anchor" href="#8-donner-un-paquet" aria-label="#">#</a></h2>
+<h3 id="81-deux-copies">8.1 Deux copies<a class="anchor" href="#81-deux-copies" aria-label="#">#</a></h3>
+<p>Un revendeur peut garder un paquet avec tout ce qu’il a, ou en donner un à un client, à une agence ou à un prestataire. Ce n’est pas la même chose (un paquet donné sans édition n’est qu’un paquet, et cette partie n’en dit rien, sinon qu’il ne contient pas de conditions non plus) :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Copie complète, pour soi</th>
+<th>Paquet donné</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tarif, médias, traductions</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td><code>print/</code>, <code>factory/</code></td>
+<td>oui</td>
+<td>au choix du revendeur</td>
+</tr>
+<tr>
+<td>Édition</td>
+<td>oui</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Conditions du revendeur, accords particuliers</td>
+<td>à côté du paquet, jamais dedans</td>
+<td><strong>jamais</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Un programme DEVRAIT proposer d’abord le paquet donné, et NE DOIT PAS mettre des conditions, des accords, un prix d’achat ou un fichier de paramètres du revendeur dans un paquet (règle E7).</p>
+<h3 id="82-le-module-edition">8.2 Le module <code>edition</code><a class="anchor" href="#82-le-module-edition" aria-label="#">#</a></h3>
+<p>L’édition d’un paquet est le fichier <code>edition/edition.json</code>, seul dans son dossier. Le revendeur qui fait le paquet réécrit son manifeste :</p>
+<ul>
+<li><code>modules</code> liste <code>edition</code>, et <code>files</code> liste <code>edition/edition.json</code> avec son empreinte, comme pour tout module (partie 0 §4.5) ;</li>
+<li>les modules retirés ne sont plus dans <code>modules</code> ni dans <code>files</code> ;</li>
+<li><code>oqf</code>, <code>tariff</code> et les fichiers qui calculent (<code>tariff.json</code> et son <code>include</code>) ne changent pas ; seul un manifeste de la <code>0.1</code>, qui n’a pas <code>modules</code>, devient un manifeste de la <code>0.2</code>. Une commande faite avec un paquet donné passe donc chez le fournisseur par son <code>contentSha256</code> (partie 2 §2), qu’un programme DOIT écrire dans une commande faite avec un paquet donné.</li>
+</ul>
+<p>Le module <code>edition</code> dans le manifeste est ce qui distingue un paquet fait par un revendeur de celui que le fournisseur a publié. Un lecteur de la 0.3 chiffre un paquet donné dont le manifeste et le tarif sont de la 0.3 ou d’avant, puisqu’il ignore un module qu’il ne connaît pas (partie 1 §1.1) ; le schéma du manifeste de la 0.3, dont se sert un validateur, ne connaît pas ce nom.</p>
+<p>Dans un paquet donné, l’édition PEUT porter <code>company</code>, et son <code>tariff.id</code> DOIT être celui du paquet. Un programme qui ouvre un paquet donné NE DOIT PAS remplacer la société de son utilisateur par celle du paquet : c’est la société de l’utilisateur qui signe, et celle de l’édition seulement quand il n’en a pas. Une déclaration trouvée dans l’édition ne compte, comme au §5.2, que si elle nomme la société qui signe.</p>
+<p>Un paquet donné contient toujours le tarif, avec le nom du fournisseur et ses prix catalogue, même quand la signature est <code>dealer</code> ou <code>neutral</code>. Un programme DOIT le dire avant de faire un paquet avec une de ces signatures. Pour donner un document sans le fournisseur, on donne le document.</p>
+<h3 id="83-choix-figés">8.3 Choix figés<a class="anchor" href="#83-choix-figés" aria-label="#">#</a></h3>
+<p><code>locked</code> liste ce qu’un programme ne propose plus de changer : <code>marks</code>, <code>names</code>, <code>company</code>, <code>identity</code>, <code>identity.signature</code>, <code>identity.network</code>, <code>print</code>, <code>print.model</code>, <code>print.language</code>, <code>print.content</code>, <code>print.prices</code>, <code>print.colors</code>, <code>print.texts</code>, <code>print.options</code>, ou une seule option, <code>print.options.&lt;id&gt;</code>. Un programme montre combien de choix sont figés. C’est une politesse entre gens qui travaillent ensemble, pas une protection (§1.2, principe 7).</p>
+<p><strong>Un réseau et ses agences.</strong> Pour donner son apparence à ses agences, un réseau fait un paquet dont l’édition a <code>identity.network</code>, <code>print.colors</code> et ce qu’il veut fixer, les liste dans <code>locked</code>, et ne porte ni <code>company</code> ni <code>identity.declaration</code>. Chaque agence l’ouvre avec son propre fichier de paramètres : sa société, ses conditions, sa déclaration.</p>
+<hr>
+<h2 id="9-faire-le-document">9. Faire le document<a class="anchor" href="#9-faire-le-document" aria-label="#">#</a></h2>
+<h3 id="91-de-lédition-à-la-page">9.1 De l’édition à la page<a class="anchor" href="#91-de-lédition-à-la-page" aria-label="#">#</a></h3>
+<p>Un moteur d’édition applique la partie 3 avec ces différences :</p>
+<ol>
+<li>les produits sont ceux que donne <code>print.content</code>, dans l’ordre du tarif, sans ce que <code>omit</code> ou une restriction écarte ;</li>
+<li>les libellés sont ceux du §4.2 ;</li>
+<li>les gabarits reçoivent les variables du §9.2 ;</li>
+<li>les montants sont ceux du §9.3.</li>
+</ol>
+<p>Sans édition, le document est celui de la partie 3, inchangé : les prix catalogue, et le fournisseur seul. Une édition qui n’a que <code>oqf</code> et <code>tariff</code> prend les valeurs par défaut des §3.3 et §5.1 : les prix de vente, et les deux noms.</p>
+<p>Un programme qui reçoit une édition qu’il ne peut pas appliquer en entier (un modèle ou une option qu’il n’a pas, un type qu’il ne connaît pas) DOIT dire ce qu’il n’applique pas. Il NE DOIT PAS imprimer un document qui montre le fournisseur quand l’édition demande le contraire et en a le droit. Un modèle du fournisseur peut écrire son propre nom, son logo et une liste de produits dans ses gabarits : il ignore l’édition pour cela, et le programme dit pour quoi.</p>
+<h3 id="92-ce-quun-gabarit-reçoit">9.2 Ce qu’un gabarit reçoit<a class="anchor" href="#92-ce-quun-gabarit-reçoit" aria-label="#">#</a></h3>
+<p>En plus des variables de la partie 3 §5.5 :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>options</code></td>
+<td>la valeur de chaque option du modèle (§7), dans la langue du document</td>
+</tr>
+<tr>
+<td><code>brand</code></td>
+<td>ce que donne la signature : <code>supplier</code> et <code>dealer</code> (des booléens : montré ou non), <code>network</code> (<code>{ name, logo }</code> ou rien), <code>name</code> et <code>logo</code> de celui qui signe en premier : le réseau quand il est montré, sinon le revendeur quand il est montré, sinon le fournisseur ; vides pour un document neutre</td>
+</tr>
+<tr>
+<td><code>company</code></td>
+<td>la société (§6.1), ou rien quand elle n’est pas montrée</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>ce que demande le §9.4 : <code>version</code>, <code>validFrom</code>, <code>validTo</code>, <code>printed</code>, <code>reference</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tariff.supplier</code> est vide quand le fournisseur n’est pas montré : un gabarit qui l’écrit directement ne montre rien, plutôt qu’un nom qui ne devrait pas être là. La variable <code>logo</code> et les images du fournisseur dans le tarif (<code>supplier.media</code>) sont vides aussi. Un nom écrit dans le texte d’un gabarit, d’une page ou d’un pied de page ne se retire pas ainsi : le contrôle du §10.2 le trouve, et le modèle est corrigé.</p>
+<h3 id="93-quels-prix">9.3 Quels prix<a class="anchor" href="#93-quels-prix" aria-label="#">#</a></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>print.prices</code></th>
+<th>Montants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sale</code></td>
+<td>les prix de vente du revendeur : <code>sale</code>, <code>saleUnitTotal</code> et <code>saleTotal</code> de la partie 1 §13, calculés ligne par ligne à partir de ses conditions</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>les montants du tarif, comme dans la partie 3</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>aucun montant, et aucun élément qui en contiendrait un</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Le prix d’achat, les remises et les coefficients DOIVENT être effacés dès que le prix de vente est connu. Ils NE DOIVENT PAS être dans le document, dans un attribut, dans un script, dans un commentaire ni dans les propriétés du fichier (règle E2).</li>
+<li>Avec <code>sale</code> et sans conditions pour le fournisseur, le programme NE DOIT PAS présenter les prix catalogue comme des prix de vente : il ne les imprime qu’après avoir dit que ce sont des prix catalogue, et le document le dit aussi.</li>
+<li>La racine du document porte <code>data-oqf-prices=&quot;sale&quot;</code> ou <code>&quot;list&quot;</code>. Les montants sont marqués comme le dit la partie 3 §7.2, <code>data-amount</code> étant le montant imprimé. Un prix de base (partie 3 §7.3.1) est la somme des <code>sale</code> des mêmes lignes.</li>
+<li><strong>Un frais facturé au revendeur n’est pas pour le client.</strong> Une option qui a un prix et <code>lineVisibility: &quot;dealer&quot;</code> (partie 1 §9.5) donne un prix d’achat et aucun prix de vente. Avec <code>sale</code> et avec <code>none</code>, elle est laissée de côté, et le programme dit lesquelles. Elle NE DOIT PAS être imprimée comme incluse : le client y lirait une promesse.</li>
+<li><strong>Un prix écrit en toutes lettres est un prix catalogue.</strong> Une phrase faite à partir d’une forme de prix (partie 3 §7.6 : « 46,00 € par m² ») NE DOIT PAS être imprimée avec <code>sale</code>, sauf si son montant a été calculé comme un prix de vente ; le document dit que le prix dépend des dimensions ou des choix. Un pourcentage d’une autre ligne ne PEUT être imprimé que si le même facteur s’applique aux deux lignes.</li>
+<li><strong>Un montant qu’aucun lecteur n’a donné</strong> (un <code>manual</code>, <code>cell</code> ou <code>price_text</code> : partie 3 §7.4 et §7.5) est un montant du fournisseur. Avec <code>sale</code> et avec <code>none</code>, il est écarté, et le programme dit lesquels.</li>
+<li>Avec <code>sale</code>, le plus petit prix de <code>from</code> et de <code>minimum</code> (partie 3 §7.3.1) est le plus petit total <strong>de vente</strong> : l’article qui le donne peut ne pas être celui du plus petit total catalogue.</li>
+<li>Un document avec <code>sale</code> dont le titre dit que ses prix sont ceux du fournisseur (un « tarif public », par exemple) trompe son lecteur : le programme DEVRAIT avertir quand le titre vient du tarif.</li>
+</ul>
+<p><strong>Un tableau commun à plusieurs produits.</strong> Un document PEUT imprimer une seule fois un tableau d’options que plusieurs produits ont en commun. Quand un de ses montants est le plus petit prix d’un article (partie 3 §7.3.1) et n’est pas le même pour tous ces produits, le texte DOIT dire que c’est le plus petit du groupe (« selon le produit, à partir de 210,00 € ») et NE DOIT PAS dire que c’est le prix de l’article. <code>data-product</code> et <code>data-input</code> désignent le produit qui le donne. Le document dit à quels produits le tableau s’applique.</p>
+<h3 id="94-ce-que-dit-chaque-page">9.4 Ce que dit chaque page<a class="anchor" href="#94-ce-que-dit-chaque-page" aria-label="#">#</a></h3>
+<p>Chaque page DOIT porter la version du tarif, sa période quand il en a une, la date d’impression et une <strong>référence</strong> : les huit premiers caractères du <code>contentSha256</code> du tarif (partie 2 §2). La couverture, s’il y en a une, les porte aussi. Aucune option et aucune signature ne les retire (règle E4). Quand <code>tariff.version</code> contient le nom du fournisseur et que celui-ci n’est pas montré, la référence seule la remplace.</p>
+<p>Un document ne peut pas savoir qu’un tarif plus récent existe : sa date et sa période sont ce qui renseigne son lecteur.</p>
+<h3 id="95-couleurs">9.5 Couleurs<a class="anchor" href="#95-couleurs" aria-label="#">#</a></h3>
+<p>Un revendeur choisit deux couleurs ; le modèle calcule les autres (fonds, filets, texte sur une couleur). Quelles que soient ces deux couleurs, un moteur de rendu DOIT garder un contraste d’au moins 4,5 pour 1 entre un texte et son fond (WCAG 2.2, critère 1.4.3), en changeant la couleur du texte ou du fond, et DEVRAIT dire qu’il l’a fait. Les couleurs sont données au style par les variables <code>--oqf-brand-primary</code> et <code>--oqf-brand-secondary</code>.</p>
+<h3 id="96-isolement">9.6 Isolement<a class="anchor" href="#96-isolement" aria-label="#">#</a></h3>
+<p>Un document fait à partir d’une édition contient des textes et des images de deux sources qui n’ont pas écrit le programme. Il suit la partie 3 §2.3 et la partie 0 §8. Quand un programme le montre ou l’imprime dans un cadre d’une page web :</p>
+<ul>
+<li>le cadre est isolé (<code>sandbox</code>), et sa politique de sécurité du contenu est au moins <code>default-src 'none'</code>, avec ce qu’il faut aux styles, aux images et aux polices écrits dans le document ;</li>
+<li>le <code>sandbox</code> PEUT avoir <code>allow-same-origin</code> et <code>allow-modals</code> (pour imprimer depuis la page). Il NE DOIT PAS avoir <code>allow-scripts</code> en même temps que <code>allow-same-origin</code> : le document pourrait alors retirer sa propre protection ;</li>
+<li>un modèle qui a besoin d’un script est refusé avec un message dans un tel cadre, jamais imprimé incomplet.</li>
+</ul>
+<h3 id="97-autres-sorties">9.7 Autres sorties<a class="anchor" href="#97-autres-sorties" aria-label="#">#</a></h3>
+<p>Un programme PEUT aussi écrire le document au format d’un traitement de texte. Il est fait à partir de la même source que les pages, avec les mêmes montants, noms et signature, et les règles des §5.3, §9.3 et §9.4 valent pour lui. Ce fichier peut être modifié : le contrôle du §10 est donc celui du document dont il vient, pas celui du fichier.</p>
+<hr>
+<h2 id="10-le-contrôle">10. Le contrôle<a class="anchor" href="#10-le-contrôle" aria-label="#">#</a></h2>
+<h3 id="101-montants">10.1 Montants<a class="anchor" href="#101-montants" aria-label="#">#</a></h3>
+<p>Le contrôle de la partie 3 §13 s’applique. Avec <code>data-oqf-prices=&quot;sale&quot;</code>, il reçoit les conditions du revendeur et compare chaque <code>data-amount</code> au prix de vente que donne un lecteur. Les conditions ne sont pas écrites dans le rapport, un prix d’achat non plus. Les points 1 à 8 de la partie 3 §13.1 se font sur le document entier, avant que l’utilisateur choisisse des pages.</p>
+<h3 id="102-ce-qui-reste-dun-nom">10.2 Ce qui reste d’un nom<a class="anchor" href="#102-ce-qui-reste-dun-nom" aria-label="#">#</a></h3>
+<p>Quand le fournisseur n’est pas montré, le contrôle cherche son nom, son adresse, son numéro de téléphone, son adresse électronique et son site, et les autres noms que donne l’utilisateur (une marque, un sigle), sans tenir compte des majuscules ni des accents, dans le texte du document, son titre, ses propriétés et son nom de fichier. Quand le document est neutre, il cherche aussi ceux du revendeur et du réseau. Chacun de ceux qu’il trouve est listé dans <code>names_left</code> du rapport : <code>[{ &quot;text&quot;, &quot;count&quot; }]</code>, et le programme les montre avant d’imprimer.</p>
+<p>Un nom dans une image ne se trouve pas : un programme DEVRAIT rappeler à l’utilisateur de regarder les images.</p>
+<h3 id="103-verdict">10.3 Verdict<a class="anchor" href="#103-verdict" aria-label="#">#</a></h3>
+<p><code>ok</code> demande aussi que <code>names_left</code> soit vide. Un programme PEUT laisser l’utilisateur imprimer quand même, après lui avoir montré ce qui ne va pas ; il NE DOIT PAS dire que le document a passé le contrôle.</p>
+<hr>
+<h2 id="11-une-nouvelle-version-du-tarif">11. Une nouvelle version du tarif<a class="anchor" href="#11-une-nouvelle-version-du-tarif" aria-label="#">#</a></h2>
+<p>Quand un programme ouvre un tarif dont <code>version</code> ou <code>contentSha256</code> n’est pas celui de l’édition, il applique l’édition telle quelle et dit à l’utilisateur :</p>
+<ul>
+<li>que le tarif a changé, de quelle version à quelle version ;</li>
+<li>les produits nouveaux par rapport à <code>tariff.products</code> et qu’aucune marque ne désigne ;</li>
+<li>les marques et les noms dont la cible n’existe plus. Ils sont gardés tant que l’utilisateur ne les retire pas : un produit peut revenir ;</li>
+<li>que les documents déjà imprimés sont dépassés.</li>
+</ul>
+<p>Seuls les membres de <code>tariff</code> que l’édition possède sont comparés : avec <code>id</code> seul, il n’y a rien à dire, et le programme écrit les autres à la première ouverture. Sans <code>products</code>, il ne dit pas quels produits sont nouveaux. Sinon, il n’écrit la nouvelle <code>version</code>, le nouveau <code>contentSha256</code> et les nouveaux <code>products</code> dans l’édition qu’une fois que l’utilisateur l’a vu.</p>
+<p>Une édition PEUT s’appliquer à un tarif de la <code>0.1</code>, de la <code>0.2</code> ou de la <code>0.3</code>. Rien du tarif n’est à convertir.</p>
+<hr>
+<h2 id="12-règles-du-module-dédition">12. Règles du module d’édition<a class="anchor" href="#12-règles-du-module-dédition" aria-label="#">#</a></h2>
+<p>Un programme qui trouve une infraction la signale avec le numéro de la règle.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Une édition ne change aucun calcul ni aucun montant du tarif (§1.2)</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Aucun prix d’achat, remise ou coefficient dans une édition, un document ou un paquet donné (§3.1, §8.1, §9.3)</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Le fournisseur n’est retiré qu’avec le droit du §5.2 ; une déclaration nomme une société et a une date ; une signature qui n’a pas été employée est dite</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>La version, la période, la date d’impression et la référence sont sur chaque page, sauf une version qui nomme un fournisseur non montré (§9.4)</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Une option écartée d’un document y est nommée (§3.2)</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Les noms servent partout où une personne les lit, et nulle part où s’écrit une commande ou un plan ; ils sont sous un code de langue, avec les clés de la partie 1 §2.8 (§4)</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>Un paquet donné liste le module <code>edition</code> et son fichier, et ne contient ni conditions, ni accord, ni fichier de paramètres (§8)</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>L’édition d’un paquet nomme le tarif de ce paquet ; une cible est bien formée (§3.2, §8.2). Une cible qui ne désigne rien est signalée, pas refusée</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Les documents correspondent à leurs schémas et une version ultérieure est refusée en entier ; les membres d’extension sont réécrits ; un logo est dans le fichier (§2)</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>Rien n’est chargé du réseau, un texte du revendeur n’est jamais lu comme du code, et un cadre n’a jamais à la fois <code>allow-scripts</code> et <code>allow-same-origin</code> (§7, §9.6)</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>Un montant montré pour un groupe de produits est annoncé comme celui du groupe (§9.3)</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>Un document sans le fournisseur ne laisse aucun de ses noms, ou son contrôle échoue (§5.3, §10.2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les cas d’essai sont dans <code>conformance/0.4/</code> : <code>editions/</code> et <code>settings/</code> (des documents valides ou refusés), <code>signature.json</code> (§5.2), <code>names.json</code> (§4.2) et <code>packages/</code> (§8).</p>
+<hr>
+<h2 id="13-hors-de-la-04">13. Hors de la 0.4<a class="anchor" href="#13-hors-de-la-04" aria-label="#">#</a></h2>
+<p>Laissé pour des versions ultérieures : des pages du revendeur insérées entre celles du fournisseur, et des pages du fournisseur déplacées ou remplacées ; une marque blanche décidée gamme par gamme, ou avec une date de fin autre que celle des conditions ; une déclaration signée par le fournisseur ; des marques communes à plusieurs tarifs ; une édition pour un client du revendeur ; la fusion de deux éditions ; des prix TTC dans un document du revendeur ; un éditeur visuel de modèles.</p>
+<nav class="pagernav" aria-label="Parties"><a href="/fr/specification/0.4/part-4-factory/">← Partie 4 · Usine (module facultatif)</a><a href="/fr/specification/0.4/annex-a/">Annexe A · Référence des fonctions →</a></nav>
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

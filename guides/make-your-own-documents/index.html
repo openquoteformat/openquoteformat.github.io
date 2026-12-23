@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print a supplier price list as a dealer · OpenQuote Format</title>
+<meta name="description" content="For dealers: print the price list of a supplier with your favourites, your product names, your logo and your sale prices, from one settings file.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/guides/make-your-own-documents/">
+<link rel="alternate" hreflang="en" href="https://openquoteformat.org/guides/make-your-own-documents/"><link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/guides/make-your-own-documents/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/guides/make-your-own-documents/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Print a supplier price list as a dealer · OpenQuote Format"><meta property="og:description" content="For dealers: print the price list of a supplier with your favourites, your product names, your logo and your sale prices, from one settings file."><meta property="og:url" content="https://openquoteformat.org/guides/make-your-own-documents/">
+<meta property="og:image" content="https://openquoteformat.org/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/guides/make-your-own-documents/","url":"https://openquoteformat.org/guides/make-your-own-documents/","name":"Print a supplier price list as a dealer · OpenQuote Format","description":"For dealers: print the price list of a supplier with your favourites, your product names, your logo and your sale prices, from one settings file.","inLanguage":"en","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://openquoteformat.org/guides/"},{"@type":"ListItem","position":3,"name":"Make your own documents from a supplier's tariff","item":"https://openquoteformat.org/guides/make-your-own-documents/"}]}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Main">
+      <a href="/specification/">Specification</a>
+      <a href="/print/">Print</a>
+      <a href="/factory/">Factory</a>
+      <a href="/functions/">Functions</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/viewer/">Viewer</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><a href="/fr/guides/make-your-own-documents/" hreflang="fr" lang="fr" data-lang="fr" title="Français" data-altmap='{"1-how-it-works":"1-le-principe","2-see-it-work":"2-voir-un-exemple","3-write-your-file":"3-écrire-votre-fichier","4-choose-what-is-printed":"4-choisir-ce-qui-simprime","5-choose-who-signs":"5-choisir-qui-signe","6-several-languages":"6-plusieurs-langues","7-when-the-tariff-changes":"7-quand-le-tarif-change","8-a-network-and-its-branches":"8-un-réseau-et-ses-agences","9-what-the-tool-may-say":"9-ce-que-loutil-peut-dire"}'>FR</a></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/specification/">Specification</a><a href="/print/">Print</a><a href="/factory/">Factory</a><a href="/functions/">Functions</a><a href="/guides/" aria-current="page">Guides</a><a href="/viewer/">Viewer</a></div></div></header>
+
+<main class="wrap docs" id="main">
+<aside class="toc" aria-label="On this page"><details open><summary>On this page</summary><nav class="parts"><a href="/guides/">All guides</a></nav><ul><li><a href="#1-how-it-works">1. How it works</a></li><li><a href="#2-see-it-work">2. See it work</a></li><li><a href="#3-write-your-file">3. Write your file</a></li><li><a href="#4-choose-what-is-printed">4. Choose what is printed</a></li><li><a href="#5-choose-who-signs">5. Choose who signs</a></li><li><a href="#6-several-languages">6. Several languages</a></li><li><a href="#7-when-the-tariff-changes">7. When the tariff changes</a></li><li><a href="#8-a-network-and-its-branches">8. A network and its branches</a></li><li><a href="#9-what-the-tool-may-say">9. What the tool may say</a></li></ul></details></aside>
+<article class="doc">
+<h1 id="make-your-own-documents-from-a-suppliers-tariff">Make your own documents from a supplier's tariff</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/guides/make-your-own-documents.md">Source on GitHub</a></p>
+<blockquote>
+<p>Guide, not normative. The rules are in <a href="/specification/0.4/part-5-edition/">Part 5, Dealer edition</a> (working draft 0.4).</p>
+</blockquote>
+<p>For a <strong>dealer</strong> who has the OpenQuote Format tariff of a supplier and wants a price list of its own: its favourites, its names, its logo, its sale prices. Suppliers and networks will find what concerns them in sections 5 and 8.</p>
+<h2 id="1-how-it-works">1. How it works<a class="anchor" href="#1-how-it-works" aria-label="#">#</a></h2>
+<p>You never change the tariff. You write your choices in <strong>one file beside it</strong>, <code>dealer-settings.json</code>, and the tool applies them. When the supplier publishes the next tariff, you give the same file again.</p>
+<pre><code>tariff of the supplier ─┐
+                        ├──▶ build ──▶ HTML ──▶ pdf ──▶ PDF ──▶ check
+dealer-settings.json ───┘
+</code></pre>
+<p>The file holds your discounts. <strong>Keep it for yourself</strong>: give your documents, not this file.</p>
+<h2 id="2-see-it-work">2. See it work<a class="anchor" href="#2-see-it-work" aria-label="#">#</a></h2>
+<p>Install the tools as in <a href="/guides/print-your-tariff/">Print your tariff</a>, section 2. The example <a href="https://github.com/openquoteformat/spec/tree/main/examples/dealer-edition">dealer-edition</a> makes three documents from one tariff. From <code>tools/reader</code>:</p>
+<pre><code>node bin/oqf.js print build ../../spec/examples/showcase --settings ../../spec/examples/dealer-edition/both.json --out /tmp/both
+node bin/oqf.js print pdf   /tmp/both --out /tmp/both/document.pdf
+node bin/oqf.js print check ../../spec/examples/showcase /tmp/both --pdf /tmp/both/document.pdf --settings ../../spec/examples/dealer-edition/both.json
+</code></pre>
+<p><code>check: OK</code> means that every price printed is the sale price that the reader gives. Do it again with <code>supplier.json</code> and <code>white-label.json</code>, or with <code>--language fr</code> on <code>build</code> and on <code>check</code>.</p>
+<h2 id="3-write-your-file">3. Write your file<a class="anchor" href="#3-write-your-file" aria-label="#">#</a></h2>
+<p>The viewer (<code>tools/viewer-html</code>) writes the favourites and the names for you: open the tariff, mark products with the star, open <strong>My settings</strong>, save. Then complete the file with your company and your conditions:</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;,
+  &quot;company&quot;: { &quot;name&quot;: &quot;Harbour Home&quot;, &quot;address&quot;: &quot;4 Quay Street\nAB1 2CD Exampleton&quot;, &quot;phone&quot;: &quot;+44 20 7946 0000&quot;,
+               &quot;legal&quot;: [ { &quot;label&quot;: { &quot;en&quot;: &quot;Company number&quot;, &quot;fr&quot;: &quot;Numéro d’entreprise&quot; }, &quot;value&quot;: &quot;00000000&quot; } ] },
+  &quot;conditions&quot;: { &quot;demo&quot;: [ { &quot;oqf&quot;: &quot;0.4&quot;, &quot;layer&quot;: &quot;dealer&quot;, &quot;supplier&quot;: &quot;demo&quot;,
+                              &quot;codes&quot;: { &quot;*&quot;: { &quot;discounts&quot;: [&quot;40&quot;, &quot;5&quot;], &quot;coefficient&quot;: &quot;2.1&quot; } } } ] },
+  &quot;editions&quot;: { &quot;demo_shutters&quot;: { &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+      &quot;marks&quot;: [ { &quot;target&quot;: { &quot;product&quot;: &quot;vr_alu37&quot; }, &quot;uses&quot;: [&quot;favorite&quot;] } ],
+      &quot;names&quot;: { &quot;en&quot;: { &quot;products.vr_alu37.label&quot;: &quot;Comfort shutter 37&quot; },
+                 &quot;fr&quot;: { &quot;products.vr_alu37.label&quot;: &quot;Volet Confort 37&quot; } },
+      &quot;identity&quot;: { &quot;signature&quot;: &quot;both&quot; },
+      &quot;print&quot;: { &quot;content&quot;: &quot;favorites&quot;, &quot;prices&quot;: &quot;sale&quot;, &quot;language&quot;: &quot;en&quot; } } } }
+</code></pre>
+<ul>
+<li><code>conditions</code> is by supplier (<code>supplier.id</code> of the tariff), <code>editions</code> by tariff (<code>tariff.id</code>). One file serves all your suppliers.</li>
+<li>The logo is written in the file, in <code>company.logo</code>, as a <code>data:</code> address in base64. On macOS or Linux: <code>echo &quot;data:image/png;base64,$(base64 &lt; logo.png | tr -d '\n')&quot;</code>. 600 pixels wide is enough.</li>
+<li>Without conditions for the supplier, the tool prints the list prices, and the document says so.</li>
+</ul>
+<h2 id="4-choose-what-is-printed">4. Choose what is printed<a class="anchor" href="#4-choose-what-is-printed" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>everything</td>
+<td><code>&quot;content&quot;: &quot;all&quot;</code></td>
+</tr>
+<tr>
+<td>your favourites</td>
+<td><code>&quot;content&quot;: &quot;favorites&quot;</code>, and marks with the use <code>favorite</code></td>
+</tr>
+<tr>
+<td>a selection for this document</td>
+<td><code>&quot;content&quot;: &quot;marked&quot;</code>, and marks with the use <code>print</code></td>
+</tr>
+<tr>
+<td>a whole range</td>
+<td>a mark whose target is <code>{ &quot;range&quot;: &quot;renovation&quot; }</code></td>
+</tr>
+<tr>
+<td>an option or a value left out</td>
+<td>a mark with <code>{ &quot;property&quot;: &quot;operation&quot;, &quot;value&quot;: [&quot;solar&quot;] }</code> and the use <code>omit</code>. The document says that it exists</td>
+</tr>
+<tr>
+<td>no price</td>
+<td><code>&quot;prices&quot;: &quot;none&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A charge that the supplier makes to you alone (a reinforced pallet, for instance) has no sale price: the tool leaves it out and tells you.</p>
+<p>The model has options too: cover, table of contents, page breaks, title, introduction, terms. They go in <code>print.options</code>, and the texts by language in <code>print.texts</code>. The list is in <code>tools/print/models/dealer/settings.json</code>.</p>
+<h2 id="5-choose-who-signs">5. Choose who signs<a class="anchor" href="#5-choose-who-signs" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>signature</code></th>
+<th>The document bears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>both</code></td>
+<td>your name and the supplier's</td>
+</tr>
+<tr>
+<td><code>supplier</code></td>
+<td>the supplier alone</td>
+</tr>
+<tr>
+<td><code>dealer</code></td>
+<td>you alone (white label)</td>
+</tr>
+<tr>
+<td><code>neutral</code></td>
+<td>nobody</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dealer</code> and <code>neutral</code> take the supplier out: <strong>you need its agreement</strong>. A supplier can write its decision in its tariff or in your conditions (<code>whiteLabel</code>: <code>forbidden</code>, <code>allowed</code> or <code>required</code>). When it has said nothing, you declare that you have the agreement, in your own name:</p>
+<pre><code class="language-json">&quot;identity&quot;: { &quot;signature&quot;: &quot;dealer&quot;, &quot;declaration&quot;: { &quot;date&quot;: &quot;2026-12-22&quot;, &quot;company&quot;: &quot;Harbour Home&quot; } }
+</code></pre>
+<p>Without the right, the tool keeps both names and says so. Rename the tariff too (<code>tariff.label</code>): its title often holds the name of the supplier. The check looks for what remains of that name in the text; it cannot read a picture, so look at the pictures yourself.</p>
+<h2 id="6-several-languages">6. Several languages<a class="anchor" href="#6-several-languages" aria-label="#">#</a></h2>
+<p>Give each name in each language of your documents. A name that you gave in one language only is used in the others too: a product keeps one identity. <code>--language</code> chooses the language of a document without changing the file.</p>
+<h2 id="7-when-the-tariff-changes">7. When the tariff changes<a class="anchor" href="#7-when-the-tariff-changes" aria-label="#">#</a></h2>
+<p>Give the same file with the new tariff. The viewer tells you which products are new and which marked products are gone; your marks and names for those are kept, in case they come back. Print again: each page bears the version and a reference of the tariff it was made from.</p>
+<h2 id="8-a-network-and-its-branches">8. A network and its branches<a class="anchor" href="#8-a-network-and-its-branches" aria-label="#">#</a></h2>
+<p>A network gives its look and lets each branch sign. It writes an edition with its logo (<code>identity.network</code>), its colours (<code>print.colors</code>) and what it fixes (<code>locked</code>), without a company and without a declaration, and puts it in the package as <code>edition/edition.json</code> (Part 5 §8.2). Each branch opens the package with its own settings file.</p>
+<pre><code class="language-json">{ &quot;oqf&quot;: &quot;0.4&quot;, &quot;tariff&quot;: { &quot;id&quot;: &quot;demo_shutters&quot; },
+  &quot;identity&quot;: { &quot;network&quot;: { &quot;name&quot;: &quot;Horizon Network&quot; } },
+  &quot;print&quot;: { &quot;colors&quot;: { &quot;primary&quot;: &quot;#1f5a43&quot;, &quot;secondary&quot;: &quot;#b8862b&quot; } },
+  &quot;locked&quot;: [&quot;identity.network&quot;, &quot;print.colors&quot;] }
+</code></pre>
+<p>A package that you give never holds conditions, agreements nor a settings file (rule E7).</p>
+<h2 id="9-what-the-tool-may-say">9. What the tool may say<a class="anchor" href="#9-what-the-tool-may-say" aria-label="#">#</a></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the signature &quot;dealer&quot; is blocked</td>
+<td>get the agreement of the supplier, then add the declaration, with the exact name of your company</td>
+</tr>
+<tr>
+<td>no sale conditions for this supplier</td>
+<td>add <code>conditions</code> under the <code>supplier.id</code> of the tariff</td>
+</tr>
+<tr>
+<td>nothing is left to print</td>
+<td>mark products, or choose <code>&quot;content&quot;: &quot;all&quot;</code></td>
+</tr>
+<tr>
+<td>not printed, a charge to the dealer</td>
+<td>nothing: it is for you, not for your customer</td>
+</tr>
+<tr>
+<td>a colour becomes another</td>
+<td>nothing, or choose a darker colour: the text had to stay readable</td>
+</tr>
+<tr>
+<td><code>names_left</code> in the report</td>
+<td>a name of the supplier remains: rename the text that holds it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Next: <a href="/guides/print-your-tariff/">Print your tariff</a> for the verdict of the check, <a href="/guides/write-a-print-model/">Write a print model</a> for a layout of your own.</p>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Working draft 0.2. Everything shown is an example: fictitious suppliers, fictitious prices.</div>
+  <ul>
+    <li>Specification and examples under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Reader, viewer and print tools: free software (AGPL-3.0), commercial licence available.</li>
+    <li>For: <a href="/for/manufacturers/">manufacturers</a> · <a href="/for/dealers/">dealers</a> · <a href="/for/software-vendors/">software vendors</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>

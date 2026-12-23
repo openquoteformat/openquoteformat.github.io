@@ -14,6 +14,13 @@ const page = (path) => [path, `/fr${path}`];
 
 export default [
   // ---------- already published ----------
+  { id: 'draft-0-4', date: '2026-12-23',
+    title: ['Draft 0.4 available: the documents of a dealer', 'Brouillon 0.4 disponible : les documents du revendeur'],
+    text: [['The 0.4 draft adds an optional module for dealers. One tariff of a supplier, and each dealer prints its own price list: its favourites, its product names, its logo, its sale prices. The tariff is not touched, and no purchase price is ever printed.', 'The viewer marks favourites and keeps your names; the print tool reads the same settings file. Version 0.2 stays the current working draft, and draft 0.4 may still change.'],
+      ['Le brouillon 0.4 ajoute un module facultatif pour les revendeurs. Un seul tarif du fournisseur, et chaque revendeur imprime sa propre liste de prix : ses favoris, ses noms de produits, son logo, ses prix de vente. Le tarif n’est pas modifié, et aucun prix d’achat n’est jamais imprimé.', 'La visionneuse marque les favoris et garde vos noms ; l’outil d’impression lit le même fichier de réglages. La version 0.2 reste le brouillon de travail courant, et le brouillon 0.4 peut encore changer.']],
+    link: guide('make-your-own-documents'), more: ['Make your own documents', 'Faire vos propres documents'],
+    image: ['/assets/news/documents-revendeur-en.webp', '/assets/news/documents-revendeur-fr.webp'],
+    alt: ['Three covers made from one tariff: signed by the supplier, by the dealer with the supplier, and by the dealer alone. Fictitious example, 0.4 draft.', 'Trois couvertures faites avec un seul tarif : signée par le fournisseur, par le revendeur avec le fournisseur, et par le revendeur seul. Exemple fictif, brouillon 0.4.'] },
   { id: 'comparison-page', date: '2026-12-22',
     title: ['A comparison with the other formats', 'Un comparatif avec les autres formats'],
     text: [['A new page puts OpenQuote Format next to FAB-DIS, ETIM xChange, BMEcat, OFML/OCD, IDM and .cto: what each one is made for, and what it can price.', 'The sources are cited, and the page says when another format will suit you better.'],

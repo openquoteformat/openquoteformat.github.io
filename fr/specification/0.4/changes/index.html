@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenQuote Format 0.4 : changements depuis la 0.3</title>
+<meta name="description" content="Ce qui change entre OpenQuote Format 0.3 et 0.4 : édition du revendeur facultative, fichier de réglages, marque blanche, schémas, conformité ; et ce qui ne change pas.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://openquoteformat.org/fr/specification/0.4/changes/">
+<link rel="alternate" hreflang="fr" href="https://openquoteformat.org/fr/specification/0.4/changes/"><link rel="alternate" hreflang="en" href="https://openquoteformat.org/specification/0.4/changes/"><link rel="alternate" hreflang="x-default" href="https://openquoteformat.org/specification/0.4/changes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenQuote Format"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="OpenQuote Format 0.4 : changements depuis la 0.3"><meta property="og:description" content="Ce qui change entre OpenQuote Format 0.3 et 0.4 : édition du revendeur facultative, fichier de réglages, marque blanche, schémas, conformité ; et ce qui ne change pas."><meta property="og:url" content="https://openquoteformat.org/fr/specification/0.4/changes/">
+<meta property="og:image" content="https://openquoteformat.org/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0c1a33">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/docs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openquoteformat.org/fr/specification/0.4/changes/","url":"https://openquoteformat.org/fr/specification/0.4/changes/","name":"OpenQuote Format 0.4 : changements depuis la 0.3","description":"Ce qui change entre OpenQuote Format 0.3 et 0.4 : édition du revendeur facultative, fichier de réglages, marque blanche, schémas, conformité ; et ce qui ne change pas.","inLanguage":"fr","isPartOf":{"@id":"https://openquoteformat.org/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OpenQuote Format","item":"https://openquoteformat.org/fr/"},{"@type":"ListItem","position":2,"name":"Spécification","item":"https://openquoteformat.org/fr/specification/"},{"@type":"ListItem","position":3,"name":"0.4","item":"https://openquoteformat.org/fr/specification/0.4/"},{"@type":"ListItem","position":4,"name":"OpenQuote Format 0.4 : changements depuis la 0.3 (brouillon de travail)","item":"https://openquoteformat.org/fr/specification/0.4/changes/"}]},{"@type":"TechArticle","@id":"https://openquoteformat.org/fr/specification/0.4/changes/#article","url":"https://openquoteformat.org/fr/specification/0.4/changes/","mainEntityOfPage":"https://openquoteformat.org/fr/specification/0.4/changes/","headline":"OpenQuote Format 0.4 : changements depuis la 0.3 (brouillon de travail)","description":"Ce qui change entre OpenQuote Format 0.3 et 0.4 : édition du revendeur facultative, fichier de réglages, marque blanche, schémas, conformité ; et ce qui ne change pas.","inLanguage":"fr","version":"0.4","datePublished":"2026-12-22","image":"https://openquoteformat.org/og-fr.png","license":"https://creativecommons.org/licenses/by/4.0/","author":{"@type":"Organization","@id":"https://openquoteformat.org/#org","name":"OpenQuote Format","url":"https://openquoteformat.org/"},"publisher":{"@id":"https://openquoteformat.org/#org"},"isPartOf":{"@id":"https://openquoteformat.org/#spec"}}]}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2d030013ceb46c0819d800bfe6eec9f"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top docs-top"><div class="wrap">
+  <a class="brand" href="/fr/"><img src="/favicon.svg" alt="OpenQuote Format" width="28" height="28">OpenQuote Format</a>
+  <nav class="main" aria-label="Principale">
+      <a href="/fr/specification/" aria-current="page">Spécification</a>
+      <a href="/fr/print/">Impression</a>
+      <a href="/fr/factory/">Usine</a>
+      <a href="/fr/functions/">Fonctions</a>
+      <a href="/fr/guides/">Guides</a>
+      <a href="/viewer/">Visualiseur</a>
+      <a class="gh" href="https://github.com/openquoteformat">GitHub</a>
+      <span class="lang" role="group" aria-label="Langue"><a href="/specification/0.4/changes/" hreflang="en" lang="en" data-lang="en" title="English" data-altmap='{"1-résumé":"1-summary","2-ajouté":"2-added","3-changé":"3-changed","4-inchangé":"4-unchanged","5-pour-les-fournisseurs":"5-for-suppliers","6-pour-les-développeurs":"6-for-implementers"}'>EN</a><span aria-current="true" lang="fr">FR</span></span>
+  </nav>
+</div><div class="mnav"><div class="wrap"><a href="/fr/specification/" aria-current="page">Spécification</a><a href="/fr/print/">Impression</a><a href="/fr/factory/">Usine</a><a href="/fr/functions/">Fonctions</a><a href="/fr/guides/">Guides</a><a href="/viewer/">Visualiseur</a></div></div></header>
+<div class="vbanner"><div class="wrap"><b>OQF BROUILLON DE TRAVAIL 0.4</b>
+    <span>Le texte anglais fait foi ; le texte français en est le miroir.</span>
+    <a href="/fr/specification/0.4/changes/">Changements depuis la 0.3</a>
+    <a href="/fr/specification/0.3/">Brouillon précédent : 0.3</a></div></div>
+<main class="wrap docs wide" id="main">
+
+<article class="doc">
+<h1 id="openquote-format-04--changements-depuis-la-03-brouillon-de-travail">OpenQuote Format 0.4 : changements depuis la 0.3 (brouillon de travail)</h1>
+<p class="meta-line"><a href="https://github.com/openquoteformat/spec/blob/main/spec/0.4/fr/changes-0.3-0.4.fr.md">Source sur GitHub</a></p>
+<p>Statut : <strong>brouillon de travail 0.4</strong>. Ce fichier est informatif ; la liste normative est la partie 0 §6. Miroir français de <a href="/specification/0.4/changes/">changes-0.3-0.4.md</a>. Les changements de la 0.2 à la 0.3 sont dans <a href="/fr/specification/0.3/changes/">changes-0.2-0.3.fr.md</a>.</p>
+<p>Sommaire : 1 Résumé · 2 Ajouté · 3 Changé · 4 Inchangé · 5 Pour les fournisseurs · 6 Pour les développeurs</p>
+<hr>
+<h2 id="1-résumé">1. Résumé<a class="anchor" href="#1-résumé" aria-label="#">#</a></h2>
+<p>La 0.4 est la 0.3 plus un module facultatif, la <strong>partie 5 (édition du revendeur)</strong> : un revendeur fait ses propres documents à partir du tarif d’un fournisseur, avec ses favoris, ses noms, son logo et ses prix de vente, sans toucher au paquet. Aucun prix ne change.</p>
+<h2 id="2-ajouté">2. Ajouté<a class="anchor" href="#2-ajouté" aria-label="#">#</a></h2>
+<ul>
+<li><strong>La partie 5 (édition du revendeur)</strong> : l’édition (marques, noms, signature, choix d’impression), le fichier de paramètres du revendeur, le paquet donné à quelqu’un, et les règles E1 à E12.</li>
+<li><strong>Une classe de programme</strong> (partie 0 §4.2) : le <strong>moteur d’édition</strong>. <strong>Deux classes de document</strong> (partie 0 §4.1) : l’édition et le fichier de paramètres du revendeur ; et le paquet donné.</li>
+<li><strong><code>whiteLabel</code></strong> (<code>forbidden</code>, <code>allowed</code>, <code>required</code>), facultatif, dans <code>supplier</code> d’un tarif (partie 1 §3) et dans les conditions du revendeur de la couche <code>supplier</code> (partie 1 §13) : si un revendeur peut retirer le nom du fournisseur de ses documents (partie 5 §5.2). Absent, c’est bloqué tant que le revendeur n’a pas déclaré l’accord du fournisseur.</li>
+<li><strong>Les options d’un modèle d’impression</strong> (partie 3 §4.1, partie 5 §7) : <code>options</code>, <code>optionGroups</code> et <code>presets</code> dans les réglages d’un modèle, déclarés comme des variables.</li>
+<li><strong>Les prix de vente dans un document</strong> (partie 5 §9.3), et les variables <code>options</code>, <code>brand</code>, <code>company</code> et <code>source</code> d’un gabarit (partie 3 §5.5).</li>
+<li>Les schémas <code>edition.schema.json</code> et <code>dealer-settings.schema.json</code>, et les cas de <code>conformance/0.4/</code>.</li>
+</ul>
+<h2 id="3-changé">3. Changé<a class="anchor" href="#3-changé" aria-label="#">#</a></h2>
+<ul>
+<li>Partie 0 §4.5 et partie 1 §1.1 : <code>edition</code> est un module comme <code>print</code> et <code>factory</code>, avec le dossier <code>edition/</code>.</li>
+<li>Chemins et chaînes de version : le texte est dans <code>spec/0.4/</code>, la partie 1 est <code>oqf-0.4.fr.md</code>, les schémas sont dans <code>schemas/0.4/</code>, le catalogue des fonctions est <code>print/0.4/functions.json</code> ; les schémas acceptent <code>&quot;oqf&quot;: &quot;0.1&quot;</code>, <code>&quot;0.2&quot;</code>, <code>&quot;0.3&quot;</code> et <code>&quot;0.4&quot;</code>, et un module d’impression ou d’usine d’une version antérieure.</li>
+</ul>
+<h2 id="4-inchangé">4. Inchangé<a class="anchor" href="#4-inchangé" aria-label="#">#</a></h2>
+<p>Les expressions, le calcul et ses montants, la commande, le module d’usine, les accords particuliers, les fonctions de l’annexe A et les cas de conformité de la 0.1 à la 0.3.</p>
+<h2 id="5-pour-les-fournisseurs">5. Pour les fournisseurs<a class="anchor" href="#5-pour-les-fournisseurs" aria-label="#">#</a></h2>
+<p>Rien à faire : un tarif de la 0.1, de la 0.2 ou de la 0.3 peut être imprimé tel quel par un revendeur. Un fournisseur qui veut décider de l’usage de son nom écrit <code>whiteLabel</code> dans la prochaine version de son tarif, ou dans les conditions d’un revendeur.</p>
+<h2 id="6-pour-les-développeurs">6. Pour les développeurs<a class="anchor" href="#6-pour-les-développeurs" aria-label="#">#</a></h2>
+<ul>
+<li>Un lecteur de la 0.4 lit de la <code>0.1</code> à la <code>0.4</code>, et refuse la <code>0.5</code>. Un programme de la 0.3 refuse un document marqué <code>&quot;oqf&quot;: &quot;0.4&quot;</code>.</li>
+<li>Un paquet donné garde l'<code>oqf</code> de son manifeste et de son tarif : un lecteur de la 0.3 chiffre un paquet donné dont le manifeste et le tarif sont de la 0.3 ou d’avant, puisqu’il ignore un module qu’il ne connaît pas.</li>
+<li>Un lecteur qui ignore la partie 5 reste conforme. Un lecteur qui lit un tarif de la 0.4 accepte <code>supplier.whiteLabel</code> et PEUT l’ignorer.</li>
+</ul>
+
+</article>
+</main>
+<footer class="docs-foot"><div class="wrap">
+  <div><b style="color:var(--ink)">OpenQuote Format</b><br>Brouillon de travail 0.2. Tout ce qui est montré est un exemple : fournisseurs et prix fictifs.</div>
+  <ul>
+    <li>Spécification et exemples sous licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    <li>Lecteur, visualiseur et outils d’impression : logiciels libres (AGPL-3.0), licence commerciale possible.</li>
+    <li>Pour les : <a href="/fr/for/manufacturers/">fabricants</a> · <a href="/fr/for/dealers/">revendeurs</a> · <a href="/fr/for/software-vendors/">éditeurs de logiciels</a></li>
+    <li><a href="/fr/news/">Actualités</a></li>
+    <li><a href="https://github.com/openquoteformat">GitHub</a></li>
+    <li><a href="mailto:openquoteformat@gmail.com">Contact</a></li>
+  </ul>
+</div></footer>
+<script src="/docs.js" defer></script>
+</body></html>
